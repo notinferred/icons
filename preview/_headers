@@ -6,6 +6,18 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
 
+/
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/principles/
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/404.html
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
 /packs/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
