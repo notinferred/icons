@@ -1,15 +1,18 @@
-<img alt="keypaste" src="brand/app-icon.svg" width="56" height="56">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/app-icon.svg">
+  <img alt="keypaste" src="brand/iris.svg" width="56" height="56">
+</picture>
 
 # keypaste icons
 
 [Browse the gallery](https://icons.keypaste.com/) · [Download packs](https://icons.keypaste.com/#packs) · [Drawing principles](https://icons.keypaste.com/principles/) · [Sources and licenses](SOURCES.md)
 
-Small, single-colour SVGs for a dark interface and the pages it meets. Interface icons describe controls and item types. Website marks identify services. All use a 24 × 24 view box and inherit `currentColor`. The separate [brand assets](brand/) contain the open Iris glyph, launcher tile and outlined wordmark.
+Small, single-colour SVGs for a dark interface and the pages it meets. Interface icons describe controls and item types. Website marks identify services. All use a 24 × 24 view box and inherit `currentColor`. The separate [brand assets](brand/) contain the transparent Iris glyph, its light-ink version for dark surfaces and the outlined wordmark.
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
 | Interface | 106 | 3.5 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
-| Core websites | 100 | 22.1 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
+| Core websites | 100 | 21.9 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
 | Extra websites | 833 | 165.2 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
 
 The two website collections cover 1,003 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.keypaste.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
@@ -19,7 +22,7 @@ The two website collections cover 1,003 exact hostnames. Related sites can share
 Find a drawing by name, alias or hostname. Open its preview to check it at 12–32 px, enlarge it on a grid, then choose **Copy SVG**. Inline the result and set the surrounding text colour. An SVG loaded through an image element has its own colour context.
 
 - [Interface example](icons/interface/key.svg) uses a 1.6-unit stroke, round caps and joins, and no fill.
-- [Website example](icons/services/keypaste.svg) uses a solid path with an open keyhole. Its host supplies the tile.
+- [Website example](icons/services/keypaste.svg) uses a solid path with an open keyhole and transparent surroundings.
 - Hide decorative repeats with `aria-hidden="true"`. Give a button that only shows an icon an accessible name for its action.
 
 ## Build locally

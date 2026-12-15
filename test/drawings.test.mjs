@@ -9,6 +9,27 @@ import { readSvg, toSvg, validatePath } from '../lib/drawing.mjs'
 const source = JSON.parse(readFileSync(new URL('../services.json', import.meta.url), 'utf8'))
 const { packs, gallery } = collect()
 
+test('Iris uses the same unboxed silhouette in both colour treatments and on every gallery page', () => {
+  const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
+  const master = read('brand/iris.svg')
+  assert.match(master, /^<svg [^>]+>\s*<path fill="currentColor" d="[^"]+"\/>\s*<\/svg>\s*$/)
+  assert.equal(read('brand/app-icon.svg'), master.replace('currentColor', '#F2F2F0'))
+  for (const page of ['index', 'principles', '404']) {
+    const html = read('preview/' + page + '.html')
+    assert.match(html, /rel="icon"[^>]+href="\/brand\/iris.svg"/)
+    assert.match(html, /rel="icon"[^>]+href="\/brand\/app-icon.svg" media="\(prefers-color-scheme: dark\)"/)
+  }
+})
+
+test('owner symbols track the reviewed source with a separate link to brand guidance', () => {
+  const { sites } = JSON.parse(readFileSync(new URL('../references.json', import.meta.url), 'utf8'))
+  assert.equal(source.find(i => i.id === 'docker').art, 'owner')
+  for (const entry of source.filter(i => i.art === 'owner')) {
+    assert.ok(entry.guidelines && entry.source !== entry.guidelines)
+    assert.ok(entry.sites.some(host => sites[host]?.url === entry.source), entry.id)
+  }
+})
+
 test('every kind and host has a single-colour outline', () => {
   for (const id of ['globe', 'file-text', 'key', 'database', 'server', 'credit-card', 'id-card',
     'key-square', 'wifi', 'braces', 'lock', 'laptop', 'ethernet-port', 'house', 'vault']) {

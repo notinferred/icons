@@ -62,7 +62,7 @@ export function collect(entries = JSON.parse(readFileSync(new URL('services.json
       throw Error('Missing drawing note for ' + id)
     }
     if ('art' in entry && (!entry.drawing || typeof entry.art !== 'string' ||
-        !/^(keypaste|lobe-icons\/[a-z0-9-]+)$/.test(entry.art))) throw Error('Check art for ' + id)
+        !/^(keypaste|owner|lobe-icons\/[a-z0-9-]+)$/.test(entry.art))) throw Error('Check art for ' + id)
     if ('lettermark' in entry && (entry.art !== 'keypaste' || entry.lettermark !== true)) {
       throw Error('Check lettermark for ' + id)
     }

@@ -163,6 +163,8 @@ kbd { padding: 1px 6px; font: 12px/1.5 var(--mono); border-radius: 5px; box-shad
 .tile:hover span { color: var(--text) }
 .tile[aria-pressed="true"] { color: var(--accent); background: var(--selected) }
 .tile[aria-pressed="true"] span { color: var(--link); font-weight: 500 }
+.tile[data-key="services/keypaste"] { background: transparent }
+.tile[data-key="services/keypaste"][aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 4px }
 [data-size="16"] { --size: 16px }
 [data-size="18"] { --size: 18px }
 [data-size="32"] { --size: 32px }
@@ -189,7 +191,7 @@ kbd { padding: 1px 6px; font: 12px/1.5 var(--mono); border-radius: 5px; box-shad
 #kind { margin-top: 3px; font-size: 12.5px }
 .canvas {
   --rule: rgb(255 255 255 / 4%);
-  --substrate: #060a12;
+  --substrate: transparent;
   --pen: var(--ink);
   --step: 8px;
   position: relative;
