@@ -2,7 +2,7 @@ import { sha256 } from './packs.mjs'
 
 const maxBytes = 1_000_000
 const digest = /^[a-f0-9]{64}$/
-const imageHeaders = new Set(['00000100', '89504e47', '47494638', '52494646'])
+const imageHeaders = new Map([['00000100', 'x-icon'], ['89504e47', 'png'], ['47494638', 'gif']])
 
 function validURL(value) {
   if (typeof value !== 'string' || !URL.canParse(value)) return false
@@ -26,15 +26,20 @@ export function validateReferences(references, sites) {
   }
 }
 
-export function compareImage(ref, input) {
-  if (!input || input.byteLength > maxBytes) return { status: 'unavailable' }
+export function imageType(input) {
+  if (!input || input.byteLength > maxBytes || input.byteLength < 8) return
   const bytes = Buffer.from(input)
   const magic = bytes.subarray(0, 4).toString('hex')
-  const svg = /^(?:<\?xml[^>]+>\s*)?<svg\b/i.test(bytes.toString('utf8', 0, 512).trim())
-  if (bytes.length < 8 || (!imageHeaders.has(magic) && !magic.startsWith('ffd8') && !svg)) {
-    return { status: 'unavailable' }
-  }
-  const hash = sha256(bytes)
+  if (magic.startsWith('ffd8')) return 'jpeg'
+  if (magic === '52494646' && bytes.toString('ascii', 8, 12) === 'WEBP') return 'webp'
+  const svg = /^(?:<\?xml[^>]+>\s*)?(?:<!doctype\s+svg\s+[^<>]+>\s*)?<svg\b/i
+  if (svg.test(bytes.toString('utf8', 0, 512).trim())) return 'svg+xml'
+  return imageHeaders.get(magic)
+}
+
+export function compareImage(ref, input) {
+  if (!imageType(input)) return { status: 'unavailable' }
+  const hash = sha256(Buffer.from(input))
   if (!ref) return { status: 'new', sha256: hash }
   return hash === ref.sha256 ? { status: 'unchanged' } : { status: 'changed', sha256: hash }
 }

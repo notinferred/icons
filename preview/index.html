@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#05080f">
-  <meta name="description" content="Browse keypaste’s interface icons and website marks. Find a domain, inspect the drawing and download an SVG or a whole collection.">
+  <meta name="description" content="Browse keypaste’s interface icons, websites and developer tools. Find a domain, inspect the drawing and download an SVG or a whole collection.">
   <title>Icons · keypaste</title>
   <link rel="icon" type="image/svg+xml" href="/brand/iris.svg">
   <link rel="icon" type="image/svg+xml" href="/brand/app-icon.svg" media="(prefers-color-scheme: dark)">
@@ -37,11 +37,11 @@
       </div>
       <label class="search">
         <!-- icon search -->
-        <input type="search" id="search" placeholder="Search by icon or domain" aria-label="Search by icon or domain" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="253">
+        <input type="search" id="search" placeholder="Search by icon, tool or domain" aria-label="Search by icon, tool or domain" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="253">
         <kbd>/</kbd>
       </label>
     </section>
-    <noscript>Enable JavaScript to browse or download the <a href="keypaste-interface.zip">interface</a>, <a href="keypaste-core.zip">core</a> and <a href="keypaste-extra.zip">extra</a> SVG packs.</noscript>
+    <noscript>Enable JavaScript to browse, or download the <a href="keypaste-interface.zip">interface</a>, <a href="keypaste-core.zip">core</a>, <a href="keypaste-extra.zip">extra</a> and <a href="keypaste-tools.zip">tool</a> SVG packs.</noscript>
 
     <div class="workspace">
       <div class="browser">
@@ -50,7 +50,9 @@
             <button data-family="all" aria-pressed="true">All</button>
             <button data-family="interface" aria-pressed="false">Interface</button>
             <button data-family="services" aria-pressed="false">Websites</button>
+            <button data-family="dev-tools" aria-pressed="false">Dev tools</button>
           </div>
+          <button id="browse-categories" data-open="categories" aria-label="Browse categories"><!-- icon grid --> Categories</button>
           <div id="sizes" class="group" role="group" aria-label="Icon size in pixels">
             <button data-size="16" aria-pressed="false">16</button>
             <button data-size="18" aria-pressed="false">18</button>
@@ -58,6 +60,11 @@
             <button data-size="32" aria-pressed="false">32</button>
             <span>px</span>
           </div>
+        </div>
+        <div id="category-links" class="links" aria-label="Popular categories"></div>
+        <div id="chosen-category" class="row" hidden>
+          <button id="clear-category" title="Clear category"><span></span><!-- icon x --></button>
+          <a id="category-download" download>Download category ZIP</a>
         </div>
         <div id="narrow" class="row" hidden>
           <div class="group" role="group" aria-label="Website pack">
@@ -136,6 +143,18 @@
     </div>
     <div id="enlarged" class="canvas"></div>
   </dialog>
+  <dialog id="categories" aria-labelledby="categories-title">
+    <div class="row">
+      <h2 id="categories-title">Browse categories</h2>
+      <button class="icon-button" data-close aria-label="Close"><!-- icon x --></button>
+    </div>
+    <label class="search">
+      <!-- icon search -->
+      <input type="search" id="category-search" placeholder="Find a category, icon or tool" aria-label="Find a category, icon or tool" autocomplete="off" spellcheck="false" autofocus>
+    </label>
+    <div id="category-list"></div>
+    <p id="no-categories" role="status" hidden>No matching categories.</p>
+  </dialog>
   <dialog id="packs" aria-labelledby="packs-title">
     <div class="row">
       <h2 id="packs-title">Download packs</h2>
@@ -143,10 +162,13 @@
     </div>
     <p>Choose a ZIP of individual SVGs or compact JSON for an app.</p>
     <div id="downloads"></div>
+    <p>Tools &amp; platforms holds standalone marks. Browse Dev tools to find related website marks and controls.</p>
     <p>The core pack works offline. Install the entire extra pack on demand to keep website lookups local.</p>
     <div class="links">
       <a href="manifest.json" download>Manifest and checksums</a>
       <a href="catalog.json" download>Catalog snapshot</a>
+      <a href="taxonomy.json" download>Categories and keywords</a>
+      <a href="/keypaste-brand.zip" download>Brand kit</a>
       <a href="https://github.com/notinferred/keypaste-icons/blob/main/SOURCES.md">Licenses</a>
     </div>
   </dialog>

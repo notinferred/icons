@@ -58,7 +58,8 @@ for (const [kind, archive] of Object.entries(manifest.archives)) {
   verify(zip, archive)
   const entries = unpack(zip)
   assert.ok(entries.has('LICENSE'))
-  assert.equal(entries.has('services.json'), kind !== 'interface')
+  assert.equal(entries.has('services.json'), kind === 'core' || kind === 'extra')
+  assert.equal(entries.has('tools.json'), kind === 'tools')
   const members = catalog.icons.filter(i => i.pack === kind)
   assert.equal([...entries.keys()].filter(k => k.endsWith('.svg')).length, members.length)
   assert.equal(pack.icons, members.length)
@@ -67,6 +68,18 @@ for (const [kind, archive] of Object.entries(manifest.archives)) {
     assert.equal(sha256(bytes), member.sha256)
     assert.deepEqual(entries.get(member.key.split('/')[1] + '.svg'), bytes)
   }
+}
+verify(read('taxonomy.json'), manifest.taxonomy)
+for (const { id, items } of json('taxonomy.json').categories) {
+  const descriptor = manifest.categories[id]
+  const bytes = read(descriptor.path)
+  verify(bytes, descriptor)
+  const archive = unpack(bytes)
+  assert.ok(archive.has('LICENSE'))
+  assert.equal(archive.has('SOURCES.md'), items.some(key => !key.startsWith('interface/')))
+  assert.deepEqual(JSON.parse(archive.get('category.json')).items.map(i => i.key), items)
+  assert.equal([...archive.keys()].filter(name => name.endsWith('.svg')).length, items.length)
+  for (const key of items) assert.deepEqual(archive.get(key + '.svg'), read('icons/' + key + '.svg'))
 }
 const brand = read('brand/index.html').toString()
 const kit = read(manifest.brand.path)
@@ -94,13 +107,19 @@ for (const [, file] of brand.matchAll(/(?:src|href)="\/([^"#]+)"/g)) {
 const runtime = createCatalog(json('core.json'), manifest.files['extra.json'])
 await runtime.installExtras(() => read(manifest.files['extra.json'].path))
 for (const i of catalog.icons) {
-  if (i.pack === 'interface') continue
+  if (!i.key.startsWith('services/')) continue
   for (const site of i.aliases) assert.equal('services/' + runtime.markForSite(site).id, i.key)
 }
 const html = read('index.html').toString()
 const guide = read('principles/index.html').toString()
 assert.doesNotMatch(html + guide + brand, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
-assert.equal(JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1]).gallery.length, keys.size)
+const embedded = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1])
+assert.equal(embedded.gallery.length, keys.size)
+assert.deepEqual(embedded.taxonomy, json('taxonomy.json'))
+for (const [alias, id] of Object.entries(embedded.redirects)) {
+  assert.ok(keys.has('services/' + id) && !keys.has('services/' + alias))
+  assert.deepEqual(read('icons/services/' + alias + '.svg'), read('icons/services/' + id + '.svg'))
+}
 const examples = [...guide.matchAll(/href="\/#([^"]+)"/g)]
 assert.ok(examples.length)
 for (const [, key] of examples) assert.ok(keys.has(key))

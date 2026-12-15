@@ -39,7 +39,7 @@ test('every kind and host has a single-colour outline', () => {
 
 test('every file is exactly one canonical path and round-trips', () => {
   for (const { pack, d, id } of gallery) {
-    const family = pack === 'interface' ? pack : 'services'
+    const family = ['interface', 'tools'].includes(pack) ? pack : 'services'
     const svg = toSvg(family, d)
     assert.equal(svg, readFileSync(new URL('../icons/' + family + '/' + id + '.svg', import.meta.url), 'utf8'))
     assert.equal(readSvg(family, svg), d)

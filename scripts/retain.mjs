@@ -1,0 +1,36 @@
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { collectInterface, collectWebsites, compile, sha256 } from './packs.mjs'
+
+const root = new URL('../', import.meta.url)
+const pins = JSON.parse(readFileSync(new URL('retained-packs.json', root)))
+const dist = new URL('dist/', root)
+
+// Read only the versioned artwork and data. No old build code or network
+// requests are needed, and every published path must reproduce its digest.
+for (const [revision, expected] of Object.entries(pins)) {
+  if (!/^[0-9a-f]{40}$/.test(revision)) throw Error('Expected a full Git revision')
+  const directory = mkdtempSync(join(tmpdir(), 'keypaste-pack-'))
+  try {
+    const archive = execFileSync('git', [
+      'archive', '--format=tar', revision, '--', 'icons/interface', 'icons/services', 'interface-aliases.json', 'services.json'
+    ], { cwd: root, maxBuffer: 32 * 1024 * 1024 })
+    execFileSync('tar', ['-xf', '-', '-C', directory], { input: archive })
+    const base = pathToFileURL(directory + '/')
+    const { manifest, files } = compile([...collectInterface(base).packs, ...collectWebsites(base).packs])
+    for (const [name, hash] of Object.entries(expected)) {
+      const file = manifest.files[name]
+      if (!file || file.sha256 !== hash) throw Error('Cannot reproduce ' + name + ' from ' + revision)
+      const target = new URL(file.path, dist)
+      mkdirSync(new URL('.', target), { recursive: true })
+      writeFileSync(target, files.get(name))
+      if (sha256(readFileSync(target)) !== hash) throw Error('Invalid copy of ' + file.path)
+      console.log('Retained ' + file.path)
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+}

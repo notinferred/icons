@@ -602,7 +602,7 @@
     "pack": "extra",
     "source": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/azure.svg",
     "art": "lobe-icons/azure",
-    "drawing": "Centred the single-colour symbol by its ink and simplified the contour."
+    "drawing": "The tab shares Microsoft’s four panes. The Azure product symbol distinguishes it from other Microsoft services."
   },
   {
     "id": "azuredevops",
@@ -1297,9 +1297,10 @@
       "cnbc.com"
     ],
     "pack": "extra",
-    "source": "https://cnbc.com/",
+    "source": "https://fm.cnbc.com/applications/cnbc.com/resources/img/CNBC_LOGO_FAVICON_1C_KO_RGB.ico",
     "art": "keypaste",
-    "drawing": "Six fan feathers sit above a single baseline for the network name."
+    "drawing": "Use the current four initials and the separated triangle over the N in place of the peacock.",
+    "guidelines": "https://www.cnbc.com/"
   },
   {
     "id": "cnblogs",
@@ -1329,9 +1330,9 @@
       "cnet.com"
     ],
     "pack": "extra",
-    "source": "https://cnet.com/favicon.ico",
+    "source": "https://www.cnet.com/wp-content/uploads/sites/2/cropped-favicon-480.png",
     "art": "keypaste",
-    "drawing": "Slab-serif lettermark using C reversed out of a compact square.",
+    "drawing": "A high-contrast C keeps broad squared terminals.",
     "lettermark": true
   },
   {
@@ -1888,9 +1889,9 @@
       "dbdiagram.io"
     ],
     "pack": "extra",
-    "source": "https://dbdiagram.io/favicon.ico",
+    "source": "https://cdn.holistics.io/logo-dbdiagram-notext.ico",
     "art": "keypaste",
-    "drawing": "Two connected peaks share the central slope."
+    "drawing": "Three rounded tables branch from a single connection."
   },
   {
     "id": "dbeaver",
@@ -1942,7 +1943,7 @@
       "deadline.com"
     ],
     "pack": "extra",
-    "source": "https://deadline.com/favicon.ico",
+    "source": "https://deadline.com/wp-content/themes/pmc-deadline-2019/assets/app/icons/apple-touch-icon.png",
     "art": "keypaste",
     "drawing": "Slab-serif lettermark using D reversed out of a compact square.",
     "lettermark": true
@@ -2615,7 +2616,7 @@
       "fedex.com"
     ],
     "pack": "extra",
-    "source": "https://fedex.com/",
+    "source": "https://www.fedex.com/etc.clientlibs/designs/fedex-common/images/resources/fx-favicon.ico",
     "art": "keypaste",
     "drawing": "A large F leaves room to show the forward arrow explicitly.",
     "lettermark": true
@@ -2879,12 +2880,15 @@
   },
   {
     "id": "freepik",
-    "name": "Freepik",
+    "name": "Freepik · Magnific",
     "sites": [
       "freepik.com"
     ],
     "pack": "extra",
-    "source": "https://commons.wikimedia.org/wiki/File:Freepik.svg"
+    "source": "https://media.magnific.com/magnific-favicons/favicon.ico",
+    "art": "keypaste",
+    "drawing": "The twin peaks follow the small mark now served by Freepik. Its AI tools moved to Magnific.",
+    "guidelines": "https://www.magnific.com/freepik"
   },
   {
     "id": "frontendmasters",
@@ -3146,7 +3150,10 @@
       "gofundme.com"
     ],
     "pack": "extra",
-    "source": "https://www.gofundme.com"
+    "source": "https://www.gofundme.com/nextassets/shared/favicon.svg",
+    "guidelines": "https://www.gofundme.com/",
+    "art": "owner",
+    "drawing": "Three short rays over the sunrise, with the page background removed."
   },
   {
     "id": "goodreads",
@@ -3496,7 +3503,7 @@
       "heroku.com"
     ],
     "pack": "extra",
-    "source": "https://heroku.com/favicon.ico",
+    "source": "https://www.heroku.com/wp-content/uploads/2025/01/apple-touch-icon-180x180-1.png",
     "art": "keypaste",
     "drawing": "Leave the small play symbol clear of the h."
   },
@@ -4486,7 +4493,10 @@
       "langchain.com"
     ],
     "pack": "extra",
-    "source": "https://www.langchain.com/langchain"
+    "source": "https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69a17e4a429d54e956e2a763_favicon.png",
+    "art": "owner",
+    "drawing": "The four-part symbol in the current LangChain brand kit. Leave the diagonal cuts open.",
+    "guidelines": "https://www.langchain.com/brand-assets"
   },
   {
     "id": "laravel",
@@ -5324,7 +5334,10 @@
       "n8n.io"
     ],
     "pack": "extra",
-    "source": "https://n8n.io/press"
+    "source": "https://n8n.io/favicon.ico",
+    "art": "owner",
+    "drawing": "Three joined pulses follow the new mark introduced in October 2026. Keep the thin horizontal connection visible.",
+    "guidelines": "https://blog.n8n.io/n8n-brand-refresh-2026/"
   },
   {
     "id": "namecheap",
@@ -5488,9 +5501,10 @@
       "netlify.com"
     ],
     "pack": "core",
-    "source": "https://netlify.com/favicon.ico",
-    "art": "keypaste",
-    "drawing": "Four angled rays and an open centre recall the current tab symbol."
+    "source": "https://www.netlify.com/favicon/v2/icon.svg",
+    "art": "owner",
+    "drawing": "The four rays include a long kite pointing to the right.",
+    "guidelines": "https://www.netlify.com/"
   },
   {
     "id": "newrelic",
@@ -5806,7 +5820,7 @@
       "nypost.com"
     ],
     "pack": "extra",
-    "source": "https://nypost.com/favicon.ico",
+    "source": "https://nypost.com/wp-content/themes/nypost/static/images/apple-icons/nypost/apple-icon.png",
     "art": "keypaste",
     "drawing": "Gantari lettermark using NY with open spacing for small sizes.",
     "lettermark": true
@@ -5838,8 +5852,10 @@
       "okta.com"
     ],
     "pack": "core",
-    "source": "https://www.okta.com/press-room/media-assets/",
-    "guidelines": "https://www.okta.com/terms-of-use-for-okta-content/"
+    "source": "https://www.okta.com/favicon.ico",
+    "art": "keypaste",
+    "drawing": "The twenty tapered rays leave a circular center open even on a dark surface.",
+    "guidelines": "https://www.okta.com/"
   },
   {
     "id": "ollama",
@@ -5937,7 +5953,10 @@
       "openrouter.ai"
     ],
     "pack": "extra",
-    "source": "https://openrouter.ai"
+    "source": "https://openrouter.ai/favicon/glyph.png",
+    "art": "owner",
+    "drawing": "The current glyph has a round counter, a curved shoulder and a short diagonal tail.",
+    "guidelines": "https://openrouter.ai/blog/announcements/brand-refresh/"
   },
   {
     "id": "openstreetmap",
@@ -6072,7 +6091,10 @@
       "paddle.com"
     ],
     "pack": "extra",
-    "source": "https://www.paddle.com"
+    "source": "https://www.paddle.com/icon2.png",
+    "guidelines": "https://www.paddle.com/",
+    "art": "owner",
+    "drawing": "Use the four-point sparkle from the small icon. The crossbar also appears in the full wordmark."
   },
   {
     "id": "pagerduty",
@@ -7845,8 +7867,10 @@
       "squarespace.com"
     ],
     "pack": "extra",
-    "source": "https://www.squarespace.com/logo-guidelines",
-    "guidelines": "https://www.squarespace.com/brand-guidelines"
+    "source": "https://media-www.sqspcdn.com/logos/forma/apple-touch-icon.png",
+    "guidelines": "https://www.squarespace.com/",
+    "art": "owner",
+    "drawing": "The plain square in the current wordmark and tab icon, without the surrounding plate."
   },
   {
     "id": "ssa",
@@ -7880,24 +7904,17 @@
     "source": "https://stackblitz.com"
   },
   {
-    "id": "stackexchange",
-    "name": "Stack Exchange",
-    "sites": [
-      "stackexchange.com"
-    ],
-    "pack": "extra",
-    "source": "https://stackoverflow.com/company/logos",
-    "guidelines": "https://stackoverflow.com/legal/trademark-guidance"
-  },
-  {
     "id": "stackoverflow",
     "name": "Stack Overflow",
     "sites": [
+      "stackexchange.com",
       "stackoverflow.com"
     ],
     "pack": "extra",
-    "source": "https://stackoverflow.design/brand/logo/",
-    "guidelines": "https://stackoverflow.com/legal/trademark-guidance"
+    "source": "https://cdn.sstatic.net/Sites/stackexchange/Img/apple-touch-icon.png",
+    "guidelines": "https://stackoverflow.com/legal/trademark-guidance",
+    "art": "owner",
+    "drawing": "The joined spine and four bars identify the Stack Overflow network on both homepages. Individual communities retain their own marks."
   },
   {
     "id": "steam",
@@ -7944,7 +7961,10 @@
       "stripe.com"
     ],
     "pack": "core",
-    "source": "https://stripe.com/newsroom/information"
+    "source": "https://images.stripeassets.com/fzn2n1nzq965/1hgcBNd12BfT9VLgbId7By/01d91920114b124fb4cf6d448f9f06eb/favicon.svg",
+    "guidelines": "https://stripe.com/newsroom/information",
+    "art": "owner",
+    "drawing": "The Stripe favicon is a sloping band. Keep its vertical sides and drop the colored ground."
   },
   {
     "id": "studentaid",
@@ -8274,9 +8294,9 @@
       "thesun.co.uk"
     ],
     "pack": "extra",
-    "source": "https://thesun.co.uk/favicon.ico",
+    "source": "https://www.thesun.co.uk/wp-content/themes/thesun/static/images/apple-icons/apple-icon.png",
     "art": "keypaste",
-    "drawing": "Slab-serif lettermark using Sun with open spacing for small sizes.",
+    "drawing": "A broad S with angled cuts and heavy strokes keeps the slant of the tab icon.",
     "lettermark": true
   },
   {
@@ -8474,12 +8494,15 @@
   },
   {
     "id": "traefikproxy",
-    "name": "Traefik Proxy",
+    "name": "Traefik Labs",
     "sites": [
       "traefik.io"
     ],
     "pack": "extra",
-    "source": "https://traefik.io/traefik"
+    "source": "https://traefik.io/favicon.svg",
+    "guidelines": "https://traefik.io/press",
+    "art": "owner",
+    "drawing": "The Traefik Labs symbol joins the two levels along a single diagonal."
   },
   {
     "id": "transfermarkt",
@@ -8599,7 +8622,10 @@
       "turso.tech"
     ],
     "pack": "extra",
-    "source": "https://turso.tech"
+    "source": "https://turso.tech/favicon.ico",
+    "art": "owner",
+    "drawing": "Keep the broad horns, sloping brow and U-shaped opening of the current bull.",
+    "guidelines": "https://turso.tech/"
   },
   {
     "id": "tutorialspoint",
@@ -8874,9 +8900,9 @@
       "variety.com"
     ],
     "pack": "extra",
-    "source": "https://variety.com/favicon.ico",
+    "source": "https://variety.com/wp-content/themes/pmc-variety-2020/assets/app/icons/apple-touch-icon.png",
     "art": "keypaste",
-    "drawing": "Slab-serif lettermark using V with open spacing for small sizes.",
+    "drawing": "A sharply slanted V keeps the two angled top serifs.",
     "lettermark": true
   },
   {
@@ -9398,9 +9424,9 @@
       "woocommerce.com"
     ],
     "pack": "extra",
-    "source": "https://woocommerce.com/favicon.ico",
+    "source": "https://woocommerce.com/wp-content/uploads/2024/12/cropped-logo-w-favicon.png",
     "art": "keypaste",
-    "drawing": "Keep a W in the speech bubble and leave off the small trailing letters.",
+    "drawing": "The W has a horizontal entry and two rounded turns.",
     "lettermark": true
   },
   {

@@ -357,3 +357,48 @@ button.mobile.has-updates::after { right: 1px; top: 3px }
   [aria-pressed="true"] { border: 2px solid Highlight }
   button:focus-visible, a:focus-visible, .search:focus-within { outline: 2px solid Highlight }
 }
+.toolbar { flex-wrap: wrap; row-gap: 10px }
+#browse-categories { min-height: 32px; color: var(--text); padding: 0 10px }
+#sizes { margin-left: auto }
+#category-links, #chosen-category { margin: 14px 0 2px; gap: 10px 22px; flex-wrap: wrap }
+#category-links a, .topics a, .category-grid a { display: inline-flex; align-items: center; gap: 7px; min-height: 28px }
+#category-links a { color: var(--muted) }
+#category-links a:hover { color: var(--link) }
+#clear-category { border-radius: 7px; background: var(--selected); color: var(--link); min-height: 32px }
+#categories { width: min(848px, calc(100% - 24px)); height: min(760px, 88dvh); padding: 0 }
+#categories > .row { position: sticky; top: 0; background: var(--surface); padding: 18px 22px 10px; z-index: 1 }
+#categories .search { margin: 0 22px; width: auto; position: sticky; top: 60px; background: var(--surface); z-index: 1; border-bottom: 1px solid var(--ring) }
+#category-list { padding: 0 22px 22px }
+#no-categories { margin: 22px }
+.category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr)); gap: 4px 16px }
+.category-grid a { justify-content: start; padding: 7px 8px; color: var(--text); border-radius: 7px; min-height: 36px }
+.category-grid a:hover { background: var(--hover); text-decoration: none; color: var(--ink) }
+.category-grid small { margin-left: auto; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums }
+.category-grid svg { color: var(--muted) }
+#categories h3 { margin: 24px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 10px }
+.topics, .related { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px }
+.topics { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line) }
+.related { gap: 8px }
+.related a { min-height: 36px; width: 36px; display: grid; place-items: center; border-radius: 6px; color: var(--text) }
+.related a:hover { background: var(--hover); color: var(--link) }
+#meta .related-label { margin: 10px 0 0 }
+#meta .related-label + .related { margin-top: 3px }
+@media (min-width: 821px) and (max-width: 965px) {
+  .top nav { gap: 15px; font-size: 13px }
+  .top nav .long { display: none }
+}
+@media (max-width: 1080px) {
+  #families button { padding-inline: 9px }
+}
+@media (max-width: 960px) and (min-width: 821px), (max-width: 648px) {
+  #families { width: 100% }
+  .toolbar { row-gap: 10px; padding-bottom: 12px }
+  #category-links { gap: 4px 14px }
+  #categories > .row { padding-inline: 16px }
+  #categories .search { margin-inline: 16px }
+  #category-list { padding-inline: 16px }
+}
+@media (max-width: 374px) {
+  #families button { padding-inline: 6px }
+  #browse-categories { font-size: 12.5px }
+}
