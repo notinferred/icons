@@ -2,7 +2,7 @@
 
 # keypaste icons
 
-[Browse the gallery](https://icons.keypaste.com/) · [Drawing principles](https://icons.keypaste.com/principles/) · [Sources and licenses](SOURCES.md)
+[Browse the gallery](https://icons.keypaste.com/) · [Download packs](https://icons.keypaste.com/#packs) · [Drawing principles](https://icons.keypaste.com/principles/) · [Sources and licenses](SOURCES.md)
 
 Small, single-colour SVGs for a dark interface and the pages it meets. Interface icons describe controls and item types. Website marks identify services. All use a 24 × 24 view box and inherit `currentColor`. The separate [brand assets](brand/) contain the open Iris glyph, launcher tile and outlined wordmark.
 
@@ -67,7 +67,9 @@ console.log(catalog.markForSite('pypi.org').id)
 
 ## Detect changes
 
-In the gallery, open **Changes** to check the current revision or save a catalog. Open the saved file on a later visit to see additions, removals, redraws, renames, pack moves and alias edits. The browser compares it locally. The same comparison works from the command line against the current tree or another snapshot.
+Open [**Changes**](https://icons.keypaste.com/#changes) and choose **Remember this version**. On a later visit, a dot on Changes or the mobile menu signals a different catalog. Open Changes to see additions, removals, redraws, renames, pack moves and alias edits. Redrawn icons appear side by side. The browser keeps one public catalog and its drawings on this device. It saves no search text or selections. Choose **Forget version** to remove it, or remember the current version to move the comparison forward.
+
+**Check for updates** checks the live manifest from an open tab. **Save catalog** and **Open previous catalog** compare versions across devices. These files contain names, aliases, packs and checksums. File comparisons stay in the browser and use the checksums to flag redraws. The same comparison works from the command line against the current tree or another snapshot.
 
 ```sh
 npm run changes -- previous/catalog.json
