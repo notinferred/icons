@@ -1,0 +1,17 @@
+{
+  "name": "keypaste-icons",
+  "private": true,
+  "description": "Interface icons and local website marks for keypaste",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": { "node": ">=22.2" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:interface": "node scripts/build.mjs --interface",
+    "preview": "node scripts/preview.mjs",
+    "changes": "node scripts/changes.mjs",
+    "references": "node scripts/references.mjs",
+    "test": "node --test",
+    "verify": "bash scripts/verify.sh prepush"
+  }
+}

@@ -1,0 +1,65 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { createHash } from 'node:crypto'
+import { collect, compile } from '../scripts/packs.mjs'
+import { readSvg, toSvg, validatePath } from '../lib/drawing.mjs'
+
+const source = JSON.parse(readFileSync(new URL('../services.json', import.meta.url), 'utf8'))
+const { packs, gallery } = collect()
+
+test('every kind and host has a single-colour outline', () => {
+  for (const id of ['globe', 'file-text', 'key', 'database', 'server', 'credit-card', 'id-card',
+    'key-square', 'wifi', 'braces', 'lock', 'laptop', 'ethernet-port', 'house', 'vault']) {
+    assert.ok(packs[0].icons[id], id)
+  }
+})
+
+test('every file is exactly one canonical path and round-trips', () => {
+  for (const { pack, d, id } of gallery) {
+    const family = pack === 'interface' ? pack : 'services'
+    const svg = toSvg(family, d)
+    assert.equal(svg, readFileSync(new URL('../icons/' + family + '/' + id + '.svg', import.meta.url), 'utf8'))
+    assert.equal(readSvg(family, svg), d)
+    assert.match(svg, /viewBox="0 0 24 24"/)
+    if (family === 'interface') assert.match(svg, /stroke-width="1.6"/)
+  }
+})
+
+test('reject non-path markup, missing commands and invalid path operands', () => {
+  for (const d of ['', 'M1', 'M1 2', 'M1 2Z', 'M1 2 3', 'M1 2Z1', 'M1 2L3 4.5678',
+    'M1 2L3 4e100', 'M0 0A1 1 0 2 0 3 4', 'M0 0a-1 1 0 0 0 2 2',
+    ' M1 2h3', 'M1 2h4"', 'M0 0<script>', 'M0 0h' + '2'.repeat(17000)]) {
+    assert.throws(() => validatePath(d), d.slice(0, 32))
+  }
+  const good = toSvg('services', 'M2 2H22V22Z')
+  for (const changed of [good.replace('currentColor', 'red'), good.replace('/>', '/><path/>'),
+    good.replace('<path', '<g/><path'), good.replace('24 24', '8 8')]) {
+    assert.throws(() => readSvg('services', changed))
+  }
+})
+
+test('missing, extra, unordered and unsourced drawings fail the build', () => {
+  const [first, ...rest] = source
+  assert.throws(() => collect(rest), /Unlisted/)
+  assert.throws(() => collect([first, ...source]), /duplicate/)
+  assert.throws(() => collect([...source].reverse()), /unsorted/)
+  assert.throws(() => collect([{ ...first, source: 'file:///test' }, ...rest]), /HTTPS/)
+  assert.throws(() => collect([{ ...first, pack: 'other' }, ...rest]), /pack/)
+  assert.throws(() => collect([{ ...first, other: true }, ...rest]), /metadata/)
+})
+
+test('repeated builds agree and each descriptor pins the decoded JSON bytes', () => {
+  const { files, manifest } = compile(packs)
+  assert.deepEqual(compile(collect().packs).files, files)
+  for (const [name, stats] of Object.entries(manifest.files)) {
+    const data = files.get(name)
+    const gz = files.get(name + '.gz')
+    assert.equal(stats.bytes, data.length)
+    assert.equal(stats.gzipBytes, gz.length)
+    assert.equal(stats.sha256, createHash('sha256').update(data).digest('hex'))
+    assert.deepEqual(gunzipSync(gz), data)
+    assert.doesNotMatch(data.toString(), /https?:|woff2|<svg|guidelines/)
+  }
+})

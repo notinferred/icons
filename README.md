@@ -1,0 +1,96 @@
+<img alt="keypaste" src="brand/app-icon.svg" width="56" height="56">
+
+# keypaste icons
+
+[Browse the gallery](https://icons.keypaste.com/) · [Drawing principles](https://icons.keypaste.com/principles/) · [Sources and licenses](SOURCES.md)
+
+Small, single-colour SVGs for a dark interface and the pages it meets. Interface icons describe controls and item types. Website marks identify services. All use a 24 × 24 view box and inherit `currentColor`. The separate [brand assets](brand/) contain the open Iris glyph, launcher tile and outlined wordmark.
+
+| Collection | Drawings | Gzipped JSON | Downloads |
+| --- | ---: | ---: | --- |
+| Interface | 106 | 3.5 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
+| Core websites | 100 | 22.1 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
+| Extra websites | 833 | 165.2 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
+
+The two website collections cover 1,003 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.keypaste.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
+
+## Use an SVG
+
+Find a drawing by name, alias or hostname. Open its preview to check it at 12–32 px, enlarge it on a grid, then choose **Copy SVG**. Inline the result and set the surrounding text colour. An SVG loaded through an image element has its own colour context.
+
+- [Interface example](icons/interface/key.svg) uses a 1.6-unit stroke, round caps and joins, and no fill.
+- [Website example](icons/services/keypaste.svg) uses a solid path with an open keyhole. Its host supplies the tile.
+- Hide decorative repeats with `aria-hidden="true"`. Give a button that only shows an icon an accessible name for its action.
+
+## Build locally
+
+Use Node.js 22.2 or later. Building and testing are offline and need no package install.
+
+```sh
+npm run build:interface
+npm run build
+npm run preview
+```
+
+The first command reads only the interface sources and writes `dist-interface/`. The second builds the full gallery, three ZIPs, packs, manifest and comparison snapshot in `dist/`. The preview command builds and serves a live local copy at the loopback address it prints. Set `PORT` to select a port. Stop it with Ctrl+C.
+
+Interface JSON holds an `icons` map from ID to path and a separate `aliases` map from older names to IDs. Website JSON contains a version, a pack kind and rows of `[id, hostnames, path]`. Titles, notes, source links, upstream fingerprints and fonts stay out of these runtime files.
+
+## Keep lookups local
+
+Bundle the interface and core packs. Offer the entire extra collection on an explicit action. A lookup never initiates a request, and the loader receives no site name. Use the kind or a neutral fallback for a miss. Keep the origin visible and use the host application's existing origin rules for all access decisions.
+
+The following example runs from the repository root after a build, in a Node ES module. The local files stand in for an app's bundled resources and optional download.
+
+```js
+import { readFile } from 'node:fs/promises'
+import { createCatalog } from './lib/catalog.mjs'
+import { toSvg } from './lib/drawing.mjs'
+
+const local = name => readFile(new URL('./dist/' + name, import.meta.url))
+const json = async name => JSON.parse(await local(name))
+const pin = (await json('manifest.json')).files['extra.json']
+const catalog = createCatalog(await json('core.json'), pin)
+
+const mark = catalog.markForSite('keypaste.com')
+console.log(toSvg('services', mark.d))
+
+// Run when the person chooses the extra collection.
+await catalog.installExtras(() => local(pin.path))
+console.log(catalog.markForSite('pypi.org').id)
+```
+
+- Pass a canonical ASCII hostname, without a port or URL. Matching is case-insensitive and exact. Try the exact host first. If appropriate, let the caller pass its independently determined registrable site as a second lookup. Never guess a site by removing labels.
+- Pin the descriptor alongside the trusted core at build time. Fetch the same `pin.path` for everyone from the distribution origin without credentials, site parameters or referrer. Limit the decoded transfer to `pin.bytes`. The loader checks length, SHA-256, schema, paths and duplicate names before installing. Cache only verified bytes by digest. A failed install leaves the core intact and can be retried.
+- `manifest.json` is a change signal. A remote checksum alone cannot establish trust. Refresh the pinned descriptor when adopting a reviewed catalog. The static site serves content-addressed copies of the current packs. Keep the previous verified cache if a pinned path is unavailable.
+- Browsing the gallery and searching its catalog happen locally after the page loads. A direct SVG download requests that specific asset. Use shared packs for private in-app lookups.
+
+## Detect changes
+
+In the gallery, open **Changes** to check the current revision or save a catalog. Open the saved file on a later visit to see additions, removals, redraws, renames, pack moves and alias edits. The browser compares it locally. The same comparison works from the command line against the current tree or another snapshot.
+
+```sh
+npm run changes -- previous/catalog.json
+npm run changes -- previous/catalog.json dist/catalog.json
+```
+
+The upstream image check is a separate maintainer tool. With no arguments it only reports coverage. Offline checks read one file named exactly like its hostname from the chosen directory. Online checks explicitly contact the listed public sites. They never run as part of building, testing or using the gallery.
+
+```sh
+npm run references
+npm run references -- --local ./tab-images
+npm run references -- --online keypaste.com github.com
+npm run references -- --online --all
+```
+
+[references.json](references.json) stores SHA-256 baselines and optional public source paths. A missing baseline is distinct from an unchanged image. Byte changes can reflect re-encoding. A changed link can indicate a new filename even while the former image still exists. A blocked request or unreadable response is inconclusive. Review the tab image and the owner’s current artwork before editing a drawing or accepting a new digest. No check replaces an SVG or writes a baseline.
+
+## Contribute and verify
+
+1. Read [PRINCIPLES.md](PRINCIPLES.md). Use a lowercase, hyphenated ID and one canonical path under `icons/interface/` or `icons/services/`. Give each service a sorted entry in [services.json](services.json) and include a public reference. Record the reason for a redraw.
+2. Review the silhouette at actual sizes, with neighbours, on dark and light grounds. Use the larger grid to inspect paths and gaps.
+3. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. The source tree excludes generated output and reference images.
+
+The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.keypaste.com. Preview a deployment with `wrangler deploy --dry-run`. An authorised maintainer can publish the checked revision with `wrangler deploy`.
+
+Original code and artwork use [AGPL-3.0-only](LICENSE). Third-party assets and marks have their own [credits and notices](SOURCES.md).

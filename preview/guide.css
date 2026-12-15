@@ -1,0 +1,47 @@
+.guide { display: grid; grid-template-columns: minmax(0,720px) 212px; gap: 72px; justify-content: center; padding-block: 60px 84px }
+article { min-width: 0; line-height: 1.65; font-size: 16px; color: var(--text) }
+h1, h2, strong { color: var(--ink) }
+h1 { margin-bottom: 16px }
+h2 { margin: 42px 0 12px; font-size: 24px; scroll-margin-top: 24px }
+p { margin: 12px 0 }
+ol { padding-left: 22px }
+li { padding-left: 6px; margin-top: 8px }
+code { font: 14px/1.6 var(--mono) }
+h1 + p { font-size: 18px; line-height: 1.6; margin-bottom: 32px }
+.contents { display: flex; flex-flow: column; position: sticky; top: 36px; align-self: start; align-items: start; padding: 24px 0 12px; gap: 14px; font-size: 13px }
+.contents a { line-height: 1.5; color: var(--link) }
+.table { border: 1px solid var(--ring); background: rgb(255 255 255 / 2.5%); border-radius: 10px; margin: 18px 0 }
+table { border-collapse: collapse; width: 100%; text-align: left; font-size: 14px; line-height: 1.5 }
+th, td { vertical-align: top; padding: 12px 14px }
+th { font-weight: 500; color: var(--ink) }
+td { border-top: 1px solid var(--line) }
+td:first-child { width: 30% }
+figure { padding: 20px; margin: 22px 0; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px }
+figure a { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 8px; color: var(--text); border-radius: 7px }
+figure a:hover { background: var(--hover); color: var(--ink); text-decoration: none }
+figure a:hover svg { color: var(--accent) }
+figure a span { display: grid; align-items: center; justify-items: center; height: 60px }
+figure small { font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.5 }
+figcaption { grid-column: 1 / -1; text-align: center; margin-top: 12px; font-size: 13px; color: var(--muted) }
+.roles a:last-of-type span { box-sizing: border-box; width: 60px; background: var(--selected); color: var(--accent); border-radius: 12px }
+.scale { grid-template-columns: repeat(6,1fr) }
+.ink a:first-child { color: var(--muted) }
+.ink a:nth-child(2) { background: var(--selected); color: var(--accent) }
+.ink a:nth-child(2) small { color: var(--link) }
+.ink a:nth-child(3) { background: #f6f7f9; color: #03060c }
+.ink a:nth-child(3) small { color: #475363 }
+@media (max-width: 960px) {
+  .guide { display: block; max-width: 768px; padding-block: 40px 56px }
+  .contents { display: none }
+}
+@media (max-width: 540px) {
+  article { font-size: 15px }
+  h1 { font-size: 34px }
+  h2 { font-size: 21px }
+  h1 + p { font-size: 16px }
+  table { font-size: 13px }
+  th, td { padding: 9px 8px; overflow-wrap: anywhere }
+  figure { padding: 10px }
+  figure a { padding: 6px 2px }
+  .scale { grid-template-columns: repeat(3,1fr) }
+}

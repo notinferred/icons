@@ -1,0 +1,2950 @@
+{
+  "version": 1,
+  "sites": {
+    "5ch.net": {
+      "sha256": "d28d01be0621bd48e281a1e0819a265b32af51ab2393e87c7387ab9d21933fdc"
+    },
+    "aa.com": {
+      "sha256": "67affb85f8da58f95af8829af09f39649680e1e9ed157e367cb0dd010193e1fb"
+    },
+    "aajtak.in": {
+      "sha256": "a33629aa00a5ab7fab658bf110f25f1d1529d637e52759421f15cb7e2fc244e6"
+    },
+    "abc.net.au": {
+      "sha256": "f6a7dadcb54ab831684d46d1a2425d3425367975bb00ce691df962044b2466f3"
+    },
+    "acmicpc.net": {
+      "sha256": "318738e27a93e17a50e7a22e3f61fd0cbe615d32d7fa7954ad875a1040ba9ffb"
+    },
+    "adafruit.com": {
+      "sha256": "4f0615d1104cb74ce869e9b0205a9c8cad7b43df040a9932bacfcec9834f166b"
+    },
+    "adobe.com": {
+      "sha256": "3dcf3ebe68870413aa75129af059ed0a0bbcbaf1c0995508953a3828de4d880b"
+    },
+    "adventofcode.com": {
+      "sha256": "0fa3968ecce4e255a7e43ae335abf3334b732fb648bd751c4961ad8029305941"
+    },
+    "agoda.com": {
+      "sha256": "512e8c3a492200bf51ec013f94e11fea3eac9f691124543bd3dd57e4bb6f868b"
+    },
+    "agora.io": {
+      "sha256": "75fb41035d8df7192007bb207a2327ec250e444b94b79ebffbb586a8c042dd3e"
+    },
+    "airbnb.com": {
+      "sha256": "9ba669d9ce07a2d4689edadaf5178a3296442567f4006e8e0e7de94b845c4a81"
+    },
+    "aistudio.google.com": {
+      "sha256": "f4aaba05c020e9cba9e8b38ba8dff69f1e2aee9efc20dcd205dc1eaea8f7f643",
+      "url": "https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-96dp/logo_ai_studio_color_1x_web_96dp.png",
+      "linked": true
+    },
+    "alibabacloud.com": {
+      "sha256": "8c48d7a8bea9ba2b13734166259712dbaccf4ca633223bbc03619921f2f2c405",
+      "url": "https://img.alicdn.com/tfs/TB1ugg7M9zqK1RjSZPxXXc4tVXa-32-32.png",
+      "linked": true
+    },
+    "aliexpress.com": {
+      "sha256": "320b81fe5f8e5ba1f16caea5d225329d379ad6ff406f108bd81d163fe8cade80"
+    },
+    "alipay.com": {
+      "sha256": "db1e0a9370aebf3b090495e6243a5479814e6a263f075da9bd09a30d6dc6a76f",
+      "url": "https://mdn.alipayobjects.com/rms/afts/file/A*7EyORZxdNDkAAAAAAAAAAAAAARQnAQ",
+      "linked": true
+    },
+    "aliyun.com": {
+      "sha256": "a79cc4c0c10ae94fb5d6a56daf3f187b869e32f20a5bba1eaddad36ac3e21328"
+    },
+    "aljazeera.com": {
+      "sha256": "d9814f8a6ea805f07a37d0181a5de5e91cff956209f7dffd45b4dc45ae857b08"
+    },
+    "allegro.pl": {
+      "sha256": "14746ef370c483e62142575c3f24d51453558454d07f078d7e56694475da3df8"
+    },
+    "allrecipes.com": {
+      "sha256": "06013eb5ce9a94d2fe3c50bd50ce71f59721199066440f8068495ed6c22fe4f6"
+    },
+    "amazon.ca": {
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
+    "amazon.co.jp": {
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
+    "amazon.co.uk": {
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
+    "amazon.com": {
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
+    "amazon.com.br": {
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
+    "amazon.de": {
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
+    "amazon.es": {
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
+    "amazon.fr": {
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
+    "amazon.in": {
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
+    "amazon.it": {
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
+    "ameblo.jp": {
+      "sha256": "e39235bca3d312618405bb5362545ea6354575b6dea6bf1543c7878bd9a6f549"
+    },
+    "americanas.com.br": {
+      "sha256": "e49dad1e48e3cf6d3cb8d5c1345839473b8ffeb6de5bae7b0b073f3739e4fe37"
+    },
+    "americanexpress.com": {
+      "sha256": "265d3f591d92fadfe95f4660c382ee64a23538a7353b9880434205a102833de0"
+    },
+    "amplitude.com": {
+      "sha256": "8f5622fd15d7b12a1e58ccdd1b6e2c2253dbb434840f1859043af73150f235ae"
+    },
+    "anaconda.com": {
+      "sha256": "7f64e4923146c2e4e64e5849b5915294211a7dd2218bbfcdb2322ce7a739916e"
+    },
+    "angular.dev": {
+      "sha256": "d5f2fb0e80d10f65b394bba402e4de6f10cf3b5f29305017b4e88d31d3686975",
+      "url": "https://angular.dev/assets/icons/safari-pinned-tab.svg",
+      "linked": true
+    },
+    "ant.design": {
+      "sha256": "4ed185c59962e6c8dce893f614443281c92994dc99d9c8e37856fb9b217effb8",
+      "url": "https://gw.alipayobjects.com/zos/antfincdn/UmVnt3t4T0/antd.png",
+      "linked": true
+    },
+    "anthropic.com": {
+      "sha256": "45fa55283b0671b71451d4e067932e3d4ae57eeb7b59582c4c3c1ab21558b0a4"
+    },
+    "aol.com": {
+      "sha256": "1eef7e8a5f2906ecfcf28e6fc56ee0eb9fd43bf8df73e7f8bb5b47a0c2bbb289"
+    },
+    "apache.org": {
+      "sha256": "934be7f703ddc4b429a276dfd4387986c25f8cc5f99ac75d7a36af2785ed7ae8"
+    },
+    "aparat.com": {
+      "sha256": "cf4724b2f736ed1a0ae6bc28f1ead963d9cd2c1fd87b6ef32e7799fc1c5c8bda"
+    },
+    "apnews.com": {
+      "sha256": "ece21e8c25017bd04150e03810771e41a126d524f015ff4eb585499ef579a736"
+    },
+    "apollographql.com": {
+      "sha256": "fe59cf8ac9690f0fb7e83812d794831aeb46f21967a2831d853db7cfccbd6b38"
+    },
+    "app.diagrams.net": {
+      "sha256": "bb0acd944840fecd4cad0d627c2ebeea39685394047375dace4a979df1231a72"
+    },
+    "apple.com": {
+      "sha256": "5493c61cf725cf3a1d63cd9d07de75b0d6faa5564e772f7d0a6074f341442938"
+    },
+    "appstoreconnect.apple.com": {
+      "sha256": "3f5086612aae9363c9fb02949219cef19854c18fe5ad4eda78aa1aefcc79cc71"
+    },
+    "archive.org": {
+      "sha256": "bb381eedb9095fd37f9c7e76cb42c2e61411daad6d968da1869da298aeec9fc1"
+    },
+    "archlinux.org": {
+      "sha256": "2ab2e14c0640480220eee04497122970e0563d6593c3924feefac11871aa5eb1"
+    },
+    "arduino.cc": {
+      "sha256": "bf4aa1b9351677d2e88dd5c074e64f85844607092d9c7a5ea1c2eaf805027b56",
+      "url": "https://cdn.arduino.cc/header-footer/prod/assets/favicon-arduino/favicon.ico",
+      "linked": true
+    },
+    "artificialanalysis.ai": {
+      "sha256": "e6ebfbfaca0651bba5a0ad7d148f166f862b1d6a22f790e5e06fdfd7c45d2e60"
+    },
+    "arxiv.org": {
+      "sha256": "59ebf37bd06e0b93880acd2b49fe537cd5f7b26f2fd211c89854a0ca7bc43356"
+    },
+    "as.com": {
+      "sha256": "d45fc1e11a6feb0a3129b8624d7ec38294ffe804c39fdddb3b3832e48ca41d16"
+    },
+    "asana.com": {
+      "sha256": "7fdeccfd921c490c7c2bcb4d9c5d3fabaeaaba9d6be9fabac7336111b9f4aaf5"
+    },
+    "askubuntu.com": {
+      "sha256": "c54671d8450c7594f6d6013103667028b0911bcf379b162e057d93e43a46a591"
+    },
+    "astro.build": {
+      "sha256": "129267166125c45d49e0c954f67b709cbe9fdcc3a84f1599b835209a30bf2d40",
+      "url": "https://astro.build/favicon.svg",
+      "linked": true
+    },
+    "atcoder.jp": {
+      "sha256": "99499faf6e7f398fd7cf88541eca065594184e29cc6314cb13d57acda146d36b"
+    },
+    "atlassian.com": {
+      "sha256": "43baad43fa76aa0cf465221172dd48c8acee360fcb2852d191aed588e23daf19"
+    },
+    "atlassian.net": {
+      "sha256": "05a9990f598a3a0b42dba4aa5050539ada97c95025ffaa0a49ed74738f69eb18",
+      "url": "https://www.atlassian.net/favicon.ico"
+    },
+    "att.com": {
+      "sha256": "c0c2c3d5d4acd6e9ad9a14984bc1f63e51b4e5069b1b6be17b1bb59965f0860e"
+    },
+    "audible.com": {
+      "sha256": "408f70e248cda5cc6909f9ac880011586ddc9e8fa53bafc5a4f3f58df632423d"
+    },
+    "auth0.com": {
+      "sha256": "79a15cffa5267cf7acf8d036e7f406a8225fa84e19d4c68dbbcf90e697a1eed1",
+      "url": "https://cdn.auth0.com/website/website/favicons/auth0-favicon.svg",
+      "linked": true
+    },
+    "avito.ru": {
+      "sha256": "a851d29e8e146678ecea22764f064f93a1bf039dc9bdc538dde93aa554e1ae18"
+    },
+    "aws.amazon.com": {
+      "sha256": "4f56a75f3860c7136ab3a07347e57a7ef06dd84d324d19af0dac6b5f3268e023"
+    },
+    "azure.microsoft.com": {
+      "sha256": "90cdaf487716184e4034000935c605d1633926d348116d198f355a98b8c6cd21"
+    },
+    "babeljs.io": {
+      "sha256": "2e12d9509fdbbaab25a7b30fe43e8bb209ea5f8f1c65fa411279267c13721670",
+      "url": "https://babeljs.io/img/favicon.png",
+      "linked": true
+    },
+    "backblaze.com": {
+      "sha256": "a7e884b628f5a77ebcc2f63ed6cee02135ccf834bc3dc5cd4a682613c4dfc45b",
+      "url": "https://cdn.prod.website-files.com/63d32de856f6323a43a277f2/64b1ab4aa5aef8291e9291ab_Favicon.png",
+      "linked": true
+    },
+    "baeldung.com": {
+      "sha256": "e16af31e5be1254353cc71972821a25d5679585349de46f4c2da310946a3fbb3"
+    },
+    "baidu.com": {
+      "sha256": "c70088079fe9441a726c66ce0e73ae38315ec80051d3dd542c41b82fa0a1993a"
+    },
+    "bankofamerica.com": {
+      "sha256": "1776ec2d36cfe2cab1aeffeb1d8d8eb4ccc53014fb6948c8ab46673df08bd7c0"
+    },
+    "base64decode.org": {
+      "sha256": "a046d5883eba49158431b8277cd8c100411aae5535dae4411c55b878426fa5ac"
+    },
+    "bbc.co.uk": {
+      "sha256": "0b7eee805f3bd387d054e8d0d215569b79e4dd58d22a31d4af538949f20ca689"
+    },
+    "bbc.com": {
+      "sha256": "0b7eee805f3bd387d054e8d0d215569b79e4dd58d22a31d4af538949f20ca689"
+    },
+    "bestbuy.com": {
+      "sha256": "7d86ee1903eefb1fdccab3b4d20010ba0c40978b776e5d3bef99bf568d37c550"
+    },
+    "bild.de": {
+      "sha256": "2f5ab8718e3adc194bfbe535e612c3179062de826ed6995923decedb20f59ee6"
+    },
+    "bilibili.com": {
+      "sha256": "2681561eb24e7435fea1acf26f3af95e4efc9f7d451587b58bef62f030f337e9"
+    },
+    "bing.com": {
+      "sha256": "5b2c34b3c4e8dd898b664dba6c3786e2ff9869eff55d673aa48361f11325ed07"
+    },
+    "bitbucket.org": {
+      "sha256": "c2bc6f7626e525525a72fa778670d9d68c529a873ab2c564bf72d3fd007a82db"
+    },
+    "bleacherreport.com": {
+      "sha256": "8157469d8f566818aa53b8fe747b12af04f87eda87d0f4b13adb65ab8a001986"
+    },
+    "blogger.com": {
+      "sha256": "a1495da3cf3db37bf105a12658636ff628fee7b73975b9200049af7747e60b1f"
+    },
+    "bloomberg.com": {
+      "sha256": "fd1ace0f3033ff036069e86ffec8806531ed3465ccb7d16d27dea0f6d368cbbb"
+    },
+    "bol.com": {
+      "sha256": "8f253ebd003771b94abdc031cd7d214a80585879f17776cb5dd15d9001423c9a"
+    },
+    "bolt.new": {
+      "sha256": "ffb613a563d769368b996d03b91e8683b645d251a9a27f4cd8a7414715468523",
+      "url": "https://bolt.new/static/favicon.svg",
+      "linked": true
+    },
+    "booking.com": {
+      "sha256": "a87ec2239235e2521bebe6f92dc4a65ca035fd419ebd09b68d04b989afd3141a"
+    },
+    "brainly.com": {
+      "sha256": "1c86167ebd483509685d8d17d5737223a7d2ab8865da28e3b0b37b3e9b312e33"
+    },
+    "brave.com": {
+      "sha256": "17f912f1283e5e28cbaa1ec951c04b535ffb9608b04aa65fa03d59c2bbffee98"
+    },
+    "brew.sh": {
+      "sha256": "bba1a571d233ebbbf1f27bb282b5f1146d3d2a347f17d8b8f6ce189d0f671449",
+      "url": "https://brew.sh/assets/img/homebrew.svg",
+      "linked": true
+    },
+    "browserstack.com": {
+      "sha256": "9001e7b99a44041440513859bc931dd7796461c1d54791501a2eebef26cfca06"
+    },
+    "bsky.app": {
+      "sha256": "ff817d5c1926d780c9530ecebfc4df879690154aba704cdcd3e382d5d16c7b8b",
+      "url": "https://web-cdn.bsky.app/static/favicon-32x32.png",
+      "linked": true
+    },
+    "bun.sh": {
+      "sha256": "07ff51e94251a309d445a86f95b0fae1a497ac01cd01a257af39ca9bb8b22efc"
+    },
+    "businessinsider.com": {
+      "sha256": "1c0b8e7133f35c2a390d971e4fe052f97264cc07356f9b9295dfa292e03a5204"
+    },
+    "buzzfeed.com": {
+      "sha256": "f46cab998805c5689803f04596a74982b34a1ef7b6eea8b67ee0885a4aad8953"
+    },
+    "caddyserver.com": {
+      "sha256": "3f7020a18d4e117fd301b4f1637d4dd3ae5fd603a1829184ccf6099cb1a940a5",
+      "url": "https://caddyserver.com/resources/images/favicon.png",
+      "linked": true
+    },
+    "caniuse.com": {
+      "sha256": "26b832d996c9ed2479bd3e1367901287c630120ccd56b00a4f251afadbc280a7",
+      "url": "https://caniuse.com/img/favicon-128.png",
+      "linked": true
+    },
+    "canva.com": {
+      "sha256": "ec2fbad47e598fe06c7a2b825224b3b1b8d8221f3002e6370e627d459ff0634a"
+    },
+    "capcut.com": {
+      "sha256": "22bc5cebfe9b857ea51b5f861fe1d32e17c3adb6af198bff922f97b126b02965",
+      "url": "https://sf16-web-tos-buz.capcutstatic.com/obj/capcut-web-buz-sg/common/images/lv_web-2.ico",
+      "linked": true
+    },
+    "capitalone.com": {
+      "sha256": "5f2123af80970c0478de7f373c9d861d886e070592ebcd55fa372d8dfc9752ec"
+    },
+    "carbon.now.sh": {
+      "sha256": "f957f746de55ca358bb20c3d8b999b92805e5d08f1b0105a1e6ac48bb8458ff2"
+    },
+    "cash.app": {
+      "sha256": "2b6fe1428e7559d47fd3672891ced8b9c1fffd757461dfb13e134340077ddd06"
+    },
+    "cbc.ca": {
+      "sha256": "c89a3f435fbe25ae9783c51fd4a45cd576a00e95851075cf2d01d716c3d6c9c9"
+    },
+    "cbsnews.com": {
+      "sha256": "a212d22f3d1c8d19a885c60bf156bdc6d59ce056c7a45a93084fc5a1c997f4a8"
+    },
+    "cbssports.com": {
+      "sha256": "249fe1cefcd87ff1b08856380b38824e47a422db462c1d07c854315779bc4326"
+    },
+    "cdc.gov": {
+      "sha256": "6fdea7b1236475c429ae88dc100308e5a2bc8755b929512785cc19dc24a5d75b"
+    },
+    "cdnjs.com": {
+      "sha256": "e03bc8b8e9e5d7127f23bf80b90b83d84462e04a58d5d91145b93101e5f00353"
+    },
+    "central.sonatype.com": {
+      "sha256": "e28649c4f35079e672255366b8b2952c3f69a9ae2eb56916ecdc19a81efdd3cc"
+    },
+    "chakra-ui.com": {
+      "sha256": "16efe3457b4288e266c66c5c66ad872954ea0bb3355ad33ebcf6955205dd62b8"
+    },
+    "change.org": {
+      "sha256": "e270332143bf3dbb7b562d8df7b57c374b9abcce0ceb598327b15b295296869e",
+      "url": "https://static.change.org/favicons/favicon-48x48.png",
+      "linked": true
+    },
+    "character.ai": {
+      "sha256": "87d4402390582b7f9d09cf99cdd6df9ba13449add1e45bc64ae23caf277ec75c"
+    },
+    "chartjs.org": {
+      "sha256": "39181fe2035dc81451c638ec1063c120f937953e2f1b63f759d2c58261a3626f"
+    },
+    "chase.com": {
+      "sha256": "a63194678ca018fb3963ca5b7d0381d7bf308de7170ff0304179f4aba8b346fd"
+    },
+    "chatgpt.com": {
+      "sha256": "b113a53f2188572f0b56eb6a923198426864d816c7deab16d1dcb3dc96da1771",
+      "url": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-48x48.7d42b2e65f.png",
+      "linked": true
+    },
+    "chegg.com": {
+      "sha256": "42bfa234ebf0396f93edf016f62e790c2b6dfeb610006fca2dfefdb88409006d"
+    },
+    "chewy.com": {
+      "sha256": "9000153d5c85e22e8379920af980af048f5d2d410ba55a0df9ec5e032e831dd7"
+    },
+    "chocolatey.org": {
+      "sha256": "2c4c1178e981dbf39041092344116b6bcbc5217b3975058e9f2382de357cf6ad",
+      "url": "https://img.chocolatey.org/favicons/favicon.ico",
+      "linked": true
+    },
+    "chosun.com": {
+      "sha256": "e7b9683b4fd0460c49add12ff56b129dfa637371d6651646d43e1e02a50a2acd",
+      "url": "https://www.chosun.com/favicon.ico"
+    },
+    "chromium.org": {
+      "sha256": "6352820177b66ac1cbbd6f3f8deca242f838c98d37bbec6b88aa1964045fdcf7"
+    },
+    "circleci.com": {
+      "sha256": "066b37ff00f0f968b903c13ae88b5573b62665aea8fbe91bb61c55dfa9446523"
+    },
+    "citi.com": {
+      "sha256": "8003c445f0c3d2de99ecaf87db4874a3a69fb979a03785e5bc88abe5489010f0"
+    },
+    "claude.ai": {
+      "sha256": "525d5c063365f7656ba0fe8b9165742c4874e70852d9bed7153b6faca8663a02"
+    },
+    "clerk.com": {
+      "sha256": "8ce3a9bdb63ba1ae5db29521a2ebc78bd9400ac18230e7e531bd4bd3d7323898",
+      "url": "https://clerk.com/v2/favicon.ico",
+      "linked": true
+    },
+    "clickhouse.com": {
+      "sha256": "ce0f67af88dd9b66e67d7d16d2ca534dfa89f525d5de3a351ae3f726038bf346"
+    },
+    "cline.bot": {
+      "sha256": "a34dcb49437c420e107c986e1e63b721d64843e82238ba0c43786447c92e0589",
+      "url": "https://cline.bot/assets/branding/logos/cline-icon-dark.svg",
+      "linked": true
+    },
+    "cloud.google.com": {
+      "sha256": "89e4ff99a1447b9ef9a3e4c45a081e24acfd8cdad54ec7d4a1f9458f164f0659"
+    },
+    "cloud.ibm.com": {
+      "sha256": "1b80f30757d3b8b33cd08f160aa22bd53a73571a2b81d6d4c338bdaebbbddc89"
+    },
+    "cloud.microsoft": {
+      "sha256": "69e8ead6e5a1a07659606b5a4a5a2c73a41d8a00505594671aef83cad7e8408f",
+      "url": "https://res.cdn.office.net/officehub/images/content/images/unauth-copilotcom/favicon-copilot-brand-refresh-23392c1f66.ico",
+      "linked": true
+    },
+    "cloudflare.com": {
+      "sha256": "5414bc6e4b3f6e10f99b5d37abf4420da4dcaece66f8f2c08e090e87267adbc5"
+    },
+    "cloudsmith.com": {
+      "sha256": "c29044549faa30fede052bae2e882c38f27fc36ef0f5da1d747d4396afa80871",
+      "url": "https://cloudsmith.com/favicon.svg",
+      "linked": true
+    },
+    "cnblogs.com": {
+      "sha256": "0fbdf7e66058bd8350993573b6079a92ee83f3b7e823740e16532012987e7733"
+    },
+    "cncf.io": {
+      "sha256": "9e1ea4481bba37750b67ccf2aada21a91c5c02bb21ad44371a6386d6a79d393f"
+    },
+    "cnet.com": {
+      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+    },
+    "cnn.com": {
+      "sha256": "0cf453fe1114b59fa626c511484e5a9e502ddc2cc32875cfa6c37dd0673ba953"
+    },
+    "cockroachlabs.com": {
+      "sha256": "444f2c201c198f31e006d71f275d4e1444b2efd0f28c8d9cdb78fa3558b72a78"
+    },
+    "code.visualstudio.com": {
+      "sha256": "1782aac747e92a3334fb1c9b5ca275ef30af5aa35b1208eba9d207aa6889a49a"
+    },
+    "codebeautify.org": {
+      "sha256": "25224d4af02a09e982fbc70fb530b0233bb43a278586ed15c273306d1bb415f0"
+    },
+    "codecademy.com": {
+      "sha256": "45dc0a5b984927678eb9d391ddd65733c47039e18ce2f32cca88cc9894d7df1a"
+    },
+    "codechef.com": {
+      "sha256": "c2731c9009d35856d19ebcee23b43e4a7c8ffd0713064abadadb3e2f1d405068"
+    },
+    "codeforces.com": {
+      "sha256": "b97f938565f2497f7b61d651a172a460c300da32b2f4ec5f59fdfab964bd6a13"
+    },
+    "codewars.com": {
+      "sha256": "a4a9186a2451b3741d5fa0b4de671a099553f3b4275aa8e26e6ccc06e5047317"
+    },
+    "cohere.com": {
+      "sha256": "4f0032eaa7383e82643cdc2828a30ae945148bcd0130c95af3f81e93e9500e90"
+    },
+    "coinbase.com": {
+      "sha256": "d31e282ffb3bb5dd30928d26363a710a61d3909673cfb551f10195517c34e30b"
+    },
+    "coinmarketcap.com": {
+      "sha256": "54e8edf66a7f7fad7d975470fa2ea7cc036757ba7897d05f8edf87f37cd47aab"
+    },
+    "colab.research.google.com": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "conda-forge.org": {
+      "sha256": "7b34a3f1022308a09a29feabbd68f7bc5020489610e649faa8b9099d213514b2",
+      "url": "https://conda-forge.org/img/favicon.ico",
+      "linked": true
+    },
+    "contabo.com": {
+      "sha256": "8638cabd0b3667f61689df2dc3ed061b3e0d28965d4690fa7488426b7f50ac14"
+    },
+    "cookpad.com": {
+      "sha256": "af8200c2c03dc9dd3c9783886502bb6577cafe71624bd653dfa3e767e420aae3"
+    },
+    "coolmathgames.com": {
+      "sha256": "a3fb24403ad87571886dc42a441491262f9e3af463ba572ebe2cb2f2d8e0c82d"
+    },
+    "copilot.microsoft.com": {
+      "sha256": "87547088ebfbe90de71a7005befcb49de9744c09cd2546a4864f92e090300837"
+    },
+    "core.telegram.org": {
+      "sha256": "181349b08b8da309823b3b6a670ce13581ff82af7b03db71ba60c705d0620261"
+    },
+    "costco.com": {
+      "sha256": "ed44bf117f977bcaa09ceac515ad5a019889441adda17bed9c760f4c6930ad7e"
+    },
+    "coursera.org": {
+      "sha256": "6e736e02c4a67c5cc974c5ea510c4e308939d9c1646b608d50a4674e0d03db8a"
+    },
+    "cplusplus.com": {
+      "sha256": "59b29b60b906e6255ee4139f72562f0ca7cf4f4afa44a6d24fea98d80fb97040"
+    },
+    "craigslist.org": {
+      "sha256": "225080ffdf77763f94906bfa48b6440c081e85174c5bc50d1c6619d31f9d2a0b"
+    },
+    "crazygames.com": {
+      "sha256": "147042ffac79ebb990d74346683871d353961a9a8faf9fb1ef8c3ea465dd7e91",
+      "url": "https://imgs.crazygames.com/crazygames/favicon-2026/safari-pinned-tab.svg",
+      "linked": true
+    },
+    "create.roblox.com": {
+      "sha256": "4d7d8e6364c8ed8ebaa37e0abd68281140abe788fe4a29a368d51eaa2b5b2438"
+    },
+    "cricbuzz.com": {
+      "sha256": "f4c6db72e589ea416f31df9a9abe926e3201077c2c9e0393abdfe7fbc9064c43"
+    },
+    "crontab.guru": {
+      "sha256": "d4304af96d4844d7beaf1a36f2efc2cde67e8feebd19476c0381e250de854206"
+    },
+    "cs50.harvard.edu": {
+      "sha256": "0f186bb4525d09e03b6bcd40798d9974a4ad1baf44cc9424eda57b5ef0d5e0f1"
+    },
+    "css-tricks.com": {
+      "sha256": "a033d6922b9742e34c2eb295294bb25c6baa0747a15f98601fbbdf76d6d4f221"
+    },
+    "ctrip.com": {
+      "sha256": "77c041422eac0aeeb1f7506cfc67cccfb9afd062ebabd6790e79117ebeeb6d47"
+    },
+    "curlconverter.com": {
+      "sha256": "8e7250897de185f681457130cc809ea1bcc2d053f99d0516f2c6fa50e1b02c53"
+    },
+    "cursor.com": {
+      "sha256": "cc2a2c7610d0b68e275c3e4730b719e0b495d773e0d5e01ed60c874c3a51edf0"
+    },
+    "cypress.io": {
+      "sha256": "723a98e2c2e2dd57447641f7e400adf9be4c3a40298864668e91120ed31cd265"
+    },
+    "d3js.org": {
+      "sha256": "d80f45f72a6c3d7d2966ad4d22ed609af25a64ee87d0d5df02a88f29135329aa",
+      "url": "https://d3js.org/logo.png",
+      "linked": true
+    },
+    "daily.dev": {
+      "sha256": "0b25332ccbb5a0e563812f4cc3efff8fd49da8ab3f931192a7e503794e2f513e"
+    },
+    "dailymotion.com": {
+      "sha256": "9b1e1ee45bd6650a27c8615fdaf6fe44eb02b6ce0d148ec986ca1f9f42d05fa8"
+    },
+    "daisyui.com": {
+      "sha256": "e858537563abca162e7306e7fd1b3b128d82c4eeda1aea088b9d8ad6cdc6eb11"
+    },
+    "databricks.com": {
+      "sha256": "3c01c2e8237a9d5fbbb1e77df230223d9c2b3b4148ad4eff2b9e7dc5ce9bb60f",
+      "url": "https://databricks.com/en-website-assets/favicon-32x32.png",
+      "linked": true
+    },
+    "datacamp.com": {
+      "sha256": "d8bfaf8591b95d6369ec966072b48163a84b59f4f4178ae8790fd18e0357b9b9"
+    },
+    "datadoghq.com": {
+      "sha256": "3a243712ab55af7cad0200c046bef1760f677da2e2baf93d489c15374c209464"
+    },
+    "daum.net": {
+      "sha256": "0603d3ce0fb17769b462287b2394412fbcc11ff2bebcf06268fb6fdf2b7fe35b",
+      "url": "https://t1.daumcdn.net/top/favicon/20260220/daum.ico",
+      "linked": true
+    },
+    "dawn.com": {
+      "sha256": "36a46835114cff607b1e611dbff52da4f5c9d1adf5f542118289456b51ae8eb5"
+    },
+    "db-fiddle.com": {
+      "sha256": "d3d949bc897de8f021d3857ffa72c317cd50ce835a5c3c6d560b44778cefb2f6",
+      "url": "https://www.db-fiddle.com/favicon-6635402a3303ac57684bc213470570fe.png",
+      "linked": true,
+      "www": true
+    },
+    "dbdiagram.io": {
+      "sha256": "1057b17aec08a7191d134000203947f195a8aa7c84c39f1164cee8d01279762a"
+    },
+    "dbeaver.io": {
+      "sha256": "f411294a4f8c2b610cf6283e488d5a70142af6ca56c377eeb2ed66a4d6497bc3"
+    },
+    "dcard.tw": {
+      "sha256": "814ff88a90002b0157afd2973032be1e33e0ce219b3cc123ff91b811536c729e"
+    },
+    "dcinside.com": {
+      "sha256": "18acb6d71c267aafd657da1453007349768d29a8a195471943519cc11a6ff05a"
+    },
+    "deadline.com": {
+      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+    },
+    "debian.org": {
+      "sha256": "b7f83e026ed2bd42c631036d34566baedcab0be3eed1f0f13106e46cb7933200"
+    },
+    "deepl.com": {
+      "sha256": "3ad4596ec2678a3eec891689ef105647e8366a78025ec1c224beea19c678bd54"
+    },
+    "deeplearning.ai": {
+      "sha256": "9e26da5999d23c9622125aec1ffb1d22736678455ad9ac921be15d270d42b0b5"
+    },
+    "deepseek.com": {
+      "sha256": "30a4420e6e4dcb17fd7de560c5004346c2bc8cd971d2d5f5ee15326603e51321"
+    },
+    "deezer.com": {
+      "sha256": "86fd8dcfbbc92f1280a7e50566449bc484c2db0179acbe7c972b198553868d8d"
+    },
+    "dell.com": {
+      "sha256": "d6a3cf5f4447cf6abf044460855327e573584ba214690300c7ec656077dce3be"
+    },
+    "deno.com": {
+      "sha256": "a58c0c3d4b112c9861c6ec7b5a63d5bfc3dd4967a0a2b8b8a001e402cd3a2e76"
+    },
+    "detik.com": {
+      "sha256": "3ba68cd8cfa450f792df2fbb0ec7543fb6c6e9e2cd85786ef7ec742d0f901b80"
+    },
+    "dev.to": {
+      "sha256": "52822ade7691b5d59973f10af3683cb3c6949648fdfe8eef12887329823f31be"
+    },
+    "devblogs.microsoft.com": {
+      "sha256": "6c455eb77763dccac5036773cb7fad94c457222a43bad1e892020d52a95b3716",
+      "url": "https://devblogs.microsoft.com/wp-content/themes/devblogs-evo/images/favicon/favicon-192.png",
+      "linked": true
+    },
+    "devdocs.io": {
+      "sha256": "d1db8463695274e046e8c881e9719e86215a767fbe1765ecd6bbd50726e9e3c5"
+    },
+    "developer.android.com": {
+      "sha256": "19c253c8c302a775a67997456e31d9eb00588b623aac8c40bd5dcea8cd3b7d8e"
+    },
+    "developer.apple.com": {
+      "sha256": "ff40def6165731f2725e1ea0da2da7b1749dfe61cdfbf33b78b2b6af273df52b"
+    },
+    "developer.chrome.com": {
+      "sha256": "c6e9fee6fd1bc692a208ebc30f93eb9aa5fc2e91133e7d15ebfad9cc27400a24",
+      "url": "https://www.gstatic.com/devrel-devsite/prod/v5a4ce6f164184121c7f597402277bca911eae3d163b0fac5e6459801005262cd/chrome/images/favicon.png",
+      "linked": true
+    },
+    "developer.mozilla.org": {
+      "sha256": "5a777406a4082a0ae81a657e47cbea57db8d0700ef73106b43c85738b38578a6"
+    },
+    "developer.nvidia.com": {
+      "sha256": "bedcb14e0470ff8abe26405a630e9604ac4fa581b385a7cfb00420c22f541b6e",
+      "url": "https://developer.nvidia.com/assets/favicon-81bff16cada05fcff11e5711f7e6212bdc2e0a32ee57cd640a8cf66c87a6cbe6.ico",
+      "linked": true
+    },
+    "developer.salesforce.com": {
+      "sha256": "1a3a64a37946b3fedc6f538ed698b031e702371d09b36c37d6f898e5e0b4bf6d",
+      "url": "https://a.sfdcstatic.com/developer-website/prod/images/favicon.ico",
+      "linked": true
+    },
+    "developers.facebook.com": {
+      "sha256": "8924f44d76426a340b105cbdc5b93678c6b772e847b393f2568d94847c0d8d80"
+    },
+    "developers.google.com": {
+      "sha256": "7c1f2c10e0c570797f7ee214009481395fc5a52eb1dd7d7fbdbf04ef90ca421d"
+    },
+    "dhl.de": {
+      "sha256": "31d1c9f2b92b68b01967200af429c3c9b60980277784b7526e78f6a53f5bee1a"
+    },
+    "dictionary.com": {
+      "sha256": "08d448668978dcb396067e0375358cfd77c969517e7dfaddd361432536b460e2"
+    },
+    "diffchecker.com": {
+      "sha256": "50bc493aa1bd8d6c638ce79dbbf6740f32e105bae78887c787c56f39954e2968"
+    },
+    "digikala.com": {
+      "sha256": "b36c2acdd1e29f838c2d9c2d3e063411cabc600636320f2348e1d0278765c503"
+    },
+    "digitalocean.com": {
+      "sha256": "3c70e37aff2456ab3976163ac49b2ec0db36b95ea0f919413b5bab51ee69ac9e",
+      "url": "https://digitalocean.com/_do-www-marketing/32ac1bb0/_next/static/media/favicon.91372345.svg",
+      "linked": true
+    },
+    "discord.com": {
+      "sha256": "11848b5f1c8a7f294c6211c2f0d0dc83a8a28bfe1ef0829a8dacfdf475c5e5a2",
+      "url": "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/62fddf0fde45a8baedcc7ee5_847541504914fd33810e70a0ea73177e%20(2)-1.png",
+      "linked": true
+    },
+    "disneyplus.com": {
+      "sha256": "9ed7d0dea2d3bdf1e60430939e9d99e5f8cdfec196def106c56c486b4d743e21"
+    },
+    "distrowatch.com": {
+      "sha256": "c3a3ab4ecda697ccf7e4aa7daf7f69c0bc1742924c85e410930e721ae424c262"
+    },
+    "divar.ir": {
+      "sha256": "a37953773393dfe72ce3126dc326e555e207c760a9349873b3fdeaca138d54a2"
+    },
+    "djangoproject.com": {
+      "sha256": "b882cb6e378d207bb1e3d8407605ccff57777986bed3508d0fa5ac2610553d66"
+    },
+    "docker.com": {
+      "sha256": "317373d72a9ca36576cd95cee85928675547eb3ca5ecdeb999881e3291cbec6b"
+    },
+    "docs.ansible.com": {
+      "sha256": "4572d525a087c261031a23447de6eaaa37e399bd8283f6aaed7f1f23a66c9efd"
+    },
+    "docs.rs": {
+      "sha256": "0e40820c0672388707d1eb9174bca37187cef7b3e4db220d82f06bc1414480e4"
+    },
+    "doctolib.fr": {
+      "sha256": "8f2d4d37f26895f7e14cc430a0838da448e68693bad499c70d3bea9665ef5fe1"
+    },
+    "docusign.com": {
+      "sha256": "c5835e96f0a912584cd74f41486c326f88220ed02fbecbe71847c62b7f7e78d1"
+    },
+    "doordash.com": {
+      "sha256": "dcee9c93bf53d2193e094747290cf83db0fb174526170ab5f13902a394c16f2d"
+    },
+    "dotnet.microsoft.com": {
+      "sha256": "dd7958526f6b8510fc2a9a675056d78e029e62015e8913dda574ff5797ddb969"
+    },
+    "douban.com": {
+      "sha256": "14ad1b885c1103123e17d16ed68986e3e9fb911a1ca411d03a9e90f58dd0ba39"
+    },
+    "doubao.com": {
+      "sha256": "bbf243e04f062d2cb0b651bbc3f4d90bc14d3b5b9d432ee25be288e6cd0b1f7a",
+      "url": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/doubao_avatar_red_favicon_v2.png",
+      "linked": true
+    },
+    "douyin.com": {
+      "sha256": "e67348e3ab54fa207e1ce4be78e8399d1b73a794d819a17d8656ea2b17a1109d"
+    },
+    "dropbox.com": {
+      "sha256": "c0906d540d89dbe1f09b24f17b7f35b81350e8d381c1558b075c28ea913c450d",
+      "url": "https://cfl.dropboxstatic.com/static/metaserver/static/images/favicon.ico",
+      "linked": true
+    },
+    "drugs.com": {
+      "sha256": "0cc4b14027d9fb5dbd722e1def74509e59c594932e9ebd44338cf7155a58db9a"
+    },
+    "drupal.org": {
+      "sha256": "31fb84648f6558654a0ddf08c705efa06557e1ff792e86c04c3b92d12627ac1b"
+    },
+    "duckduckgo.com": {
+      "sha256": "d994f806b1e4225b50be5ab681b2cecf845cc216a19a432d878cea3cb815bafd"
+    },
+    "duolingo.com": {
+      "sha256": "587ed3e3a94f04264f02bf6e21798c8ca32de7b7f22d30cfc667224741c4a3c2",
+      "url": "https://d35aaqx5ub95lt.cloudfront.net/favicon.ico",
+      "linked": true
+    },
+    "dzen.ru": {
+      "sha256": "ce2533c49de766f362d5b2b5bc6d2640a00d60f73370db9edef85d86c7bc624a"
+    },
+    "ea.com": {
+      "sha256": "f91662fcf9369d49ac30f8c4fac39db6f81455037594e92820421ea81c27f060",
+      "url": "https://ea.com/_next/static/media/favicon.3156aee2.ico",
+      "linked": true
+    },
+    "ebay.co.uk": {
+      "sha256": "042bedf532330f2d71bf73a973d3852eebc9e523645f11130e3c2dada8e61f28"
+    },
+    "ebay.com": {
+      "sha256": "042bedf532330f2d71bf73a973d3852eebc9e523645f11130e3c2dada8e61f28"
+    },
+    "ebay.de": {
+      "sha256": "042bedf532330f2d71bf73a973d3852eebc9e523645f11130e3c2dada8e61f28"
+    },
+    "eclipse.org": {
+      "sha256": "5bd5c969515154eb92c3ad92586e953371e952d154f6a3ab6710b901b3b6547b"
+    },
+    "educative.io": {
+      "sha256": "66b78c96739fab6abc5e4fd0d504c3e892cfcc61e4ab1af01e1627530ae1b20e",
+      "url": "https://educative.io/static/favicons/faviconV2.png",
+      "linked": true
+    },
+    "edx.org": {
+      "sha256": "88665426d245f5d17653192727176c6f55c2b5f9ec5ff04716256ba5895c219d"
+    },
+    "elastic.co": {
+      "sha256": "0cb99a895bcceec7ecb212662ae4f7cf0f5f524523359a8e863932d9ee73d17a"
+    },
+    "elevenlabs.io": {
+      "sha256": "383748742e8ca888d4dff626a1d2a9fc898fdebb6d3ae679b86f24f81c46fb5f"
+    },
+    "elpais.com": {
+      "sha256": "9f4f6920225a9e20bbcb0c4d370a27d9ea9f1a6e62d1c2be290a5acc1c5ac58d"
+    },
+    "eslint.org": {
+      "sha256": "9d5b69f6498a33127f1653c2a79cece33b13f6dbf30860196d288fc05dac34f4"
+    },
+    "espn.com": {
+      "sha256": "ed2fcce111f7caccb7caaa668e3c4179489c84bae7168c21c9fcbdf9fc5d04ef"
+    },
+    "etherscan.io": {
+      "sha256": "3afd8b36c975511d38310a8a788c3867e2dc19c682f134451125f71d3244b20c"
+    },
+    "etsy.com": {
+      "sha256": "c0e9faefd7c3bb50f15ec3c5d1591ca25a55b32930f1cbf476d03c8eeae93aec"
+    },
+    "eventbrite.com": {
+      "sha256": "8e5581051d5829100edd1cb31e94cbbd1e0804ad0ce350dd93a905ce513a3251"
+    },
+    "excalidraw.com": {
+      "sha256": "17bedebdf21bd5d0770d916c92f1bdc471166fde27f20986e3d1ceca97070a5f"
+    },
+    "exercism.org": {
+      "sha256": "44f99f35c9be475adf0d0ef8833cbf7cce8eb27163388318360ce9b194a0bcd0",
+      "url": "https://assets.exercism.org/meta/favicon-32x32.png",
+      "linked": true
+    },
+    "expedia.com": {
+      "sha256": "39c5ac0c0fc5052a4ca22e986d1e444bb4ca4daf021f366e19a585c3a32ac811"
+    },
+    "explainshell.com": {
+      "sha256": "96121ee9d6741aca2f1b14d748be01a3e54725f0d7b6dd868135a722ec7a7574"
+    },
+    "expo.dev": {
+      "sha256": "2fe3291d2f5113829372ac71c024537823c4b7b361ea93b0799de3ac913d3127",
+      "url": "https://expo.dev/static/favicons/favicon-light-48x48.png",
+      "linked": true
+    },
+    "expressjs.com": {
+      "sha256": "aed496b6293e5525c4282a461800b133ce2f9a02dda510499ac78dca96294ece"
+    },
+    "facebook.com": {
+      "sha256": "8924f44d76426a340b105cbdc5b93678c6b772e847b393f2568d94847c0d8d80"
+    },
+    "fastapi.tiangolo.com": {
+      "sha256": "d16f72cf5a2773eba499cc7f3db1923c6f5f73de990f739e3a05806aafec15b7",
+      "url": "https://fastapi.tiangolo.com/img/favicon.png",
+      "linked": true
+    },
+    "fedoraproject.org": {
+      "sha256": "ac148e13d962c8ccc6fde3ea210118ca3b837d28301d66c6b2009a3628ce8408"
+    },
+    "fidelity.com": {
+      "sha256": "2a252a3b62e775f04b35745157e51c0ab3f00bf2235e0c1f062600782d98ca85"
+    },
+    "fifa.com": {
+      "sha256": "c901ef305f575cc439d58b0b1defc445a5e7c3caa878f78d8b58067617b98ce0"
+    },
+    "figma.com": {
+      "sha256": "4d654c2215e4221dae039969441be0c739df6ec6f7ccf469b2580af54b5c7c2d"
+    },
+    "firebase.com": {
+      "sha256": "7f7d3fdcc0f5da6cf7ee9e8444e46282674ca655b1ab81ad169e554e97105325",
+      "url": "https://www.gstatic.com/devrel-devsite/prod/v5a4ce6f164184121c7f597402277bca911eae3d163b0fac5e6459801005262cd/firebase/images/favicon.png",
+      "linked": true
+    },
+    "firebase.google.com": {
+      "sha256": "306d1bd3d2722f9b1b57e6a6c3f638550a054be2e6ed627eac6b416897ff328e"
+    },
+    "fireworks.ai": {
+      "sha256": "b25375fec91385f666cdb53df04edd0961b7ddae456a49a4c48b6105b76ae8be"
+    },
+    "fiverr.com": {
+      "sha256": "39251131bafa9aa3b3f3e5ee89b6a64140cfcd1ebc68e159b74102bdfa898e09"
+    },
+    "flashscore.com": {
+      "sha256": "4788cfba96f682056c9d85c3445f133e63f945e2bb83f7a3203bf1c7370646f1"
+    },
+    "flask.palletsprojects.com": {
+      "sha256": "4572d525a087c261031a23447de6eaaa37e399bd8283f6aaed7f1f23a66c9efd"
+    },
+    "flipkart.com": {
+      "sha256": "2b2a75d9918c7e98d8b6b59572f5a5a6a81ba82461c008a537be2bc1502ac96d"
+    },
+    "flutter.dev": {
+      "sha256": "063ec9f0455040f12dffa931ce99f30d64c589559bd76bb7bbee4ad4a3e27921",
+      "url": "https://flutter.dev/assets/favicon.26abda3864324ef4ac32dd0d3ce28907.png",
+      "linked": true
+    },
+    "fly.io": {
+      "sha256": "e84b47f6381754202797ff28f5d6e5424a0c2e0a244b1b2e4075c38bad951fdc"
+    },
+    "fontawesome.com": {
+      "sha256": "547c87c26f16359b6389fca299fbcc05d86120e3cfd53bc1cf9cf7b91a14e7c5"
+    },
+    "fonts.google.com": {
+      "sha256": "ac355426608b4ddc5b46f8449f4d37e2c788bb0918b8f797ea6d620838107172",
+      "url": "https://www.gstatic.com/images/icons/material/apps/fonts/1x/catalog/v5/favicon.svg",
+      "linked": true
+    },
+    "forbes.com": {
+      "sha256": "04eb7ba3332d090a61770d61b5c2a39c1e5a40b81d81a4efa1c8e5aab99eee90"
+    },
+    "formula1.com": {
+      "sha256": "d09423e7bb4eecdb68a2629c3f571c0944b237b9776d16da248845d97426e134"
+    },
+    "fotmob.com": {
+      "sha256": "eb4f8eedbc315e247ee616f001613299d6d91b6302d6d97c949b158f3dea911b"
+    },
+    "foxnews.com": {
+      "sha256": "e8722864abd1717773ed93174e972038a25bd0d3b2432180bf6cf755b068cc93",
+      "url": "https://static.foxnews.com/static/orion/styles/img/fox-news/favicons/favicon-96x96.png",
+      "linked": true
+    },
+    "foxsports.com": {
+      "sha256": "e413998e27961cfee54258a8050c747ee4d264386dc6a63ad28619d1294fac43"
+    },
+    "framer.com": {
+      "sha256": "1ff1205ac9fa1d54549a96b621095525d8229ef24bb75b9d113cb62ecb18b978",
+      "url": "https://framerusercontent.com/images/Io89FonxEaWg4nxvQQllVLwPUUI.png",
+      "linked": true
+    },
+    "francetvinfo.fr": {
+      "sha256": "1fed7ec4038e01eeac803094b4bf5d5502c576cf39aa87ae1f4ee91a3554a6a9"
+    },
+    "freecodecamp.org": {
+      "sha256": "f9ce36cef9c61695f56961ed751246ac103f1b667fcdf0df8bbcd8ae9d9337ce",
+      "url": "https://freecodecamp.org/favicon-32x32.png",
+      "linked": true
+    },
+    "freelancer.com": {
+      "sha256": "c6c81a84ecb9af539ab1928189c80d60144ae2a1f7666a2d5bac46381d8bfb11"
+    },
+    "frontendmasters.com": {
+      "sha256": "00f12860121664ad2ecf60938d0e5a7ccaf8eb73a8a655c01ae17c5850723dd9"
+    },
+    "geeksforgeeks.org": {
+      "sha256": "d263e4e5b98a6c5563c738b78a2fabdf15f8194c7c2ccb1496acf26a65167d2f",
+      "url": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/gfg_favicon.png",
+      "linked": true
+    },
+    "gemini.google.com": {
+      "sha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1",
+      "url": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png",
+      "linked": true
+    },
+    "getbootstrap.com": {
+      "sha256": "aa0ff2a4a3d31d2eb2b7dfc2da83b518e6ff4955f375b4c7057f12388daf0c19"
+    },
+    "ghost.org": {
+      "sha256": "467b9feccbe0d278bd918d989b50c1b956a730dc2dbc7cf4b650840f031a326d"
+    },
+    "git-scm.com": {
+      "sha256": "833cdb9802075297de2daed735378355c351da9575e11bf76a79b703c4d87c6e"
+    },
+    "gitbook.com": {
+      "sha256": "246a3326a40bcca559d7e88675d8d9d70df16998f9b32351bcb1be25c74e45f0",
+      "url": "https://framerusercontent.com/images/93a6peqhbHQaWP67zttmrKDazq4.png",
+      "linked": true
+    },
+    "gitea.com": {
+      "sha256": "cbe472b55c0b2f2e57db58e991fc457e136fbaf246f54aaf7631ff089c76344f"
+    },
+    "github.com": {
+      "sha256": "2ee43237d196100210f1786e7b73b57cd140f6013c072c70dbdffd9e9bc695f8"
+    },
+    "gitkraken.com": {
+      "sha256": "1b7b2bb638dcea175cf45b0c4025e03ae16e8ca55f30e29e9e83e532d5e1d0f8",
+      "url": "https://www.gitkraken.com/wp-content/uploads/2021/03/android-chrome-144x144-1.png",
+      "linked": true
+    },
+    "gitlab.com": {
+      "sha256": "72a2cad5025aa931d6ea56c3201d1f18e68a8cd39788c7c80d5b2b82aa5143ef"
+    },
+    "globo.com": {
+      "sha256": "98d51dd6233bbd226ff8862403a7b7773a7638e47809b07b93a414e1f69f7902"
+    },
+    "gmx.net": {
+      "sha256": "63c40772130045eb5d447b2b298bf5dc35fd418a9bda31a0425d34168710e137"
+    },
+    "gnu.org": {
+      "sha256": "17f3faa27703604107748660dc5806ba18b54f88f1b8fd9572b5d3b6f71cd876"
+    },
+    "go.dev": {
+      "sha256": "cc1981269d7435d205eec16f531192cf12452f6b230f8c8a936236175777fc12"
+    },
+    "goal.com": {
+      "sha256": "ee851f6a97dd5f82d276ad87cddf6b0775474680eb486ad641474110606ac7a3"
+    },
+    "godbolt.org": {
+      "sha256": "97c751fb218c83b046b02e1bc1886bdaa4740570ad4b97ed88f346992d5a63e7",
+      "url": "https://static.ce-cdn.net/favicon.ico",
+      "linked": true
+    },
+    "godotengine.org": {
+      "sha256": "6a42be2df2f233261e91543aa19dfd82a9991b9363ac7448a2bfbe9c00232924"
+    },
+    "gofundme.com": {
+      "sha256": "30efcb007fa4677611fd95899ac1c3aabd33952a5fb374dfc4c603f7c7e6570b"
+    },
+    "goodreads.com": {
+      "sha256": "e563e9ce62a8ed80ebf2662a16072bbf82d940ca8b9b6b85eff323f5a904244d"
+    },
+    "google.ca": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "google.co.in": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "google.co.jp": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "google.co.uk": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "google.com": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "google.com.br": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "google.com.mx": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "google.de": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "google.es": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "google.fr": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "google.it": {
+      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+    },
+    "gov.uk": {
+      "sha256": "dcd99aa1df9a5d4f631e65921c911ca6def7775a1c49caad7d01511adb62557f"
+    },
+    "gradio.app": {
+      "sha256": "bddfd78946c05e6941516f9377fafba852659f764975e2b74a590451075740fa",
+      "url": "https://gradio.app/favicon.png",
+      "linked": true
+    },
+    "grafana.com": {
+      "sha256": "3dd0693a7c72b1560f19c56617870bbf789a72aa5be608fd6a48c910238699ec"
+    },
+    "grammarly.com": {
+      "sha256": "89df91925aef73d98ed5b38541213fa88a4235cd1b8c8344a54cede59b9a5bbe",
+      "url": "https://static-web.grammarly.com/cms/master/public/favicon-32x32.png",
+      "linked": true
+    },
+    "graphql.org": {
+      "sha256": "8fa609b2ddcaa9abd1f45e3afe587bdbe6cd3588527795211332f3f7f39654c1"
+    },
+    "greasyfork.org": {
+      "sha256": "bc64b9f7afdc9be4cbfa58bdd5fc2e5c098ad4bca3ad513a27b15602083fd5bc",
+      "url": "https://greasyfork.org/vite/assets/blacklogo16-DftkYuVe.png",
+      "linked": true
+    },
+    "grok.com": {
+      "sha256": "c3db0dfaf760b702b8490c6cbefe07fd8bfe00db43cae6a0acccf768f44d6179",
+      "url": "https://grok.com/images/favicon.svg",
+      "linked": true
+    },
+    "groq.com": {
+      "sha256": "945268e4ed2640dcad9667a598323e572f50a9065928399f465d43cdd0c6aa57"
+    },
+    "gtmetrix.com": {
+      "sha256": "f655779baf349421fad5047960331dc661292983c893a0ae4def157d5c9b48f5"
+    },
+    "guru99.com": {
+      "sha256": "b1e9b0c48354c3d5a6b0f1a115b99df589faec996029527b956edd352edf0f4e"
+    },
+    "habr.com": {
+      "sha256": "6a17ab3103ccc0de4c759fb221903f1aecc3daec0cdd28ad9d0be3c19ce40265"
+    },
+    "hackaday.com": {
+      "sha256": "03ec936675f9311831f8e16ab683e79e20e780d8243e9155f3e32ff0af676a40"
+    },
+    "hackerearth.com": {
+      "sha256": "f952a7721ac557a8c5771325462be824e7539852f41cd96b6c3ab5e7fcfd6a04",
+      "url": "https://cdn.prod.website-files.com/67767d919e878fb670aab52d/678ea1fdca76a823f84f1aeb_32x32.png",
+      "linked": true
+    },
+    "hackernoon.com": {
+      "sha256": "e5d66b88ae54e5ecfc9186bb72791bbb1e43e35563c8f83b268219235cd9de6b"
+    },
+    "hackerrank.com": {
+      "sha256": "41458c535c84d39ea3f36a3cd9a272d520fde6bccd3a3e1355453741b83e305d"
+    },
+    "hackthebox.com": {
+      "sha256": "0e3881affff7016c13173a71ec3ce23eb9589d4aca03e1a770134dc64c2eb1fe"
+    },
+    "hashnode.com": {
+      "sha256": "83e9994dff55389aaada5f209ec6c9088c329b6038bf93d32b40e118460ee387"
+    },
+    "healthline.com": {
+      "sha256": "e9e95b01d595f7e7e32c1c08d202c83101086160cc796e20e69cf5366787ba87"
+    },
+    "helm.sh": {
+      "sha256": "7b3292686df9d77be65545385cc276931686017f4e6b7e8a016cbdade87f30df",
+      "url": "https://helm.sh/img/favicon.ico",
+      "linked": true
+    },
+    "heroicons.com": {
+      "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932"
+    },
+    "heroku.com": {
+      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+    },
+    "hetzner.com": {
+      "sha256": "c4b4cdebaa76b08bf2566c0359ea270f75b640df1c488dadb6c79b7db2210b96"
+    },
+    "hindustantimes.com": {
+      "sha256": "690767bc0e9db789c06c275822df37489a04ba0d1ed63640c4d0acd0fdab9775"
+    },
+    "homedepot.com": {
+      "sha256": "8d1e7a676df9c033f78536ce42fc6a43588bfed82e0f3ce950188a069f66223c"
+    },
+    "hoppscotch.io": {
+      "sha256": "e0fe1791d3ff24dfa79e483fc943a8c024ee15015c0cd22eca44dc49d6539ebb"
+    },
+    "hostinger.com": {
+      "sha256": "b337713ac78438c0036edb5da7d902cc62a48e11253f9f3c66288181e8d732a3"
+    },
+    "hotjar.com": {
+      "sha256": "e36d45de5913e511f68ac159d222d559b48a1d031482a55aba1d3bf4d39bd38b"
+    },
+    "hoyoverse.com": {
+      "sha256": "138f2fcbc0b154e7057b7177b208a93455b492458e22c2e01cec60b1beda0c86"
+    },
+    "hp.com": {
+      "sha256": "49680babe4f6f5f9f535f0b3aa0529f3fa953b68c6a08c05ac6b8cc15f42b5dd"
+    },
+    "huaweicloud.com": {
+      "sha256": "f8c39aa1c89bbac2b120a0efc70b6f1240bca9bb61a98ae2cab05d21910bcb15"
+    },
+    "hubspot.com": {
+      "sha256": "81ba53ce8917d2e443e5f4b17bbb8239ee7d73e8212008c4299525a0b80caf1a"
+    },
+    "huffpost.com": {
+      "sha256": "8a5cf405c8e7c3f51599fffb8036c6a1ac1f212ed01082cd9b7dc2fe908f240b",
+      "url": "https://huffpost.com/static-assets/cambria/app/favicon-new.ico",
+      "linked": true
+    },
+    "huggingface.co": {
+      "sha256": "7266292a5073388702cfca169d26766460cb90ba978bacc95c914ad7a5c611cb"
+    },
+    "hulu.com": {
+      "sha256": "0bc31ff0134ca63f2b31a6d2633dd965a2279ef451337b7646918914e2e086ba",
+      "url": "https://static-assets.bamgrid.com/product/disneyplus/favicons/mask-icon-aurora.86b2f302cf50180b25ddd8835041b1c3.svg",
+      "linked": true,
+      "www": true
+    },
+    "hurriyet.com.tr": {
+      "sha256": "83e58771b285ea96d9cd20c3f7b02443914d9ffb3cceb920bc2ab38236bdd0d0"
+    },
+    "icloud.com": {
+      "sha256": "5abc82b050a4a03e9e7a2e7eed1806e79c04b46fe7c5791a02b7a3da788b50d0"
+    },
+    "ideone.com": {
+      "sha256": "dac5d3db0de6981bb42d3ad3a0c80c7013cded0962d9fca3cb1c5d1b62b8e626"
+    },
+    "ifeng.com": {
+      "sha256": "d55e83c935462662cfd0cbbc04274a39cef09b85aa0897e783586b6558909dfb"
+    },
+    "ikea.com": {
+      "sha256": "1a9811320041ae6312bb91f434e0870be08549a3e2438c8889a7d2f3837c37c4"
+    },
+    "ilovepdf.com": {
+      "sha256": "5b4014dfda86a6258c8688d19fa2578896bfd2a51e4c9ae12f79fff8267d6b1a"
+    },
+    "imdb.com": {
+      "sha256": "83aed9a68ee856ae88cb99fe562493ce627010c0b05d919cd7dc311414425c10"
+    },
+    "indeed.com": {
+      "sha256": "5dd908b160254ccd9f846828e850aa86002eb2b945e23edc71cb19fc5e02f7e3"
+    },
+    "independent.co.uk": {
+      "sha256": "573796da0b1a5b8f9eaae3b53e0275444bb8596224c811e8f91afaacee73aa72",
+      "url": "https://independent.co.uk/img/shortcut-icons/icon-192x192.png",
+      "linked": true
+    },
+    "indianexpress.com": {
+      "sha256": "f7e61d313a7ce7debf61bbe6a1c9680dd3e8b7c1ccd1b2f0c9fddab7cb516852"
+    },
+    "indiatimes.com": {
+      "sha256": "e3753bc2e03afd11c20f1aed95b543e4c62c060d172a54f365d3bb8d9f180a62"
+    },
+    "indiehackers.com": {
+      "sha256": "be0aae3f8fa4c8ebc7277eb7c74f0e95b30d9395f7cd7205ad9c602ea9667693"
+    },
+    "inflearn.com": {
+      "sha256": "8aa87a73e420d972b7fe5a5c3926dcab7d8e759b53e55a8ff5dde4f2ac2bf436"
+    },
+    "influxdata.com": {
+      "sha256": "c20713b1df05b172ca2522ab0a7a162a7da71a7de353fa3a1a9f0648fe86759d",
+      "url": "https://influxdata.com/images/logos/cubo.svg",
+      "linked": true
+    },
+    "infobae.com": {
+      "sha256": "07b54fe22864ef31d94df4d475929d7475dd376fbbf2fbea21cae6359dbfd49e"
+    },
+    "infoq.com": {
+      "sha256": "63a3837a81a7255580d1c3d10625d46bf2d618a80b6213a744fecd410af659f8"
+    },
+    "insomnia.rest": {
+      "sha256": "a3a8c1fbd948acc5a2f0600118a2d156ddfb45bd98730efe61e981a0a9c64e83"
+    },
+    "instacart.com": {
+      "sha256": "23fee52edc148279c7534cfa295cf5b66b0784f7383e31d067665b9f271f2732"
+    },
+    "instagram.com": {
+      "sha256": "d31ce478c9729130303a3537a43906bc8164debf5546f7ad4d1beed9d9b2c630"
+    },
+    "instructure.com": {
+      "sha256": "a015a7ac5ce49a7611181b90b9420c248d920cb26f1a78e523fd7841e7839488"
+    },
+    "interviewbit.com": {
+      "sha256": "201c6ff4bca89da28e797d895fe9699a2de2e3bf0b2aa0d4be9c4a4b2ac5e345"
+    },
+    "intuit.com": {
+      "sha256": "eeac3ce6d16c664f752543a9af3b7fa2d8f8adac2d16397b5699467d6ab5cfa6",
+      "url": "https://www.intuit.com/oidam/intuit/ic/en_us/images/01-g/Intuit_FavIcon_192x192.png",
+      "linked": true
+    },
+    "iqiyi.com": {
+      "sha256": "4134a7da324ec4060a2b11843d3bd8d5545b266a27ff72b0b82bddbc3e6a8b39",
+      "url": "https://www.iqiyi.com/favicon.ico",
+      "linked": true
+    },
+    "irs.gov": {
+      "sha256": "6d63881e43e08ef385e6c809b43b2b289a459fb2f30d5159000e2477d776b456"
+    },
+    "it-tools.tech": {
+      "sha256": "affa58ddffaae69cf748a3303c617791bc6a8cbdc6bd1e15043f83e232b14d0c"
+    },
+    "iterm2.com": {
+      "sha256": "88bcd167049630a5b252971d5f36facda27b4d00e2c871e28c2df4099d2a2fbf"
+    },
+    "jagran.com": {
+      "sha256": "12c580012265e021108d76a5d2b32552b731413642ac8c38c8b15957726469e5"
+    },
+    "javascript.info": {
+      "sha256": "3370f033c78981a1f169cdee9b7d4e8216dd109fa9827b3f1fd074c4e70d7d59",
+      "url": "https://javascript.info/img/favicon/favicon.png",
+      "linked": true
+    },
+    "jd.com": {
+      "sha256": "d71bcae7214e3401d42af8b8f4a288da25fdc72601e7592586e5596e45f481ba",
+      "url": "https://storage.360buyimg.com/retail-mall/mall-common-component/favicon.ico",
+      "linked": true
+    },
+    "jdoodle.com": {
+      "sha256": "934773c535950d7dd680e178adec74491d316a266b89a538bce1f472caeb3b62"
+    },
+    "jenkins.io": {
+      "sha256": "0a81af8d6951570d43d29b512dfa9e571eaa90fe29a52d87f82c7b0c38e823da"
+    },
+    "jestjs.io": {
+      "sha256": "b192cfb38ff5cbaee279c70e1cd41e38288538f10dc203fd6e49e8070a54a7c2",
+      "url": "https://jestjs.io/img/jest.svg",
+      "linked": true
+    },
+    "jetbrains.com": {
+      "sha256": "f4c6f47172404b2f797a85f0e598fa6948c728dd3f65760f5bee10c1d8767395"
+    },
+    "jlcpcb.com": {
+      "sha256": "e6a348cb267116d179a1246fa79ac57add5ce145d4b20bce724497c6a85753de"
+    },
+    "joomla.org": {
+      "sha256": "24168e09893e89aee7daa843fad42b5719bee447b3a2c588b933397822c9637b"
+    },
+    "jquery.com": {
+      "sha256": "4e02f6eac53a29d52247d8c506d5e9f0779d574015d996db7b814667d373ef22"
+    },
+    "jsdelivr.com": {
+      "sha256": "6ac69cc9b7e587e3afc9a3f08ea9fc9c12d36b39e039531874d3d9fbaf196a97"
+    },
+    "jsfiddle.net": {
+      "sha256": "1aafde2f825f169b2776651f007255f2de088d04828aa83f08310c327a8595ad",
+      "url": "https://jsfiddle.net/img/favicon.png",
+      "linked": true
+    },
+    "jsoncrack.com": {
+      "sha256": "0b2913b7626c017709270efcf164c742f041ffc4f834f2f11c477f78fcc2b3ab"
+    },
+    "jsonformatter.org": {
+      "sha256": "56b97f9bcb141cc4e04ebe1320dd6dab5fac7166c6977f92783e5762d2688e10"
+    },
+    "jsonlint.com": {
+      "sha256": "cfe9d5b80dddf5434b559ba788fa2a65c805b4011450f3882480b8fa5ede3307",
+      "url": "https://jsonlint.com/images/favicon-32x32.png",
+      "linked": true
+    },
+    "jsr.io": {
+      "sha256": "85035af3678008db09faa646f55b5f551e29d5f8e27137c5ba49ab1ce730db41"
+    },
+    "juejin.cn": {
+      "sha256": "4b06f9f1baa5860724f90423aebedb4650cb8969f84de625224c0f55b7e16d34"
+    },
+    "jupyter.org": {
+      "sha256": "9f282dbf197fbd4f95eaed049306a2e38ec198ec7be5ecdec983d1b86d6fae15"
+    },
+    "jwt.io": {
+      "sha256": "427b7c4a39887d86daa12488400b2f2beeba964b7dce9d940c2f663bf7c68932"
+    },
+    "kaggle.com": {
+      "sha256": "d1b2a3a725461271ec26a14f68647ec3237c2711ea2bc63bd3db259b231d1308"
+    },
+    "kakaku.com": {
+      "sha256": "163c7efe78b8b124518f5a6e4f43f5ab5857de8f4277d6eb1e3b31d15b29cc35"
+    },
+    "kakao.com": {
+      "sha256": "a0939f151f03ceb81d0c659bce1c685c5d1d8ae4bc561da1f1ab7863677ab0df"
+    },
+    "kali.org": {
+      "sha256": "a2812962cdacd5cb84517b03fdcf411a23ead3202ee86535559dac1776c568a6"
+    },
+    "kayak.com": {
+      "sha256": "61305a702c0cbba43bbedf3902378b17272ffbf2b1e3cca0fcffd1b0d2401931"
+    },
+    "keras.io": {
+      "sha256": "145386c2c98232a567f5fce75dec7f4ff3c665b8c2184e5686660c5a518d57a1"
+    },
+    "keycloak.org": {
+      "sha256": "0322bce1a9f2409cdee4a2921e287e112f277a6e7774b983f8fcd32fbae19285",
+      "url": "https://www.keycloak.org/resources/favicon.svg",
+      "linked": true
+    },
+    "keypaste.com": {
+      "sha256": "be4ce08a338e09c949949bf3c938d1d8b66ac4c91bab031b74d493f6138237e8",
+      "url": "https://keypaste.com/favicon.svg",
+      "linked": true
+    },
+    "khanacademy.org": {
+      "sha256": "64228aa99b47c8bfde9cf95cb15b8a13c2221bad3766d8d523b327877947b508"
+    },
+    "kick.com": {
+      "sha256": "5aadf5df7ccf1dee4397ff97cc72334f83679301ade636af8f130ba011f1a153"
+    },
+    "kimi.com": {
+      "sha256": "df91c1ecf1d4894cf05845cdce44549ed3ccca3478b97a70972d1bc82ac4f2d1"
+    },
+    "kinopoisk.ru": {
+      "sha256": "6830716131a68b050e262e70ea5f39b0907dc878e135f498b640b2885ca10ba8"
+    },
+    "kiro.dev": {
+      "sha256": "346572933d4d417c0050c112c7f20bcb8f1d3e20aa82fbe63eca38ad26399dd6"
+    },
+    "klarna.com": {
+      "sha256": "d1f778590b687292acc3d5ecf5936630054a76f776bc2d9438fda8b5d9efea49"
+    },
+    "kleinanzeigen.de": {
+      "sha256": "b551565ad3870d3a553887048590158b57b86b079ebe56b420c846e9a5e0c629"
+    },
+    "ko-fi.com": {
+      "sha256": "0dc75e7767551cce08088b2c996d2d78242f21254e84ec082760ed5f9e222eaa"
+    },
+    "kompas.com": {
+      "sha256": "ca4a40854986365977e1e97247f21f39004a19d87fd700e44fde554962b2121c",
+      "url": "https://www.kompas.com/favicon.ico"
+    },
+    "kotlinlang.org": {
+      "sha256": "275ff90601e51cb193ced27b025a62772bb04d563bf1d6a4bc5ec484da195b79",
+      "url": "https://kotlinlang.org/images/favicon/favicon.svg",
+      "linked": true
+    },
+    "koyeb.com": {
+      "sha256": "dc8e09d4d86e986ce4f03b838b0ab2b1225d49ab1c39e576eab999a9bbfa734b",
+      "url": "https://www.koyeb.com/favicon/favicon-32x32.png",
+      "linked": true
+    },
+    "kuaishou.com": {
+      "sha256": "b41bf5fb2d4ac584399902bb5b342f4b41e48c875053d962d3fe3d8a95abb4b3"
+    },
+    "kubernetes.io": {
+      "sha256": "bd69e6fa3b3d714c03e9ffd14753c47479fa39ebba77fc73fbafe5cd757af1ec",
+      "url": "https://kubernetes.io/icons/icon-128x128.png",
+      "linked": true
+    },
+    "langchain.com": {
+      "sha256": "b7af268b3930e445ea4ca3b09a46b4ced2b18d61a35b6652fb562342b7907175",
+      "url": "https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69a17e4a429d54e956e2a763_favicon.png",
+      "linked": true
+    },
+    "laravel.com": {
+      "sha256": "612b32ed90c476596b365ac6494aa26432e7ec2d37eac4729cf431c43c0af90b"
+    },
+    "lazada.co.th": {
+      "sha256": "ce63dd6e15909af4d4a5b2d43a2a82199328f984dd364f125813d416374593c6"
+    },
+    "lazada.com.ph": {
+      "sha256": "ce63dd6e15909af4d4a5b2d43a2a82199328f984dd364f125813d416374593c6"
+    },
+    "leafletjs.com": {
+      "sha256": "cd8c631d671e043835d468d66791d68027b84515322ee886af9076aad3cc7734",
+      "url": "https://leafletjs.com/docs/images/favicon.svg",
+      "linked": true
+    },
+    "leagueoflegends.com": {
+      "sha256": "84a4e3ea06d6ac1734d6991ea591954d08731a61f22196a7292a295b2cbe335a",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/content_organization_live/fe7ae6c859e8c5a66324d6eea597f23bdc1f354a-104x104.png",
+      "linked": true
+    },
+    "learn.microsoft.com": {
+      "sha256": "90cdaf487716184e4034000935c605d1633926d348116d198f355a98b8c6cd21"
+    },
+    "leboncoin.fr": {
+      "sha256": "930b93aa3277cc80d7917da46dd9c8711ce3bfccaddfe5010a6d806e339c35d3"
+    },
+    "leetcode.cn": {
+      "sha256": "864d3cfb2ed74b30b0723e6adcaa44e556655aca10ff0aa953f7ab21cbaf3765"
+    },
+    "leetcode.com": {
+      "sha256": "864d3cfb2ed74b30b0723e6adcaa44e556655aca10ff0aa953f7ab21cbaf3765"
+    },
+    "lefigaro.fr": {
+      "sha256": "7598319a7d04d1b81139a03435792c33d66a5208855fe5f7ee8d83f4cf447a92"
+    },
+    "lemonde.fr": {
+      "sha256": "b9b2bf955548e9e74016a5e52e7c7f750bcc0345a7e5e10cae0c828c73c8216c"
+    },
+    "lemonsqueezy.com": {
+      "sha256": "bb7921734f523893cb0b5843647a4cbb97fae3b53959fe10f068439e6c1413a8",
+      "url": "https://cdn.prod.website-files.com/6347244ba8d63489ba51c08e/6347244ba8d6341f3f51c0da_63071714fb42aa33dd948e49_favixon.webp",
+      "linked": true
+    },
+    "lenovo.com": {
+      "sha256": "57ccba1bf4a3a23b9569fed215893594b049cdd8b291f3f5a3309c4190591a0a"
+    },
+    "letsencrypt.org": {
+      "sha256": "a8584d50a87db501e6cd198dadfa029845022aa749bc2df855bcc9e8cdf35bb3"
+    },
+    "letterboxd.com": {
+      "sha256": "279dd0d75d205747dde13bbca1877b69bf5a1d6840977ef2c61e7cc44738bbbd"
+    },
+    "levels.fyi": {
+      "sha256": "f68bb5ab518b87ed5d91fdd926bbb5d575023067d5e4ae087ed3d58bdb4da3fa"
+    },
+    "lichess.org": {
+      "sha256": "a7c2e2e4d666019317d5b5ef84202391aa04e1b5709ed0faccf4a6114134f323"
+    },
+    "line.me": {
+      "sha256": "271920d6eaba52cad847732a21c12c3ae6601b153d6830b6b230e95f26b2383c"
+    },
+    "linear.app": {
+      "sha256": "0e05c8b9f5a4a1b7ef3083d57df0184185e748978f93ca5bd94509280f0e918e"
+    },
+    "linkedin.com": {
+      "sha256": "19b079c09197fba68d021fa3ba394ec91703909ffd237efa3eb9a2bca13148ec",
+      "url": "https://www.linkedin.com/favicon.ico"
+    },
+    "linode.com": {
+      "sha256": "13d873ff7e95ef45680d6a00d0d4b0b0e6c65809db5279e33d76c99c1b49b96d"
+    },
+    "linuxfoundation.org": {
+      "sha256": "8dd7e41e22591a8539279409af527b8036a55ac1b93a3bcb6df10d0d8bb92270"
+    },
+    "linuxmint.com": {
+      "sha256": "0c38a6bd83139d1bad07e2f97b8e241805077fca1387bdc8638e7c2ab314acc3"
+    },
+    "live.com": {
+      "sha256": "703e207bb1f322fd288bc4d30f6c4ce2d5f88f2ed126bd98f8e5535b84c67aa3",
+      "url": "https://res.public.onecdn.static.microsoft/assets/mail/pwa/v4/pngs/apple-touch-icon.png",
+      "linked": true
+    },
+    "livekit.io": {
+      "sha256": "a06f276ee4995ec97f43b30dd1c152c42d5775b2fc570909ad86512304d10e8a"
+    },
+    "livemint.com": {
+      "sha256": "bb3e58df577269180ab2d7fddde0e9ffede69863b35df84f4bc1d526dccc5376"
+    },
+    "livescore.com": {
+      "sha256": "a7d7bddb39cf7c0dd75a531b44c0d6147d02e343b6901b4190023df774c6a1f4"
+    },
+    "llamaindex.ai": {
+      "sha256": "84b46d864334a5a959c9ce569e1318eb169980b5d55e3654488fbfe64406a00a"
+    },
+    "lmarena.ai": {
+      "sha256": "fd9d20b8ddd7f22f2448c6334ba8e0f2728a19eb23a8417cf7c8cd3343684803"
+    },
+    "lobste.rs": {
+      "sha256": "2265dc38cbab99bec7cd7c193acbc31ca2d46ac7085c6ef8427509f2a322be09"
+    },
+    "lodash.com": {
+      "sha256": "564e59f50aae0ed626aece797c6573251b9adbc5ddaefdcf5574f2c7e51afc44"
+    },
+    "lovable.dev": {
+      "sha256": "29a40d56580a5366083461297773dbf146ec043d1156f432f5472cb3487f506b"
+    },
+    "lucid.app": {
+      "sha256": "4f8238ba8add071b992273a560860e307273684d29e5dabcf2d086f99667768b"
+    },
+    "lucide.dev": {
+      "sha256": "0691b4b65cef0139dd236fece0fa36e5b2bd6ce5ff120aeb07dafdf51f41805c"
+    },
+    "lyft.com": {
+      "sha256": "f439d0914343548fb7cecfa5a2f051b63186abf92b73e0705623886aeb7c6098"
+    },
+    "mail.ru": {
+      "sha256": "d493e5d23581a10e76eccabfb9a923061cc00d1db27d09c497e0e54ea7b91318"
+    },
+    "mailchimp.com": {
+      "sha256": "1e9840287decb8799f6da96f04ed4393a7380d5236f4dfc42947174550b25c92"
+    },
+    "mailgun.com": {
+      "sha256": "ebc489fc5727f6151eaa745cf20f5b206bc912f28fadb978bc94c615e3f8f758"
+    },
+    "make.com": {
+      "sha256": "e2960cef91fbf3f9bddb022e49462032bcd0a3f8d5817ce01f84a4e05b0e46b0",
+      "url": "https://cdn.prod.website-files.com/6a294495bc84130c6dd0c4fd/6a7b9441756d01907cfc9bbb_favicon-32x32.png",
+      "linked": true
+    },
+    "makemytrip.com": {
+      "sha256": "bb4627153f04c143d4a013eb62c5ad3b427a253e0a9965272b11611121e61a73"
+    },
+    "manus.im": {
+      "sha256": "e029a28515ee5f34e8442c48e8beb7c27f78da76aeecd4b2c1d29eb601e91d32"
+    },
+    "mapbox.com": {
+      "sha256": "47bfaac94462732a440a4f7b333504d7369eca383c777b0d9e8171a160cc9359",
+      "url": "https://cdn.prod.website-files.com/6050a76fa6a633d5d54ae714/6050ac000ff99b5cdba92d07_mapbox_favicon_32x32%202.png",
+      "linked": true
+    },
+    "marca.com": {
+      "sha256": "1bdfcb298f28b291cb3c227e7aa3b2cfce5637c0a79d7b1cb342834b61581c0f"
+    },
+    "mariadb.org": {
+      "sha256": "cd239a984fba81856de56b7fcf7358cb82b600ddd94f91b3d53828371b1ccaf5"
+    },
+    "marktplaats.nl": {
+      "sha256": "789bbf996d94c12c9d82f2f6da516f54a9aa7aae2ad5c2880642dab6823d6534",
+      "url": "https://www.hzcdn.io/bff/static/vendor/hz-web-ui/mp/favicons/favicon-192x192.789bbf99.png",
+      "linked": true
+    },
+    "mastodon.social": {
+      "sha256": "4fe53124ec426d51f67ea95f7569a161ef75d562dbdcb2c05a89d6108ba80484",
+      "url": "https://mastodon.social/packs/assets/logo-symbol-icon-BPfSbQlh.svg",
+      "linked": true
+    },
+    "matplotlib.org": {
+      "sha256": "a672a58e1f1c7060fb106ef209b1dbe193dbb98a103f0fde910cff9df9ec5e85",
+      "url": "https://matplotlib.org/_static/favicon.ico",
+      "linked": true
+    },
+    "medium.com": {
+      "sha256": "a33c77e8a70dcb331c0d1bd0de200c589d79c80356e838dde45f7aa3b40b35e8"
+    },
+    "meituan.com": {
+      "sha256": "a6f4dd99edf8c49563be4c90ed0b509adb6b890d1a3c35caaa6d799a21c022de",
+      "url": "https://www.meituan.com/favicon.ico"
+    },
+    "mercari.com": {
+      "sha256": "fcc373e97a8b78a079bb77b25f83d49820c7d33c7fb71f28c1f5ee612494c5e9"
+    },
+    "mermaid.js.org": {
+      "sha256": "01404af2522970ec5dd6e4a3d43b3a67ee0289a7274aad898d705c6877610bab"
+    },
+    "merriam-webster.com": {
+      "sha256": "a6132849837323e034367b28795658c7221d7a54e61cf091c1c39fae041c5bfc"
+    },
+    "messenger.com": {
+      "sha256": "3e9dba066256da824194e9d7e0f574f6f8ef255c5fdba6e3317dc8d501e0ec41",
+      "url": "https://static.xx.fbcdn.net/rsrc.php/yO/r/qa11ER6rke_.ico",
+      "linked": true
+    },
+    "meta.ai": {
+      "sha256": "8ec01b05042d3f65e76224d91cbf3c41f04e281f28c0c3e94c956b3788cfa26d"
+    },
+    "mi.com": {
+      "sha256": "e59b4a96433a0b039f223dd98100b9b0edcda6fe7d96f74808bc5fda41a44ca7"
+    },
+    "microsoft.com": {
+      "sha256": "90cdaf487716184e4034000935c605d1633926d348116d198f355a98b8c6cd21"
+    },
+    "miro.com": {
+      "sha256": "337d937850b1d96f10b90b68be9f2ba6e2e40ce8f9df00d26fcc981d8bdf543f"
+    },
+    "mistral.ai": {
+      "sha256": "320ccbbf53158067d4c84637dbfe52de7616d3c181c91198fae75eb1bc5f0c71"
+    },
+    "mixpanel.com": {
+      "sha256": "f7cc29a18b4e211bbb5dbf148e6ee06ced0640bba44e2900f9633cd90484ebf2"
+    },
+    "mlb.com": {
+      "sha256": "8ef1ba36d1426ca29c43fd9771ea44e5aba2b6f9dae39effb22f771400ccc634"
+    },
+    "modal.com": {
+      "sha256": "4e1139d8588d405c29bd57cb598af1a52e68407ef97030787492a7a2a20e95c4"
+    },
+    "modelscope.cn": {
+      "sha256": "3b6b142e048523118878bec4eba9489e8de54ae8308d1c61f6b2a9ee7852e74f"
+    },
+    "moneycontrol.com": {
+      "sha256": "100764180b2fcb92d42e1302ed0727dd80e11b3e7b8e4f79d370f66a7150213a"
+    },
+    "mongodb.com": {
+      "sha256": "1143ff8a5619ad9d016e3d94462f44ae9047ab4ac4c39722d265c88961591a1a"
+    },
+    "mozilla.org": {
+      "sha256": "5aa00bbba894570f792dd15bdfe70ee2a0693d8d685403b4171dabcbafe89914"
+    },
+    "msn.com": {
+      "sha256": "855f6b5eea22a22f5f4abcceeed4b8969efb3a99443036eb5eb64f5f46c8fd8e"
+    },
+    "mui.com": {
+      "sha256": "65239f82ed9f42bcd9cef3a9db6c6ea77e59ccecfcc88014d2ded661f6b35a1e",
+      "url": "https://mui.com/static/favicon.svg",
+      "linked": true
+    },
+    "mvnrepository.com": {
+      "sha256": "bb5ecc716ea3db5215c53e1d57112f0931d961665109a2950facaf494944a3a2"
+    },
+    "mxtoolbox.com": {
+      "sha256": "3e62e0607beb163bffed761f7f94d42ba27bc74fc527d123f0c20aef5fe87e1e"
+    },
+    "myanimelist.net": {
+      "sha256": "192e6bb0ef8128f52087a7b642b90fea527908a63b47cbc3d1c927303232e542"
+    },
+    "mysql.com": {
+      "sha256": "84724a9e912b4f74bdbf969f0d118a968ee2923a9bf5a56f120c7abd8aac3ec4"
+    },
+    "n8n.io": {
+      "sha256": "7a4f420377cb45eede306dc18d2ff525fea1a8d0d10e9179a2c8d873815846d2"
+    },
+    "namu.wiki": {
+      "sha256": "cb4d3705ce4daaeca70777debf6b3d590942d6b20d2d0a0c62768f1994229c3d"
+    },
+    "naver.com": {
+      "sha256": "4059be15d3943507390a124da698cf6f46da07582d846d30eb46e51f1000974c"
+    },
+    "nbcnews.com": {
+      "sha256": "69880ab55f521b1123342d01085bbd126f982907cd9f49dca1541ef02b9db861",
+      "url": "https://nodeassets.nbcnews.com/cdnassets/projects/ramen/favicon/nbcnews/all-other-sizes-PNG.ico/favicon-96x96.png",
+      "linked": true
+    },
+    "neetcode.io": {
+      "sha256": "fcea0b9958ef3d147276d3a4890a9827ea40a1f75b79debc3bd74d976d4c48e8"
+    },
+    "neo4j.com": {
+      "sha256": "61390a6dba57a8494b859c8592a5f61bc46dac6f477f1d1d357392048aa9b0cd"
+    },
+    "neon.com": {
+      "sha256": "d63356da518b6cefa28782c937c5f0bd51396474eb3273e446a321896c7ffe16"
+    },
+    "neon.tech": {
+      "sha256": "d63356da518b6cefa28782c937c5f0bd51396474eb3273e446a321896c7ffe16"
+    },
+    "neovim.io": {
+      "sha256": "87713427630734a7c8b82a8f4f67c480acb18dc116a2f5482ff13879398773b8"
+    },
+    "nerdwallet.com": {
+      "sha256": "627ce682e3dbd1048be62969d7b6cb0d231eb21eb50c4b05bf930f0de9933770"
+    },
+    "nestjs.com": {
+      "sha256": "dfc89d44353912fd8b7dc7321e5f91bc9ec9cb5a672be6df24661543de18f1d9"
+    },
+    "netflix.com": {
+      "sha256": "abe8012eb65c0dc0ac3e87dcc1e60e1908ebd8f12b7c47a5df1856f7a7bb1edd"
+    },
+    "netlify.com": {
+      "sha256": "fe59cf8ac9690f0fb7e83812d794831aeb46f21967a2831d853db7cfccbd6b38"
+    },
+    "newrelic.com": {
+      "sha256": "f4bcf0262f1ff3f22604b365b82cfd71d10173ebfaf71ed3ed7acfc450ce420c"
+    },
+    "news.yahoo.co.jp": {
+      "sha256": "b3c8a7aa2bc429aa15a764574d7c7d54f2672628dff75ca830a5db4cbc878b3d"
+    },
+    "news.ycombinator.com": {
+      "sha256": "402519a37fed7880aea64ce37c210cd32c33be9b468fb2668ffcd6faec51260d"
+    },
+    "news18.com": {
+      "sha256": "ceae7342e4756c62e6785cc9411963e4ef1e0c216b82619213555ee86d7c8ca8",
+      "url": "https://www.news18.com/favicon.ico"
+    },
+    "nextdoor.com": {
+      "sha256": "f790df3f99b6a5e67f9ae26c9e1226d3eac42bf039070b044fdd8564ff76935a"
+    },
+    "nextjs.org": {
+      "sha256": "c28fdd2a4f31e2dc64f653962286da5c82a4cdfc518b242d32812c624e9a19a4"
+    },
+    "nfl.com": {
+      "sha256": "4607f9fa2cf33c86facec1d7dc808c262d455ab0ddd02a916967c764710d98a6",
+      "url": "https://static.www.nfl.com/league/run3dfyjniqxah4ehxfu",
+      "linked": true
+    },
+    "nginx.org": {
+      "sha256": "47aaa89c6703eb0dff563584ba86264bfa52c95129aba509d60c44bd200b8d85"
+    },
+    "ngrok.com": {
+      "sha256": "421d5878451b52402c1c0e61201b6919e2fb3b3fc375a7b53ed25fc645f9ca29"
+    },
+    "nhk.or.jp": {
+      "sha256": "6bb890efa4252f18d3b14cc4d52ae0731691f30842a326845c7da85901dc3eaf",
+      "url": "https://www.nhk.or.jp/favicon.ico"
+    },
+    "nhl.com": {
+      "sha256": "5677319037aceef3791400bb6c250936e04c5b113e037e25a965ad1dee9c6a79",
+      "url": "https://nhl.com/assets/icons/fav/nhl/favicon-32x32.png",
+      "linked": true
+    },
+    "nhs.uk": {
+      "sha256": "8edd61de3d46288f7b90ab9217c8233484ead994529817fd78a643fa95512c5d",
+      "url": "https://nhs.uk/static/nhsuk/img/favicons/favicon-192x192.43924bfe6c7e.png",
+      "linked": true
+    },
+    "nicovideo.jp": {
+      "sha256": "14182140b06b0bb3b3f929c9fa9f9ee01239b45d0c986459f7eaa91518411361"
+    },
+    "nike.com": {
+      "sha256": "c0ccf2af3b5a4b3c81727a5cc79a0d8d99529e70c9dabb9824bf9b7bf8daf96a"
+    },
+    "nintendo.com": {
+      "sha256": "5289f7b89eba936a06c69ad896a45901fd4e60b41cd765028b997f97203f9a7c"
+    },
+    "nodejs.org": {
+      "sha256": "3113d214c0396e4783a0baf0afa3b33317bfa075775efa39f6b708d41acb25f3"
+    },
+    "note.com": {
+      "sha256": "d096c46f748edbbb2a3ea3d01b16dd59874162cf56078d915f8d77eec5ca19ed"
+    },
+    "notepad-plus-plus.org": {
+      "sha256": "7127f9be06e72e9ebbdbef1926ee01c94f25b6d5cbe26f9f758c1563aaa962ab"
+    },
+    "notion.com": {
+      "sha256": "d4ce4fbc5006dc93a6cb191f04620daecfc7f3fdb2e1ab9bb919a389f11bc392",
+      "url": "https://notion.com/front-static/shared/logos/block-sticker.svg",
+      "linked": true
+    },
+    "notion.so": {
+      "sha256": "d4ce4fbc5006dc93a6cb191f04620daecfc7f3fdb2e1ab9bb919a389f11bc392",
+      "url": "https://notion.so/front-static/shared/logos/block-sticker.svg",
+      "linked": true
+    },
+    "nowcoder.com": {
+      "sha256": "d14f15e97547911360444ac04f0c836eb00b5143f2bf33c44b58497d3f039b60",
+      "url": "https://static.nowcoder.com/fe/file/images/nowpick/web/www-favicon.ico",
+      "linked": true
+    },
+    "npr.org": {
+      "sha256": "11b32dc0c886bda3807a0452d9805c3c1f254451026b6fb78dca8ed292c3f16a"
+    },
+    "nubank.com.br": {
+      "sha256": "7f3f2dca283160ae4b9d21e27e9ce1b25f5e569d0ba32db0cca5f00aebe88a6b"
+    },
+    "nuget.org": {
+      "sha256": "84e976e7462fe37db8665d742c160ebef049b1fa903dcbd24f05b10460a37712"
+    },
+    "numpy.org": {
+      "sha256": "1a81281c9c02ab8c07b43b233cd2a3cf75ac7908c8b77360fea2604c6b536a9c",
+      "url": "https://numpy.org/images/favicon.ico",
+      "linked": true
+    },
+    "nuxt.com": {
+      "sha256": "1057b17aec08a7191d134000203947f195a8aa7c84c39f1164cee8d01279762a"
+    },
+    "nvidia.com": {
+      "sha256": "bedcb14e0470ff8abe26405a630e9604ac4fa581b385a7cfb00420c22f541b6e"
+    },
+    "nypost.com": {
+      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+    },
+    "nytimes.com": {
+      "sha256": "94de5ae7e9bcf74727f45bb30ae37f553db4594012e2704336da5fbbf3357c3e"
+    },
+    "office.com": {
+      "sha256": "69e8ead6e5a1a07659606b5a4a5a2c73a41d8a00505594671aef83cad7e8408f",
+      "url": "https://res.cdn.office.net/officehub/images/content/images/unauth-copilotcom/favicon-copilot-brand-refresh-23392c1f66.ico",
+      "linked": true
+    },
+    "ok.ru": {
+      "sha256": "358755c713a2a34e644321c212163d99fbc389aeba6248f8e258286def8c0dc3"
+    },
+    "okta.com": {
+      "sha256": "d0a61e2ff899d83cbb25e25f4de53e077c21a251e4da1c45e49eb86e9881066b"
+    },
+    "onecompiler.com": {
+      "sha256": "b87926006fc65c60afc461397bfdc1a7b81320bc9205e554089044e7fffeb285"
+    },
+    "onesignal.com": {
+      "sha256": "64350ca8ea7c68dfc96bdb33955890115f79885c4be2a0246f8588634ac4d8ed"
+    },
+    "onet.pl": {
+      "sha256": "786287f345a979166aa9ebe88c7fb22a90c3ee477ef32ddaa386fbed4075ae58"
+    },
+    "onlinegdb.com": {
+      "sha256": "d5d69d712f73eb4897db8e1a810a95485b4122f7ee5faf40a4483ff8024f0551"
+    },
+    "onlinesbi.sbi": {
+      "sha256": "873751662cd96310ceaf48e9552aa8ee72608a1d61c1dec8cd1f92c5902f1118"
+    },
+    "op.gg": {
+      "sha256": "7a161f787e12d36be2f0a1ce6b3183616d1d02dbbe78e09cedb05d5f22526425"
+    },
+    "openai.com": {
+      "sha256": "9747c13cd87b36ebf2ab567b9d0bc2ff49b5a4f46f4f51e4d053024f579fb9a0"
+    },
+    "openrouter.ai": {
+      "sha256": "9ff0018e22cd696a29ffad86a5e96e6c8d015107b60ce44a43b8544abbd0a501"
+    },
+    "openstreetmap.org": {
+      "sha256": "bf2dfee28b5006e3ea82ef78ae7f42adc1e2024165fbd39cadc9517a7d2bd8bf"
+    },
+    "opentofu.org": {
+      "sha256": "a903ba2f5bb9acf7ae234ae61e641367152869f1e5ea2010fb8aea56d91b8622",
+      "url": "https://opentofu.org/favicons/favicon.svg",
+      "linked": true
+    },
+    "oracle.com": {
+      "sha256": "2fd4f0ef64ea34fc2f73d168de23b663c4fb23fc24bd0619f4fa9e480e13891b"
+    },
+    "orange.fr": {
+      "sha256": "6c7b337578c90a2b57bddbd77a44b1991d9da811e551a938da36c12682186aec"
+    },
+    "otto.de": {
+      "sha256": "609a599de7110535d205c33d69d684956e570858a07533f725658fd7af78464b"
+    },
+    "ovh.com": {
+      "sha256": "154400164ae0b4e3d0fa06abfa22f213b9b90e2d00e2760ad8a722e256064839"
+    },
+    "ovhcloud.com": {
+      "sha256": "e5e493e663c475420b72a01ba310bdb59844594c55f573ca2a715c9f5b2e6aaf"
+    },
+    "owasp.org": {
+      "sha256": "2a57da6a8ee1fcaf09a502330c27d6c1f4b53af7662b4298535c10141cda825a",
+      "url": "https://owasp.org/images/logos/favicon-owasp.svg",
+      "linked": true
+    },
+    "packagist.org": {
+      "sha256": "eb088efcad66e205e4a08f62ff15282ffa18d4aa48a53ccc83e5c1cb4fdfb46b"
+    },
+    "paddle.com": {
+      "sha256": "5a12c41602fb7637b2909e243c03043348dab091eca72547541220252d349ac1"
+    },
+    "pagerduty.com": {
+      "sha256": "2e18a1ab1448dacb0cc5f3805cac6c0ff9f445c86e5c5088c06be7ca672f0d00"
+    },
+    "pandas.pydata.org": {
+      "sha256": "ff6e701917e67fa8d8f1ea4749a3a7dae1b1c8dc5e583facd442841b8d2b8146",
+      "url": "https://pandas.pydata.org/static/img/favicon.ico",
+      "linked": true
+    },
+    "pandora.com": {
+      "sha256": "a7e7d4f69fcbcdb04970991fa9ff0625e04dafcf4e567273e3cd84bf7dc5dd5e"
+    },
+    "pantip.com": {
+      "sha256": "0d754292f4da461252355ae63051061aeaaba65bf5cb504be089d80c9994968a",
+      "url": "https://pantip.com/fav-icon.ico",
+      "linked": true
+    },
+    "paramountplus.com": {
+      "sha256": "2eb242f1a74415a222ad7a898a9a7b1e4b7ea1684d0aff0e7e11c660170f2081"
+    },
+    "pastebin.com": {
+      "sha256": "6a5e064af00286681a3ae734e5407a2ea883955d875c5490e597d1ddb8eda021"
+    },
+    "patreon.com": {
+      "sha256": "0085ab21bc97b74317f37139c2ad27fc0c6909ad9b2eddb11a585fe42ddfbf19"
+    },
+    "paypal.com": {
+      "sha256": "1690c4e20869c3763b7fc111e2f94035b0a7ee830311dd680ac91421daad3667"
+    },
+    "pcbway.com": {
+      "sha256": "d0de4cb4e3e59dcc596bc5192ff779c08d1e3e074f8d88fa6da71ebd82b03cd8"
+    },
+    "peacocktv.com": {
+      "sha256": "bd5d39e42bbcb5616a04a9a4f534b2e0455eecfda89f261b53da62a08dc35d49",
+      "url": "https://www.peacocktv.com/static/toolkit/0.53.0/peacock/favicons/apple-touch-icon_120x120.png",
+      "linked": true
+    },
+    "people.com": {
+      "sha256": "9619ed436e506f296ee10e285afa500a0f364e8dabdfccc4fcf7acd291d68657"
+    },
+    "perplexity.ai": {
+      "sha256": "df9a6478592660077e4e774d37bae6db1eb4d7d9d2cac31f0dcdab8804f76c06"
+    },
+    "pgadmin.org": {
+      "sha256": "6afa287fc6721817d9931bd8d7a796646ea535596f8bb038ff048666e19cfd17",
+      "url": "https://pgadmin.org/static/COMPILED/assets/img/favicon.ico",
+      "linked": true
+    },
+    "photopea.com": {
+      "sha256": "827ae434531bf0ada59ed353b7d5305a7b982c34da1ad59d4b9ccce971489b32",
+      "url": "https://photopea.com/promo/icon512.png",
+      "linked": true
+    },
+    "php.net": {
+      "sha256": "62c344a5d810c33f6a5d6f37a13acfdd598c25466f1c94a08730e03605be5303"
+    },
+    "phpmyadmin.net": {
+      "sha256": "e2905705920b2636309d785c2df3f155d6379b0aa9a44dc7831524505fa2defd",
+      "url": "https://phpmyadmin.net/static/favicon.ico",
+      "linked": true
+    },
+    "pikabu.ru": {
+      "sha256": "b136c8444148253d0264dd45d3f2dd3653a14a3d4bd6dad9653255df114376b8"
+    },
+    "pinduoduo.com": {
+      "sha256": "b4f29e73875ca7d6aa5d1bfcfdb2aa5893cd3602a4f3fd873c59acf1d49cbe53",
+      "url": "https://pinduoduo.com/favicon.png",
+      "linked": true
+    },
+    "pinecone.io": {
+      "sha256": "faa9c834fac8e86cd94f446ece9689edd0dd3203ff261453ffda1764879f5c68"
+    },
+    "pinterest.com": {
+      "sha256": "e5d6f15dbde0f8c823dabb9b6fea3540812c5fa343bcf723da2af1d5d7d23184"
+    },
+    "pixabay.com": {
+      "sha256": "f7d01b5d9cc15f951b69e0eb8874b98e0edca3d7b10f01095f5a47f431571ac4",
+      "url": "https://www.pixabay.com/favicon.ico"
+    },
+    "pixiv.net": {
+      "sha256": "2d31fd6da3e57e7c1cbf8955ffc71df0330488cdb0d8255e7a17720b6f338b1a"
+    },
+    "pkg.go.dev": {
+      "sha256": "cc1981269d7435d205eec16f531192cf12452f6b230f8c8a936236175777fc12"
+    },
+    "plaid.com": {
+      "sha256": "4e9187891fd62d9fad057d95503bc508fdc53a5e17b1fd49587d537d978d4d8b",
+      "url": "https://plaid.com/assets/img/favicons/safari-pinned-tab.svg",
+      "linked": true
+    },
+    "planetscale.com": {
+      "sha256": "6564c5fc0f84ec72c8a97629bfa79d6dc3d1d8012a9d699eeae39006189a116e"
+    },
+    "playstation.com": {
+      "sha256": "74d8fe992ad5c37c6a15780bfb0586ca2e68f59e9ae740e55612042903b5b1c8",
+      "url": "https://playstation.com/favicon.svg",
+      "linked": true
+    },
+    "playwright.dev": {
+      "sha256": "d81c748cc8bd064ea31772063fa2a8373df0a6f621495428755be015f6c239cf",
+      "url": "https://playwright.dev/img/playwright-logo.ico",
+      "linked": true
+    },
+    "plotly.com": {
+      "sha256": "75b3e72fbf5d13b05ac9fe065567af9ccb6c5ad1f33a9ab52c01c96325b19719"
+    },
+    "pluralsight.com": {
+      "sha256": "a73ffaa81399d855517db177d5d3e5d4ea546e736dabb9524448267813d3bd62",
+      "url": "https://pluralsight.com/etc.clientlibs/pluralsight/clientlibs/clientlib-site/resources/favicon.ico",
+      "linked": true
+    },
+    "pnpm.io": {
+      "sha256": "97c0104f190345be07d001af229891c6d1e7884507258191304e0967c4a7a67a",
+      "url": "https://pnpm.io/img/favicon.png",
+      "linked": true
+    },
+    "pocketbase.io": {
+      "sha256": "0bf92e51ee585cdee4f78fd1a9eb90ba872de8caff787c67ee824835b30ed078",
+      "url": "https://pocketbase.io/images/favicon/favicon-32x32.png",
+      "linked": true
+    },
+    "podman.io": {
+      "sha256": "3d28aa58d425c2ae79e9a523af5b657dcc6385bc5627a636af56fbf3c9bac728"
+    },
+    "poe.com": {
+      "sha256": "b9f1bb2d73658928d75955dd7dd2ce891ad04eeb50b301bb996f21d56cd98193"
+    },
+    "poki.com": {
+      "sha256": "4355a488395e2f7169d986cd76faabc899617283ea5e25259c177a262618988a"
+    },
+    "polygon.com": {
+      "sha256": "859d1b5fd34182aa02705279a7b66f964a93b0baa1ee1cd72ad288f6398c6e2f",
+      "url": "https://polygon.com/public/build/images/favicon-96x96.png",
+      "linked": true
+    },
+    "porkbun.com": {
+      "sha256": "d9d04ef48df9f92785a26b02b338d8b50d0f7c196193ed9c1da20e20e0d86485"
+    },
+    "portswigger.net": {
+      "sha256": "74c46796d7261b0603d7d2b0229967cd93f8c18ab03ecd0ca3fea0fe60999d80"
+    },
+    "posit.co": {
+      "sha256": "e97bd350943bb15afd0310351e8750cda2ab2e744d5b76b18b21066908c48b39",
+      "url": "https://posit.co/themes/custom/kinetic/favicon.ico",
+      "linked": true
+    },
+    "postgresql.org": {
+      "sha256": "0c420c72da07c29fe5aa71d25c99d32905a3a03ed5b0286e35b440aba7a848c5"
+    },
+    "posthog.com": {
+      "sha256": "cbf86a6906501528909db3c8913f7b6ba289bca2d767039eb45e721b7ad909a7",
+      "url": "https://posthog.com/favicon.svg",
+      "linked": true
+    },
+    "postman.com": {
+      "sha256": "75c1ef3eeb88e7096c3a3388e58e44a57fe1d5cffdea8ae2924aa4105a0f080e",
+      "url": "https://postman.com/_mk-www-next/icons/android-chrome-192x192.png",
+      "linked": true
+    },
+    "postmarkapp.com": {
+      "sha256": "314882ad94023002572a79211d3eb2222a9b052d1cfd612a7857eeb3a554878d"
+    },
+    "prettier.io": {
+      "sha256": "f6893e5cafb2cd2c9249e3ce16d40851dd6fca1387af1b5ed42c390c87912063",
+      "url": "https://prettier.io/icon.png",
+      "linked": true
+    },
+    "primevideo.com": {
+      "sha256": "be49c84879168dead59c66fa0777e1307bd2ab889a9600c497f64c7428bc3c81"
+    },
+    "prisma.io": {
+      "sha256": "24574fe2808bb5a3a9395d91cf959777012f044d0f6ca0727086f79625f062c5"
+    },
+    "producthunt.com": {
+      "sha256": "d5879e90c3ac1b0b3ce180c63b30ed24927e21e10b300ffeda78bd7c74454be5"
+    },
+    "programiz.com": {
+      "sha256": "554d9e90720c28a216e98adf9a232be5ab98ec2332778b83afca5f4eea12e230",
+      "url": "https://programiz.com/sites/default/files/favicon-compiler.png",
+      "linked": true
+    },
+    "programmers.co.kr": {
+      "sha256": "40b78633b6556a68c3da8e2125c31512fbd01d09906ab76c8a8ff289e494cadb",
+      "url": "https://programmers.co.kr/assets/icons/favicon-ec61d910396b5fc4d7418ea44281693172c34e31d437d074f9ab5470523990fb.png",
+      "linked": true
+    },
+    "prometheus.io": {
+      "sha256": "dc02224d9e9ded04bbf105770b558880e8b55c04a5209f822be4cd3d103976bc",
+      "url": "https://prometheus.io/icon.svg",
+      "linked": true
+    },
+    "proton.me": {
+      "sha256": "6f830effb4fa523f74cfc81c55de74dec48de98b6847383d15fec1df2d5ac22b"
+    },
+    "protonmail.com": {
+      "sha256": "6f830effb4fa523f74cfc81c55de74dec48de98b6847383d15fec1df2d5ac22b"
+    },
+    "pub.dev": {
+      "sha256": "d7b48417fcfca80c872484c4afb0c06c11d27badc94ebb3a0e6f623fb4116b08"
+    },
+    "pulumi.com": {
+      "sha256": "b7930d0e9c3c81da0867b1de5715899151e175529faca0a0e754e79ddbacf3ec",
+      "url": "https://pulumi.com/assets/favicon.svg",
+      "linked": true
+    },
+    "pusher.com": {
+      "sha256": "408f21fc7b7063745cacb50966bb8630e73b325e06cae043526ede7e101751d9"
+    },
+    "pypi.org": {
+      "sha256": "e1ac4fd303110a6002276947b833592cb9d390c3248cd87d9bcb9fe275b4a580"
+    },
+    "python.org": {
+      "sha256": "39a32ed052ec937b46c40afcc3b87b98ecf2526cf8b6e2cd1698a8b4cd9a6e39"
+    },
+    "pythonanywhere.com": {
+      "sha256": "c261bfdd0786a2c5b6f5cea4ab19dcae167722fbce22760f6d70abf552c1c168"
+    },
+    "pytorch.org": {
+      "sha256": "b4704b4f6e7e46b570b3192b28fed652691fef67f672da8dc2ab87c4d1dc0e2d"
+    },
+    "qdrant.tech": {
+      "sha256": "42d52b9abd4b903268aa5d6b143d4b6a85eaee07d99133d4eec7433c99821cf0"
+    },
+    "qiita.com": {
+      "sha256": "bb3c28477e8be7ed13ab1a3392c9cd4cf2741dcf5141c75a8bf137fb0618552e",
+      "url": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico",
+      "linked": true
+    },
+    "qq.com": {
+      "sha256": "81aecc63dd1e46f38af8ddf5d7562799d561a1b5a0e2cb4aecc6ba0fdf129782"
+    },
+    "quicktype.io": {
+      "sha256": "31aa3cbef79824bd96cf080c8cf0400687e86e94dbb1fcedb3958ceaab89a54a",
+      "url": "https://quicktype.io/images/favicon-96.png",
+      "linked": true
+    },
+    "quora.com": {
+      "sha256": "71b9be27b9a71e03736b8c3f55ae5eca53e022151e3e86b508495d28137b8611"
+    },
+    "qwen.ai": {
+      "sha256": "a4f6d6a61279420641a637ec7bf77769057fd0da4057e67e954650c4e337d452"
+    },
+    "r-project.org": {
+      "sha256": "50443ac7a296bb96ad7db5e4f32092c7c5a460bc4e5d6a177131ed32ed0884e9"
+    },
+    "railway.com": {
+      "sha256": "f87bf44ce28a2ed2b3587d560013b87ae86ac4c43c0c01441b6d0275b93a6052"
+    },
+    "rakuten.co.jp": {
+      "sha256": "f3c2f272b4bb3a71409dd7ef400c15e01c560fd1966220bad4cfab3487986ca6"
+    },
+    "rapidapi.com": {
+      "sha256": "7accab466db5129ed987a19cc41f8833740df0e9f17ab9a56f293e75a43f4f3c"
+    },
+    "raspberrypi.com": {
+      "sha256": "26ebde71a3ebe630b0879778ac96cec1de42c4c14008afd25cf488e2fd752800"
+    },
+    "raycast.com": {
+      "sha256": "dfb8e06943ab2ce35278cda54b137137442d01094bbcf92d7d649a2d1e186043",
+      "url": "https://raycast.com/favicon-production.png",
+      "linked": true
+    },
+    "razorpay.com": {
+      "sha256": "4c1c9770a18dfe67f7ca5085f10a2f90a74d9ef94f5b79286b354d4580c93e24"
+    },
+    "rbc.ru": {
+      "sha256": "b765f2eaad9b9e288df07053f783c28550c012b283c03065b327e5623e2ad150",
+      "url": "https://s.rbk.ru/v1_static/favicon/common/android-chrome-192x192.png",
+      "linked": true
+    },
+    "react.dev": {
+      "sha256": "2f319ea9b085c32484520a8811f7057e99ca66193ee7dfcac722f9b5f22dbe99"
+    },
+    "reactnative.dev": {
+      "sha256": "9b2e9a38da573b5451663ee16c1baf6c0ce130e784851e71d967f9ef458e3b53"
+    },
+    "readthedocs.io": {
+      "sha256": "79f4fda8ace07775c76d590d1adf80d701722a55852e3939e2f4c2d8504100e3",
+      "url": "https://about.readthedocs.com/theme/img/favicon-32x32.png",
+      "linked": true
+    },
+    "realestate.com.au": {
+      "sha256": "c88be75fc5fdeeadc0b9253d103c456e5c02454cc6749f9172c83c7ed8a2c24a"
+    },
+    "realpython.com": {
+      "sha256": "8453e1a6666b3fc2e5858b3c96cfc8220995737c9c837f4b6a688461e17f7271"
+    },
+    "realtor.com": {
+      "sha256": "144287b492113455703667bc3182768a9b2666765a1cd4beba38cfe40294eccc"
+    },
+    "reddit.com": {
+      "sha256": "3fcb0febd3450b5edbd536a86dbfe6dd7bad6bd39d3976801b069e14d15da5d3"
+    },
+    "redhat.com": {
+      "sha256": "1ad04e9b71110d2dc153ab33bd19eb2ecc9066d18ebd510e41d29781ad2be303"
+    },
+    "redis.io": {
+      "sha256": "2d9f5c116e787d09e8b60fa8ff4f81dea0620dc7ed8381718cb04452dbe0f6ec"
+    },
+    "redux.js.org": {
+      "sha256": "c289ed5f42b5c3ef4dc8c374b4a714cc76f06d39be9f600081e7d1032fd9a3ef",
+      "url": "https://redux.js.org/img/favicon/favicon.ico",
+      "linked": true
+    },
+    "regex101.com": {
+      "sha256": "49ae82f93075b3a6ecfc94fc9abca29997e70bb1a675cb3243c6e092e14c87aa"
+    },
+    "remix.run": {
+      "sha256": "5e69dcb9a74402ac767f18703c01b10487bbd767f7d6c75b0d65c3d0d32a5a92"
+    },
+    "remove.bg": {
+      "sha256": "e790f17ceef46963f6cdb3497455d8e3c41fcfa8d5920aa6306741df949fc186"
+    },
+    "render.com": {
+      "sha256": "edf983d4be0aa14667c6b357e38eafd2789c21ddddea507a09ec999b858adb96",
+      "url": "https://render.com/icon.svg",
+      "linked": true
+    },
+    "replicate.com": {
+      "sha256": "f37c94aa13c296973edb190f845161aaf4dc80eb18165e44bca1c090a7b638ae",
+      "url": "https://static.replicateassets.com/fe/114d4f841eb17ae2b7540df48e048278dbc2285b/favicon-CKiqAkf2.png",
+      "linked": true
+    },
+    "replit.com": {
+      "sha256": "cbd9fa5be81f1b59919c3ac2a43a6c0b98dc7c873b325a526df214e9ef7afea4",
+      "url": "https://replit.com/public/icons/favicon-prompt-192-rebrand.png",
+      "linked": true
+    },
+    "repubblica.it": {
+      "sha256": "8d375232469a9e286ece53e68fb3b50ecfa7b84e5bada95226f9f419196e63cd"
+    },
+    "reqbin.com": {
+      "sha256": "d4312d41d98f87491a408c6a762e88ef971c443034a45e7b914e122b3c57d6f2"
+    },
+    "researchgate.net": {
+      "sha256": "4d09a391ae9cc1a721ba3939033b1b993bf7079bcd812bbf2f1be8bc159379ad"
+    },
+    "resend.com": {
+      "sha256": "066049f8253a0e1c654ec0089583cc653e3288845d4820609ac86b6036367823"
+    },
+    "reuters.com": {
+      "sha256": "821bc756e59ef5044ee35b8af0e8488f18016f86e9dcb3501a5841a7f8552120"
+    },
+    "ria.ru": {
+      "sha256": "32dce72ea9da36ce88b70191647847eb90dc5f187448fc9e9853fe11e38b56f3"
+    },
+    "rightmove.co.uk": {
+      "sha256": "4e45869ab320d0476463f4784fe5b8b2bbf6ca6ea162b6b946cb0b52db23bc98"
+    },
+    "roadmap.sh": {
+      "sha256": "48796091079de91b552a64918c42399abba8b9f543f335f8fa888136ab83cde1"
+    },
+    "robinhood.com": {
+      "sha256": "1e451d6593df2e6e2b743c3fbf6e1c13b8b816821dc4c553e4af7fce9e4bc9a7"
+    },
+    "roblox.com": {
+      "sha256": "5cf745f74c2e744a2312f809ed66145c1ef61076f261da00a9de78a0ad28f439"
+    },
+    "roboflow.com": {
+      "sha256": "07952dc0879661e527095c3306b2394ecd09e5be6996817da6f65a49d2232aa5"
+    },
+    "rottentomatoes.com": {
+      "sha256": "6ffcd4d580fe3ea8a703208aee8a029c3bdc04663241286ea6ac75cbff13dce0",
+      "url": "https://www.rottentomatoes.com/assets/pizza-pie/images/favicon.ico",
+      "linked": true
+    },
+    "ruby-lang.org": {
+      "sha256": "b14aaa419c6a8da7950211343ca36045d3d78b250f1ab44ad46cd946aac2b873"
+    },
+    "rubygems.org": {
+      "sha256": "03a3589af56ff3a57e3d4aae36442db50dea65f50ff09432b3e850260b991812"
+    },
+    "rubyonrails.org": {
+      "sha256": "c5b296f7ac8f1e30a665db2d48aba60713f2877b9e5d52e2b61a713ee025a50c",
+      "url": "https://rubyonrails.org/assets/images/favicon.png",
+      "linked": true
+    },
+    "rumble.com": {
+      "sha256": "0a703b77ad321aa1629b161970c3bee5c91034aab2175be21db7c59c491eddcf"
+    },
+    "runoob.com": {
+      "sha256": "a4fac8550d33bb7d3332a1a7cf255a22c1dda05a85aba9aa36e68970253fad5d",
+      "url": "https://www.runoob.com/favicon.ico"
+    },
+    "runpod.io": {
+      "sha256": "671b65b16a6a78bb70b012cce1a820d010c4284ff23d4fd6593fb90ce3e17d80",
+      "url": "https://cdn.prod.website-files.com/69ce570adca53340abab8376/69e08b4aed16e020149fc5ec_favicon_www_runpod_io_32x32.png",
+      "linked": true
+    },
+    "rust-lang.org": {
+      "sha256": "233b0af6c250239abb24668575bdfdc2631b4077beb6f809826a37a3f407de3c",
+      "url": "https://rust-lang.org/static/images/safari-pinned-tab.svg",
+      "linked": true
+    },
+    "rutube.ru": {
+      "sha256": "7d77bdedd3344aafa79808c4b7ec327a9dd0ec10e79392428ea2edf0ba98d01e",
+      "url": "https://static.rtbcdn.ru/static/img/favicon-icons/v3/icon.svg",
+      "linked": true
+    },
+    "ryanair.com": {
+      "sha256": "b63ed762cffa19ea50fbc739ab32ae9bd89359e36723fd573ed0927e946d28e5",
+      "url": "https://assets.ryanair.com/resources/ui/ryanair3.0/favicons/favicon-96x96.png",
+      "linked": true
+    },
+    "sahibinden.com": {
+      "sha256": "62e10d5a188c6a3abe53cf5596a1d2e3b0ff95b32967920f6623f2de1c81e8c6"
+    },
+    "salesforce.com": {
+      "sha256": "92842fc6c2f66b46f69458c14621fc2eca5d6c02d7937f9124fe8a3a9a55bc91"
+    },
+    "samsclub.com": {
+      "sha256": "57328098faca7b09caa738eeb0a7fc29e90c1ba872787844cd017297499e8f1d"
+    },
+    "samsung.com": {
+      "sha256": "bd67e186bbb0e83748385c50d427911990e0956104a745b1933b9e6e9359e49a",
+      "url": "https://resources.samsung.com/etc.clientlibs/samsung/clientlibs/consumer/global/clientlib-common/resources/images/Favicon.png",
+      "linked": true
+    },
+    "sanity.io": {
+      "sha256": "b737c6723ab43a299b2a54ffd64005cc45e7d4f9e027b0eadfd46ef5197c1651"
+    },
+    "saucelabs.com": {
+      "sha256": "504dcaea2e474eb39a2a6ad9f38b19030aaf521cd16715d978bf5542338d84f4",
+      "url": "https://cdn.prod.website-files.com/6a23c6059a4ce400627c8a99/6a4f46b1b78e9a1c4927378f_olive-logo.png",
+      "linked": true
+    },
+    "scaler.com": {
+      "sha256": "88c8fa106c1ad894ce0b6c83fccd52574edf6d2f0107ac431897e5441ffae2fe"
+    },
+    "scholar.google.com": {
+      "sha256": "8dac42076bd03098a771ac315fa277e0b70fa3030cc708554d74ed506fa3c2de"
+    },
+    "scipy.org": {
+      "sha256": "3b731a1f9bf2fafb991bc258233e51b09c80ee0a4e5a1b92f575e0db8178018e",
+      "url": "https://scipy.org/images/favicon.ico",
+      "linked": true
+    },
+    "scribd.com": {
+      "sha256": "c82d6a3f0f4206a374d251ad4d0c4d17b2fa03df730bbbe24d2d04211ce75bb6",
+      "url": "https://s-f.scribdassets.com/scribd_rebrand.ico",
+      "linked": true
+    },
+    "seaborn.pydata.org": {
+      "sha256": "4119a72acdbc37b698de14119e597e65af58af739df54d6ac43401e98e9294f7",
+      "url": "https://seaborn.pydata.org/_static/favicon.ico",
+      "linked": true
+    },
+    "segment.com": {
+      "sha256": "0578334b7c6d987fe419725a2bae930e7e7d19123536485208968c178dde8633"
+    },
+    "selenium.dev": {
+      "sha256": "b82098603f0fae2de8f2041f18653a40e7b9b52b754798ce2a28c12e2b0bf0ea",
+      "url": "https://selenium.dev/favicons/pwa-192x192.png",
+      "linked": true
+    },
+    "sendgrid.com": {
+      "sha256": "0578334b7c6d987fe419725a2bae930e7e7d19123536485208968c178dde8633"
+    },
+    "sentry.io": {
+      "sha256": "49a1d2db07116397feff5454872ecec134df7cad81aa366c0ced3a2940f13355"
+    },
+    "serverfault.com": {
+      "sha256": "482d941caa76b41c65d135828e1597d0b05fb431217d9dcf6b3436ec03aadbf4"
+    },
+    "seznam.cz": {
+      "sha256": "50a6cc3ad2df485e64401a4786f271dc6f24a637b31078548653332acaa02bb4",
+      "url": "https://d32-a.sdn.cz/d_32/c_static_qI_A/oO2vAwAnTpCpx1yETIIlcakR/6179/media/img/seznam-icons/favicon-96x96.png",
+      "linked": true
+    },
+    "shein.com": {
+      "sha256": "88d3e8b406fff09e775f77f4d2d1a715c75efb37044b64693277b4b15173e975"
+    },
+    "shellcheck.net": {
+      "sha256": "547a8acd35d218cc1fcf88cbf4db27ff175f8afbd0b67bc85fea05937e180112"
+    },
+    "shodan.io": {
+      "sha256": "6099510d95ddafa634baa3f56ec08003c8c5a8eff1401fb098a3847ed0c87354",
+      "url": "https://www.shodan.io/static/img/favicon.png",
+      "linked": true
+    },
+    "shopee.co.id": {
+      "sha256": "afd63b199eab3bceb97e150be7efcf1f43738265244d156d0cc40656e7068325"
+    },
+    "shopee.com.br": {
+      "sha256": "afd63b199eab3bceb97e150be7efcf1f43738265244d156d0cc40656e7068325"
+    },
+    "shopee.ph": {
+      "sha256": "afd63b199eab3bceb97e150be7efcf1f43738265244d156d0cc40656e7068325"
+    },
+    "shopee.tw": {
+      "sha256": "afd63b199eab3bceb97e150be7efcf1f43738265244d156d0cc40656e7068325"
+    },
+    "shopee.vn": {
+      "sha256": "afd63b199eab3bceb97e150be7efcf1f43738265244d156d0cc40656e7068325"
+    },
+    "shopify.com": {
+      "sha256": "a0d9f7b8adf1a699a94c7d8381d7a47a7a7fa810faebe8a67e7b9aab525546d3"
+    },
+    "shopify.dev": {
+      "sha256": "dc657d1d1ecdacb26a6f6d25c0bf0ad3b60bbdb4451d1cd9a030a8339b55c249"
+    },
+    "shutterstock.com": {
+      "sha256": "3adfe10d0ec992eb6963a9a508a99316943db9332021951f246d9e23bb410e68"
+    },
+    "signal.org": {
+      "sha256": "1f6591a18849a0773a5ed078a8ca26a85e1b48638060d1f0e262156214ed13cf"
+    },
+    "siliconflow.cn": {
+      "sha256": "34b69206516f4f999c5fd6b4e41171dd2d356248ec13f6136e098c416319ae68"
+    },
+    "simplilearn.com": {
+      "sha256": "781d84c082572e79a6c225d419ac8c960ad1e0032120070debf9f105684fa53d",
+      "url": "https://www.simplilearn.com/static/frontend/images/fav-icon/favicon_v2.png",
+      "linked": true
+    },
+    "sina.com.cn": {
+      "sha256": "db39034db39398bf56b93bfc5cb0fd232d0f686da12bcce5c108d5fbbaeb4cc4"
+    },
+    "skyscanner.net": {
+      "sha256": "690d4b12a36a0bef6a09f0a419cccab9ae0fe3cc21c1e534dcf2d4a82c2d2e4e"
+    },
+    "skysports.com": {
+      "sha256": "db0ba5a13f33a061957065c23cd657db92066a81da481cd64e10fb38747e403e"
+    },
+    "slack.com": {
+      "sha256": "4fd3cddc170cb38ff02baae1fb10f032b1c91c5f6ed02258e8d28a3f1bdd9054"
+    },
+    "smallpdf.com": {
+      "sha256": "ed9c1dc7c11d052d50ef35ccecdf4df2bc8a998c26f9e55d0b6cee1460b4849e"
+    },
+    "smashingmagazine.com": {
+      "sha256": "465d111c6841bb7f83a0791c1fe0fefed667bca78f97ee9d4d439ec8c99abbb1"
+    },
+    "snapchat.com": {
+      "sha256": "182e92c0e861e4fd31622881d04963ff91b95b12724b359bf40f68432662cdd8"
+    },
+    "snyk.io": {
+      "sha256": "0fb446f9b4457a3d570f754dd403ab8c55813c146d22a77d846e321b04d94693"
+    },
+    "socket.io": {
+      "sha256": "347af563b949feed7fb59b6ea07f5ffb69b8ba1575b8a2661d7b8be15d5927fe",
+      "url": "https://socket.io/images/favicon.png",
+      "linked": true
+    },
+    "solidjs.com": {
+      "sha256": "358446e49c0157f9b37fcb89c566c01dd778f9b4dea62c6dc1c0ebe81d9f163b",
+      "url": "https://solidjs.com/img/logos/icon/solid-icon-flat-light.svg",
+      "linked": true
+    },
+    "sololearn.com": {
+      "sha256": "5767e1de0beba32cc03f89fd7e880994127a15598bc5038372fc1220fb9cc43e"
+    },
+    "sonarsource.com": {
+      "sha256": "b0edc25df30529e9249d50f5d7b1ebb0c094dcd92b3e73a7108a0e0f70b6942d"
+    },
+    "soundcloud.com": {
+      "sha256": "adb156306b97757dfce12cf06006698210471e12c49aaddb414ed765cc32ec1f"
+    },
+    "sourceforge.net": {
+      "sha256": "8ee48d94f5591c25df70ad41f7f6bc04431a06e3a92f9668007cd0e9efd0c7ae"
+    },
+    "southwest.com": {
+      "sha256": "bd3ad204193b2f6d919b0f1ec52842f63ef8c05b8b05c9d3ecdf19008094d68a"
+    },
+    "speedtest.net": {
+      "sha256": "caca9270c3bccfaa6645272295c7c53725a58b506f34d64645d94b30be6968f5"
+    },
+    "spiegel.de": {
+      "sha256": "fc427e70f22a1e7b164f15c37f239a4c6550ea74dce8a827397880ab68cf2403"
+    },
+    "spotify.com": {
+      "sha256": "d2534e9fb333a6e277f1edf9b9843564e094027fb79979081e41fd778c339ae5"
+    },
+    "sqlbolt.com": {
+      "sha256": "ec915eb233fb34e86d7fe2ea1f0468b4fb9763df487a6216fd23e809cc48758d",
+      "url": "https://sqlbolt.com/cs/images/favicon.png",
+      "linked": true
+    },
+    "sqlite.org": {
+      "sha256": "76d60ff1eb9596a1d92930c4dd14b1dd4cc208136bf2547c45c9250dd29fb1e9"
+    },
+    "sqliteonline.com": {
+      "sha256": "41e7a7a3a68d176342bff9eee8145e88a220487ae0f80946a305a260f717f32c"
+    },
+    "sqlzoo.net": {
+      "sha256": "46553e0ee24d0dd46ec55dc2e4e09f531f86be5936a35888e8d0f759a771208d"
+    },
+    "squarespace.com": {
+      "sha256": "2f61dbf32171c9b31a32fef84810406076403e31be9950c8b70dfdadd0214e6e"
+    },
+    "ssllabs.com": {
+      "sha256": "83722b421901451fc1be6019e9f005a07472128b37783b8d9328bbe621a3818d"
+    },
+    "stackblitz.com": {
+      "sha256": "b6be048ac7abf8554a8959a0e2c4c66297171c3e297eb13324f0ba5fface1f9c",
+      "url": "https://stackblitz.com/_astro/favicon.svg",
+      "linked": true
+    },
+    "stackexchange.com": {
+      "sha256": "1fb72fef0a0698fda92fafe9dd1e3dce35fb7eb7151dfaf6977fa5a3770b1bb8"
+    },
+    "stackoverflow.com": {
+      "sha256": "1fb72fef0a0698fda92fafe9dd1e3dce35fb7eb7151dfaf6977fa5a3770b1bb8"
+    },
+    "steamcommunity.com": {
+      "sha256": "9f890a9debcdfccc339149a7943be9aff9e4c9203c2fa37d5671a5b2c88503ad"
+    },
+    "steampowered.com": {
+      "sha256": "9f890a9debcdfccc339149a7943be9aff9e4c9203c2fa37d5671a5b2c88503ad"
+    },
+    "strapi.io": {
+      "sha256": "e53cb20a2e4d22e35ac7de811a976140abcba8877e024374554b423a7715bc47",
+      "url": "https://www.strapi.io/favicon.ico"
+    },
+    "streamlit.io": {
+      "sha256": "57f465328dbed4e4be1b7fd7be96b0fb66842f38fa5d67e98e9c475eb465fb8d",
+      "url": "https://streamlit.io/favicon.svg",
+      "linked": true
+    },
+    "stripe.com": {
+      "sha256": "50630726cbd85299c64dbb510f051e5d70013abcd620fa2b23be82e618140150"
+    },
+    "subito.it": {
+      "sha256": "38f77acae99cbe1873bf4415b877892b99b3b4ea8549a11fa951e7967e946e2e"
+    },
+    "sublimetext.com": {
+      "sha256": "a1a0277b7f05370a451b27fa2240cb1106bed850388c14732307df3bfd8ef0fa"
+    },
+    "substack.com": {
+      "sha256": "086065e669faa997b8285bba261690ce4839e5b6e2c2e6ad2673928fac40e15a"
+    },
+    "suno.com": {
+      "sha256": "5e1269001db1144a55392f8a2805d4c3098d0d7f19a31ad0105040c87c390509"
+    },
+    "supabase.com": {
+      "sha256": "d4f15c4f8a62472c329c5b2cbc52799033fb5d21f34c6f72b949f059fc18dba6",
+      "url": "https://supabase.com/favicon/favicon.ico",
+      "linked": true
+    },
+    "superuser.com": {
+      "sha256": "2d875b3de35a733b9ef3cceb4107d98589c692defdafa7e90e499ab9fcfc8426"
+    },
+    "svelte.dev": {
+      "sha256": "65749e563deffeecf27c42f774e78fd74504ceedc9b1598b494c18dfa177c9b5",
+      "url": "https://svelte.dev/favicon.png",
+      "linked": true
+    },
+    "swagger.io": {
+      "sha256": "974139464776b35885c2091c39f4971d6fa998a04b26f604113935e4427ab4d9",
+      "url": "https://swagger.io/swagger_fav.png",
+      "linked": true
+    },
+    "swift.org": {
+      "sha256": "5047233430e980eb5040fc2cb031d034dd814d046683d6be4f82d9a7448780a4"
+    },
+    "t-mobile.com": {
+      "sha256": "792cc871410927f7cdf662d44bbe93ccfae2733642342c1b2c477cbd92a3f807"
+    },
+    "t-online.de": {
+      "sha256": "3aff775cdc5f19ec29ac0f6aa7df85fa5760bf6d157896cae39caaf277b30c67"
+    },
+    "t.me": {
+      "sha256": "181349b08b8da309823b3b6a670ce13581ff82af7b03db71ba60c705d0620261"
+    },
+    "tabelog.com": {
+      "sha256": "d7ceaba59451aec2dffdcc36d588ede3ec09f0ee0d0b74145dfdf69f143f663c"
+    },
+    "tableplus.com": {
+      "sha256": "86d52813fd2cd4dad5f07fb2514abe789ded39901655e7fff05b3342664d8d27",
+      "url": "https://tableplus.com/resources/favicons/favicon-96x96.png",
+      "linked": true
+    },
+    "tailscale.com": {
+      "sha256": "1cccb0e960ae8be9d355b2df6a8aded5002210a20ae712fa5201e74f35a2483d"
+    },
+    "tailwindcss.com": {
+      "sha256": "347062816cc69d3e49c778a2501e5edab4842fa75959a9bb049c5f77f2168ff7"
+    },
+    "tampermonkey.net": {
+      "sha256": "cada9f751a8703f4db59ab58012e512c906eed91cdc3ea491c11dfd3c133ea2a"
+    },
+    "tanstack.com": {
+      "sha256": "9aa43500ffd7a805105595f9e3cf9d15f9acd037a8d876a3ae8597aff73da12a"
+    },
+    "taobao.com": {
+      "sha256": "705c7072059cbf59389d20029a0edf33c1dd6b54c9063025da871fc9a42cac8e"
+    },
+    "target.com": {
+      "sha256": "104ea9ad1f1fd3810846327698d84c11ebb447c9cdb66a675421b82a9f3cc339"
+    },
+    "techradar.com": {
+      "sha256": "63a571d5a3d90902bc118daab263fd8156c5445024e4794f2866c4e31b71170b"
+    },
+    "telegram.org": {
+      "sha256": "181349b08b8da309823b3b6a670ce13581ff82af7b03db71ba60c705d0620261"
+    },
+    "tencentcloud.com": {
+      "sha256": "5171df10b79863d76d591705e52b93b4c5295e64d874e41fca5ecac351f5f45e"
+    },
+    "tensorflow.org": {
+      "sha256": "51954d0fcbc7ef4eb30cefc8effba07076780654ee56406b2d2504f1e86d5202"
+    },
+    "teratail.com": {
+      "sha256": "1571aa17d0cd7d244b5635066f60e4ac957cb7e9954b80e89f7d120eca866642"
+    },
+    "theguardian.com": {
+      "sha256": "2b67315a14d90101ccee5dd1d14e3e2520289367e335db003ed01328f7121382"
+    },
+    "thenewstack.io": {
+      "sha256": "3c9eb8be8bc6075376007f06ec7f0e5a82b5605af1cf604492768739e61ba339"
+    },
+    "theodinproject.com": {
+      "sha256": "ed9f170b8366262fa62752c9cec8d03fbbfb738d3c8cfaffb714057b4bec60d9"
+    },
+    "theregister.com": {
+      "sha256": "d1cc6a36f06c343c0edefa3e93464094ea56a85a36be37bbcca34028df74548e"
+    },
+    "thesun.co.uk": {
+      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+    },
+    "theverge.com": {
+      "sha256": "e8b35d402d511a684cf7fdc00a9e84772acd1b49c4d86cf4b1408fec5864bd63"
+    },
+    "threads.com": {
+      "sha256": "9507ab25e108609881b195aea46f36844aeb229c2ae80301c10c42202bc28770"
+    },
+    "threejs.org": {
+      "sha256": "3b7245f9b85baeb7a73f5a43e7474cb894a637357ee5ff9008e88e8363d64257"
+    },
+    "ti.com": {
+      "sha256": "905f08bd5e32ed9cabc222fb912696192697cca6082c37b19f212f9a5e0b3285"
+    },
+    "ticketmaster.com": {
+      "sha256": "af41fe07dce8a4a2a8f9b18f27a7b06aee1dc550c1de79de6a5973a2c6e4a002"
+    },
+    "tiktok.com": {
+      "sha256": "d0d48654b83875f95e62ef0744e31de50aa9913c031eeee4a20f407485be3595"
+    },
+    "timeanddate.com": {
+      "sha256": "421e64c33b2be39dab20ec5bab4994cbacbebf600390a5b24b225d8e0d1a9baf"
+    },
+    "tistory.com": {
+      "sha256": "59780c3a1069313ce6a5a56a388fc709da3c51308488203d95a503b76d5f5e68"
+    },
+    "tmall.com": {
+      "sha256": "46fc26e5398bc35cb6836d3d50b2f7eed0b2f9138e8bf6362201c2211d04b9ee"
+    },
+    "tmz.com": {
+      "sha256": "879858163d515d35a5efc358e547e70c22ec9ecfd2217fd28591a87188fc06cd"
+    },
+    "together.ai": {
+      "sha256": "2c02a5d635eae4f63153e9eacb24e001e21f84a4b667a5925f120c1492c58f30",
+      "url": "https://cdn.prod.website-files.com/69654e88dce9154b5f1206dd/699e382b218f39bfa0a115d9_favicon.png",
+      "linked": true
+    },
+    "tokopedia.com": {
+      "sha256": "516760e004bf28216378abe77650a4bcd6d4385e868683210ec2feb0e1ca3bd8"
+    },
+    "tomsguide.com": {
+      "sha256": "f988d73b725a65bfd62ac639f0b06cacd2265fd1bd3dd48686f9029879aa3b68"
+    },
+    "toptal.com": {
+      "sha256": "dd3a900f2c993ba55d2b64c084885f6abee98cbfb2e4b4ec0752e64ea6ed929c"
+    },
+    "toutiao.com": {
+      "sha256": "dc7b9705741e9fbc9a1a201cdc29d5e4de01329d09403df0a537f3c9599e0f85"
+    },
+    "tradingview.com": {
+      "sha256": "69c02aba6127e6c9c73feb632f9d964f0cde543f7949b1345d6cf8b3d64c02bb"
+    },
+    "trae.ai": {
+      "sha256": "49d523938a22af5a70dd79923725df38674823026e2f917e76337319969f4af4",
+      "url": "https://lf16-web-neutral.traecdn.ai/obj/trae-ai-static/trae_website/favicon.png",
+      "linked": true
+    },
+    "traefik.io": {
+      "sha256": "0eabe6d469e8788c974f80926f174dd99bff4ae8f1cc7cf35b4a3c054232e2ea"
+    },
+    "transfermarkt.com": {
+      "sha256": "0cc31f9d8145db0be6ef7a28891402f690078b8d3faa3690b17c1d0b2a467acd"
+    },
+    "trello.com": {
+      "sha256": "6245384a876e446ac4c95de04e2598c8d68023d845f4151599584afabc6203ab"
+    },
+    "trendyol.com": {
+      "sha256": "0c3debcc8578acddfb512513e2081a3c86434241adb08b000950cca5e6b58cdc"
+    },
+    "trip.com": {
+      "sha256": "8d926fd6ffe6db2e9d16c9245c08ea3a8807ccd0471c6438181ec19d2aaea348"
+    },
+    "tripadvisor.com": {
+      "sha256": "3baa02490bb2a848f596b757dd8ef70cc81b529051bf8d4a0efa4adfbae2e457"
+    },
+    "tryhackme.com": {
+      "sha256": "9d3312d8f96b65b78de7d33c2f434d00d324689ccdcd15f364d302c5e61b3179"
+    },
+    "tubitv.com": {
+      "sha256": "490f6af5812e1ef2c0ec82d691bfea5561d63c82bf8939beed798813855ba1b6"
+    },
+    "tumblr.com": {
+      "sha256": "5ace840c71cbdaeb74726db7b5cb334f20401d4f7767e5927daae42f661f3872"
+    },
+    "turing.com": {
+      "sha256": "71cce28778cef2ec8836ca28aabb06fb5cfc1feae1207cbec0a3952e21be6636"
+    },
+    "turso.tech": {
+      "sha256": "46a6402321a89dd6250bc0ca34cf63ece2767f4ef1ee23a6c79aab02c631f536"
+    },
+    "tutorialspoint.com": {
+      "sha256": "67bdc81ce651bc96834b26821d0cde1a1f9d4744a13ea5c341ece1d17e8fbf3d"
+    },
+    "twilio.com": {
+      "sha256": "0578334b7c6d987fe419725a2bae930e7e7d19123536485208968c178dde8633"
+    },
+    "twitch.tv": {
+      "sha256": "451309e9f1bf7cf9bff43b0de54df290a4d74149a43f3ad483dde8f865e63a51"
+    },
+    "twitter.com": {
+      "sha256": "cc4939af5d16855f2bea8322dbf33461ebc6bfd092fa3e2291d87d3d83ebd8ed"
+    },
+    "typescriptlang.org": {
+      "sha256": "230ed70f4c7a8c341cd7d69366ef95eaf3c72cae73520e22ce62057510508805"
+    },
+    "uber.com": {
+      "sha256": "7cb6d23120c81b92824829b8a760b982664b646f915d8ac4d2635e8c34becf96"
+    },
+    "ubuntu.com": {
+      "sha256": "5599ce82720dd9e9990fa8717f6480d0b942799de7ea3700a66140270746500c",
+      "url": "https://ubuntu.com/static/favicons/COF-favicon-48x48.png",
+      "linked": true
+    },
+    "udemy.com": {
+      "sha256": "88ab4c80da1817367f7f2b24a18477cd9e0c7c744f5caa9eaa86117c98f3bffb",
+      "url": "https://udemy.com/frontends-logged-out-homepage/favicon.ico",
+      "linked": true
+    },
+    "uefa.com": {
+      "sha256": "db03c40670ed4f308ec04a3b946d7817c92d008e20a1861d6c4277fc56fca7c9",
+      "url": "https://www.uefa.com/favicon.ico"
+    },
+    "ui.shadcn.com": {
+      "sha256": "6de5672bd35530cee1a7f8f7677a98776dbc556af6cf4eb6ac597354ee2f343b"
+    },
+    "ulta.com": {
+      "sha256": "7c6ef329c6797cf0e03b2f5b93812dac0ed91646511cbd78ac7e8a0143f6af87"
+    },
+    "ultralytics.com": {
+      "sha256": "9126ba8d116f58a537438537b79c515c687d4422961699e853e671887337fccc",
+      "url": "https://ultralytics.com/icon.svg",
+      "linked": true
+    },
+    "unity.com": {
+      "sha256": "3fdf0b9149ea23a695bb22498a0f7af3b9ff66d4274dc30d6da497e640b31d8b"
+    },
+    "unpkg.com": {
+      "sha256": "0d0885bf68f52f3c917d0405e5e07313f9da80cc8c80ea09a5746ba92ec8315d"
+    },
+    "unsplash.com": {
+      "sha256": "920e3132716dc26b8eaef60d8383bc2dde094bf7642b34abe7b9fa41c6dc0c83"
+    },
+    "uol.com.br": {
+      "sha256": "02884764ca47c9981ce77b4fc9811a33d888059149de414396fcb08d3e1e7373",
+      "url": "https://conteudo.imguol.com.br/c/home/layout/vueland/icons/geral/favicon.ico",
+      "linked": true
+    },
+    "upstash.com": {
+      "sha256": "bca900728a799df709a76c7581acf7d5d530f081b361805477a8f106ac060737",
+      "url": "https://upstash.com/icons/favicon-32x32.png",
+      "linked": true
+    },
+    "uptimerobot.com": {
+      "sha256": "af10e266ea144e654575fe9feed8c40532390ae154da8c7c5bc0b93e5822445d"
+    },
+    "upwork.com": {
+      "sha256": "9ac98484d124f1ba46469d474d56cd742ef8302fe2eae26820074da9a50894bd"
+    },
+    "usatoday.com": {
+      "sha256": "b5ed15c9685df163a6a25e1faad97b2f232717d946e1ac799ab3d74fceb05dbe"
+    },
+    "usps.com": {
+      "sha256": "f2b4381fa439766643754ad5d0efe35da8fa4fd2e95e66067f483e2223831df2"
+    },
+    "uuidgenerator.net": {
+      "sha256": "a74fd6a976345dfe04e1b203ed215c78768bb1430c03eb04704bad5e83e80b35"
+    },
+    "v0.app": {
+      "sha256": "263f117c0c69a44d3206a5702105c178ebaa164bca325f3c3973a13bd948f1bf",
+      "url": "https://v0.app/assets/icon.svg",
+      "linked": true
+    },
+    "v2ex.com": {
+      "sha256": "9c3dc86307a63f5e5b1d2ed7840c7ef4796185ece9209a69a093fe127f680428"
+    },
+    "variety.com": {
+      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+    },
+    "vast.ai": {
+      "sha256": "e44af90af935062a7035206b032553b00238396c68140fea841b865e19603c7f"
+    },
+    "venmo.com": {
+      "sha256": "9947bfe04c94202fed5069ca20226954234e4115ae238322a8f9a31e3dae90f7"
+    },
+    "vercel.com": {
+      "sha256": "6d03f17164357abb5dc49e90a572f94c4f5e6004e659d3efed6a9e947670d81b"
+    },
+    "verizon.com": {
+      "sha256": "78328f11dc8ba89b315d91a57b2901e1b5f0e11408054cd50e9106c6e4acc01e"
+    },
+    "vim.org": {
+      "sha256": "3b4cf7f3bc62865b7ae603179d79326135b26b9c0bbb71ee9758dc3c22f984c7",
+      "url": "https://www.vim.org/images/vim_shortcut.ico",
+      "linked": true,
+      "www": true
+    },
+    "vimeo.com": {
+      "sha256": "3ffa2884919306bbd7c3c11da9003d384704df7714a40923a4d39c0e0213ec36"
+    },
+    "virustotal.com": {
+      "sha256": "39a6ce45d727a3267760a5c9d9af63cd4c9ebae4b64f6cff47ecb5a6b3dd0b2e"
+    },
+    "vite.dev": {
+      "sha256": "64d973a3a997902bd7c89923e29fb165460cbf4e396cc45bdf454c9ded362ef3",
+      "url": "https://vite.dev/logo-without-border.svg",
+      "linked": true
+    },
+    "vitest.dev": {
+      "sha256": "b0c530491e73f356aa914549693a06ee9ab6b76a222581dff4149f9f07e8a1b3"
+    },
+    "vk.ru": {
+      "sha256": "25dfe61842345c39cb13beeee5b921cfe1c16b5f774067416728f8046c56f925"
+    },
+    "volcengine.com": {
+      "sha256": "187b85612796c9def2a0f328538bf249fd62d549379b44a68ed9fa949b531b9f",
+      "url": "https://portal.volccdn.com/obj/volcfe/misc/favicon.png",
+      "linked": true
+    },
+    "vuejs.org": {
+      "sha256": "6f97b1f82a6dafdda0b53c347bdfb0b74cb3bf1d73ce8e40bbbb914115235886",
+      "url": "https://vuejs.org/logo.svg",
+      "linked": true
+    },
+    "vultr.com": {
+      "sha256": "56a74651e8d84dfef8766a496c09fe20aaf1ce5f790732f3651460d4454a9f66"
+    },
+    "w3resource.com": {
+      "sha256": "851ecfd625e7cc5344c967ef433d25f59d00a7ad2695f921eb68e49cd55f1f63",
+      "url": "https://www.w3resource.com/images/favicon.png",
+      "linked": true
+    },
+    "walgreens.com": {
+      "sha256": "fa71d0a095026e4dec3201ffda775a1378ddd248f6d1c7d07365c5a912b1c9f0"
+    },
+    "walmart.com": {
+      "sha256": "f1b33bcf89cc6bd1250bff866ff90189ac7fa52eda7d0ed3a9a4ed041a6a1260"
+    },
+    "wandb.ai": {
+      "sha256": "b084870d1afd071cd7760efc80e0b00c3a1d4a0c2c6372e18f20efae3e6a09b9",
+      "url": "https://site.wandb.ai/wp-content/uploads/2023/05/WnB_dark-mode_icon.svg",
+      "linked": true
+    },
+    "warp.dev": {
+      "sha256": "2bb9539a0919077bf9f542a5be1c4d07ee73e9c8ce6f4019b43ec613476e7812",
+      "url": "https://warp.dev/favicon-96x96.png",
+      "linked": true
+    },
+    "wattpad.com": {
+      "sha256": "b0e8857debb9cea55bde8aa0004ad3c74ab7bad318dc6e376f0b58787f70438b"
+    },
+    "wayfair.com": {
+      "sha256": "d5d49fa8bdd909673007929325d81b392ef7a4f7031791acd44088dd485c9cc3"
+    },
+    "weather.com": {
+      "sha256": "d936dc48ad7d95a59673e2145ffaf11d14887763921fe2227b33746986994f3d"
+    },
+    "weather.gov": {
+      "sha256": "368a129988afce9c58a4770c892be006230555d8c4488efa6de094786c6f4e66"
+    },
+    "weaviate.io": {
+      "sha256": "7fe04972af989076e8a12da18a3f2699b65b2b14ee96a455580e53448b1b2231"
+    },
+    "web.de": {
+      "sha256": "623405dac091b5cdd3a142bed5d9c3b6b83a2b1ca11119ff7065be1683ac9475"
+    },
+    "web.dev": {
+      "sha256": "0c9716990760c753da19daf2bbe8c293c905a8a9f4b4eecaf04aed1db95aea7f",
+      "url": "https://www.gstatic.com/devrel-devsite/prod/v5a4ce6f164184121c7f597402277bca911eae3d163b0fac5e6459801005262cd/web/images/favicon.png",
+      "linked": true
+    },
+    "webflow.com": {
+      "sha256": "00053b96c9cd17ef95bd8cb1f65283e45846d75120c010861edf1db50ecaeca1"
+    },
+    "webhook.site": {
+      "sha256": "6f773b9b3156c214dfc5d228a1246a5fe4fd5cda8eef95a12604cd40b638a6f9"
+    },
+    "webkit.org": {
+      "sha256": "781b34ea37fbc8519f882aed5c044e973a96b053f9501e4428e434703d9d8c94"
+    },
+    "webmd.com": {
+      "sha256": "6746c86d19a3df1bc58e122e21f8fd16962423c81da7d83b45deeea70abd1c73"
+    },
+    "webpack.js.org": {
+      "sha256": "4024d65ec409bb32746d4f4bcd05fec2983a2e1bcf64f0a3602d2155cbed394f",
+      "url": "https://webpack.js.org/logo-on-white-bg.4a16a9aed80e42ee.svg",
+      "linked": true
+    },
+    "webtoons.com": {
+      "sha256": "a16550a521bb1fe6b72c8b4a299800399a4b357277248fe6fe735bbdad36125e",
+      "url": "https://webtoons-static.pstatic.net/image/favicon/favicon.ico",
+      "linked": true
+    },
+    "weibo.com": {
+      "sha256": "b86c00f90f8b742d1fb477034fb1916832857b8ac8a77f34a9c2904f3051194a"
+    },
+    "wellfound.com": {
+      "sha256": "c1ef1b71d54b37bb49228b0845aa30580039e8af80c8559521bcd307375d7bd7"
+    },
+    "wellsfargo.com": {
+      "sha256": "2420e2dd77fbe0494070da2c201f6fcdd613c7652c06d086137e8c41d129f254"
+    },
+    "wetransfer.com": {
+      "sha256": "d12161435ace47c6883360e08466508593325f134c1852b1d0e6e75d5f76adda"
+    },
+    "whatsapp.com": {
+      "sha256": "48e94afeffb29c66f5e84dc8df4ee247f838c287f87cb8960cbf67f4e8d3dd37"
+    },
+    "whatsmydns.net": {
+      "sha256": "5b9d68956375d8947a2cca5e4a6661ce67f61f154d8a3f2ecc9b05ba61f26afb"
+    },
+    "who.int": {
+      "sha256": "621a54fd47363c36b42e3791b1e5b36049b66c3693a7ff0c9ce20024f5620add"
+    },
+    "wikipedia.org": {
+      "sha256": "3638de61226857e62cf5187d7d59cf902111ad4f792b5bdff1bfed3f5ed5e608"
+    },
+    "wildberries.ru": {
+      "sha256": "d5249f95e4bb57195a10fc2cb117f351e4eedb25892f767b50d9f83b58fa0378"
+    },
+    "windsurf.com": {
+      "sha256": "236892565896e893ac2d8889dabba9c10c3a4d2eeeb124eba649339efac5cf89"
+    },
+    "wise.com": {
+      "sha256": "e38401333914a1e468da1a80329c7e9d6d2a123c7443966c960da8e3ab6c1c18",
+      "url": "https://wise.com/public-resources/assets/icons/wise-personal/safari_pinned_tab.svg",
+      "linked": true
+    },
+    "wix.com": {
+      "sha256": "295a1f6f927fd11a3842a4c9f508b4152eca150cb4c54d6cfb64736fad659b80"
+    },
+    "woocommerce.com": {
+      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+    },
+    "wordpress.com": {
+      "sha256": "5b658f5a51a2cc169e3c16dc091bbbb7817d244de0d8559cc05182dc3fdf340d"
+    },
+    "wordpress.org": {
+      "sha256": "2cea359431715d7f9036ab6314eb4bc67266b7ac73b8206f30336d8f87f77e5f"
+    },
+    "wp.pl": {
+      "sha256": "a5f9d27b2445aef0a77a19d3388186cc343d18279c71765a20560024139d2e2a"
+    },
+    "x.com": {
+      "sha256": "cc4939af5d16855f2bea8322dbf33461ebc6bfd092fa3e2291d87d3d83ebd8ed"
+    },
+    "xbox.com": {
+      "sha256": "22823e24a35a71c3055b9a56d9d673388f69f1049b0015cfa0eecf3aee974cab"
+    },
+    "xe.com": {
+      "sha256": "3207b3a3df60a22130e3e2a904f8153501cd470fbc73841ac386619daa3d485b"
+    },
+    "xfinity.com": {
+      "sha256": "aa050de8862f7eaa8ea290eb9612bf949d6a2c8a6ea60ce60df5af3697c89a7d"
+    },
+    "xiaohongshu.com": {
+      "sha256": "33b25a8e2b0a67d2fc58eb6739a608211af9e62b3fdd935e7ce7e1ce12963372"
+    },
+    "ya.ru": {
+      "sha256": "b37d6c2bbaa03436d2ac0e03b29ae8c7c80d0b9521de02833640f18ea194ab40"
+    },
+    "yahoo.co.jp": {
+      "sha256": "b3c8a7aa2bc429aa15a764574d7c7d54f2672628dff75ca830a5db4cbc878b3d"
+    },
+    "yandex.ru": {
+      "sha256": "b37d6c2bbaa03436d2ac0e03b29ae8c7c80d0b9521de02833640f18ea194ab40"
+    },
+    "yarnpkg.com": {
+      "sha256": "2dd2aa230223252264522450e035654d21fb8ad0217e471d9449db7b97ac0570",
+      "url": "https://yarnpkg.com/img/yarn-favicon.svg",
+      "linked": true
+    },
+    "ycombinator.com": {
+      "sha256": "402519a37fed7880aea64ce37c210cd32c33be9b468fb2668ffcd6faec51260d"
+    },
+    "yelp.com": {
+      "sha256": "b2aa0b0ae9514fcacb80985859bbf3045817455fb6fc863bed53408f245f264d"
+    },
+    "yomiuri.co.jp": {
+      "sha256": "e0c548592fcd260940e31a7c1343f9787dfcd8a1540783fa48416b46f6b7b31d"
+    },
+    "youku.com": {
+      "sha256": "4c42f39c6e0254900256e70bb876eceacd0f5f2434ec6502d4e9d81de686a3da"
+    },
+    "youtube.com": {
+      "sha256": "8bb1d0fa43a17436d59dd546f6f74c76dc44735def7522c22d8031166db8911d"
+    },
+    "zapier.com": {
+      "sha256": "733fdd5c9e5b3020cbae07b0f9f6b0e21653b4975b400f8fe230c2a4e10f931a"
+    },
+    "zed.dev": {
+      "sha256": "e6d703fa4b26308665ef48a2a75029703f7efbafa4727095514a47f1838cace0",
+      "url": "https://zed.dev/favicon_black_64.png",
+      "linked": true
+    },
+    "zeit.de": {
+      "sha256": "5d2427cc9218da2fd5a2a9d6d081b7d13d6a1dca827a85c3b8b5a1a8d4027633"
+    },
+    "zenn.dev": {
+      "sha256": "4d1ed7d21e49e0174de94991433f488a492f610bd740697f6ca2c3af96d1c60a"
+    },
+    "zhihu.com": {
+      "sha256": "ca501e1d6c35f64b94d78bbabad986fe888d6aab08702a0083ba88076ad60f37",
+      "url": "https://static.zhihu.com/heifetz/favicon.ico",
+      "linked": true
+    },
+    "zillow.com": {
+      "sha256": "062673b6c044b6b00a822ad36cce2e04d6d3a73a90cdc8562e9c2962ec11dace"
+    },
+    "ziprecruiter.com": {
+      "sha256": "c036adfca84ee2d50c9c2dff83229b06c950cc3de2ec56137aeb62a97dd3a469"
+    },
+    "zod.dev": {
+      "sha256": "4a48dec5b493cee13513b77b04a37f7e5b29eeca7e8148492d6b627a5fbb456b",
+      "url": "https://zod.dev/icon.png",
+      "linked": true
+    },
+    "zoom.com": {
+      "sha256": "58b6fee1a883d9b798dea9dbf8f262fb8875e035bfa571792b8967c4c0434d26"
+    },
+    "zoom.us": {
+      "sha256": "58b6fee1a883d9b798dea9dbf8f262fb8875e035bfa571792b8967c4c0434d26"
+    }
+  }
+}

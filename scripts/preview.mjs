@@ -1,0 +1,60 @@
+import { execFileSync } from 'node:child_process'
+import { readFileSync, readdirSync, watch } from 'node:fs'
+import { createServer } from 'node:http'
+import { extname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const types = {
+  '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json',
+  '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.jpg': 'image/jpeg',
+  '.woff2': 'font/woff2', '.md': 'text/plain', '.txt': 'text/plain', '.zip': 'application/zip', '.gz': 'application/gzip'
+}
+
+const clients = new Set()
+let files
+let build = 0
+function rebuild() {
+  execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: root, stdio: 'inherit' })
+  const next = new Map()
+  for (const name of readdirSync(root + 'dist', { recursive: true })) {
+    const ext = extname(name)
+    if (ext in types || name === 'LICENSE') next.set('/' + name.replaceAll('\\', '/'), readFileSync(root + 'dist/' + name))
+  }
+  const version = ++build
+  const reload = '<script>const stream = new EventSource("/live");stream.onmessage=e=>{if(+e.data!==' +
+    version + ')location.reload()}</script>'
+  next.set('/index.html', next.get('/index.html').toString().replace('</body>', reload + '</body>'))
+  files = next
+  for (const client of clients) client.write('data: ' + version + '\n\n')
+}
+rebuild()
+const server = createServer((req, res) => {
+  const path = req.url.split('?')[0].replace(/\/$/, '/index.html')
+  res.setHeader('Cache-Control', 'no-store')
+  res.setHeader('Referrer-Policy', 'no-referrer')
+  if (path === '/live') {
+    res.setHeader('Content-Type', 'text/event-stream')
+    clients.add(res)
+    req.on('close', () => clients.delete(res))
+    res.write('data: ' + build + '\n\n')
+    return
+  }
+  const file = files.has(path) ? path : '/404.html'
+  res.writeHead(file === path ? 200 : 404, { 'Content-Type': types[extname(file)] ?? 'text/plain' })
+  res.end(files.get(file))
+})
+server.listen(Number(process.env.PORT || 0), '127.0.0.1', () => {
+  console.log('Local gallery with live reload at http://127.0.0.1:' + server.address().port + '/')
+})
+
+let timer
+for (const path of ['icons', 'services.json', 'interface-aliases.json', 'preview', 'brand', 'lib', 'licenses',
+  'PRINCIPLES.md', 'SOURCES.md', 'scripts']) {
+  watch(root + path, { recursive: !path.includes('.') }, () => {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      try { rebuild() } catch { console.warn('Build failed. Keeping the last working preview.') }
+    }, 180)
+  })
+}

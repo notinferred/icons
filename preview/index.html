@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="Browse keypaste’s interface icons and website marks. Find a domain, inspect the drawing and download an SVG or a whole collection.">
+  <title>Icons · keypaste</title>
+  <link rel="icon" type="image/svg+xml" href="brand/app-icon.svg">
+  <link rel="preload" href="gantari-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <a href="./" class="brand" aria-label="keypaste icons home">
+        <img src="brand/app-icon.svg" width="32" height="32" alt="">
+        <img src="brand/wordmark.svg" width="104" height="21" alt="keypaste">
+      </a>
+      <nav aria-label="Resources">
+        <a class="nav-text" href="/principles/">Design principles</a>
+        <button class="nav-text" data-open="changes">Changes</button>
+        <a class="nav-text" href="https://github.com/notinferred/keypaste-icons">GitHub <!-- icon external-link --></a>
+        <button class="primary" data-open="packs"><!-- icon download --> Download<span class="long"> packs</span></button>
+        <button class="mobile icon-button" data-open="menu" aria-label="Menu"><!-- icon menu --></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>Icons</h1>
+        <p id="intro">Small SVGs for controls and websites.</p>
+      </div>
+      <label class="search">
+        <!-- icon search -->
+        <input type="search" id="search" placeholder="Search by icon or domain" aria-label="Search by icon or domain" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="253">
+        <kbd>/</kbd>
+      </label>
+    </section>
+    <noscript>Enable JavaScript to browse or download the <a href="keypaste-interface.zip">interface</a>, <a href="keypaste-core.zip">core</a> and <a href="keypaste-extra.zip">extra</a> SVG packs.</noscript>
+
+    <div class="workspace">
+      <div class="browser">
+        <div class="toolbar row">
+          <div class="group" id="families" role="group" aria-label="Collection">
+            <button data-family="all" aria-pressed="true">All</button>
+            <button data-family="interface" aria-pressed="false">Interface</button>
+            <button data-family="services" aria-pressed="false">Websites</button>
+          </div>
+          <div id="sizes" class="group" role="group" aria-label="Icon size in pixels">
+            <button data-size="16" aria-pressed="false">16</button>
+            <button data-size="18" aria-pressed="false">18</button>
+            <button data-size="24" aria-pressed="true">24</button>
+            <button data-size="32" aria-pressed="false">32</button>
+            <span>px</span>
+          </div>
+        </div>
+        <div id="narrow" class="row" hidden>
+          <div class="group" role="group" aria-label="Website pack">
+            <button data-pack="all" aria-pressed="true">All marks</button>
+            <button data-pack="core" aria-pressed="false">Core</button>
+            <button data-pack="extra" aria-pressed="false">Extra</button>
+            <button data-pack="letters" aria-pressed="false">Lettermarks</button>
+          </div>
+        </div>
+        <span class="sr" role="status" id="result-count"></span>
+        <div id="results" data-size="24"></div>
+        <div id="empty" hidden>
+          <!-- icon search -->
+          <h2>No matches</h2>
+          <p>Try a shorter name or a domain like github.com.</p>
+          <button id="reset">Clear search and filters</button>
+        </div>
+      </div>
+
+      <div id="dock">
+        <aside id="inspect" aria-label="Icon details">
+          <div class="row inspect-head">
+            <div>
+              <h2 id="name"></h2>
+              <p id="kind"></p>
+            </div>
+            <button class="icon-button" id="permalink" title="Copy link" aria-label="Copy link to this icon"><!-- icon link --></button>
+            <button class="icon-button" data-close aria-label="Close preview"><!-- icon x --></button>
+          </div>
+
+          <div id="canvas" class="canvas">
+            <button id="magnify" data-open="zoom" aria-label="Enlarge drawing"></button>
+            <button class="icon-button tone" aria-label="Preview on white" title="Preview on white" aria-pressed="false">
+              <!-- icon sun --><!-- icon moon -->
+            </button>
+            <button class="icon-button guides" aria-label="Show grid" title="Show grid" aria-pressed="true"><!-- icon grid --></button>
+            <button data-open="zoom" class="icon-button expand" aria-label="Open large preview" title="Open large preview"><!-- icon external-link --></button>
+          </div>
+          <div id="samples" aria-label="Actual sizes"></div>
+          <div class="row actions">
+            <button class="primary" id="copy"><!-- icon copy --> Copy SVG</button>
+            <a id="download" class="button" download><!-- icon download --> Download</a>
+          </div>
+          <div id="meta"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap row">
+      <a href="https://keypaste.com"><img src="brand/wordmark.svg" alt="keypaste" width="88" height="18"></a>
+      <a href="https://github.com/notinferred/keypaste-icons/blob/main/SOURCES.md">Sources and licenses</a>
+      <button data-open="changes">Changes</button>
+      <a href="manifest.json">Manifest</a>
+      <button data-open="changes" id="revision" title="Compare catalogs"></button>
+    </div>
+  </footer>
+  <dialog id="mobile-preview" aria-labelledby="name"></dialog>
+  <dialog id="menu" aria-label="Resources">
+    <div class="row"><h2>Resources</h2><button class="icon-button" data-close aria-label="Close"><!-- icon x --></button></div>
+    <a href="/principles/">Design principles</a>
+    <button data-open="changes">Changes</button>
+    <a href="https://github.com/notinferred/keypaste-icons">GitHub</a>
+    <a href="https://github.com/notinferred/keypaste-icons/blob/main/SOURCES.md">Sources and licenses</a>
+  </dialog>
+  <dialog id="zoom" aria-labelledby="zoom-name">
+    <div class="row">
+      <h2 id="zoom-name"></h2>
+      <button class="icon-button tone" aria-label="Preview on white" title="Preview on white" aria-pressed="false">
+        <!-- icon sun --><!-- icon moon -->
+      </button>
+      <button class="icon-button guides" aria-label="Show grid" title="Show grid" aria-pressed="true"><!-- icon grid --></button>
+      <button class="icon-button" data-close aria-label="Close"><!-- icon x --></button>
+    </div>
+    <div id="enlarged" class="canvas"></div>
+  </dialog>
+  <dialog id="packs" aria-labelledby="packs-title">
+    <div class="row">
+      <h2 id="packs-title">Download packs</h2>
+      <button class="icon-button" data-close aria-label="Close"><!-- icon x --></button>
+    </div>
+    <p>Choose a ZIP of individual SVGs or compact JSON for an app.</p>
+    <div id="downloads"></div>
+    <p>The core pack works offline. Install the entire extra pack on demand to keep website lookups local.</p>
+    <div class="links">
+      <a href="manifest.json" download>Manifest and checksums</a>
+      <a href="catalog.json" download>Catalog snapshot</a>
+      <a href="https://github.com/notinferred/keypaste-icons/blob/main/SOURCES.md">Licenses</a>
+    </div>
+  </dialog>
+  <dialog id="changes" aria-labelledby="changes-title">
+    <div class="row">
+      <h2 id="changes-title">Catalog changes</h2>
+      <button class="icon-button" data-close aria-label="Close"><!-- icon x --></button>
+    </div>
+    <p id="current-version"></p>
+    <button id="check"><!-- icon refresh-cw --> Check for updates</button>
+    <p id="latest" role="status"></p>
+    <hr>
+    <h3>Compare versions</h3>
+    <p>Save today’s catalog, then open that file here on a later visit. Your file stays on this device.</p>
+    <div class="links">
+      <a id="save-snapshot" class="button" href="catalog.json" download><!-- icon download --> Save catalog</a>
+      <button id="choose"><!-- icon folder-open --> Open previous catalog</button>
+      <input type="file" id="previous" accept=".json,application/json" hidden>
+    </div>
+    <p id="summary" role="status"></p>
+    <div id="diff"></div>
+  </dialog>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <div class="row"><h2 id="manual-title">Copy manually</h2><button class="icon-button" data-close aria-label="Close"><!-- icon x --></button></div>
+    <textarea readonly aria-label="Selected text"></textarea>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+  <script type="application/json" id="catalog"><!-- catalog --></script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

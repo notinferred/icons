@@ -1,0 +1,129 @@
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
+import { iconId, indexPack } from '../lib/catalog.mjs'
+import { readSvg, toSvg } from '../lib/drawing.mjs'
+
+const root = new URL('../', import.meta.url)
+const keys = new Set(['id', 'name', 'sites', 'pack', 'source', 'guidelines', 'drawing', 'art', 'lettermark'])
+
+function checkSource(url) {
+  const parsed = typeof url === 'string' && URL.canParse(url) && new URL(url)
+  if (!parsed || parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+    throw Error('Expected an HTTPS source')
+  }
+}
+
+function drawings(family) {
+  const directory = new URL('icons/' + family + '/', root)
+  const files = readdirSync(directory, { withFileTypes: true })
+  const result = new Map()
+  for (const entry of files) {
+    const id = entry.name.replace(/\.svg$/, '')
+    if (!entry.isFile() || !iconId.test(id) || entry.name !== id + '.svg') throw Error(entry.name)
+    try {
+      result.set(id, readSvg(family, readFileSync(new URL(entry.name, directory), 'utf8')))
+    } catch (error) {
+      throw Error(family + '/' + entry.name + ' — ' + error.message)
+    }
+  }
+  return new Map([...result].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+}
+
+export function collectInterface() {
+  const ui = drawings('interface')
+  const aliases = JSON.parse(readFileSync(new URL('interface-aliases.json', root), 'utf8'))
+  const byDrawing = new Map()
+  for (const [alias, id] of Object.entries(aliases)) {
+    if (ui.has(alias) || !iconId.test(alias) || !ui.has(id)) throw Error('Invalid interface alias ' + alias)
+    byDrawing.set(id, [...byDrawing.get(id) ?? [], alias])
+  }
+  const gallery = [...ui].map(([id, d]) => ({
+    id, d, pack: 'interface', name: id.replaceAll('-', ' '), aliases: byDrawing.get(id) ?? []
+  }))
+  return { packs: [{ version: 1, kind: 'interface', icons: Object.fromEntries(ui), aliases }], gallery }
+}
+
+export function collect(entries = JSON.parse(readFileSync(new URL('services.json', root), 'utf8'))) {
+  const { gallery, packs } = collectInterface()
+  const services = drawings('services')
+  const core = { version: 1, kind: 'core', icons: [] }
+  const extra = { version: 1, kind: 'extra', icons: [] }
+  let previous = ''
+  for (const entry of entries) {
+    const { id, pack, sites, source, guidelines } = entry
+    if (!services.has(id) || id <= previous) throw Error('Missing, duplicate or unsorted drawing — ' + id)
+    if (!['core', 'extra'].includes(pack)) throw Error('Unknown pack for ' + id)
+    if (Object.keys(entry).some(k => !keys.has(k)) || typeof entry.name !== 'string' || !entry.name.trim()) {
+      throw Error('Check metadata for ' + id)
+    }
+    if ('drawing' in entry && (typeof entry.drawing !== 'string' || !entry.drawing.trim())) {
+      throw Error('Missing drawing note for ' + id)
+    }
+    if ('art' in entry && (!entry.drawing || typeof entry.art !== 'string' ||
+        !/^(keypaste|lobe-icons\/[a-z0-9-]+)$/.test(entry.art))) throw Error('Check art for ' + id)
+    if ('lettermark' in entry && (entry.art !== 'keypaste' || entry.lettermark !== true)) {
+      throw Error('Check lettermark for ' + id)
+    }
+    if (!Array.isArray(sites) || sites.some((s, n) => n && sites[n - 1] >= s)) {
+      throw Error('Sites must be sorted for ' + id)
+    }
+    checkSource(source)
+    if ('guidelines' in entry) checkSource(guidelines)
+    const d = services.get(id)
+    const output = pack === 'core' ? core : extra
+    output.icons.push([id, sites, d])
+    gallery.push({ ...entry, d })
+    services.delete(id)
+    previous = id
+  }
+  if (services.size) throw Error('Unlisted drawing — ' + [...services.keys()].join(', '))
+  const bundled = indexPack(core, 'core')
+  indexPack(extra, 'extra', bundled)
+  return { packs: [...packs, core, extra], gallery }
+}
+
+export function sha256(data) {
+  return createHash('sha256').update(data).digest('hex')
+}
+
+export const family = i => i.pack === 'interface' ? 'interface' : 'services'
+export const iconKey = i => family(i) + '/' + i.id
+
+export function snapshot(gallery) {
+  return {
+    version: 1,
+    icons: gallery.map(i => ({
+      key: iconKey(i), name: i.name, pack: i.pack,
+      aliases: i.sites ?? i.aliases, sha256: sha256(toSvg(family(i), i.d))
+    }))
+  }
+}
+
+export function compile(packs, gallery) {
+  const files = new Map()
+  const manifest = { version: 1, files: {} }
+  for (const pack of packs) {
+    const name = pack.kind + '.json'
+    const data = Buffer.from(JSON.stringify(pack) + '\n')
+    const gzip = gzipSync(data, { level: 9 })
+    files.set(name, data)
+    files.set(name + '.gz', gzip)
+    const hash = sha256(data)
+    const path = 'packs/' + hash + '/' + name
+    files.set(path, data)
+    manifest.files[name] = {
+      icons: Object.keys(pack.icons).length,
+      bytes: data.length,
+      gzipBytes: gzip.length,
+      sha256: hash, path
+    }
+  }
+  if (gallery) {
+    const data = Buffer.from(JSON.stringify(snapshot(gallery)) + '\n')
+    files.set('catalog.json', data)
+    manifest.catalog = { sha256: sha256(data), bytes: data.length }
+  }
+  files.set('manifest.json', Buffer.from(JSON.stringify(manifest, null, 2) + '\n'))
+  return { files, manifest }
+}
