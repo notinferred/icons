@@ -15,6 +15,7 @@ The controls are separate keypaste drawings. They share a 24-unit grid, round jo
 | No `art` field | [Simple Icons 16.36.0](https://github.com/simple-icons/simple-icons/tree/27a47e6540abf45107f0bfe50fd0d1f8e6395263/icons), using the entry ID as the slug. Includes size, alignment, precision and small-size redraws. See the [CC0 text](licenses/simple-icons.md), [disclaimer](licenses/simple-icons-disclaimer.md) and individual source and brand links. |
 | `lobe-icons/<slug>` | [LobeHub icons](https://github.com/lobehub/lobe-icons/tree/979a584b5e04a0354532c3ec296092ce57d9a9c9), from `@lobehub/icons-static-svg` 1.107.0. The monochrome contours are combined, optically sized and simplified. See the [MIT notice](licenses/lobe-icons.txt). |
 | `keypaste` | A keypaste drawing or lettermark based on the linked reference. Includes the open Iris product mark. Interpretations may differ from the current owner’s artwork. |
+| `owner` | Artwork from the owner’s linked symbol, proportionally fitted to the view box. See [Docker’s brand guide](https://www.docker.com/company/newsroom/media-resources/) and [November 2026 update](https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/). The Docker mark belongs to Docker, Inc. |
 
 The catalog is a recognition aid. Check the current brand guidelines with the owner when using a mark. For corrections, include the ID and a public reference in a [repository issue](https://github.com/notinferred/keypaste-icons/issues).
 

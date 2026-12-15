@@ -2183,7 +2183,10 @@
       "docker.com"
     ],
     "pack": "core",
-    "source": "https://www.docker.com/company/newsroom/media-resources"
+    "source": "https://www.docker.com/app/uploads/brand/logo/docker-mark-ether.svg",
+    "guidelines": "https://www.docker.com/company/newsroom/media-resources/",
+    "art": "owner",
+    "drawing": "Moby, November 2026. Docker specifies at least 24 px of symbol height. Use a generic container for smaller controls."
   },
   {
     "id": "docsrs",
@@ -4313,7 +4316,7 @@
     ],
     "pack": "core",
     "source": "https://github.com/notinferred/keypaste-icons/blob/main/brand/iris.svg",
-    "drawing": "Iris 02. Keep the keyhole open and leave the tile to the host.",
+    "drawing": "Iris 02. Leave the keyhole and the space around the blades transparent.",
     "art": "keypaste"
   },
   {

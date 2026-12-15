@@ -15,6 +15,8 @@ An **interface icon** describes a kind, place or action. A **service mark** iden
 
 Only the separate lilac diamond indicates that an agent acted or has access. An AI company's logo says which company it is. It says nothing about access.
 
+Keep the keypaste Iris free of boxes, tiles and background plates. Choose light or dark ink for contrast. Keep the central keyhole and the gap between the lower blades open. When a platform requires a background, apply it only to that platform’s export. If the system already supplies a shape, give it the transparent glyph.
+
 ## 2. Start at the size people see
 
 Draw on a 24 × 24 grid. Put the result in its actual place early. Zoom in to repair a curve, then zoom back out to decide whether the repair worked.
@@ -39,6 +41,8 @@ These distances guide the eye. A sharp tooth, a narrow join or an off-grid curve
 ## 4. Keep the part people remember
 
 For a website, begin with the symbol people see in the tab. Check it against the owner's small mark or vector artwork. A supplied ICO can show which details the owner kept at 16 px. Reconstruct the useful geometry with lines, arcs and curves. Leave out pixel stair-steps, baked shadows and browser backgrounds.
+
+Compare the first drawing with the current source before recording a fingerprint. An unchanged file can coexist with an outdated drawing or a newer brand kit. If a favicon and the owner’s current symbol disagree, inspect both, link the authoritative artwork and record the reason for the choice.
 
 Compare the silhouette and the empty spaces. A triangle needs its point. A camera needs the lens and the small dot. A bag needs its handle. Preserve a solid shape, sharp angle or asymmetry when that is how people recognise the service. Outlining every logo can erase the very difference the icon is meant to show.
 

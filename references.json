@@ -687,7 +687,8 @@
       "sha256": "b882cb6e378d207bb1e3d8407605ccff57777986bed3508d0fa5ac2610553d66"
     },
     "docker.com": {
-      "sha256": "317373d72a9ca36576cd95cee85928675547eb3ca5ecdeb999881e3291cbec6b"
+      "url": "https://www.docker.com/app/uploads/brand/logo/docker-mark-ether.svg",
+      "sha256": "1dc3f65bc4255375fc6c2c6fc7ab6159eb7083b372ff5925d63e0ce28676c7d5"
     },
     "docs.ansible.com": {
       "sha256": "4572d525a087c261031a23447de6eaaa37e399bd8283f6aaed7f1f23a66c9efd"
