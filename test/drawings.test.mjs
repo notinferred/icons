@@ -14,7 +14,7 @@ test('Iris uses the same unboxed silhouette in both colour treatments and on eve
   const master = read('brand/iris.svg')
   assert.match(master, /^<svg [^>]+>\s*<path fill="currentColor" d="[^"]+"\/>\s*<\/svg>\s*$/)
   assert.equal(read('brand/app-icon.svg'), master.replace('currentColor', '#F2F2F0'))
-  for (const page of ['index', 'principles', '404']) {
+  for (const page of ['index', 'principles', 'brand', '404']) {
     const html = read('preview/' + page + '.html')
     assert.match(html, /rel="icon"[^>]+href="\/brand\/iris.svg"/)
     assert.match(html, /rel="icon"[^>]+href="\/brand\/app-icon.svg" media="\(prefers-color-scheme: dark\)"/)

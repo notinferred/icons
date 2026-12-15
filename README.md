@@ -5,7 +5,7 @@
 
 # keypaste icons
 
-[Browse the gallery](https://icons.keypaste.com/) · [Download packs](https://icons.keypaste.com/#packs) · [Drawing principles](https://icons.keypaste.com/principles/) · [Sources and licenses](SOURCES.md)
+[Browse the gallery](https://icons.keypaste.com/) · [Download packs](https://icons.keypaste.com/#packs) · [Drawing principles](https://icons.keypaste.com/principles/) · [Brand guidelines](https://icons.keypaste.com/brand/) · [Sources and licenses](SOURCES.md)
 
 Small, single-colour SVGs for a dark interface and the pages it meets. Interface icons describe controls and item types. Website marks identify services. All use a 24 × 24 view box and inherit `currentColor`. The separate [brand assets](brand/) contain the transparent Iris glyph, its light-ink version for dark surfaces and the outlined wordmark.
 
@@ -35,7 +35,7 @@ npm run build
 npm run preview
 ```
 
-The first command reads only the interface sources and writes `dist-interface/`. The second builds the full gallery, three ZIPs, packs, manifest and comparison snapshot in `dist/`. The preview command builds and serves a live local copy at the loopback address it prints. Set `PORT` to select a port. Stop it with Ctrl+C.
+The first command reads only the interface sources and writes `dist-interface/`. The second builds the full gallery, SVG archives, the [brand kit](https://icons.keypaste.com/keypaste-brand.zip), packs, manifest and comparison snapshot in `dist/`. The preview command builds and serves a live local copy at the loopback address it prints. Set `PORT` to select a port. Stop it with Ctrl+C.
 
 Interface JSON holds an `icons` map from ID to path and a separate `aliases` map from older names to IDs. Website JSON contains a version, a pack kind and rows of `[id, hostnames, path]`. Titles, notes, source links, upstream fingerprints and fonts stay out of these runtime files.
 

@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { toSvg } from '../lib/drawing.mjs'
 import { collect, collectInterface, compile, iconKey, family, sha256 } from './packs.mjs'
 import { zip } from './zip.mjs'
+import { brand } from './brand.mjs'
 import { guide } from './guide.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -40,6 +41,11 @@ for (const { kind } of packs) {
   archives[kind] = { path: name, bytes: archive.length, sha256: sha256(archive) }
 }
 
+if (!interfaceOnly) {
+  brand(read, files)
+  const path = 'keypaste-brand.zip'
+  manifest.brand = { path, bytes: files.get(path).length, sha256: sha256(files.get(path)) }
+}
 manifest.archives = archives
 files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n')
 
@@ -66,7 +72,7 @@ for (const [name, data] of files) {
   writeFileSync(file, data)
 }
 if (!interfaceOnly) {
-  for (const dir of ['brand', 'licenses']) cpSync(new URL(dir, root), new URL(dir, dist), { recursive: true })
+  cpSync(new URL('licenses', root), new URL('licenses', dist), { recursive: true })
 }
 console.table(manifest.files, ['icons', 'bytes', 'gzipBytes'])
 console.log('Catalog ' + manifest.catalog.sha256.slice(0, 12) + ' in ' + (interfaceOnly ? 'dist-interface/' : 'dist/'))

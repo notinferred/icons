@@ -68,6 +68,29 @@ for (const [kind, archive] of Object.entries(manifest.archives)) {
     assert.deepEqual(entries.get(member.key.split('/')[1] + '.svg'), bytes)
   }
 }
+const brand = read('brand/index.html').toString()
+const kit = read(manifest.brand.path)
+verify(kit, manifest.brand)
+const assets = unpack(kit)
+for (const name of ['README.md', 'iris.svg', 'iris-dark.svg', 'app-icon.svg', 'wordmark.svg', 'wordmark-dark.svg',
+  'colors.json', 'colors.css', 'LICENSE', 'gantari-v2.woff2', 'jetbrains-mono.woff2', 'licenses/gantari-OFL.txt',
+  'licenses/jetbrains-mono-OFL.txt']) {
+  assert.deepEqual(assets.get(name), read((name === 'LICENSE' || name.includes('/') || name.endsWith('.woff2') ? '' : 'brand/') + name))
+}
+const colors = json('brand/colors.json')
+assert.equal(read('brand/iris-dark.svg').toString(), read('brand/iris.svg').toString().replace('currentColor', colors.dark.window))
+const wordmark = read('brand/wordmark.svg').toString()
+assert.ok(wordmark.includes(colors.dark.ink) && wordmark.includes(colors.dark.accent))
+assert.equal(read('brand/wordmark-dark.svg').toString(), wordmark.replace(colors.dark.ink, colors.dark.window))
+for (const values of Object.values(colors)) {
+  for (const [name, value] of Object.entries(values)) {
+    assert.ok(brand.includes('data-copy="' + value + '"'))
+    assert.ok(read('brand/colors.css').toString().includes('--keypaste-' + name + ': ' + value + ';'))
+  }
+}
+for (const [, file] of brand.matchAll(/(?:src|href)="\/([^"#]+)"/g)) {
+  assert.ok(read(file.endsWith('/') ? file + 'index.html' : file).length > 0)
+}
 const runtime = createCatalog(json('core.json'), manifest.files['extra.json'])
 await runtime.installExtras(() => read(manifest.files['extra.json'].path))
 for (const i of catalog.icons) {
@@ -76,7 +99,7 @@ for (const i of catalog.icons) {
 }
 const html = read('index.html').toString()
 const guide = read('principles/index.html').toString()
-assert.doesNotMatch(html + guide, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
+assert.doesNotMatch(html + guide + brand, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
 assert.equal(JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1]).gallery.length, keys.size)
 const examples = [...guide.matchAll(/href="\/#([^"]+)"/g)]
 assert.ok(examples.length)
