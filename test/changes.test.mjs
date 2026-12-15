@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { compareCatalogs } from '../lib/changes.mjs'
+import { compareCatalogs, remember, restore } from '../lib/changes.mjs'
 import { collect, collectInterface, compile, sha256, snapshot } from '../scripts/packs.mjs'
 
 const { packs, gallery } = collect()
@@ -56,4 +56,35 @@ test('malformed catalogs and conflicting icon keys cannot be compared', () => {
       ({ version: 1, icons: [{ ...current, ...edit }] }))]) {
     assert.throws(() => compareCatalogs(bad, catalog))
   }
+})
+
+test('browser copies reproduce the downloadable snapshot using only public fields', async () => {
+  const copy = remember(gallery.map(i => ({ ...i, search: 'private search', selected: true })),
+    sha256(JSON.stringify(catalog) + '\n'))
+  assert.deepEqual(Object.keys(copy), ['version', 'sha256', 'icons'])
+  for (const item of copy.icons) {
+    assert.deepEqual(Object.keys(item), ['key', 'name', 'pack', 'aliases', 'd'])
+  }
+  const saved = JSON.parse(JSON.stringify(copy))
+  assert.deepEqual(await restore(saved), catalog)
+  const old = gallery.slice(0, 2).map(i => ({ ...i }))
+  old[0].d = 'M1 1L2 3'
+  const previous = remember(old, sha256(JSON.stringify(snapshot(old)) + '\n'))
+  const edits = compareCatalogs(await restore(previous), snapshot(gallery.slice(0, 2)))
+  assert.deepEqual(edits, [{ key: catalog.icons[0].key, changes: ['redrawn'] }])
+})
+
+test('stored drawings require valid paths and a matching digest before display', async () => {
+  const drawing = gallery.slice(0, 1)
+  const stored = remember(drawing, sha256(JSON.stringify(snapshot(drawing)) + '\n'))
+  for (const bad of [null, {}, { ...stored, version: 2 }, { ...stored, sha256: '0'.repeat(64) }]) {
+    await assert.rejects(restore(bad))
+  }
+  stored.icons[0].d = 'M0 0L1 2'
+  await assert.rejects(restore(stored), /mismatch/)
+  stored.icons[0].d = 'M0 0L1 2<>'
+  await assert.rejects(restore(stored), /Invalid path/)
+  const file = structuredClone(catalog)
+  file.icons[0].d = '<text>file input</text>'
+  assert.deepEqual(compareCatalogs(file, catalog), [])
 })

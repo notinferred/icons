@@ -155,8 +155,15 @@
     <button id="check"><!-- icon refresh-cw --> Check for updates</button>
     <p id="latest" role="status"></p>
     <hr>
-    <h3>Compare versions</h3>
-    <p>Save today’s catalog, then open that file here on a later visit. Your file stays on this device.</p>
+    <h3>On this device</h3>
+    <p id="memory" role="status">Remember these drawings to see changes side by side on your next visit. Searches and selections stay out of the saved copy.</p>
+    <div class="links">
+      <button id="remember"><!-- icon history --> Remember this version</button>
+      <button id="forget" hidden>Forget version</button>
+    </div>
+    <hr>
+    <h3>Compare a file</h3>
+    <p>Save a catalog to compare on another device. Files stay in your browser.</p>
     <div class="links">
       <a id="save-snapshot" class="button" href="catalog.json" download><!-- icon download --> Save catalog</a>
       <button id="choose"><!-- icon folder-open --> Open previous catalog</button>

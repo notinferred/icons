@@ -1,5 +1,5 @@
 import { toSvg } from './lib/drawing.mjs'
-import { compareCatalogs } from './lib/changes.mjs'
+import { compareCatalogs, remember, restore } from './lib/changes.mjs'
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => Array.from(document.querySelectorAll(selector))
@@ -126,7 +126,9 @@ function select(i, updateHash = false, open = false) {
     mobileDialog.scrollTop = 0
   }
 }
-mobileDialog.addEventListener('close', () => $('#dock').append(inspector))
+mobileDialog.addEventListener('close', () => {
+  if (!mobileDialog.open) $('#dock').append(inspector)
+})
 small.addEventListener('change', () => { if (!small.matches && mobileDialog.open) mobileDialog.close() })
 
 function matches(i, q) {
@@ -263,10 +265,17 @@ async function copy(text, message) {
 }
 $('#copy').onclick = () => copy(toSvg(familyOf(selected), selected.d), 'SVG copied')
 $('#permalink').onclick = () => copy(location.origin + location.pathname + '#' + keyOf(selected), 'Link copied')
-for (const b of $$('[data-open]')) b.onclick = () => {
+function openDialog(id) {
   if ($('#menu').open) $('#menu').close()
-  const target = document.getElementById(b.dataset.open)
+  const target = document.getElementById(id)
+  if (target.id === 'changes') showRemembered()
   target.showModal()
+}
+for (const b of $$('[data-open]')) b.onclick = () => openDialog(b.dataset.open)
+for (const dialog of [$('#changes'), $('#packs')]) {
+  dialog.addEventListener('close', () => {
+    if (location.hash === '#' + dialog.id) history.replaceState(null, '', location.pathname)
+  })
 }
 for (const b of $$('[data-close]')) b.onclick = () => b.closest('dialog').close()
 for (const dialog of $$('dialog')) {
@@ -314,48 +323,146 @@ $('#check').onclick = async () => {
   } finally { $('#check').disabled = false }
 }
 
-async function readCatalog() {
-  const response = await fetch('catalog.json', { cache: 'no-store', credentials: 'omit' })
-  const data = await response.arrayBuffer()
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data))
-  const hash = Array.from(digest, b => b.toString(16).padStart(2, '0')).join('')
-  if (!response.ok || hash !== manifest.catalog.sha256) throw Error('Catalog changed')
-  return JSON.parse(new TextDecoder().decode(data))
+const storageKey = 'keypaste-icons.version.1'
+const memory = $('#memory')
+const note = memory.textContent
+const summary = $('#summary')
+const list = $('#diff')
+const rememberButton = $('#remember')
+const forgetButton = $('#forget')
+let comparison = 0
+let stored
+let current
+const browserCopy = () => remember(gallery, manifest.catalog.sha256)
+const currentCatalog = () => current ??= restore(browserCopy())
+
+function refreshMemory() {
+  let unreadable = false
+  stored = null
+  try {
+    const raw = localStorage.getItem(storageKey)
+    if (raw) {
+      unreadable = true
+      const saved = JSON.parse(raw)
+      if (saved.version === 1 && typeof saved.sha256 === 'string' && /^[a-f0-9]{64}$/.test(saved.sha256)) {
+        stored = saved
+        unreadable = false
+      }
+    }
+  } catch { /* File comparison also works when storage is disabled. */ }
+  const different = stored && stored.sha256 !== manifest.catalog.sha256
+  memory.textContent = unreadable ? 'This browser copy is unreadable. Forget it or remember the current version.' :
+    !stored ? note : different ? 'Comparing with ' + stored.sha256.slice(0, 12) + ' saved in this browser.' :
+    'This browser remembers the current version. We’ll flag changes on your next visit.'
+  rememberButton.hidden = Boolean(stored && !different)
+  forgetButton.hidden = !stored && !unreadable
+  for (const el of $$('[data-open="changes"]:not(#revision), [data-open="menu"]')) {
+    const name = el.dataset.open === 'menu' ? 'Menu' : 'Changes'
+    el.classList.toggle('has-updates', Boolean(different))
+    el.setAttribute('aria-label', different ? name + ', catalog updated' : name)
+  }
 }
+function clearResults() {
+  comparison++
+  list.replaceChildren()
+  summary.textContent = ''
+  return comparison
+}
+function showEdits(edits, before) {
+  summary.textContent = edits.length ? format(edits.length) + (edits.length === 1 ? ' changed entry' : ' changed entries') : 'No drawing, name, pack or alias changes.'
+  for (const change of edits) {
+    const item = byKey.get(change.key)
+    const previous = before?.get(change.key)
+    const row = make('div', null, 'row')
+    if (item) {
+      const a = link(label(item), '#' + change.key)
+      a.onclick = event => {
+        event.preventDefault()
+        $('#changes').close()
+        reveal(item)
+      }
+      row.append(icon(item, 18), a)
+    } else {
+      if (previous?.d) row.append(icon(previous, 18))
+      row.append(make('span', change.key))
+    }
+    row.append(make('span', change.changes.join(', ')))
+    if (previous && item && change.changes.includes('renamed')) {
+      row.append(make('small', previous.name + ' → ' + item.name))
+    }
+    if (previous && item && change.changes.includes('moved')) {
+      row.append(make('small', packs[previous.pack] + ' → ' + packs[item.pack]))
+    }
+    if (previous?.d && item && change.changes.includes('redrawn')) {
+      const pair = make('div', null, 'pair')
+      for (const [entry, title] of [[previous, 'Before'], [item, 'Now']]) {
+        const figure = make('figure')
+        figure.append(icon(entry, 56), make('figcaption', title))
+        pair.append(figure)
+      }
+      row.append(pair)
+    }
+    if (change.added?.length) row.append(make('small', 'Added ' + change.added.join(', ')))
+    if (change.removed?.length) row.append(make('small', 'Removed ' + change.removed.join(', ')))
+    list.append(row)
+  }
+}
+async function showRemembered() {
+  const request = clearResults()
+  if (!stored || stored.sha256 === manifest.catalog.sha256) return
+  $('#changes hr:last-of-type').before(summary, list)
+  summary.textContent = 'Comparing…'
+  try {
+    const [previous, now] = await Promise.all([restore(stored), currentCatalog()])
+    if (request !== comparison) return
+    showEdits(compareCatalogs(previous, now), new Map(stored.icons.map(i => [i.key, i])))
+  } catch {
+    if (request === comparison) summary.textContent = 'Couldn’t read this saved version. Forget it or remember the current version.'
+  }
+}
+
+rememberButton.onclick = () => {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(browserCopy()))
+    refreshMemory()
+    clearResults()
+    forgetButton.focus()
+  } catch {
+    memory.textContent = 'This browser couldn’t save the catalog. You can still save a file below.'
+  }
+}
+forgetButton.onclick = () => {
+  try {
+    localStorage.removeItem(storageKey)
+    refreshMemory()
+    clearResults()
+    rememberButton.focus()
+  } catch {
+    memory.textContent = 'Couldn’t remove this version. Check this browser’s site storage settings.'
+  }
+}
+refreshMemory()
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey && event.key !== null) return
+  refreshMemory()
+  if ($('#changes').open) showRemembered()
+})
 $('#choose').onclick = () => $('#previous').click()
 $('#previous').onchange = async event => {
   const file = event.target.files[0]
   if (!file) return
   event.target.value = ''
-  const summary = $('#summary')
-  const list = $('#diff')
-  list.replaceChildren()
+  const request = clearResults()
+  $('#changes').append(summary, list)
   summary.textContent = 'Comparing…'
   try {
     if (file.size > 4_000_000) throw Error('Too large')
     const previous = JSON.parse(await file.text())
-    const edits = compareCatalogs(previous, await readCatalog())
-    summary.textContent = edits.length ? format(edits.length) + (edits.length === 1 ? ' changed entry' : ' changed entries') : 'No drawing, name, pack or alias changes.'
-    for (const change of edits) {
-      const item = byKey.get(change.key)
-      const row = make('div', null, 'row')
-      if (item) {
-        const a = link(label(item), '#' + change.key)
-        a.onclick = event => {
-          event.preventDefault()
-          $('#changes').close()
-          reveal(item)
-        }
-        row.append(icon(item, 18), a)
-      } else row.append(make('span', change.key))
-      row.append(make('span', change.changes.join(', ')))
-      if (change.added?.length) row.append(make('small', 'Added ' + change.added.join(', ')))
-      if (change.removed?.length) row.append(make('small', 'Removed ' + change.removed.join(', ')))
-      list.append(row)
-    }
-  } catch (error) {
-    summary.textContent = error.message === 'Catalog changed' ? 'The catalog changed. Reload and try again.' :
-      'Couldn’t compare these files. Open a saved catalog.json while online.'
+    const edits = compareCatalogs(previous, await currentCatalog())
+    const names = new Map(previous.icons.map(({ key, name, pack }) => [key, { name, pack }]))
+    if (request === comparison) showEdits(edits, names)
+  } catch {
+    if (request === comparison) summary.textContent = 'Couldn’t compare this file. Open a saved catalog.json.'
   }
 }
 
@@ -365,12 +472,17 @@ function reveal(i) {
   select(i, true, true)
   query.scrollIntoView({ block: 'nearest' })
 }
-window.addEventListener('hashchange', () => {
-  const item = byKey.get(location.hash.slice(1))
-  if (item) reveal(item)
-})
+function followLink(initial = false) {
+  const hash = location.hash.slice(1)
+  for (const dialog of $$('dialog[open]')) dialog.close()
+  const item = byKey.get(hash)
+  if (initial) select(selected, false, Boolean(item))
+  else if (item) reveal(item)
+  if (hash === 'changes' || hash === 'packs') openDialog(hash)
+}
+window.addEventListener('hashchange', () => followLink())
 render()
-select(selected, false, Boolean(byKey.get(location.hash.slice(1))))
+followLink(true)
 let priorWidth = results.clientWidth
 new ResizeObserver(() => {
   if (priorWidth === results.clientWidth) return
