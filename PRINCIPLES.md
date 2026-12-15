@@ -4,7 +4,9 @@ The test is a quick glance at a small icon beside a name. Can you tell what the 
 
 ## 1. Give each shape one job
 
-An **interface icon** describes a kind, place or action. A **service mark** identifies a website. The keypaste logo identifies the product. Keep those jobs separate, even when two drawings share a subject.
+An **interface icon** describes a kind, place or action. A **service mark** identifies a website. A **tool mark** identifies a technology such as Linux or JavaScript without a site lookup. The keypaste logo identifies the product.
+
+Keep one drawing for each identity and link it wherever it belongs. In [Containers & orchestration](https://icons.keypaste.com/#category/containers), the outlined box means a container, Docker’s symbol identifies Docker and containerd has its own tool mark. The category connects all three. Use a descriptive control for an action, even when one brand is closely associated with it.
 
 | Place | What belongs there |
 | --- | --- |
@@ -47,6 +49,8 @@ Compare the first drawing with the current source before recording a fingerprint
 Compare the silhouette and the empty spaces. A triangle needs its point. A camera needs the lens and the small dot. A bag needs its handle. Preserve a solid shape, sharp angle or asymmetry when that is how people recognise the service. Outlining every logo can erase the very difference the icon is meant to show.
 
 Prefer an approved single-colour version. If the brand needs colour, a long name or a background to work, use the kind icon in tight spaces until there is a suitable version. Keep the source, relevant brand guidance and any drawing changes with the entry.
+
+Respect size limits when placing a mark. [Docker](https://www.docker.com/company/newsroom/media-resources/) specifies a minimum symbol height of 24 px. Measure the painted shape inside the view box. At 18 px, use the container control and the name instead. The gallery includes small samples for inspection.
 
 ## 5. Match apparent weight
 

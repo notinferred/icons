@@ -135,7 +135,10 @@
       "sha256": "ece21e8c25017bd04150e03810771e41a126d524f015ff4eb585499ef579a736"
     },
     "apollographql.com": {
-      "sha256": "fe59cf8ac9690f0fb7e83812d794831aeb46f21967a2831d853db7cfccbd6b38"
+      "sha256": "737c7977a0460e694c6043f635807264ae21f962d365191a6ba7dc0c828eda5e",
+      "url": "https://www.apollographql.com/favicon/lightfall/apple-icon-180x180.png",
+      "linked": true,
+      "www": true
     },
     "app.diagrams.net": {
       "sha256": "bb0acd944840fecd4cad0d627c2ebeea39685394047375dace4a979df1231a72"
@@ -343,6 +346,11 @@
     "central.sonatype.com": {
       "sha256": "e28649c4f35079e672255366b8b2952c3f69a9ae2eb56916ecdc19a81efdd3cc"
     },
+    "cerebras.ai": {
+      "url": "https://cdn.sanity.io/images/e4qjo92p/production/e7a55ae5ab7e2c4fdfd4e66a51f628d1f2f44207-967x967.png",
+      "linked": true,
+      "sha256": "938bfd273207bc3762c6960efa65a393dd8937f02ee947ad8a462675e1bb4b6e"
+    },
     "chakra-ui.com": {
       "sha256": "16efe3457b4288e266c66c5c66ad872954ea0bb3355ad33ebcf6955205dd62b8"
     },
@@ -424,6 +432,12 @@
       "url": "https://cloudsmith.com/favicon.svg",
       "linked": true
     },
+    "cnbc.com": {
+      "sha256": "5ad174a3e13357a2901dc17d21c77c560cf76c29b3a756beec30d0b849ad9c4c",
+      "url": "https://fm.cnbc.com/applications/cnbc.com/resources/img/CNBC_LOGO_FAVICON_1C_KO_RGB.ico",
+      "linked": true,
+      "www": true
+    },
     "cnblogs.com": {
       "sha256": "0fbdf7e66058bd8350993573b6079a92ee83f3b7e823740e16532012987e7733"
     },
@@ -431,7 +445,10 @@
       "sha256": "9e1ea4481bba37750b67ccf2aada21a91c5c02bb21ad44371a6386d6a79d393f"
     },
     "cnet.com": {
-      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+      "sha256": "c696752c223aefbe96590a6d8e27d96e2f93feaa8d40d5941faa7fa407746be4",
+      "url": "https://www.cnet.com/wp-content/uploads/sites/2/cropped-favicon-480.png",
+      "linked": true,
+      "www": true
     },
     "cnn.com": {
       "sha256": "0cf453fe1114b59fa626c511484e5a9e502ddc2cc32875cfa6c37dd0673ba953"
@@ -467,7 +484,9 @@
       "sha256": "54e8edf66a7f7fad7d975470fa2ea7cc036757ba7897d05f8edf87f37cd47aab"
     },
     "colab.research.google.com": {
-      "sha256": "6da5620880159634213e197fafca1dde0272153be3e4590818533fab8d040770"
+      "sha256": "52232ddc81832d3edc91776ac1bc587fc40c91dc633e00b5f911466ad1c67f3a",
+      "url": "https://ssl.gstatic.com/colaboratory-static/common/839bfc6553fd1d85d72119ad6c9ee41a/img/favicon.ico",
+      "linked": true
     },
     "conda-forge.org": {
       "sha256": "7b34a3f1022308a09a29feabbd68f7bc5020489610e649faa8b9099d213514b2",
@@ -500,6 +519,10 @@
     },
     "craigslist.org": {
       "sha256": "225080ffdf77763f94906bfa48b6440c081e85174c5bc50d1c6619d31f9d2a0b"
+    },
+    "crates.io": {
+      "url": "https://www.crates.io/favicon.ico",
+      "sha256": "e00ddcf415c72814bbabf5cb4cad3350b160f6783a0e0e7114108bf16ec46f4c"
     },
     "crazygames.com": {
       "sha256": "147042ffac79ebb990d74346683871d353961a9a8faf9fb1ef8c3ea465dd7e91",
@@ -573,7 +596,9 @@
       "www": true
     },
     "dbdiagram.io": {
-      "sha256": "1057b17aec08a7191d134000203947f195a8aa7c84c39f1164cee8d01279762a"
+      "sha256": "4c1dc0ea9552309d1bd4d5b9a9247c98229175bc3e881e2807d0c89c0baaa65b",
+      "url": "https://cdn.holistics.io/logo-dbdiagram-notext.ico",
+      "linked": true
     },
     "dbeaver.io": {
       "sha256": "f411294a4f8c2b610cf6283e488d5a70142af6ca56c377eeb2ed66a4d6497bc3"
@@ -585,7 +610,9 @@
       "sha256": "18acb6d71c267aafd657da1453007349768d29a8a195471943519cc11a6ff05a"
     },
     "deadline.com": {
-      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+      "sha256": "f89bc2bce5aee5fae30849cdbb22cec102917900bd2eb7daaa6f8f37f91c366b",
+      "url": "https://deadline.com/wp-content/themes/pmc-deadline-2019/assets/app/icons/apple-touch-icon.png",
+      "linked": true
     },
     "debian.org": {
       "sha256": "b7f83e026ed2bd42c631036d34566baedcab0be3eed1f0f13106e46cb7933200"
@@ -691,7 +718,9 @@
       "sha256": "1dc3f65bc4255375fc6c2c6fc7ab6159eb7083b372ff5925d63e0ce28676c7d5"
     },
     "docs.ansible.com": {
-      "sha256": "4572d525a087c261031a23447de6eaaa37e399bd8283f6aaed7f1f23a66c9efd"
+      "sha256": "b14cab0b560ac963e3b6f9af71b6e59ff6154a20cd49987fe5cf0bd2b2ca0cd0",
+      "url": "https://docs.ansible.com/favicon/favicon.ico",
+      "linked": true
     },
     "docs.rs": {
       "sha256": "0e40820c0672388707d1eb9174bca37187cef7b3e4db220d82f06bc1414480e4"
@@ -820,6 +849,11 @@
       "url": "https://fastapi.tiangolo.com/img/favicon.png",
       "linked": true
     },
+    "fedex.com": {
+      "url": "https://www.fedex.com/etc.clientlibs/designs/fedex-common/images/resources/fx-favicon.ico",
+      "linked": true,
+      "sha256": "eab1b9a0ef942d84e3a8ed8c3e3996acb7a46af9a0b9f914ced662bcbe0e54be"
+    },
     "fedoraproject.org": {
       "sha256": "ac148e13d962c8ccc6fde3ea210118ca3b837d28301d66c6b2009a3628ce8408"
     },
@@ -850,7 +884,9 @@
       "sha256": "4788cfba96f682056c9d85c3445f133e63f945e2bb83f7a3203bf1c7370646f1"
     },
     "flask.palletsprojects.com": {
-      "sha256": "4572d525a087c261031a23447de6eaaa37e399bd8283f6aaed7f1f23a66c9efd"
+      "url": "https://flask.palletsprojects.com/en/stable/_static/flask-icon.svg",
+      "linked": true,
+      "sha256": "15a96b930d2669772c903e80a0270fcc859148816b53e18d203cb743d4c586f6"
     },
     "flipkart.com": {
       "sha256": "2b2a75d9918c7e98d8b6b59572f5a5a6a81ba82461c008a537be2bc1502ac96d"
@@ -904,6 +940,10 @@
     "freelancer.com": {
       "sha256": "c6c81a84ecb9af539ab1928189c80d60144ae2a1f7666a2d5bac46381d8bfb11"
     },
+    "freepik.com": {
+      "sha256": "cc41dfa180b7dbeb17dc5462468f8ab591431b5c019f0dc8def528c1a0faf0e9",
+      "url": "https://media.magnific.com/magnific-favicons/favicon.ico"
+    },
     "frontendmasters.com": {
       "sha256": "00f12860121664ad2ecf60938d0e5a7ccaf8eb73a8a655c01ae17c5850723dd9"
     },
@@ -948,6 +988,10 @@
     "globo.com": {
       "sha256": "98d51dd6233bbd226ff8862403a7b7773a7638e47809b07b93a414e1f69f7902"
     },
+    "gmail.com": {
+      "url": "https://fonts.gstatic.com/s/i/productlogos/gmail_2020q4/v8/192px.svg",
+      "sha256": "4a255e631f5e08a0426ec385148d216eb5fe42c82ffa8097b7e44622c6862a6e"
+    },
     "gmx.net": {
       "sha256": "63c40772130045eb5d447b2b298bf5dc35fd418a9bda31a0425d34168710e137"
     },
@@ -969,7 +1013,10 @@
       "sha256": "6a42be2df2f233261e91543aa19dfd82a9991b9363ac7448a2bfbe9c00232924"
     },
     "gofundme.com": {
-      "sha256": "30efcb007fa4677611fd95899ac1c3aabd33952a5fb374dfc4c603f7c7e6570b"
+      "sha256": "0e7db021a0024259c4357a6715cb49ee348acc894cf45f97a0850334b28adada",
+      "url": "https://www.gofundme.com/nextassets/shared/favicon.svg",
+      "linked": true,
+      "www": true
     },
     "goodreads.com": {
       "sha256": "e563e9ce62a8ed80ebf2662a16072bbf82d940ca8b9b6b85eff323f5a904244d"
@@ -1080,7 +1127,10 @@
       "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932"
     },
     "heroku.com": {
-      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+      "sha256": "6db10ffd817cfb167dbe896ff4ca91348641f137c8beb9cd12629d3c6b8a05fa",
+      "url": "https://www.heroku.com/wp-content/uploads/2025/01/apple-touch-icon-180x180-1.png",
+      "linked": true,
+      "www": true
     },
     "hetzner.com": {
       "sha256": "c4b4cdebaa76b08bf2566c0359ea270f75b640df1c488dadb6c79b7db2210b96"
@@ -1356,7 +1406,8 @@
     "langchain.com": {
       "sha256": "b7af268b3930e445ea4ca3b09a46b4ced2b18d61a35b6652fb562342b7907175",
       "url": "https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69a17e4a429d54e956e2a763_favicon.png",
-      "linked": true
+      "linked": true,
+      "www": true
     },
     "laravel.com": {
       "sha256": "612b32ed90c476596b365ac6494aa26432e7ec2d37eac4729cf431c43c0af90b"
@@ -1596,7 +1647,8 @@
       "sha256": "84724a9e912b4f74bdbf969f0d118a968ee2923a9bf5a56f120c7abd8aac3ec4"
     },
     "n8n.io": {
-      "sha256": "7a4f420377cb45eede306dc18d2ff525fea1a8d0d10e9179a2c8d873815846d2"
+      "sha256": "7a4f420377cb45eede306dc18d2ff525fea1a8d0d10e9179a2c8d873815846d2",
+      "url": "https://n8n.io/favicon.ico"
     },
     "namu.wiki": {
       "sha256": "cb4d3705ce4daaeca70777debf6b3d590942d6b20d2d0a0c62768f1994229c3d"
@@ -1634,7 +1686,10 @@
       "sha256": "abe8012eb65c0dc0ac3e87dcc1e60e1908ebd8f12b7c47a5df1856f7a7bb1edd"
     },
     "netlify.com": {
-      "sha256": "fe59cf8ac9690f0fb7e83812d794831aeb46f21967a2831d853db7cfccbd6b38"
+      "sha256": "7df36fe6bffba33990216059a13d2ea43580799a991cacf6b9960fea9e762852",
+      "url": "https://www.netlify.com/favicon/v2/icon.svg",
+      "linked": true,
+      "www": true
     },
     "newrelic.com": {
       "sha256": "f4bcf0262f1ff3f22604b365b82cfd71d10173ebfaf71ed3ed7acfc450ce420c"
@@ -1728,13 +1783,17 @@
       "linked": true
     },
     "nuxt.com": {
-      "sha256": "1057b17aec08a7191d134000203947f195a8aa7c84c39f1164cee8d01279762a"
+      "sha256": "746a9e7e6244241ce3bfb4aaf04c1a5e6ee70620904fc79d7b759163645a7e54",
+      "url": "https://nuxt.com/icon.png",
+      "linked": true
     },
     "nvidia.com": {
       "sha256": "bedcb14e0470ff8abe26405a630e9604ac4fa581b385a7cfb00420c22f541b6e"
     },
     "nypost.com": {
-      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+      "sha256": "272dc6a2d553889df2dc66cfca36f417d73ea8459e3cc2cc2acf02b90e688411",
+      "url": "https://nypost.com/wp-content/themes/nypost/static/images/apple-icons/nypost/apple-icon.png",
+      "linked": true
     },
     "nytimes.com": {
       "sha256": "94de5ae7e9bcf74727f45bb30ae37f553db4594012e2704336da5fbbf3357c3e"
@@ -1748,7 +1807,13 @@
       "sha256": "358755c713a2a34e644321c212163d99fbc389aeba6248f8e258286def8c0dc3"
     },
     "okta.com": {
-      "sha256": "d0a61e2ff899d83cbb25e25f4de53e077c21a251e4da1c45e49eb86e9881066b"
+      "sha256": "d0a61e2ff899d83cbb25e25f4de53e077c21a251e4da1c45e49eb86e9881066b",
+      "url": "https://www.okta.com/favicon.ico"
+    },
+    "ollama.com": {
+      "url": "https://ollama.com/public/icon-64x64.png",
+      "linked": true,
+      "sha256": "8f38edfb007d7b74f03d2ad7a57c023daa678031795ad11836df593970764a0b"
     },
     "onecompiler.com": {
       "sha256": "b87926006fc65c60afc461397bfdc1a7b81320bc9205e554089044e7fffeb285"
@@ -1772,7 +1837,9 @@
       "sha256": "9747c13cd87b36ebf2ab567b9d0bc2ff49b5a4f46f4f51e4d053024f579fb9a0"
     },
     "openrouter.ai": {
-      "sha256": "9ff0018e22cd696a29ffad86a5e96e6c8d015107b60ce44a43b8544abbd0a501"
+      "sha256": "e6ce76bf956ac68569a7b1456fe0310fb9cc22bc1bc0fd8defd5daae099480b8",
+      "url": "https://openrouter.ai/favicon/glyph.png",
+      "linked": true
     },
     "openstreetmap.org": {
       "sha256": "bf2dfee28b5006e3ea82ef78ae7f42adc1e2024165fbd39cadc9517a7d2bd8bf"
@@ -1806,7 +1873,10 @@
       "sha256": "eb088efcad66e205e4a08f62ff15282ffa18d4aa48a53ccc83e5c1cb4fdfb46b"
     },
     "paddle.com": {
-      "sha256": "5a12c41602fb7637b2909e243c03043348dab091eca72547541220252d349ac1"
+      "sha256": "7ca0daa4f92ad8adf554dcf5c1f458f0708f640d5c3a8ab3b7b8199f6b373ced",
+      "url": "https://www.paddle.com/icon2.png",
+      "linked": true,
+      "www": true
     },
     "pagerduty.com": {
       "sha256": "2e18a1ab1448dacb0cc5f3805cac6c0ff9f445c86e5c5088c06be7ca672f0d00"
@@ -2104,7 +2174,9 @@
       "sha256": "1ad04e9b71110d2dc153ab33bd19eb2ecc9066d18ebd510e41d29781ad2be303"
     },
     "redis.io": {
-      "sha256": "2d9f5c116e787d09e8b60fa8ff4f81dea0620dc7ed8381718cb04452dbe0f6ec"
+      "sha256": "4cb3225f0df2d608be12cde655b32a8081e9360c195509b91e991b883b42f965",
+      "url": "https://redis.io/icon.png",
+      "linked": true
     },
     "redux.js.org": {
       "sha256": "c289ed5f42b5c3ef4dc8c374b4a714cc76f06d39be9f600081e7d1032fd9a3ef",
@@ -2380,6 +2452,11 @@
     "spotify.com": {
       "sha256": "d2534e9fb333a6e277f1edf9b9843564e094027fb79979081e41fd778c339ae5"
     },
+    "spring.io": {
+      "url": "https://spring.io/favicon-32x32.png",
+      "linked": true,
+      "sha256": "d999cc0d9d461f8358f08f0cc69a7ddb43b533becb8f6d7901ce8ed473589ecc"
+    },
     "sqlbolt.com": {
       "sha256": "ec915eb233fb34e86d7fe2ea1f0468b4fb9763df487a6216fd23e809cc48758d",
       "url": "https://sqlbolt.com/cs/images/favicon.png",
@@ -2395,7 +2472,10 @@
       "sha256": "46553e0ee24d0dd46ec55dc2e4e09f531f86be5936a35888e8d0f759a771208d"
     },
     "squarespace.com": {
-      "sha256": "2f61dbf32171c9b31a32fef84810406076403e31be9950c8b70dfdadd0214e6e"
+      "sha256": "084f54f1d5208b251b9bcac13859bc17b02eb95acc352f27d692706fe10c2e51",
+      "url": "https://media-www.sqspcdn.com/logos/forma/apple-touch-icon.png",
+      "linked": true,
+      "www": true
     },
     "ssllabs.com": {
       "sha256": "83722b421901451fc1be6019e9f005a07472128b37783b8d9328bbe621a3818d"
@@ -2406,10 +2486,13 @@
       "linked": true
     },
     "stackexchange.com": {
-      "sha256": "1fb72fef0a0698fda92fafe9dd1e3dce35fb7eb7151dfaf6977fa5a3770b1bb8"
+      "url": "https://cdn.sstatic.net/Sites/stackexchange/Img/apple-touch-icon.png",
+      "linked": true,
+      "sha256": "a367ab708bf500197af2ab97733da99a26b2ab05f2f79e0071f762c0569575fb"
     },
     "stackoverflow.com": {
-      "sha256": "1fb72fef0a0698fda92fafe9dd1e3dce35fb7eb7151dfaf6977fa5a3770b1bb8"
+      "url": "https://cdn.sstatic.net/Sites/stackoverflow/Img/apple-touch-icon.png",
+      "sha256": "a367ab708bf500197af2ab97733da99a26b2ab05f2f79e0071f762c0569575fb"
     },
     "steamcommunity.com": {
       "sha256": "9f890a9debcdfccc339149a7943be9aff9e4c9203c2fa37d5671a5b2c88503ad"
@@ -2427,7 +2510,9 @@
       "linked": true
     },
     "stripe.com": {
-      "sha256": "50630726cbd85299c64dbb510f051e5d70013abcd620fa2b23be82e618140150"
+      "sha256": "7253e3eb4657773723a696a1f4ad9c8f62794191b9f09c1359db74a51d2d3ae5",
+      "url": "https://images.stripeassets.com/fzn2n1nzq965/1hgcBNd12BfT9VLgbId7By/01d91920114b124fb4cf6d448f9f06eb/favicon.svg",
+      "linked": true
     },
     "subito.it": {
       "sha256": "38f77acae99cbe1873bf4415b877892b99b3b4ea8549a11fa951e7967e946e2e"
@@ -2525,7 +2610,10 @@
       "sha256": "d1cc6a36f06c343c0edefa3e93464094ea56a85a36be37bbcca34028df74548e"
     },
     "thesun.co.uk": {
-      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+      "sha256": "0e6e5c40b5b49e91b0d435024ec8fefc9c0ba0160d9de7ac161c8c57dabe61a9",
+      "url": "https://www.thesun.co.uk/wp-content/themes/thesun/static/images/apple-icons/apple-icon.png",
+      "linked": true,
+      "www": true
     },
     "theverge.com": {
       "sha256": "e8b35d402d511a684cf7fdc00a9e84772acd1b49c4d86cf4b1408fec5864bd63"
@@ -2583,7 +2671,9 @@
       "linked": true
     },
     "traefik.io": {
-      "sha256": "0eabe6d469e8788c974f80926f174dd99bff4ae8f1cc7cf35b4a3c054232e2ea"
+      "sha256": "d99f08b7e4616fa19cabe2444989420894d79348fa044aac309af3c9c66e8602",
+      "url": "https://traefik.io/favicon.svg",
+      "linked": true
     },
     "transfermarkt.com": {
       "sha256": "0cc31f9d8145db0be6ef7a28891402f690078b8d3faa3690b17c1d0b2a467acd"
@@ -2613,7 +2703,8 @@
       "sha256": "71cce28778cef2ec8836ca28aabb06fb5cfc1feae1207cbec0a3952e21be6636"
     },
     "turso.tech": {
-      "sha256": "46a6402321a89dd6250bc0ca34cf63ece2767f4ef1ee23a6c79aab02c631f536"
+      "sha256": "46a6402321a89dd6250bc0ca34cf63ece2767f4ef1ee23a6c79aab02c631f536",
+      "url": "https://turso.tech/favicon.ico"
     },
     "tutorialspoint.com": {
       "sha256": "67bdc81ce651bc96834b26821d0cde1a1f9d4744a13ea5c341ece1d17e8fbf3d"
@@ -2701,7 +2792,9 @@
       "sha256": "9c3dc86307a63f5e5b1d2ed7840c7ef4796185ece9209a69a093fe127f680428"
     },
     "variety.com": {
-      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+      "sha256": "0a8875435837f783fbf1022a78eafca4288ab0cd7efc6b8a7933d8e875f5b87d",
+      "url": "https://variety.com/wp-content/themes/pmc-variety-2020/assets/app/icons/apple-touch-icon.png",
+      "linked": true
     },
     "vast.ai": {
       "sha256": "e44af90af935062a7035206b032553b00238396c68140fea841b865e19603c7f"
@@ -2856,7 +2949,9 @@
       "sha256": "295a1f6f927fd11a3842a4c9f508b4152eca150cb4c54d6cfb64736fad659b80"
     },
     "woocommerce.com": {
-      "sha256": "9deb629637088856fe61dc868bf40a7d21ed942e4117659f3d6c3408f59b906b"
+      "sha256": "ba0d287c4ccffd3ecd11be6421b5f8f0c503991d8c07a7d6e9f30077f5fe2292",
+      "url": "https://woocommerce.com/wp-content/uploads/2024/12/cropped-logo-w-favicon.png",
+      "linked": true
     },
     "wordpress.com": {
       "sha256": "5b658f5a51a2cc169e3c16dc091bbbb7817d244de0d8559cc05182dc3fdf340d"

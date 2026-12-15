@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { toSvg } from '../lib/drawing.mjs'
 import { collect, collectInterface, compile, iconKey, family, sha256 } from './packs.mjs'
+import { taxonomy } from './taxonomy.mjs'
 import { zip } from './zip.mjs'
 import { brand } from './brand.mjs'
 import { guide } from './guide.mjs'
@@ -14,6 +15,18 @@ if (process.argv.length > (interfaceOnly ? 3 : 2)) throw Error('Usage: node scri
 const { gallery, packs } = interfaceOnly ? collectInterface() : collect()
 const { manifest, files } = compile(packs, gallery)
 const archives = {}
+const categories = interfaceOnly ? null : taxonomy(gallery)
+
+function addCredits(entries, marks) {
+  entries.set('LICENSE', read('LICENSE'))
+  if (!marks) return
+  entries.set('SOURCES.md', read('SOURCES.md'))
+  for (const name of ['simple-icons.md', 'simple-icons-disclaimer.md', 'lobe-icons.txt',
+    'gantari-OFL.txt', 'hepta-slab-OFL.txt']) {
+    entries.set('licenses/' + name, read('licenses/' + name))
+  }
+}
+
 for (const { kind } of packs) {
   const entries = new Map()
   const members = gallery.filter(i => i.pack === kind)
@@ -23,17 +36,11 @@ for (const { kind } of packs) {
     entries.set(i.id + '.svg', svg)
     files.set(file, svg)
   }
-  entries.set('LICENSE', read('LICENSE'))
-  if (kind === 'interface') {
-    entries.set('aliases.json', read('interface-aliases.json'))
-  } else {
-    entries.set('SOURCES.md', read('SOURCES.md'))
-    for (const name of ['simple-icons.md', 'simple-icons-disclaimer.md', 'lobe-icons.txt',
-      'gantari-OFL.txt', 'hepta-slab-OFL.txt']) {
-      entries.set('licenses/' + name, read('licenses/' + name))
-    }
+  addCredits(entries, kind !== 'interface')
+  if (kind === 'interface') entries.set('aliases.json', read('interface-aliases.json'))
+  else {
     const metadata = members.map(({ d, ...record }) => record)
-    entries.set('services.json', JSON.stringify(metadata, null, 2) + '\n')
+    entries.set(family(members[0]) + '.json', JSON.stringify(metadata, null, 2) + '\n')
   }
   const archive = zip(entries)
   const name = 'keypaste-' + kind + '.zip'
@@ -42,6 +49,26 @@ for (const { kind } of packs) {
 }
 
 if (!interfaceOnly) {
+  const index = json(categories) + '\n'
+  files.set('taxonomy.json', index)
+  manifest.taxonomy = { path: 'taxonomy.json', bytes: Buffer.byteLength(index), sha256: sha256(index) }
+  const byKey = new Map(gallery.map(i => [iconKey(i), i]))
+  manifest.categories = {}
+  for (const { id, name, items } of categories.categories) {
+    const entries = new Map()
+    const metadata = []
+    for (const key of items) {
+      const { d, ...record } = byKey.get(key)
+      metadata.push({ key, ...record })
+      entries.set(key + '.svg', files.get('icons/' + key + '.svg'))
+    }
+    entries.set('category.json', JSON.stringify({ id, name, items: metadata }, null, 2) + '\n')
+    addCredits(entries, metadata.some(i => i.pack !== 'interface'))
+    const path = 'categories/' + id + '.zip'
+    const archive = zip(entries)
+    files.set(path, archive)
+    manifest.categories[id] = { path, bytes: archive.length, sha256: sha256(archive) }
+  }
   brand(read, files)
   const path = 'keypaste-brand.zip'
   manifest.brand = { path, bytes: files.get(path).length, sha256: sha256(files.get(path)) }
@@ -51,10 +78,17 @@ files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n')
 
 if (!interfaceOnly) {
   const ui = packs[0].icons
+  const redirects = JSON.parse(read('service-aliases.json'))
+  for (const [old, id] of Object.entries(redirects)) {
+    const name = 'icons/services/' + old + '.svg'
+    const target = files.get('icons/services/' + id + '.svg')
+    if (!/^[a-z][a-z0-9-]*$/.test(old) || files.has(name) || !target) throw Error('Invalid website alias ' + old)
+    files.set(name, target)
+  }
   const html = read('preview/index.html').toString()
     .replace(/<!-- icon ([a-z-]+) -->/g, (_, id) => toSvg('interface', ui[id])
       .replace('<svg ', '<svg aria-hidden="true" width="16" height="16" '))
-    .replace('<!-- catalog -->', () => json({ gallery, manifest }))
+    .replace('<!-- catalog -->', () => json({ gallery, manifest, taxonomy: categories, redirects }))
   files.set('index.html', html)
   files.set('principles/index.html', guide(read('preview/principles.html').toString(), read('PRINCIPLES.md').toString(), gallery))
   files.set('guide.css', read('preview/guide.css'))

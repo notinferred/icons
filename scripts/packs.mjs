@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { iconId, indexPack } from '../lib/catalog.mjs'
-import { describe } from '../lib/changes.mjs'
+import { describe, familyOf as family, keyOf as iconKey } from '../lib/changes.mjs'
 import { readSvg, toSvg } from '../lib/drawing.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -15,8 +15,8 @@ function checkSource(url) {
   }
 }
 
-function drawings(family) {
-  const directory = new URL('icons/' + family + '/', root)
+function drawings(family, base = root) {
+  const directory = new URL('icons/' + family + '/', base)
   const files = readdirSync(directory, { withFileTypes: true })
   const result = new Map()
   for (const entry of files) {
@@ -31,9 +31,9 @@ function drawings(family) {
   return new Map([...result].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
 }
 
-export function collectInterface() {
-  const ui = drawings('interface')
-  const aliases = JSON.parse(readFileSync(new URL('interface-aliases.json', root), 'utf8'))
+export function collectInterface(base = root) {
+  const ui = drawings('interface', base)
+  const aliases = JSON.parse(readFileSync(new URL('interface-aliases.json', base), 'utf8'))
   const byDrawing = new Map()
   for (const [alias, id] of Object.entries(aliases)) {
     if (ui.has(alias) || !iconId.test(alias) || !ui.has(id)) throw Error('Invalid interface alias ' + alias)
@@ -45,9 +45,31 @@ export function collectInterface() {
   return { packs: [{ version: 1, kind: 'interface', icons: Object.fromEntries(ui), aliases }], gallery }
 }
 
-export function collect(entries = JSON.parse(readFileSync(new URL('services.json', root), 'utf8'))) {
-  const { gallery, packs } = collectInterface()
-  const services = drawings('services')
+export function collectTools(entries = JSON.parse(readFileSync(new URL('tools.json', root)))) {
+  const icons = drawings('tools')
+  const allowed = new Set(['id', 'name', 'source', 'guidelines', 'art', 'drawing'])
+  const gallery = []
+  let previous = ''
+  for (const entry of entries) {
+    const { id, name, source, guidelines, art, drawing } = entry
+    if (!icons.has(id) || id <= previous || Object.keys(entry).some(k => !allowed.has(k)) ||
+        typeof name !== 'string' || !name.trim() ||
+        ('art' in entry && !['keypaste', 'simple-icons-8'].includes(art)) ||
+        (('art' in entry || 'drawing' in entry) && (typeof drawing !== 'string' || !drawing.trim()))) {
+      throw Error('Invalid tool metadata for ' + id)
+    }
+    checkSource(source)
+    if ('guidelines' in entry) checkSource(guidelines)
+    gallery.push({ ...entry, pack: 'tools', d: icons.get(id) })
+    previous = id
+  }
+  if (gallery.length !== icons.size) throw Error('Unlisted tool')
+  return { pack: { version: 1, kind: 'tools', icons: Object.fromEntries(icons) }, gallery }
+}
+
+export function collectWebsites(base = root, entries = JSON.parse(readFileSync(new URL('services.json', base), 'utf8'))) {
+  const gallery = []
+  const services = drawings('services', base)
   const core = { version: 1, kind: 'core', icons: [] }
   const extra = { version: 1, kind: 'extra', icons: [] }
   let previous = ''
@@ -81,15 +103,21 @@ export function collect(entries = JSON.parse(readFileSync(new URL('services.json
   if (services.size) throw Error('Unlisted drawing — ' + [...services.keys()].join(', '))
   const bundled = indexPack(core, 'core')
   indexPack(extra, 'extra', bundled)
-  return { packs: [...packs, core, extra], gallery }
+  return { packs: [core, extra], gallery }
+}
+
+export function collect(entries) {
+  const ui = collectInterface()
+  const sites = collectWebsites(root, entries)
+  const tools = collectTools()
+  return { packs: [...ui.packs, ...sites.packs, tools.pack], gallery: [...ui.gallery, ...sites.gallery, ...tools.gallery] }
 }
 
 export function sha256(data) {
   return createHash('sha256').update(data).digest('hex')
 }
 
-export const family = i => i.pack === 'interface' ? 'interface' : 'services'
-export const iconKey = i => family(i) + '/' + i.id
+export { family, iconKey }
 
 export function snapshot(gallery) {
   return {

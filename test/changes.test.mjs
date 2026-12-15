@@ -18,7 +18,7 @@ test('the independent interface build matches the gallery and carries only inter
   assert.doesNotMatch(JSON.stringify(separate), /https?:|\.com|services|website|\.org/)
 })
 
-test('snapshots cover drawings in both namespaces and match the published checksums', () => {
+test('snapshots cover drawings in all namespaces and match the published checksums', () => {
   const { files, manifest } = compile(packs, gallery)
   const data = files.get('catalog.json')
   assert.equal(sha256(data), manifest.catalog.sha256)

@@ -3,7 +3,7 @@
   "compatibility_date": "2026-07-25",
   "workers_dev": false,
   "preview_urls": false,
-  "build": { "command": "npm run build" },
+  "build": { "command": "npm run build:site" },
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",

@@ -24,7 +24,9 @@ function rebuild() {
   const version = ++build
   const reload = '<script>const stream = new EventSource("/live");stream.onmessage=e=>{if(+e.data!==' +
     version + ')location.reload()}</script>'
-  next.set('/index.html', next.get('/index.html').toString().replace('</body>', reload + '</body>'))
+  for (const [path, bytes] of next) {
+    if (path.endsWith('/index.html')) next.set(path, bytes.toString().replace('</body>', reload + '</body>'))
+  }
   files = next
   for (const client of clients) client.write('data: ' + version + '\n\n')
 }
@@ -49,7 +51,7 @@ server.listen(Number(process.env.PORT || 0), '127.0.0.1', () => {
 })
 
 let timer
-for (const path of ['icons', 'services.json', 'interface-aliases.json', 'preview', 'brand', 'lib', 'licenses',
+for (const path of ['icons', 'services.json', 'tools.json', 'taxonomy.json', 'service-aliases.json', 'interface-aliases.json', 'preview', 'brand', 'lib', 'licenses',
   'PRINCIPLES.md', 'SOURCES.md', 'scripts']) {
   watch(root + path, { recursive: !path.includes('.') }, () => {
     clearTimeout(timer)

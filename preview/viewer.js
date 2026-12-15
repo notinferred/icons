@@ -1,9 +1,9 @@
 import { toSvg } from './lib/drawing.mjs'
-import { compareCatalogs, remember, restore } from './lib/changes.mjs'
+import { compareCatalogs, remember, restore, familyOf, keyOf } from './lib/changes.mjs'
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => Array.from(document.querySelectorAll(selector))
-const { gallery, manifest } = JSON.parse($('#catalog').textContent)
+const { gallery, manifest, taxonomy, redirects } = JSON.parse($('#catalog').textContent)
 $('#catalog').remove()
 const format = n => n.toLocaleString('en-US')
 const make = (tag, text, className) => {
@@ -21,35 +21,48 @@ function link(text, href, download) {
   }
   return a
 }
-const familyOf = i => i.pack === 'interface' ? 'interface' : 'services'
-const keyOf = i => familyOf(i) + '/' + i.id
 const label = i => i.pack === 'interface' ? i.name.charAt(0).toUpperCase() + i.name.slice(1) : i.name
 const byKey = new Map(gallery.map(i => [keyOf(i), i]))
 const ui = gallery.filter(i => i.pack === 'interface')
-const sites = gallery.filter(i => i.pack !== 'interface')
+const sites = gallery.filter(i => familyOf(i) === 'services')
+const tools = gallery.filter(i => i.pack === 'tools')
 const small = matchMedia('(max-width: 820px)')
 const quantity = sites.reduce((n, i) => n + i.sites.length, 0)
 const revision = manifest.catalog.sha256.slice(0, 12)
 const source = 'https://github.com/notinferred/keypaste-icons/blob/main/'
 const controls = 'key lock globe copy shield vault fingerprint terminal file-text database folder credit-card wifi eye link user'.split(' ')
 const brands = 'keypaste github openai google claude figma vercel notion apple spotify discord reddit youtube instagram x slack bluesky twitch docker dropbox stripe netlify microsoft googlegemini'.split(' ')
-const extraSearch = {
-  'key': 'password login', 'file-text': 'note document', 'fingerprint': 'biometric touch', 'globe': 'web website browser login',
-  'trash': 'delete remove', 'eye-off': 'hide invisible', 'eye': 'show reveal', 'terminal': 'console command cli',
-  'x': 'cancel close', 'credit-card': 'payment', 'lock': 'locked', 'mail': 'email', 'plus': 'add new',
-  'sliders': 'preferences controls', 'pencil': 'edit', 'shield': 'security', 'settings': 'gear preferences'
+const categories = new Map(taxonomy.categories.map(c => [c.id, c]))
+const collections = { interface: 'Interface', development: 'Dev tools', websites: 'Everyday sites' }
+const development = new Set()
+const featured = {
+  all: ['access', 'containers', 'systems', 'assistants', 'social'],
+  interface: ['access', 'forms', 'documents', 'navigation', 'devices', 'editing'],
+  services: ['assistants', 'social', 'shopping', 'banking', 'productivity'],
+  'dev-tools': ['containers', 'source', 'languages', 'editors', 'cloud', 'database']
 }
+const toolsFirst = 'linux windows firefox edge javascript bash powershell cplusplus java html5 css csharp safari kotlin'.split(' ')
+const developersFirst = 'services/docker interface/container services/kubernetes services/github services/claude tools/linux services/vscode tools/javascript services/podman services/gitlab tools/bash services/postgresql services/redis services/vercel services/cloudflare services/azure'.split(' ')
+const clean = s => s.toLowerCase().trim().replace(/\\s+/g, ' ')
 for (const i of gallery) {
-  const aliases = i.sites ?? i.aliases
-  const terms = i.pack === 'interface' ? extraSearch[i.id] : null
-  i.search = [i.id, i.name, ...aliases, terms ?? ''].join(' ').toLowerCase()
+  const terms = taxonomy.keywords[keyOf(i)] ?? ''
+  i.search = clean([i.id, i.name, ...i.sites ?? i.aliases ?? [], terms].join(' '))
+  i.categories = []
 }
-const packs = { interface: 'Interface', core: 'Core websites', extra: 'Extra websites' }
-$('#intro').textContent = format(ui.length) + ' interface icons and ' + format(sites.length) + ' marks for ' + format(quantity) + ' websites.'
+for (const c of categories.values()) {
+  c.search = clean(c.name + ' ' + c.terms)
+  for (const key of c.items) {
+    byKey.get(key).categories.push(c)
+    if (c.collection === 'development') development.add(key)
+  }
+}
+const packs = { interface: 'Interface', core: 'Core websites', extra: 'Extra websites', tools: 'Tools & platforms' }
+$('#intro').textContent = format(ui.length) + ' interface icons, ' + tools.length + ' tools and ' + format(sites.length) + ' marks for ' + format(quantity) + ' websites.'
 $('#revision').textContent = revision
 $('#current-version').textContent = 'This page shows catalog ' + revision + '.'
 $('#save-snapshot').download = 'keypaste-catalog-' + revision + '.json'
 
+let category
 let family = 'all'
 let pack = 'all'
 let selected = byKey.get(location.hash.slice(1)) ?? byKey.get('services/keypaste')
@@ -83,7 +96,7 @@ function icon(i, size = 24) {
 function enrich(i) {
   const meta = $('#meta')
   const names = make('p')
-  for (const alias of i.sites ?? [i.id, ...i.aliases]) names.append(make('code', alias))
+  for (const alias of i.sites ?? [i.id, ...i.aliases ?? []]) names.append(make('code', alias))
   meta.replaceChildren(names)
   const links = make('div', null, 'links')
   if (i.pack === 'interface') {
@@ -96,7 +109,33 @@ function enrich(i) {
     links.append(link('Credits', source + 'SOURCES.md'))
   }
   links.append(link('SVG source', source + 'icons/' + keyOf(i) + '.svg'))
+  if (i.id === 'keypaste') links.prepend(link('Brand guidelines', '/brand/'))
   meta.append(links)
+  const topics = make('div', null, 'topics')
+  for (const c of i.categories) topics.append(categoryLink(c))
+  meta.append(topics)
+  const related = make('div', null, 'related')
+  const ids = new Set()
+  // Include a peer from each family before filling the rest of the row.
+  const primary = i.categories.find(c => c.collection === 'development') ?? i.categories[0]
+  const others = primary.items.filter(key => key !== keyOf(i))
+  for (const prefix of ['interface/', 'services/', 'tools/']) {
+    const key = others.find(k => k.startsWith(prefix))
+    if (key) ids.add(key)
+  }
+  for (const key of others) {
+    if (ids.size >= 5) break
+    ids.add(key)
+  }
+  for (const key of ids) {
+    const other = byKey.get(key)
+    const a = link('', '#' + key)
+    a.setAttribute('aria-label', 'Related icon, ' + label(other))
+    a.title = label(other)
+    a.append(icon(other, 18))
+    related.append(a)
+  }
+  if (ids.size) meta.append(make('p', 'Related icons', 'related-label'), related)
 }
 
 function select(i, updateHash = false, open = false) {
@@ -106,7 +145,7 @@ function select(i, updateHash = false, open = false) {
   if (updateHash) history.replaceState(null, '', '#' + key)
   for (const el of $$('.tile')) el.setAttribute('aria-pressed', String(el.dataset.key === key))
   $('#name').textContent = label(i)
-  $('#kind').textContent = i.pack === 'interface' ? 'Interface icon' :
+  $('#kind').textContent = i.pack === 'interface' ? 'Interface icon' : i.pack === 'tools' ? 'Tool or platform' :
     (i.lettermark ? 'Lettermark' : 'Website mark') + (i.pack === 'core' ? ' · Core' : ' · Extra')
   $('#zoom-name').textContent = label(i)
   $('#magnify').replaceChildren(icon(i, 192))
@@ -132,17 +171,23 @@ mobileDialog.addEventListener('close', () => {
 small.addEventListener('change', () => { if (!small.matches && mobileDialog.open) mobileDialog.close() })
 
 function matches(i, q) {
-  if (family !== 'all' && familyOf(i) !== family) return false
+  if (category && !i.categories.includes(category)) return false
+  if (family === 'dev-tools' ? !development.has(keyOf(i)) : family !== 'all' && familyOf(i) !== family) return false
   if (pack !== 'all' && (pack === 'letters' ? !i.lettermark : i.pack !== pack)) return false
-  return !q || i.search.includes(q)
+  return !q || i.search.includes(q) || (q.length >= 3 && i.categories.some(c => c.search.includes(q)))
 }
 
 function rank(i, q) {
   if (q) {
-    if (i.id === q || i.name.toLowerCase() === q || (i.sites ?? i.aliases).includes(q)) return -2
-    return i.name.toLowerCase().startsWith(q) || i.id.startsWith(q) ? -1 : 0
+    if (i.id === q || i.name.toLowerCase() === q || (i.sites ?? i.aliases ?? []).includes(q)) return -2
+    return i.name.toLowerCase().startsWith(q) || i.id.startsWith(q) ? -1 : i.search.includes(q) ? 0 : 1
   }
-  const order = i.pack === 'interface' ? controls : brands
+  if (category) return category.items.indexOf(keyOf(i))
+  if (family === 'dev-tools') {
+    const pos = developersFirst.indexOf(keyOf(i))
+    return pos === -1 ? developersFirst.length : pos
+  }
+  const order = i.pack === 'interface' ? controls : i.pack === 'tools' ? toolsFirst : brands
   const at = order.indexOf(i.id)
   return at === -1 ? order.length : at
 }
@@ -166,7 +211,7 @@ function group(title, kind, members, amount) {
   name.id = 'heading-' + kind
   section.setAttribute('aria-labelledby', name.id)
   head.append(name, make('span', format(members.length)))
-  if (family === 'all' && members.length > amount) {
+  if (family === 'all' && !category && members.length > amount) {
     const all = make('button', 'View all')
     all.setAttribute('aria-label', 'View all ' + title.toLowerCase())
     all.append(icon(byKey.get('interface/arrow-right'), 14))
@@ -186,7 +231,7 @@ function group(title, kind, members, amount) {
     return additions[0]
   }
   append()
-  if (family !== 'all' || query.value.trim()) {
+  if (family !== 'all' || category || query.value.trim()) {
     more.onclick = () => append()?.focus({ preventScroll: true })
     section.append(more)
   }
@@ -197,35 +242,108 @@ function press(group, value) {
     if (el.matches('button')) el.setAttribute('aria-pressed', String(value === el.dataset[group]))
   }
 }
+const categorySearch = $('#category-search')
+const picker = $('#categories')
+function categoryLink(c, detail = false) {
+  const a = link('', '#category/' + c.id)
+  a.append(icon(byKey.get('interface/' + c.icon), 15), make('span', c.name))
+  if (detail) a.append(make('small', format(c.items.length)))
+  a.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (picker.open) picker.close()
+    if (mobileDialog.open) mobileDialog.close()
+    history.pushState(null, '', a.href)
+    showCategory(c)
+    $('#clear-category').focus({ preventScroll: true })
+    $('.toolbar').scrollIntoView({ block: 'nearest' })
+  }
+  return a
+}
+
+function categoryList() {
+  const q = clean(categorySearch.value)
+  const list = $('#category-list')
+  list.replaceChildren()
+  for (const [id, name] of Object.entries(collections)) {
+    const items = [...categories.values()].filter(c => c.collection === id &&
+      (!q || c.search.includes(q) || c.items.some(key => byKey.get(key).search.includes(q))))
+    if (!items.length) continue
+    const group = make('div', null, 'category-grid')
+    group.append(...items.map(c => categoryLink(c, true)))
+    list.append(make('h3', name), group)
+  }
+  $('#no-categories').hidden = list.childElementCount > 0
+}
+categorySearch.oninput = categoryList
+
+function showCategory(c) {
+  query.value = ''
+  family = 'all'
+  pack = 'all'
+  category = c
+  $('#clear-category span').textContent = c.name
+  $('#clear-category').setAttribute('aria-label', 'Clear category, ' + c.name)
+  $('#category-download').href = manifest.categories[c.id].path
+  $('#category-download').download = 'keypaste-' + c.id + '.zip'
+  render()
+  select(byKey.get(c.items[0]))
+}
+
 function render() {
-  const q = query.value.trim().toLowerCase()
+  const q = clean(query.value)
   const exact = q.includes('.') && gallery.find(i => i.sites?.includes(q))
   const filtered = (exact ? [exact] : gallery).filter(i => matches(i, q))
     .sort((a, b) => rank(a, q) - rank(b, q) || a.name.localeCompare(b.name, 'en'))
-  const first = filtered.filter(i => i.pack === 'interface')
-  const second = filtered.filter(i => i.pack !== 'interface')
-  const overview = family === 'all' && !q
-  const columns = Math.floor((results.clientWidth + 6) / (innerWidth <= 540 ? 81 : innerWidth <= 1040 ? 90 : 97))
+  const overview = family === 'all' && !category && !q
+  const columns = Math.max(3, Math.floor((results.clientWidth + 6) / (innerWidth <= 540 ? 81 : innerWidth <= 1040 ? 90 : 97)))
   results.replaceChildren()
-  group('Interface', 'interface', first, overview ? Math.max(columns, 3) * 2 : pageSize)
-  group('Websites', 'services', second, overview ? Math.max(columns, 3) * 4 : pageSize)
-  if (filtered.length && !filtered.includes(selected)) select(filtered[0])
+  if (family === 'dev-tools') group('Dev tools', 'dev-tools', filtered, pageSize)
+  else if (category) group(category.name, 'category', filtered, pageSize)
+  else {
+    const rows = [
+      ['Interface', 'interface', 2],
+      ['Websites', 'services', 4],
+      ['Tools & platforms', 'tools', 2]
+    ]
+    if (q && filtered.length) {
+      const first = familyOf(filtered[0])
+      rows.sort((a, b) => Number(b[1] === first) - Number(a[1] === first))
+    }
+    for (const [title, kind, count] of rows) {
+      group(title, kind, filtered.filter(i => familyOf(i) === kind), overview ? columns * count : pageSize)
+    }
+  }
+  const first = filtered[0]
+  if (first && (!filtered.includes(selected) || (q && rank(first, q) < rank(selected, q)))) select(first)
+  $('#category-links').hidden = Boolean(category || q)
+  $('#chosen-category').hidden = !category
+  if (!category && !q) {
+    const topics = (featured[family] ?? featured['dev-tools']).map(id => categoryLink(categories.get(id)))
+    if (family === 'tools') topics.splice(0, topics.length, link('All developer tools →', '#dev-tools'))
+    if (family === 'dev-tools') topics.push(link('Standalone marks →', '#tools'))
+    $('#category-links').replaceChildren(...topics)
+  }
   $('#empty').hidden = Boolean(filtered.length)
   $('#dock').hidden = !filtered.length
   $('#narrow').hidden = family !== 'services'
   $('#result-count').textContent = format(filtered.length) + (filtered.length === 1 ? ' match' : ' matches')
-  press('family', family)
+  press('family', category ? '' : family === 'tools' ? 'dev-tools' : family)
   press('pack', pack)
 }
-function switchFamily(value, scroll = false) {
+
+function switchFamily(value, scroll = false, update = true) {
   family = value
+  category = undefined
   pack = 'all'
+  if (update) history.replaceState(null, '', family === 'all' ? location.pathname : '#' + family)
   render()
   if (scroll) {
     $('.toolbar').scrollIntoView({ block: 'start' })
-    $('[data-family="' + family + '"]').focus({ preventScroll: true })
+    $('[data-family="' + (family === 'tools' ? 'dev-tools' : family) + '"]').focus({ preventScroll: true })
   }
 }
+$('#clear-category').onclick = () => { switchFamily('all'); $('#browse-categories').focus() }
 for (const el of $$('button[data-family]')) el.onclick = () => switchFamily(el.dataset.family)
 for (const el of $$('button[data-pack]')) el.onclick = () => { pack = el.dataset.pack; render() }
 for (const el of $$('button[data-size]')) el.onclick = () => {
@@ -269,10 +387,14 @@ function openDialog(id) {
   if ($('#menu').open) $('#menu').close()
   const target = document.getElementById(id)
   if (target.id === 'changes') showRemembered()
+  if (target === picker) {
+    categorySearch.value = ''
+    categoryList()
+  }
   target.showModal()
 }
 for (const b of $$('[data-open]')) b.onclick = () => openDialog(b.dataset.open)
-for (const dialog of [$('#changes'), $('#packs')]) {
+for (const dialog of [$('#changes'), $('#packs'), picker]) {
   dialog.addEventListener('close', () => {
     if (location.hash === '#' + dialog.id) history.replaceState(null, '', location.pathname)
   })
@@ -475,10 +597,21 @@ function reveal(i) {
 function followLink(initial = false) {
   const hash = location.hash.slice(1)
   for (const dialog of $$('dialog[open]')) dialog.close()
-  const item = byKey.get(hash)
-  if (initial) select(selected, false, Boolean(item))
-  else if (item) reveal(item)
-  if (hash === 'changes' || hash === 'packs') openDialog(hash)
+  const old = hash.startsWith('services/') && hash.slice(9)
+  const item = byKey.get(hash) ?? (old && Object.hasOwn(redirects, old) && byKey.get('services/' + redirects[old]))
+  if (item) {
+    if (keyOf(item) !== hash) history.replaceState(null, '', '#' + keyOf(item))
+    if (initial) select(item, false, true)
+    else reveal(item)
+    return
+  }
+  if (initial) select(selected)
+  if (['changes', 'packs', 'categories'].includes(hash)) { openDialog(hash); return }
+  const c = hash.startsWith('category/') && categories.get(hash.slice(9))
+  if (c) { showCategory(c); return }
+  query.value = ''
+  if (['interface', 'services', 'tools', 'dev-tools'].includes(hash)) switchFamily(hash, false, false)
+  else if (!initial) switchFamily('all', false, false)
 }
 window.addEventListener('hashchange', () => followLink())
 render()

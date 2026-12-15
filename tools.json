@@ -1,0 +1,368 @@
+[
+  {
+    "id": "alpinelinux",
+    "name": "Alpine Linux",
+    "source": "https://alpinelinux.org"
+  },
+  {
+    "id": "androidstudio",
+    "name": "Android Studio",
+    "source": "https://developer.android.com/studio"
+  },
+  {
+    "id": "argo",
+    "name": "Argo",
+    "source": "https://github.com/cncf/artwork/blob/c2e619cdf85e8bac090ceca7c0834c5cfedf9426/projects/argo/icon/black/argo-icon-black.svg"
+  },
+  {
+    "id": "bash",
+    "name": "Bash",
+    "source": "https://www.gnu.org/software/bash/",
+    "art": "keypaste",
+    "drawing": "A simple shell prompt in a hexagon."
+  },
+  {
+    "id": "c",
+    "name": "C",
+    "source": "https://commons.wikimedia.org/wiki/File:The_C_Programming_Language_logo.svg"
+  },
+  {
+    "id": "centos",
+    "name": "CentOS",
+    "source": "https://wiki.centos.org/ArtWork/Brand/Logo"
+  },
+  {
+    "id": "clojure",
+    "name": "Clojure",
+    "source": "https://commons.wikimedia.org/wiki/File:Clojure_logo.svg"
+  },
+  {
+    "id": "containerd",
+    "name": "containerd",
+    "source": "https://cncf-branding.netlify.app/projects/containerd/"
+  },
+  {
+    "id": "cplusplus",
+    "name": "C++",
+    "source": "https://github.com/isocpp/logos/tree/64ef037049f87ac74875dbe72695e59118b52186"
+  },
+  {
+    "id": "csharp",
+    "name": "C#",
+    "source": "https://dotnet.microsoft.com/languages/csharp",
+    "art": "keypaste",
+    "drawing": "A compact C and hash share the six-sided outline."
+  },
+  {
+    "id": "css",
+    "name": "CSS",
+    "source": "https://github.com/CSS-Next/logo.css/blob/bacc20878227204b283c68a6b935f8279e06b0cd/css.svg",
+    "guidelines": "https://github.com/CSS-Next/logo.css"
+  },
+  {
+    "id": "dotenv",
+    "name": ".ENV",
+    "source": "https://github.com/motdotla/dotenv/blob/40e75440337d1de2345dc8326d6108331f583fd8/dotenv.svg"
+  },
+  {
+    "id": "edge",
+    "name": "Microsoft Edge",
+    "source": "https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/microsoftedge.svg",
+    "art": "simple-icons-8",
+    "drawing": "Simplified single-color profile of the breaking wave."
+  },
+  {
+    "id": "elasticsearch",
+    "name": "Elasticsearch",
+    "source": "https://www.elastic.co/brand"
+  },
+  {
+    "id": "elixir",
+    "name": "Elixir",
+    "source": "https://github.com/elixir-lang/elixir-lang.github.com/tree/031746384ee23b9be19298c92a9699c56cc05845/images/logo",
+    "guidelines": "https://elixir-lang.org/trademarks/"
+  },
+  {
+    "id": "ffmpeg",
+    "name": "FFmpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:FFmpeg_Logo_new.svg"
+  },
+  {
+    "id": "firefox",
+    "name": "Firefox",
+    "source": "https://mozilla.design/firefox/logos-usage/",
+    "guidelines": "https://mozilla.design/firefox/logos-usage/"
+  },
+  {
+    "id": "freebsd",
+    "name": "FreeBSD",
+    "source": "https://www.freebsdfoundation.org/about/project/"
+  },
+  {
+    "id": "ghostty",
+    "name": "Ghostty",
+    "source": "https://github.com/ghostty-org/website/blob/7093f052a2f35e0247fcb828ede644ed74a749a0/public/ghostty-logo.svg"
+  },
+  {
+    "id": "githubactions",
+    "name": "GitHub Actions",
+    "source": "https://github.com/features/actions"
+  },
+  {
+    "id": "gnome",
+    "name": "GNOME",
+    "source": "https://wiki.gnome.org/Engagement/BrandGuidelines",
+    "guidelines": "https://gitlab.gnome.org/Teams/Design/brand/-/blob/master/brand-book.pdf"
+  },
+  {
+    "id": "gradle",
+    "name": "Gradle",
+    "source": "https://gradle.com/brand",
+    "guidelines": "https://gradle.com/brand"
+  },
+  {
+    "id": "haskell",
+    "name": "Haskell",
+    "source": "https://wiki.haskell.org/Thompson-Wheeler_logo"
+  },
+  {
+    "id": "html5",
+    "name": "HTML5",
+    "source": "https://www.w3.org/html/logo/"
+  },
+  {
+    "id": "intellijidea",
+    "name": "IntelliJ IDEA",
+    "source": "https://www.jetbrains.com/idea/",
+    "guidelines": "https://www.jetbrains.com/company/brand/"
+  },
+  {
+    "id": "jaeger",
+    "name": "Jaeger",
+    "source": "https://github.com/cncf/artwork/blob/e7e09686c20db6ddac06e482cf3338b0c8b2e22d/projects/jaeger/icon/black/jaeger-icon-black.svg",
+    "guidelines": "https://github.com/cncf/artwork/blob/e7e09686c20db6ddac06e482cf3338b0c8b2e22d/projects/jaeger/jaeger-logo-guide.pdf",
+    "art": "keypaste",
+    "drawing": "Compact mascot with a brim and binoculars."
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "source": "https://www.java.com/",
+    "art": "keypaste",
+    "drawing": "Steam and three stacked curves suggest the cup at small sizes."
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "source": "https://github.com/voodootikigod/logo.js",
+    "art": "keypaste",
+    "drawing": "A Gantari JS monogram cut into the corner of a square."
+  },
+  {
+    "id": "json",
+    "name": "JSON",
+    "source": "https://commons.wikimedia.org/wiki/File:JSON_vector_logo.svg"
+  },
+  {
+    "id": "k3s",
+    "name": "K3s",
+    "source": "https://k3s.io"
+  },
+  {
+    "id": "kde",
+    "name": "KDE",
+    "source": "https://kde.org/stuff/clipart",
+    "guidelines": "https://kde.org/stuff/clipart"
+  },
+  {
+    "id": "kibana",
+    "name": "Kibana",
+    "source": "https://www.elastic.co/brand"
+  },
+  {
+    "id": "less",
+    "name": "Less",
+    "source": "https://github.com/less/logo/blob/c9c10c328cfc00071e92443934b35e389310abf8/less_logo.ai"
+  },
+  {
+    "id": "linux",
+    "name": "Linux",
+    "source": "https://www.linuxfoundation.org/the-linux-mark/",
+    "art": "keypaste",
+    "drawing": "The penguin uses open eyes, a pale belly and splayed feet."
+  },
+  {
+    "id": "linuxcontainers",
+    "name": "Linux Containers",
+    "source": "https://github.com/lxc/linuxcontainers.org/blob/29d3299ddf8718099b6de1464570fbbadbaabecb/static/img/containers.svg"
+  },
+  {
+    "id": "lua",
+    "name": "Lua",
+    "source": "https://www.lua.org/images/",
+    "guidelines": "https://www.lua.org/images/",
+    "art": "keypaste",
+    "drawing": "The two satellites and name remain. The dashed orbit drops out at small sizes."
+  },
+  {
+    "id": "manjaro",
+    "name": "Manjaro",
+    "source": "https://manjaro.org"
+  },
+  {
+    "id": "markdown",
+    "name": "Markdown",
+    "source": "https://github.com/dcurtis/markdown-mark/tree/360a3657fef7f6ad0b303296a95ad52985caa0d3",
+    "guidelines": "https://github.com/dcurtis/markdown-mark"
+  },
+  {
+    "id": "opengl",
+    "name": "OpenGL",
+    "source": "https://www.khronos.org/legal/trademarks",
+    "guidelines": "https://www.khronos.org/files/legal/Khronos-Logo-Usage-Guide.pdf",
+    "art": "keypaste",
+    "drawing": "The GL initials sit inside a shortened orbital arc."
+  },
+  {
+    "id": "opensuse",
+    "name": "openSUSE",
+    "source": "https://github.com/openSUSE/artwork/blob/33e94aa76837c09f03d1712705949b71a246a53b/logos/buttons/button-colour.svg",
+    "guidelines": "https://en.opensuse.org/Portal:Artwork"
+  },
+  {
+    "id": "openvpn",
+    "name": "OpenVPN",
+    "source": "https://openvpn.net",
+    "guidelines": "https://openvpn.net/legal"
+  },
+  {
+    "id": "opera",
+    "name": "Opera",
+    "source": "https://brand.opera.com/1472-2/opera-logos/",
+    "guidelines": "https://brand.opera.com"
+  },
+  {
+    "id": "perl",
+    "name": "Perl",
+    "source": "https://github.com/metacpan/perl-assets/blob/56b555711934dde8fd0b20ec29ecc3bf81a3d493/blessed/src/010.svg"
+  },
+  {
+    "id": "postcss",
+    "name": "PostCSS",
+    "source": "https://postcss.org",
+    "art": "keypaste",
+    "drawing": "Simple arcs and a single triangle preserve the alchemical construction."
+  },
+  {
+    "id": "powershell",
+    "name": "PowerShell",
+    "source": "https://github.com/PowerShell/PowerShell",
+    "art": "keypaste",
+    "drawing": "Pitched console with a short cursor."
+  },
+  {
+    "id": "pycharm",
+    "name": "PyCharm",
+    "source": "https://www.jetbrains.com/company/brand/logos/",
+    "guidelines": "https://www.jetbrains.com/company/brand/"
+  },
+  {
+    "id": "rabbitmq",
+    "name": "RabbitMQ",
+    "source": "https://www.rabbitmq.com",
+    "guidelines": "https://www.rabbitmq.com/trademark-guidelines.html"
+  },
+  {
+    "id": "rancher",
+    "name": "Rancher",
+    "source": "https://rancher.com/brand-guidelines/",
+    "guidelines": "https://rancher.com/brand-guidelines/"
+  },
+  {
+    "id": "safari",
+    "name": "Safari",
+    "source": "https://apps.apple.com/us/app/safari/id1146562112",
+    "art": "keypaste",
+    "drawing": "Eight cardinal ticks and a split compass needle replace the fine scale."
+  },
+  {
+    "id": "scala",
+    "name": "Scala",
+    "source": "https://www.scala-lang.org"
+  },
+  {
+    "id": "tmux",
+    "name": "tmux",
+    "source": "https://github.com/tmux/tmux/blob/e26356607e38cbb4676a7c91815ae2d5734443c3/logo/tmux-logo-1-color.svg"
+  },
+  {
+    "id": "torbrowser",
+    "name": "Tor Browser",
+    "source": "https://styleguide.torproject.org/brand-assets"
+  },
+  {
+    "id": "vault",
+    "name": "Vault",
+    "source": "https://www.hashicorp.com/brand",
+    "guidelines": "https://www.hashicorp.com/brand"
+  },
+  {
+    "id": "vulkan",
+    "name": "Vulkan",
+    "source": "https://www.khronos.org/legal/trademarks",
+    "guidelines": "https://www.khronos.org/files/legal/Khronos-Logo-Usage-Guide.pdf",
+    "art": "keypaste",
+    "drawing": "A large V keeps the overhanging arc legible when the full word is too small."
+  },
+  {
+    "id": "webassembly",
+    "name": "WebAssembly",
+    "source": "https://webassembly.org"
+  },
+  {
+    "id": "webstorm",
+    "name": "WebStorm",
+    "source": "https://www.jetbrains.com/company/brand/logos",
+    "guidelines": "https://www.jetbrains.com/company/brand"
+  },
+  {
+    "id": "wezterm",
+    "name": "WezTerm",
+    "source": "https://github.com/wez/wezterm/blob/fe78b5821fc106c1061f4c1cc454ff01e74bf97d/assets/icon/wezterm-icon.svg"
+  },
+  {
+    "id": "windows",
+    "name": "Windows",
+    "source": "https://www.microsoft.com/windows",
+    "art": "keypaste",
+    "drawing": "Four equal panes with a narrow cross for the monochrome system icon."
+  },
+  {
+    "id": "wireguard",
+    "name": "WireGuard",
+    "source": "https://www.wireguard.com",
+    "guidelines": "https://www.wireguard.com/trademark-policy"
+  },
+  {
+    "id": "xcode",
+    "name": "Xcode",
+    "source": "https://developer.apple.com/develop"
+  },
+  {
+    "id": "xml",
+    "name": "XML",
+    "source": "https://www.w3.org/Icons/XML",
+    "art": "keypaste",
+    "drawing": "Three Gantari capitals replace the handwritten word at small sizes."
+  },
+  {
+    "id": "yaml",
+    "name": "YAML",
+    "source": "https://commons.wikimedia.org/wiki/File:Official_YAML_Logo.svg"
+  },
+  {
+    "id": "zsh",
+    "name": "Zsh",
+    "source": "https://github.com/Zsh-art/logo/blob/17617f2f6c70c65943a48745c91d997e7561f19d/svg/white_logomark.svg"
+  }
+]

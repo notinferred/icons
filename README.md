@@ -7,15 +7,24 @@
 
 [Browse the gallery](https://icons.keypaste.com/) · [Download packs](https://icons.keypaste.com/#packs) · [Drawing principles](https://icons.keypaste.com/principles/) · [Brand guidelines](https://icons.keypaste.com/brand/) · [Sources and licenses](SOURCES.md)
 
-Small, single-colour SVGs for a dark interface and the pages it meets. Interface icons describe controls and item types. Website marks identify services. All use a 24 × 24 view box and inherit `currentColor`. The separate [brand assets](brand/) contain the transparent Iris glyph, its light-ink version for dark surfaces and the outlined wordmark.
+Small, single-colour SVGs for a dark interface and the pages it meets. Interface icons describe controls and item types. Website marks identify services. Standalone tool symbols identify software, platforms and languages without a hostname. All use a 24 × 24 view box and inherit `currentColor`. The separate [brand assets](brand/) contain the transparent Iris glyph, its light-ink version for dark surfaces and the outlined wordmark.
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
-| Interface | 106 | 3.5 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
-| Core websites | 100 | 21.9 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
-| Extra websites | 833 | 165.2 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
+| [Interface](https://icons.keypaste.com/#interface) | 400 | 11.9 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
+| [Core websites](https://icons.keypaste.com/#services) | 100 | 22.2 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
+| Extra websites | 832 | 163.9 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
+| [Tools and platforms](https://icons.keypaste.com/#tools) | 63 | 16.4 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-tools.zip) · [JSON](https://icons.keypaste.com/tools.json) |
 
 The two website collections cover 1,003 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.keypaste.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
+
+## Find related drawings
+
+[Browse 84 categories](https://icons.keypaste.com/#categories) across interface, development and everyday sites. Search by subject, action, tool, name or exact hostname. Each drawing links to its categories and related icons. Each category has a direct link and its own ZIP.
+
+[Dev tools](https://icons.keypaste.com/#dev-tools) brings together related entries from all four packs. For example, [Containers & orchestration](https://icons.keypaste.com/#category/containers) links Docker and Kubernetes to containerd and the generic container, cluster and registry controls. A category refers to each drawing by its existing key. The [ZIP](https://icons.keypaste.com/categories/containers.zip) preserves those folders so identical names in different families stay distinct.
+
+The [category index](taxonomy.json) groups drawings for browsing. The runtime packs stay independent of it. Use [the tool metadata](tools.json) for references and drawing notes. The hosted `tools.json` contains only the compiled path map, version and kind.
 
 ## Use an SVG
 
@@ -37,7 +46,7 @@ npm run preview
 
 The first command reads only the interface sources and writes `dist-interface/`. The second builds the full gallery, SVG archives, the [brand kit](https://icons.keypaste.com/keypaste-brand.zip), packs, manifest and comparison snapshot in `dist/`. The preview command builds and serves a live local copy at the loopback address it prints. Set `PORT` to select a port. Stop it with Ctrl+C.
 
-Interface JSON holds an `icons` map from ID to path and a separate `aliases` map from older names to IDs. Website JSON contains a version, a pack kind and rows of `[id, hostnames, path]`. Titles, notes, source links, upstream fingerprints and fonts stay out of these runtime files.
+Interface JSON holds an `icons` map from ID to path and a separate `aliases` map from older names to IDs. Website JSON contains a version, a pack kind and rows of `[id, hostnames, path]`. Titles, notes, source links, upstream fingerprints and fonts stay out of these runtime files. [Former website IDs](service-aliases.json) keep gallery links and direct SVG downloads working after a consolidation.
 
 ## Keep lookups local
 
@@ -65,7 +74,7 @@ console.log(catalog.markForSite('pypi.org').id)
 
 - Pass a canonical ASCII hostname, without a port or URL. Matching is case-insensitive and exact. Try the exact host first. If appropriate, let the caller pass its independently determined registrable site as a second lookup. Never guess a site by removing labels.
 - Pin the descriptor alongside the trusted core at build time. Fetch the same `pin.path` for everyone from the distribution origin without credentials, site parameters or referrer. Limit the decoded transfer to `pin.bytes`. The loader checks length, SHA-256, schema, paths and duplicate names before installing. Cache only verified bytes by digest. A failed install leaves the core intact and can be retried.
-- `manifest.json` is a change signal. A remote checksum alone cannot establish trust. Refresh the pinned descriptor when adopting a reviewed catalog. The static site serves content-addressed copies of the current packs. Keep the previous verified cache if a pinned path is unavailable.
+- `manifest.json` is a change signal. A remote checksum alone cannot establish trust. Refresh the pinned descriptor when adopting a reviewed catalog. The site serves the current packs and [retained versions](retained-packs.json) by digest. Keep the previous verified cache if a pinned path is unavailable.
 - Browsing the gallery and searching its catalog happen locally after the page loads. A direct SVG download requests that specific asset. Use shared packs for private in-app lookups.
 
 ## Detect changes
@@ -84,18 +93,21 @@ The upstream image check is a separate maintainer tool. With no arguments it onl
 ```sh
 npm run references
 npm run references -- --local ./tab-images
+npm run review -- ./tab-images ./review.html docker.com github.com
 npm run references -- --online keypaste.com github.com
 npm run references -- --online --all
 ```
 
 [references.json](references.json) stores SHA-256 baselines and optional public source paths. A missing baseline is distinct from an unchanged image. Byte changes can reflect re-encoding. A changed link can indicate a new filename even while the former image still exists. A blocked request or unreadable response is inconclusive. Review the tab image and the owner’s current artwork before editing a drawing or accepting a new digest. No check replaces an SVG or writes a baseline.
 
+Open the local review sheet to compare the supplied file with the current drawing at 62 and 18 px. Omit the hostnames to include every matching local file. Shared references across different drawings are flagged. The sheet embeds the local images and must stay out of the published site and repository. Use a new filename each time.
+
 ## Contribute and verify
 
-1. Read [PRINCIPLES.md](PRINCIPLES.md). Use a lowercase, hyphenated ID and one canonical path under `icons/interface/` or `icons/services/`. Give each service a sorted entry in [services.json](services.json) and include a public reference. Record the reason for a redraw.
+1. Read [PRINCIPLES.md](PRINCIPLES.md). Use a lowercase, hyphenated ID and one canonical path under `icons/interface/`, `icons/services/` or `icons/tools/`. Add a public reference in [services.json](services.json) or [tools.json](tools.json) for each mark. Keep entries sorted, explain redraws and assign every drawing to a category.
 2. Review the silhouette at actual sizes, with neighbours, on dark and light grounds. Use the larger grid to inspect paths and gaps.
 3. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. The source tree excludes generated output and reference images.
 
-The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.keypaste.com. Preview a deployment with `wrangler deploy --dry-run`. An authorised maintainer can publish the checked revision with `wrangler deploy`.
+The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.keypaste.com. Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. An authorised maintainer can publish the checked revision with `wrangler deploy`.
 
 Original code and artwork use [AGPL-3.0-only](LICENSE). Third-party assets and marks have their own [credits and notices](SOURCES.md).
