@@ -1,12 +1,14 @@
 import { constructionFigure, specimens } from './grid.mjs'
 import { drawingAtSize, toSvg } from '../lib/drawing.mjs'
-import { iconKey, family } from './packs.mjs'
+import { iconKey } from './packs.mjs'
+import { drawingKind } from '../lib/changes.mjs'
 
 const examples = {
   'what-to-preserve': ['method', [['interface/container', 'Control'], ['services/docker', 'Website'], ['tools/containerd', 'Tool']]],
   'give-each-shape-one-job': ['roles', [['interface/key', 'A kind'], ['interface/copy', 'An action'], ['services/github', 'The product']]],
   'start-at-the-size-people-see': ['scale', [12, 14, 16, 18, 24, 32].map(n => ['interface/lock', n + ' px', n])],
   'use-a-consistent-hand-for-controls': ['outlines', [['interface/lock', 'Lock'], ['interface/lock-open', 'Unlock'], ['interface/vault', 'Vault']]],
+  'draw-detailed-subjects': ['outlines', [['ui/skiing', 'Skiing'], ['ui/bridge', 'Bridge'], ['ui/forklift', 'Forklift']]],
   'reuse-established-shapes': ['reuse', [
     ['interface/key', 'API key'], ['interface/key-square', 'SSH key'], ['interface/key-plus', 'Add key'],
     ['interface/file-lock-2', 'File'], ['interface/folder-lock', 'Folder'], ['interface/user-lock', 'Person']
@@ -35,7 +37,7 @@ export function guide(template, text, gallery, illustrations = examples) {
     const row = cells.map(([key, name, size = 46, weight = 1.6]) => {
       const item = icons.get(key)
       const attrs = 'aria-hidden="true" width="' + size + '" height="' + size + '"'
-      const svg = toSvg(family(item), drawingAtSize(item, size), item.accent).replace('<svg ', '<svg ' + attrs + ' ')
+      const svg = toSvg(drawingKind(item), drawingAtSize(item, size), item.accent).replace('<svg ', '<svg ' + attrs + ' ')
         .replace('stroke-width="1.6"', 'stroke-width="' + weight + '"')
       return '<a href="/#' + key + '"><span>' + svg + '</span><small>' + name + '</small></a>'
     })

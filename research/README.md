@@ -56,22 +56,24 @@ We tested nine weights between 1.4 and 2.0 on all 512 controls. Each cell below 
 
 | Size | 1.55 | 1.6 | 1.65 | 1.7 | 1.8 | 2 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 12 px | 154 / 269 | 137 / 254 | 147 / 265 | 149 / 270 | 136 / 255 | 140 / 257 |
-| 14 px | 4 / 103 | 0 / 98 | 10 / 105 | 14 / 102 | 34 / 121 | 26 / 122 |
-| 16 px | 5 / 24 | 0 / 28 | 3 / 24 | 1 / 23 | 8 / 32 | 11 / 41 |
-| 18 px | 0 / 5 | 0 / 5 | 0 / 6 | 0 / 6 | 0 / 7 | 1 / 16 |
-| 20 px | 1 / 4 | 0 / 3 | 2 / 3 | 1 / 2 | 1 / 4 | 4 / 12 |
-| 24 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 4 / 4 | 8 / 11 |
+| 12 px | 151 / 267 | 134 / 251 | 143 / 262 | 146 / 267 | 133 / 252 | 136 / 254 |
+| 14 px | 4 / 99 | 0 / 92 | 9 / 99 | 14 / 97 | 34 / 118 | 25 / 119 |
+| 16 px | 5 / 23 | 0 / 27 | 3 / 23 | 1 / 22 | 8 / 31 | 11 / 40 |
+| 18 px | 0 / 5 | 0 / 5 | 0 / 5 | 0 / 5 | 0 / 6 | 1 / 15 |
+| 20 px | 1 / 4 | 0 / 3 | 2 / 3 | 1 / 2 | 1 / 4 | 4 / 11 |
+| 24 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 4 / 4 | 8 / 10 |
 | 32 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 2 |
 | 48 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
-At 16 px, a 1.55-unit pen helps four cases across positions while introducing five aligned failures. At 12 px the 1.8 pen saves one aligned case and adds one across positions. This gives little reason for a universal size curve. A constant 1.6 **screen-pixel** stroke flagged 63 at 16 px. Apply the scale to the pen exactly once.
+At 16 px, a 1.55-unit pen helps four cases across positions while introducing five aligned failures. At 12 px the 1.8 pen saves one aligned case and adds one across positions. This gives little reason for a universal size curve. A constant 1.6 **screen-pixel** stroke flagged 58 at 16 px. Apply the scale to the pen exactly once.
 
-Try [Globe at 16 px](https://icons.notinferred.com/grid/#globe). Choose **Half-pixel offset** at 1×. The horizontal and vertical placements each passed alone. Moving both axes together changed the count. At this size 10 controls flagged on the horizontal shift, 14 on the vertical shift and 9 on both axes together. Some appear more than once, leaving 28 distinct controls to check. Align the origin of the icon box first.
+Try [Globe at 16 px](https://icons.notinferred.com/grid/#globe). Choose **Half-pixel offset** at 1×. The horizontal and vertical placements each passed alone. Moving both axes together changed the count. At this size 9 controls flagged on the horizontal shift, 13 on the vertical shift and 9 on both axes together. Some appear more than once, leaving 27 distinct controls to check. Align the origin of the icon box first.
 
 At 2× the 1.6-unit path passed this count test at every sampled position and size. For 1×, centre 16 px artwork in a 30 px row with seven whole pixels on either side. Prefer 16 or 18 px when a detail matters. At 12 px even well-aligned artwork can lose lines. The control’s label and hit area need their own space.
 
 [Alarm clock off](https://icons.notinferred.com/grid/#alarm-clock-off) keeps the dial, bells and feet in place. Its diagonal runs through the dial, replacing the hands. A full-canvas slash had obscured a bell and a foot. The [server family](https://icons.notinferred.com/grid/#registry) uses the same two trays across states. These controls retained their stroke and opening counts at all four placements from 14 px up. Check their silhouettes separately at 12 px.
+
+The updated [phone family](https://icons.notinferred.com/ui/?q=phones) uses a 16-unit outer radius and a 14-unit inner radius. A wider grip keeps the opening connected on the test grid. The rising slash crosses the narrow grip on Phone off, preserving both ends.
 
 ## After the redraw
 
@@ -79,7 +81,7 @@ The first two columns use the same 439 IDs on a 1× display with aligned origins
 
 | Size | Before | Revised | Added | Standard alone |
 | --- | --- | --- | --- | --- |
-| 12 px | 141 | 115 | 22 | 144 |
+| 12 px | 141 | 114 | 20 | 141 |
 | 14 px | 75 | 0 | 0 | 15 |
 | 16 px | 44 | 0 | 0 | 5 |
 | 18 px | 17 | 0 | 0 | 2 |
@@ -88,7 +90,7 @@ The first two columns use the same 439 IDs on a 1× display with aligned origins
 | 32 px | 3 | 0 | 0 | 0 |
 | 48 px | 3 | 0 | 0 | 0 |
 
-These are the sizes we used during design. The aligned results are sensitive to that choice. At 16 px, 28 icons still flag at some half-pixel placement. A single 50% cutoff is stricter. See the [nine-weight results](https://icons.notinferred.com/research/weights.json) for that count, the [current review](https://icons.notinferred.com/research/review.json) for the aligned cases and the [original study](https://icons.notinferred.com/research/baseline.json) for the initial paths’ results. A passing count can still hide an uneven junction or an unclear metaphor.
+These are the sizes we used during design. The aligned results are sensitive to that choice. At 16 px, 27 icons still flag at some half-pixel placement. A single 50% cutoff is stricter. See the [nine-weight results](https://icons.notinferred.com/research/weights.json) for that count, the [current review](https://icons.notinferred.com/research/review.json) for the aligned cases and the [original study](https://icons.notinferred.com/research/baseline.json) for the initial paths’ results. A passing count can still hide an uneven junction or an unclear metaphor.
 
 ## Guidelines by size
 

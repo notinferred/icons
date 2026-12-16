@@ -1,10 +1,10 @@
 import { drawingAtSize, smallLimit, splitInk, toSvg } from './lib/drawing.mjs'
 import { sameInk, sizePreview, widths } from './sizes.js'
-import { compareCatalogs, remember, restore, familyOf, keyOf } from './lib/changes.mjs'
+import { compareCatalogs, remember, restore, drawingKind, familyOf, keyOf } from './lib/changes.mjs'
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => Array.from(document.querySelectorAll(selector))
-const { gallery, manifest, taxonomy, redirects } = JSON.parse($('#catalog').textContent)
+const { gallery, manifest, taxonomy, redirects, uiAliases } = JSON.parse($('#catalog').textContent)
 $('#catalog').remove()
 const format = n => n.toLocaleString('en-US')
 const make = (tag, text, className) => {
@@ -24,9 +24,12 @@ function link(text, href, download) {
 }
 const label = i => i.pack === 'interface' ? i.name.charAt(0).toUpperCase() + i.name.slice(1) : i.name
 const byKey = new Map(gallery.map(i => [keyOf(i), i]))
-const ui = gallery.filter(i => i.pack === 'interface')
+const sectionOf = i => i.pack === 'ui' ? 'interface' : familyOf(i)
+const ui = gallery.filter(i => sectionOf(i) === 'interface')
+const fromUI = new Map(Object.entries(uiAliases).map(([id, base]) => [base, id]))
 const aliasKeys = new Map([
-  ...ui.flatMap(i => i.aliases.map(name => ['interface/' + name, keyOf(i)])),
+  ...Object.entries(uiAliases).map(([id, base]) => ['ui/' + id, 'interface/' + base]),
+  ...ui.flatMap(i => (i.aliases ?? []).map(name => ['interface/' + name, keyOf(i)])),
   ...Object.entries(redirects).map(([name, id]) => ['services/' + name, 'services/' + id])
 ])
 const findEntry = key => byKey.get(aliasKeys.get(key) ?? key)
@@ -51,7 +54,7 @@ const featured = {
 }
 const toolsFirst = 'linux windows firefox edge javascript bash powershell cplusplus java html5 css csharp safari kotlin'.split(' ')
 const developersFirst = 'services/docker interface/container services/kubernetes services/github services/claude tools/linux services/vscode tools/javascript services/podman services/gitlab tools/bash services/postgresql services/redis services/vercel services/cloudflare services/azure'.split(' ')
-const clean = s => s.toLowerCase().trim().replace(/\\s+/g, ' ')
+const clean = s => s.toLowerCase().trim().replace(/\s+/g, ' ')
 for (const i of gallery) {
   const terms = taxonomy.keywords[keyOf(i)] ?? ''
   i.search = clean([i.id, i.name, ...i.sites ?? i.aliases ?? [], terms].join(' '))
@@ -64,7 +67,7 @@ for (const c of categories.values()) {
     if (c.collection === 'development') development.add(key)
   }
 }
-const packs = { interface: 'Interface', core: 'Core websites', extra: 'Extra websites', tools: 'Tools & platforms' }
+const packs = { interface: 'Interface', ui: 'Additional controls', core: 'Core websites', extra: 'Extra websites', tools: 'Tools & platforms' }
 $('#intro').textContent = format(ui.length) + ' interface icons, ' + tools.length + ' tools and ' + format(sites.length) + ' marks for ' + format(quantity) + ' websites.'
 $('#revision').textContent = revision
 $('#current-version').textContent = 'This page shows catalog ' + revision + '.'
@@ -89,7 +92,7 @@ function icon(i, size = 24) {
   svg.setAttribute('aria-hidden', 'true')
   svg.setAttribute('width', size)
   svg.setAttribute('height', size)
-  const outline = i.pack === 'interface'
+  const outline = drawingKind(i) === 'interface'
   svg.setAttribute('fill', outline ? 'none' : 'currentColor')
   if (outline) {
     svg.setAttribute('stroke', 'currentColor')
@@ -115,6 +118,11 @@ function enrich(i) {
   if (i.pack === 'interface') {
     meta.append(make('p', '24 × 24 grid · 1.6 stroke · Round caps and joins'))
     links.append(link('Drawing guide', '/grid/#' + i.id), link('Design principles', '/principles/'))
+    if (fromUI.has(i.id)) links.append(link('UI comparison', '/ui/#' + fromUI.get(i.id)))
+  } else if (i.pack === 'ui') {
+    meta.append(make('p', i.drawing || 'UI Awesome · 24 × 24 grid · ' + (i.solid ? 'Expanded outline' : '1.6 stroke')))
+    links.append(link('UI comparison', '/ui/#' + i.id), link('Drawing rules', '/principles/'),
+      link('Editable SVG', 'ui/editable/' + i.id + '.svg', true))
   } else {
     if (i.drawing) meta.append(make('p', i.drawing))
     links.append(link('Reference', i.source))
@@ -124,12 +132,13 @@ function enrich(i) {
     const peer = (tool ? 'services/' : 'tools/') + i.id
     if (byKey.has(peer)) links.append(link(tool ? 'Website entry' : 'Tool entry', '#' + peer))
   }
-  links.append(link('SVG source', source + 'icons/' + keyOf(i) + '.svg'))
+  if (i.pack === 'ui') links.append(link('Drawing source', source + 'collections/'))
+  else links.append(link('SVG source', source + 'icons/' + keyOf(i) + '.svg'))
   if (i.small) {
     meta.append(make('p', 'Small version through ' + smallLimit + ' px. ' + i.smallReason))
     links.append(link('Small SVG', 'small/' + keyOf(i) + '.svg', true))
   }
-  else if (i.pack !== 'interface') {
+  else if (sectionOf(i) !== 'interface') {
     const section = i.lettermark ? 'lettermarks' : i.pack === 'tools' ? 'tool-marks' : 'website-marks'
     links.append(link('Drawing rules', '/research/construction/#' + section))
   }
@@ -153,7 +162,7 @@ function enrich(i) {
   const primary = i.categories.find(c => c.collection === 'development') ?? i.categories[0]
   const others = primary.items.filter(key => key !== current)
   add(others.find(key => byKey.get(key).id === i.id))
-  for (const prefix of ['interface/', 'services/', 'tools/']) {
+  for (const prefix of ['interface/', 'ui/', 'services/', 'tools/']) {
     add(others.find(k => k.startsWith(prefix)))
   }
   others.forEach(add)
@@ -175,7 +184,7 @@ function select(i, updateHash = false, open = false) {
   if (updateHash) history.replaceState(null, '', '#' + key)
   for (const el of $$('.tile')) el.setAttribute('aria-pressed', String(el.dataset.key === key))
   $('#name').textContent = label(i)
-  $('#kind').textContent = i.pack === 'interface' ? 'Interface icon' : i.pack === 'tools' ? (i.lettermark ? 'Tool lettermark' : 'Tool or platform') :
+  $('#kind').textContent = i.pack === 'ui' ? 'Interface icon · Additional controls' : i.pack === 'interface' ? 'Interface icon' : i.pack === 'tools' ? (i.lettermark ? 'Tool lettermark' : 'Tool or platform') :
     (i.lettermark ? 'Lettermark' : 'Website mark') + (i.pack === 'core' ? ' · Core' : ' · Extra')
   $('#zoom-name').textContent = label(i)
   $('#magnify').replaceChildren(icon(i, 192))
@@ -206,7 +215,7 @@ small.addEventListener('change', () => { if (!small.matches && mobileDialog.open
 
 function matches(i, q) {
   if (category && !i.categories.includes(category)) return false
-  if (family === 'dev-tools' ? !development.has(keyOf(i)) : family !== 'all' && familyOf(i) !== family) return false
+  if (family === 'dev-tools' ? !development.has(keyOf(i)) : family !== 'all' && sectionOf(i) !== family) return false
   if (pack !== 'all' && (pack === 'letters' ? !i.lettermark : i.pack !== pack)) return false
   return !q || i.search.includes(q) || (q.length >= 3 && i.categories.some(c => c.search.includes(q)))
 }
@@ -221,7 +230,7 @@ function rank(i, q) {
     const pos = developersFirst.indexOf(keyOf(i))
     return pos === -1 ? developersFirst.length : pos
   }
-  const order = i.pack === 'interface' ? controls : i.pack === 'tools' ? toolsFirst : brands
+  const order = sectionOf(i) === 'interface' ? controls : i.pack === 'tools' ? toolsFirst : brands
   const at = order.indexOf(i.id)
   return at === -1 ? order.length : at
 }
@@ -359,11 +368,11 @@ function render() {
       ['Tools & platforms', 'tools', 2]
     ]
     if (q && filtered.length) {
-      const first = familyOf(filtered[0])
+      const first = sectionOf(filtered[0])
       rows.sort((a, b) => Number(b[1] === first) - Number(a[1] === first))
     }
     for (const [title, kind, count] of rows) {
-      group(title, kind, filtered.filter(i => familyOf(i) === kind), overview ? columns * count : pageSize)
+      group(title, kind, filtered.filter(i => sectionOf(i) === kind), overview ? columns * count : pageSize)
     }
   }
   const first = filtered[0]
@@ -440,7 +449,7 @@ async function copy(text, message) {
     input.select()
   }
 }
-$('#copy').onclick = () => copy(toSvg(familyOf(selected), selected.d, selected.accent), 'SVG copied')
+$('#copy').onclick = () => copy(toSvg(drawingKind(selected), selected.d, selected.accent), 'SVG copied')
 $('#permalink').onclick = () => copy(location.origin + location.pathname + '#' + keyOf(selected), 'Link copied')
 function openDialog(id) {
   if ($('#menu').open) $('#menu').close()
@@ -663,7 +672,7 @@ $('#previous').onchange = async event => {
 
 function reveal(i) {
   query.value = i.id
-  switchFamily(familyOf(i))
+  switchFamily(sectionOf(i))
   select(i, true, true)
   query.scrollIntoView({ block: 'nearest' })
 }

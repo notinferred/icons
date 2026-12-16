@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { iconId, indexPack } from '../lib/catalog.mjs'
-import { describe, familyOf as family, keyOf as iconKey } from '../lib/changes.mjs'
+import { drawingKind, describe, familyOf as family, keyOf as iconKey } from '../lib/changes.mjs'
 import { readSvg, toSvg } from '../lib/drawing.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -149,8 +149,8 @@ export function snapshot(gallery) {
   return {
     version: 1,
     icons: gallery.map(i => ({
-      ...describe(i), sha256: sha256(toSvg(family(i), i.d, i.accent)),
-      ...(i.small && { smallSha256: sha256(toSvg(family(i), i.small)) })
+      ...describe(i), sha256: sha256(toSvg(drawingKind(i), i.d, i.accent)),
+      ...(i.small && { smallSha256: sha256(toSvg(drawingKind(i), i.small)) })
     }))
   }
 }

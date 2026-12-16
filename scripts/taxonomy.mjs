@@ -31,11 +31,11 @@ export function taxonomy(gallery, data = JSON.parse(readFileSync(new URL('../tax
       }
     }
     for (const key of items) {
-      if (!keys.has(key) || (collection === 'interface' && !key.startsWith('interface/')) ||
+      if (!keys.has(key) || (collection === 'interface' && !/^(interface|ui)\//.test(key)) ||
           (collection === 'websites' && !key.startsWith('services/'))) {
         throw Error('Invalid member ' + key + ' in ' + id)
       }
-      if (collection !== 'development' || !key.startsWith('interface/')) remaining.delete(key)
+      if (collection !== 'development' || !/^(interface|ui)\//.test(key)) remaining.delete(key)
     }
   }
   if (remaining.size) throw Error('Uncategorized icons ' + [...remaining].join(', '))

@@ -67,8 +67,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #111211;
 }
-button.primary { background: var(--accent); color: #111211; font-weight: 600 }
-button.primary:hover { background: var(--link) }
+button.primary, .button.primary { background: var(--accent); color: #111211; font-weight: 600 }
+button.primary:hover, .button.primary:hover { background: var(--link) }
 .icon-button { width: 32px; min-height: 32px; padding: 0; color: var(--muted); background: transparent }
 .icon-button:hover { color: var(--ink) }
 .wrap { max-width: 1288px; width: 100%; padding-inline: 24px; margin-inline: auto }
@@ -424,6 +424,11 @@ button.mobile.has-updates::after { right: 1px; top: 3px }
 .related a:hover { background: var(--hover); color: var(--link) }
 #meta .related-label { margin: 10px 0 0 }
 #meta .related-label + .related { margin-top: 3px }
+.library-links { white-space: nowrap }
+@media (min-width: 821px) and (max-width: 1119px) {
+  .library-links .mobile { display: inline-flex }
+  .library-links [href="/research/"], .library-links [href^="https://github.com"] { display: none }
+}
 @media (min-width: 821px) and (max-width: 965px) {
   .top nav { gap: 15px; font-size: 13px }
   .top nav .long { display: none }

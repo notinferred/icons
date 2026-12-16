@@ -180,7 +180,7 @@ group('Sharing', 'square', 'Maintain open space around the outward arrow or the 
 group('Mail', 'wide', 'Let the envelope fold meet at a single point. Separate a confirmation mark from the flap and keep the address loop open.', {
   object: 'mail message-square at-sign', state: 'mail-open mail-check'
 })
-group('Calls', 'diagonal', 'Keep the receiver ends and curve steady. Change only the upper-right direction or call waves. Leave clear space around the off slash.', {
+group('Calls', 'diagonal', 'Keep the receiver ends and curve steady. Change only the upper-right direction or call waves. On Phone off, cross the narrow grip with a rising slash so both ends remain readable.', {
   object: 'phone', state: 'phone-incoming phone-outgoing phone-call phone-off'
 })
 group('Audio equipment', 'wide', 'Keep paired ear cups balanced. Separate the boom from the cup. Give the megaphone handle a clear attachment to its horn.', {

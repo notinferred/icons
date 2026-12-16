@@ -105,10 +105,15 @@ test('related controls use the same hosts and lower-right modifiers', () => {
   endsWith(ui['database-backup'].slice(11), 'vault-backup')
 })
 
-test('off strokes follow the fixed diagonal or the exact diameter of a framed dial', () => {
+test('off strokes cross the subject on a fixed diagonal or the exact diameter of a framed dial', () => {
   for (const [id, path] of Object.entries(ui)) {
     if (!id.endsWith('-off')) continue
-    if (id === 'alarm-clock-off') {
+    if (id === 'phone-off') {
+      // A descending slash would hide both ends of the diagonal receiver.
+      startsWith([['M', 3, 21], ['L', 21, 3]], id)
+      assert.deepEqual(path.slice(5, 10), ui.phone.slice(1, 6))
+      assert.deepEqual(path.slice(-7, -1), ui.phone.slice(-9, -3))
+    } else if (id === 'alarm-clock-off') {
       // The clock has an interior state slot. Covering the whole canvas
       // would run through one bell and almost parallel with a foot.
       const dial = ui['alarm-clock'].slice(0, 4)

@@ -1,5 +1,5 @@
 {
-  "sha256": "8e97771a54794d0f58948f8ed22765625f8e1401e601ea02a625befd79dfb93a",
+  "sha256": "b9e5d7a301523e556a62e1bd88ae595cf3f007c8d474f6c13891395e33573377",
   "icons": 512,
   "engines": {
     "chromium": "149.0.7827.55",
@@ -40,48 +40,48 @@
   "smallLimit": 18,
   "counts": {
     "12/1/1.4": {
-      "aligned": 150,
-      "anyPhase": 259,
+      "aligned": 146,
+      "anyPhase": 256,
       "midpoint": 498
     },
     "12/1/1.5": {
-      "aligned": 151,
-      "anyPhase": 270,
+      "aligned": 148,
+      "anyPhase": 267,
       "midpoint": 498
     },
     "12/1/1.55": {
-      "aligned": 154,
-      "anyPhase": 269,
+      "aligned": 151,
+      "anyPhase": 267,
       "midpoint": 496
     },
     "12/1/1.6": {
-      "aligned": 137,
-      "anyPhase": 254,
+      "aligned": 134,
+      "anyPhase": 251,
       "midpoint": 493
     },
     "12/1/1.65": {
-      "aligned": 147,
-      "anyPhase": 265,
+      "aligned": 143,
+      "anyPhase": 262,
       "midpoint": 486
     },
     "12/1/1.7": {
-      "aligned": 149,
-      "anyPhase": 270,
+      "aligned": 146,
+      "anyPhase": 267,
       "midpoint": 486
     },
     "12/1/1.75": {
-      "aligned": 149,
-      "anyPhase": 269,
+      "aligned": 146,
+      "anyPhase": 266,
       "midpoint": 485
     },
     "12/1/1.8": {
-      "aligned": 136,
-      "anyPhase": 255,
+      "aligned": 133,
+      "anyPhase": 252,
       "midpoint": 484
     },
     "12/1/2": {
-      "aligned": 140,
-      "anyPhase": 257,
+      "aligned": 136,
+      "anyPhase": 254,
       "midpoint": 422
     },
     "12/2/1.4": {
@@ -102,77 +102,77 @@
     "12/2/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 11
+      "midpoint": 10
     },
     "12/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 17
+      "midpoint": 16
     },
     "12/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 15
+      "midpoint": 14
     },
     "12/2/1.75": {
       "aligned": 0,
       "anyPhase": 1,
-      "midpoint": 22
+      "midpoint": 21
     },
     "12/2/1.8": {
       "aligned": 1,
       "anyPhase": 2,
-      "midpoint": 27
+      "midpoint": 26
     },
     "12/2/2": {
       "aligned": 5,
-      "anyPhase": 9,
-      "midpoint": 36
+      "anyPhase": 8,
+      "midpoint": 35
     },
     "14/1/1.4": {
       "aligned": 4,
-      "anyPhase": 107,
+      "anyPhase": 102,
       "midpoint": 491
     },
     "14/1/1.5": {
-      "aligned": 13,
-      "anyPhase": 102,
+      "aligned": 12,
+      "anyPhase": 97,
       "midpoint": 469
     },
     "14/1/1.55": {
       "aligned": 4,
-      "anyPhase": 103,
+      "anyPhase": 99,
       "midpoint": 462
     },
     "14/1/1.6": {
       "aligned": 0,
-      "anyPhase": 98,
+      "anyPhase": 92,
       "midpoint": 462
     },
     "14/1/1.65": {
-      "aligned": 10,
-      "anyPhase": 105,
+      "aligned": 9,
+      "anyPhase": 99,
       "midpoint": 448
     },
     "14/1/1.7": {
       "aligned": 14,
-      "anyPhase": 102,
+      "anyPhase": 97,
       "midpoint": 436
     },
     "14/1/1.75": {
       "aligned": 28,
-      "anyPhase": 110,
+      "anyPhase": 107,
       "midpoint": 178
     },
     "14/1/1.8": {
       "aligned": 34,
-      "anyPhase": 121,
+      "anyPhase": 118,
       "midpoint": 185
     },
     "14/1/2": {
-      "aligned": 26,
-      "anyPhase": 122,
-      "midpoint": 227
+      "aligned": 25,
+      "anyPhase": 119,
+      "midpoint": 224
     },
     "14/2/1.4": {
       "aligned": 0,
@@ -217,52 +217,52 @@
     "14/2/2": {
       "aligned": 1,
       "anyPhase": 3,
-      "midpoint": 23
+      "midpoint": 22
     },
     "16/1/1.4": {
       "aligned": 12,
-      "anyPhase": 42,
+      "anyPhase": 41,
       "midpoint": 472
     },
     "16/1/1.5": {
       "aligned": 12,
-      "anyPhase": 40,
-      "midpoint": 346
+      "anyPhase": 39,
+      "midpoint": 345
     },
     "16/1/1.55": {
       "aligned": 5,
-      "anyPhase": 24,
-      "midpoint": 129
+      "anyPhase": 23,
+      "midpoint": 122
     },
     "16/1/1.6": {
       "aligned": 0,
-      "anyPhase": 28,
-      "midpoint": 123
+      "anyPhase": 27,
+      "midpoint": 118
     },
     "16/1/1.65": {
       "aligned": 3,
-      "anyPhase": 24,
-      "midpoint": 125
+      "anyPhase": 23,
+      "midpoint": 120
     },
     "16/1/1.7": {
       "aligned": 1,
-      "anyPhase": 23,
-      "midpoint": 99
+      "anyPhase": 22,
+      "midpoint": 94
     },
     "16/1/1.75": {
       "aligned": 1,
-      "anyPhase": 22,
-      "midpoint": 101
+      "anyPhase": 21,
+      "midpoint": 96
     },
     "16/1/1.8": {
       "aligned": 8,
-      "anyPhase": 32,
-      "midpoint": 107
+      "anyPhase": 31,
+      "midpoint": 106
     },
     "16/1/2": {
       "aligned": 11,
-      "anyPhase": 41,
-      "midpoint": 164
+      "anyPhase": 40,
+      "midpoint": 159
     },
     "16/2/1.4": {
       "aligned": 0,
@@ -307,7 +307,7 @@
     "16/2/2": {
       "aligned": 0,
       "anyPhase": 1,
-      "midpoint": 18
+      "midpoint": 17
     },
     "18/1/1.4": {
       "aligned": 4,
@@ -316,43 +316,43 @@
     },
     "18/1/1.5": {
       "aligned": 0,
-      "anyPhase": 6,
-      "midpoint": 55
+      "anyPhase": 5,
+      "midpoint": 53
     },
     "18/1/1.55": {
       "aligned": 0,
       "anyPhase": 5,
-      "midpoint": 57
+      "midpoint": 55
     },
     "18/1/1.6": {
       "aligned": 0,
       "anyPhase": 5,
-      "midpoint": 60
+      "midpoint": 58
     },
     "18/1/1.65": {
       "aligned": 0,
-      "anyPhase": 6,
-      "midpoint": 59
+      "anyPhase": 5,
+      "midpoint": 57
     },
     "18/1/1.7": {
       "aligned": 0,
-      "anyPhase": 6,
-      "midpoint": 73
+      "anyPhase": 5,
+      "midpoint": 72
     },
     "18/1/1.75": {
       "aligned": 0,
-      "anyPhase": 5,
-      "midpoint": 76
+      "anyPhase": 4,
+      "midpoint": 75
     },
     "18/1/1.8": {
       "aligned": 0,
-      "anyPhase": 7,
-      "midpoint": 92
+      "anyPhase": 6,
+      "midpoint": 91
     },
     "18/1/2": {
       "aligned": 1,
-      "anyPhase": 16,
-      "midpoint": 139
+      "anyPhase": 15,
+      "midpoint": 135
     },
     "18/2/1.4": {
       "aligned": 0,
@@ -427,22 +427,22 @@
     "20/1/1.7": {
       "aligned": 1,
       "anyPhase": 2,
-      "midpoint": 39
+      "midpoint": 38
     },
     "20/1/1.75": {
       "aligned": 1,
       "anyPhase": 3,
-      "midpoint": 46
+      "midpoint": 45
     },
     "20/1/1.8": {
       "aligned": 1,
       "anyPhase": 4,
-      "midpoint": 50
+      "midpoint": 49
     },
     "20/1/2": {
       "aligned": 4,
-      "anyPhase": 12,
-      "midpoint": 90
+      "anyPhase": 11,
+      "midpoint": 89
     },
     "20/2/1.4": {
       "aligned": 0,
@@ -507,32 +507,32 @@
     "24/1/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 15
+      "midpoint": 14
     },
     "24/1/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 20
+      "midpoint": 19
     },
     "24/1/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 17
+      "midpoint": 16
     },
     "24/1/1.75": {
       "aligned": 1,
       "anyPhase": 3,
-      "midpoint": 24
+      "midpoint": 23
     },
     "24/1/1.8": {
       "aligned": 4,
       "anyPhase": 4,
-      "midpoint": 27
+      "midpoint": 26
     },
     "24/1/2": {
       "aligned": 8,
-      "anyPhase": 11,
-      "midpoint": 38
+      "anyPhase": 10,
+      "midpoint": 37
     },
     "24/2/1.4": {
       "aligned": 0,
@@ -622,7 +622,7 @@
     "32/1/2": {
       "aligned": 0,
       "anyPhase": 2,
-      "midpoint": 20
+      "midpoint": 19
     },
     "32/2/1.4": {
       "aligned": 0,
@@ -931,11 +931,8 @@
       "paperclip",
       "passkey",
       "paste",
-      "phone",
       "phone-call",
-      "phone-incoming",
       "phone-off",
-      "phone-outgoing",
       "picture-in-picture",
       "pin-off",
       "pipeline",
@@ -1078,11 +1075,6 @@
       "one-time-code",
       "palette",
       "passkey",
-      "phone",
-      "phone-call",
-      "phone-incoming",
-      "phone-off",
-      "phone-outgoing",
       "picture-in-picture",
       "pin-off",
       "plug-off",
@@ -1101,7 +1093,6 @@
       "siren",
       "smartphone",
       "strikethrough",
-      "tablet",
       "trophy",
       "user",
       "user-check",
@@ -1138,7 +1129,6 @@
       "lock-keyhole",
       "mic",
       "passkey",
-      "phone-off",
       "pin-off",
       "rocket",
       "send",
@@ -1257,10 +1247,8 @@
         "package",
         "package-open",
         "palette",
-        "phone",
         "phone-call",
-        "phone-incoming",
-        "phone-outgoing",
+        "phone-off",
         "picture-in-picture",
         "pin-off",
         "pipeline",
@@ -1414,10 +1402,8 @@
         "paperclip",
         "passkey",
         "paste",
-        "phone",
         "phone-call",
-        "phone-incoming",
-        "phone-outgoing",
+        "phone-off",
         "picture-in-picture",
         "pin-off",
         "plug-off",
@@ -1579,11 +1565,7 @@
         "palette",
         "paperclip",
         "passkey",
-        "phone",
         "phone-call",
-        "phone-incoming",
-        "phone-off",
-        "phone-outgoing",
         "pin-off",
         "radar",
         "radio",
@@ -1666,11 +1648,6 @@
         "mic",
         "monitor-off",
         "one-time-code",
-        "phone",
-        "phone-call",
-        "phone-incoming",
-        "phone-off",
-        "phone-outgoing",
         "pin-off",
         "rocket",
         "scooter",
@@ -1714,11 +1691,6 @@
         "one-time-code",
         "palette",
         "passkey",
-        "phone",
-        "phone-call",
-        "phone-incoming",
-        "phone-off",
-        "phone-outgoing",
         "picture-in-picture",
         "pin-off",
         "plug-off",
@@ -1732,8 +1704,6 @@
         "shield-lock",
         "shopping-cart",
         "siren",
-        "smartphone",
-        "tablet",
         "user-check",
         "user-minus",
         "user-plus",
@@ -1808,7 +1778,6 @@
         "cookie",
         "drone",
         "key-off",
-        "phone-off",
         "rocket",
         "siren",
         "user"
@@ -1824,7 +1793,6 @@
         "list-clock",
         "mic",
         "passkey",
-        "phone-off",
         "pin-off",
         "send",
         "webhook-off"

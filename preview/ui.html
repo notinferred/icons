@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171817">
+  <meta name="description" content="Compare UI Awesome drawings with the interface library. Explore new icons and see which familiar shapes stayed in use.">
+  <title>UI comparison · notinferred icons</title>
+  <link rel="icon" type="image/svg+xml" href="/identity/favicon.svg">
+  <link rel="preload" href="/gantari-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/ui/compare.css">
+  <script type="module" src="/ui/compare.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <a href="/" class="brand" aria-label="notinferred icons home">
+        <img src="/identity/notinferred-reverse.svg" width="165" height="30" alt="notinferred">
+        <span>icons</span>
+      </a>
+      <nav aria-label="Resources">
+        <a class="nav-text" href="/grid/">Drawing grid</a>
+        <a class="nav-text" href="/principles/">Design principles</a>
+        <a class="button" href="/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>UI comparison</h1>
+        <p id="lede">See the new controls and compare the drawings that changed.</p>
+      </div>
+      <label class="search">
+        <!-- icon search -->
+        <input id="ui-search" type="search" placeholder="Find an icon or Material name" aria-label="Find an icon or Material name" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+    </section>
+    <details id="archives">
+      <summary>Download all 963 icons</summary>
+      <div class="links">
+        <a href="/icons-ui-standard.zip" download>Standard SVGs</a>
+        <a href="/icons-ui-regular.zip" download>Regular outlines</a>
+        <a href="/icons-ui-bold.zip" download>Bold outlines</a>
+        <a href="/icons-ui-editable.zip" download>Editable SVGs</a>
+        <a href="/ui/coverage.csv" download>Coverage CSV</a>
+      </div>
+      <p>Each ZIP includes all 963 names and their Material aliases. Choose Standard for everyday use. Regular and Bold expand the 1.5 and 2 unit strokes to filled paths. Editable keeps strokes and cutouts separate.</p>
+    </details>
+    <div class="controls">
+      <div class="row toolbar">
+        <div class="group" id="filters" role="group" aria-label="Show icons">
+          <button data-show="all" aria-pressed="true">All <span></span></button>
+          <button data-show="added">Added <span></span></button>
+          <button data-show="refined">Refined <span></span></button>
+          <button data-show="updated">Updated <span></span></button>
+          <button data-show="kept">Kept <span></span></button>
+        </div>
+        <div class="row preferences">
+          <select id="theme" aria-label="Theme"><option value="">All themes</option></select>
+          <select id="size" aria-label="Icon size">
+            <option>12 px</option><option>16 px</option><option>18 px</option><option>20 px</option>
+            <option>24 px</option><option>32 px</option><option selected>48 px</option><option>64 px</option>
+          </select>
+          <button id="tone" aria-pressed="false">Light</button>
+        </div>
+      </div>
+      <div class="row legend">
+        <span id="count" role="status"></span>
+        <span class="key"><span>Before</span> <span aria-hidden="true">→</span> <strong>Library</strong></span>
+        <label><input type="checkbox" id="changes"> Only differences</label>
+      </div>
+    </div>
+    <noscript>Enable JavaScript for the interactive comparison.</noscript>
+    <div id="sheets"></div>
+    <button id="reset" hidden>Clear filters</button>
+    <div class="end">
+      <p>Pairs show UI Awesome on the left and the chosen drawing on the right. Updated pairs compare the previous library drawing with the new one. A single icon keeps its original geometry. Standard strokes use 1.6 units on a 24-unit grid.</p>
+      <div class="links">
+        <a href="/ui/coverage.csv" download>Coverage CSV</a>
+        <a href="/ui/review.json" download>Comparison JSON</a>
+      </div>
+    </div>
+  </main>
+  <dialog id="zoom" aria-labelledby="name">
+    <div class="row">
+      <h2 id="name" tabindex="-1"></h2>
+      <button id="previous" aria-label="Previous icon">←</button>
+      <button id="next" aria-label="Next icon">→</button>
+      <button id="ui-close" aria-label="Close"><!-- icon x --></button>
+    </div>
+    <div class="row options">
+      <p id="context"></p>
+      <button id="show-guides" aria-pressed="false">Grid</button>
+      <select id="ui-weight" aria-label="Drawing style">
+        <option value="standard">Standard</option>
+        <option value="regular">Regular</option>
+        <option value="bold">Bold</option>
+        <option value="editable">Editable</option>
+      </select>
+    </div>
+    <div id="studies"></div>
+    <p id="dimensions" hidden></p>
+    <p id="note"></p>
+    <div class="row tools">
+      <a class="button primary" id="ui-download" download>Download SVG</a>
+      <button id="ui-copy">Copy SVG</button>
+      <button id="ui-share">Copy link</button>
+      <button id="switch">Light</button>
+      <a id="existing">View in library</a>
+    </div>
+    <p role="status" id="result"></p>
+  </dialog>
+</body>
+</html>

@@ -1,7 +1,11 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { smallLimit, toSvg } from '../lib/drawing.mjs'
-import { collect, collectInterface, compile, iconKey, family, sha256 } from './packs.mjs'
-import { taxonomy } from './taxonomy.mjs'
+import { collectInterface, compile, iconKey, family, sha256 } from './packs.mjs'
+import { drawingKind } from '../lib/changes.mjs'
+import { collectLibrary } from '../collections/library.mjs'
+import { coverageCsv } from '../collections/review.mjs'
+import { study } from '../collections/study.mjs'
+import { uiDownloads } from '../collections/downloads.mjs'
 import { zip } from './zip.mjs'
 import { drawingGuides } from './fit.mjs'
 import { template } from './grid.mjs'
@@ -13,10 +17,10 @@ const json = value => JSON.stringify(value).replaceAll('<', '\\u003c')
 const interfaceOnly = process.argv[2] === '--interface'
 if (process.argv.length > (interfaceOnly ? 3 : 2)) throw Error('Usage: node scripts/build.mjs [--interface]')
 
-const { gallery, packs } = interfaceOnly ? collectInterface() : collect()
+const library = interfaceOnly ? collectInterface() : collectLibrary()
+const { gallery, packs, categories } = library
 const { manifest, files } = compile(packs, gallery)
 const archives = {}
-const categories = interfaceOnly ? null : taxonomy(gallery)
 
 function addCredits(entries, marks) {
   entries.set('LICENSE', read('LICENSE'))
@@ -33,13 +37,16 @@ for (const { kind } of packs) {
   const members = gallery.filter(i => i.pack === kind)
   for (const i of members) {
     const file = 'icons/' + iconKey(i) + '.svg'
-    const svg = toSvg(family(i), i.d, i.accent)
+    const svg = toSvg(drawingKind(i), i.d, i.accent)
     entries.set(i.id + '.svg', svg)
     files.set(file, svg)
   }
-  addCredits(entries, kind !== 'interface')
+  addCredits(entries, !['ui', 'interface'].includes(kind))
   if (kind === 'interface') entries.set('aliases.json', read('interface-aliases.json'))
-  else {
+  else if (kind === 'ui') {
+    entries.set('SOURCES.md', read('collections/README.md'))
+    entries.set('aliases.json', json(packs.find(p => p.kind === 'ui').aliases) + '\n')
+  } else {
     const metadata = members.map(({ d, small, smallReason, ...record }) => record)
     entries.set(family(members[0]) + '.json', JSON.stringify(metadata, null, 2) + '\n')
   }
@@ -50,6 +57,7 @@ for (const { kind } of packs) {
 }
 
 if (!interfaceOnly) {
+  uiDownloads(files, manifest, library, read)
   const small = { version: 1, maxSize: smallLimit, icons: {} }
   const drawings = new Map()
   for (const item of gallery.filter(i => i.small)) {
@@ -125,8 +133,16 @@ if (!interfaceOnly) {
   const html = read('preview/index.html').toString()
     .replace(/<!-- icon ([a-z-]+) -->/g, (_, id) => toSvg('interface', ui[id])
       .replace('<svg ', '<svg aria-hidden="true" width="16" height="16" '))
-    .replace('<!-- catalog -->', () => json({ gallery, manifest, taxonomy: categories, redirects }))
+    .replace('<!-- catalog -->', () => json({ gallery, manifest, taxonomy: categories, redirects, uiAliases: packs.find(p => p.kind === 'ui').aliases }))
   files.set('index.html', html)
+  files.set('ui/index.html', read('preview/ui.html').toString()
+    .replace(/<!-- icon ([a-z-]+) -->/g, (_, id) => toSvg('interface', ui[id])
+      .replace('<svg ', '<svg aria-hidden="true" width="16" height="16" ')))
+  files.set('ui/review.json', json(study(library)) + '\n')
+  files.set('ui/coverage.csv', coverageCsv(library.review))
+  files.set('ui/compare.js', read('preview/ui.js'))
+  files.set('ui/compare.css', read('preview/ui.css'))
+  files.set('ui/render.mjs', read('collections/render.mjs'))
   const article = read('preview/principles.html').toString()
   files.set('icons-grid.svg', template())
   const fit = drawingGuides(gallery, JSON.parse(read('research/review.json')), JSON.parse(read('research/weights.json')))
