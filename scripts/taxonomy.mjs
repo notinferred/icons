@@ -13,7 +13,7 @@ export function taxonomy(gallery, data = JSON.parse(readFileSync(new URL('../tax
   const keys = new Set(gallery.map(iconKey))
   const remaining = new Set(keys)
   const ids = new Set()
-  for (const { id, name, collection, icon, terms, items } of data.categories) {
+  for (const { id, name, collection, icon, terms, items, sections } of data.categories) {
     if (typeof id !== 'string' || !iconId.test(id) || ids.has(id) || !kind.has(collection) ||
         !validLabel(name) || !validLabel(terms) || !keys.has('interface/' + icon)) {
       throw Error('Invalid category ' + id)
@@ -21,6 +21,14 @@ export function taxonomy(gallery, data = JSON.parse(readFileSync(new URL('../tax
     ids.add(id)
     if (!Array.isArray(items) || !items.length || new Set(items).size !== items.length) {
       throw Error('Empty category or duplicate entry in ' + id)
+    }
+    if (sections !== undefined) {
+      if (!Array.isArray(sections) || sections.length < 2 ||
+          sections.some(s => !validLabel(s?.name) || !Array.isArray(s.items) || !s.items.length) ||
+          new Set(sections.map(s => s.name)).size !== sections.length ||
+          JSON.stringify(sections.flatMap(s => s.items)) !== JSON.stringify(items)) {
+        throw Error('Sections must partition category in order ' + id)
+      }
     }
     for (const key of items) {
       if (!keys.has(key) || (collection === 'interface' && !key.startsWith('interface/')) ||

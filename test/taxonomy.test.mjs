@@ -57,5 +57,8 @@ test('missing, duplicate, empty, orphaned and mixed category entries fail valida
   invalid((d, c) => { c.collection = 'other' })
   invalid(d => { d.keywords['interface/missing'] = 'obsolete' })
   invalid(d => { d.keywords = true })
+  invalid(d => { d.categories.find(c => c.id === 'alert-channels').sections.reverse() })
+  invalid(d => { d.categories.find(c => c.id === 'alert-channels').sections[1].items.pop() })
+  invalid(d => { d.categories.find(c => c.id === 'alert-channels').sections[0].name = 'Chat' })
   invalid(d => { d.categories = d.categories.filter(c => c.collection !== 'interface') })
 })

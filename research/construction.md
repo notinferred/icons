@@ -76,6 +76,24 @@ The [test script](https://github.com/notinferred/keypaste-icons/blob/main/script
 
 [Download the results](https://icons.keypaste.com/research/spacing.csv) for all gaps, sizes, browsers, dot diameters and three opacity cutoffs. Run `node scripts/spacing.mjs` with the same [browser setup](https://icons.keypaste.com/research/#how-to-repeat-it). A 16 px icon at 2× uses the 32 physical pixel trial and still selects the small drawing.
 
+## When a gap is too wide
+
+The nearest two edges can be inside the same component. Check the spaces between components separately. In [Registry](https://icons.keypaste.com/grid/#registry), the earlier drawing had a 1.2-unit gap inside a tray and **4.4 units** between trays. The two panels looked unrelated. Increasing the stroke would close the smaller opening first.
+
+Keep the 1.6-unit pen. The revised trays reach from y = 2.25 to 10 and y = 14 to 21.75 on their centrelines. This gives 2.4 units of clear space between them, or 1.6 CSS px at 16 px. The tightest internal gap is now about 2.08 units. The status lights sit on the horizontal midline of each tray. Compare [Server](https://icons.keypaste.com/grid/#server) and [Server cog](https://icons.keypaste.com/grid/#server-cog).
+
+| Registry | Pen | Clear strip | Ink on the 24-unit canvas |
+| --- | --- | --- | --- |
+| [Previous drawing](https://github.com/notinferred/keypaste-icons/blob/aeb0241261ae98584a35650e98c0a82c4cd3222f/icons/interface/registry.svg) | 1.6 | 4.4 | 29% |
+| Revised geometry | 1.6 | 2.4 | 32% |
+| Previous drawing with a heavier pen | 3.6 | 2.4 | 67% |
+
+Choose **Measure** to see clear strips and the approximate share of the whole canvas covered by ink. We drew each control on transparent 384 × 384 canvases in Chromium and WebKit and averaged the opacity of all pixels. Round to the nearest percent for this comparison. The 3.6-unit trial illustrates what happens if stroke alone absorbs the two-unit difference. It loses detail inside the panels. Compare the balance of related drawings without setting a universal percentage for a letter, line or filled symbol.
+
+**Review above 3 units.** Project every continuous stroke, including its caps, onto the horizontal and vertical axes. Merge overlapping spans and inspect the spaces between them. A clear strip across the full drawing catches rows or columns that drift apart. It excludes the outer margin and enclosed openings. A diagonal or an overlapping part can hide a strip. Inspect those separately on the grid.
+
+This is a review threshold for interface drawings. Start repeated panels around 2 to 2.5 units. The first pass flagged 51 standard or compact drawings out of 530. The revised set retains 47 intentional cases across 42 controls, including the space for content between [Brackets](https://icons.keypaste.com/grid/#brackets) and the equal intervals on a [Grip](https://icons.keypaste.com/grid/#grip-vertical). Each retained case has [a reason and a limit](https://github.com/notinferred/keypaste-icons/blob/main/scripts/fit.mjs). A change beyond that limit prompts review. For filled marks, compare the counters, silhouette and clear space with the owner’s artwork.
+
 ## Corners and junctions
 
 A round SVG join softens the outside of a point. A rounded turn in the path changes the shape itself. See the [SVG stroke model](https://www.w3.org/TR/SVG2/painting.html#StrokeProperties) and [path construction](https://www.w3.org/TR/SVG2/paths.html). Use the smallest turn that belongs to the object.

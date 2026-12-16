@@ -56,20 +56,22 @@ We tested nine weights between 1.4 and 2.0 on all 512 controls. Each cell below 
 
 | Size | 1.55 | 1.6 | 1.65 | 1.7 | 1.8 | 2 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 12 px | 156 / 269 | 139 / 254 | 150 / 265 | 152 / 270 | 138 / 255 | 143 / 257 |
-| 14 px | 4 / 113 | 0 / 108 | 12 / 114 | 15 / 112 | 35 / 130 | 29 / 127 |
-| 16 px | 5 / 28 | 0 / 32 | 10 / 34 | 8 / 33 | 15 / 42 | 11 / 45 |
-| 18 px | 0 / 6 | 0 / 6 | 0 / 6 | 0 / 7 | 0 / 8 | 1 / 20 |
+| 12 px | 154 / 269 | 137 / 254 | 147 / 265 | 149 / 270 | 136 / 255 | 140 / 257 |
+| 14 px | 4 / 103 | 0 / 98 | 10 / 105 | 14 / 102 | 34 / 121 | 26 / 122 |
+| 16 px | 5 / 24 | 0 / 28 | 3 / 24 | 1 / 23 | 8 / 32 | 11 / 41 |
+| 18 px | 0 / 5 | 0 / 5 | 0 / 6 | 0 / 6 | 0 / 7 | 1 / 16 |
 | 20 px | 1 / 4 | 0 / 3 | 2 / 3 | 1 / 2 | 1 / 4 | 4 / 12 |
-| 24 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 4 / 4 | 9 / 12 |
+| 24 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 4 / 4 | 8 / 11 |
 | 32 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 2 |
 | 48 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
-At 16 px, a 1.55-unit pen helps four cases across positions while introducing five aligned failures. At 12 px the 1.8 pen saves one aligned case and adds one across positions. This gives little reason for a universal size curve. A constant 1.6 **screen-pixel** stroke flagged 70 at 16 px. Apply the scale to the pen exactly once.
+At 16 px, a 1.55-unit pen helps four cases across positions while introducing five aligned failures. At 12 px the 1.8 pen saves one aligned case and adds one across positions. This gives little reason for a universal size curve. A constant 1.6 **screen-pixel** stroke flagged 63 at 16 px. Apply the scale to the pen exactly once.
 
-Try [Globe at 16 px](https://icons.keypaste.com/grid/#globe). Choose **Half-pixel offset** at 1×. The horizontal and vertical placements each passed alone. Moving both axes together changed the count. At this size 14 controls flagged on the horizontal shift, 17 on the vertical shift and 9 on both axes together. Some appear more than once, leaving 32 distinct controls to check. Align the origin of the icon box first.
+Try [Globe at 16 px](https://icons.keypaste.com/grid/#globe). Choose **Half-pixel offset** at 1×. The horizontal and vertical placements each passed alone. Moving both axes together changed the count. At this size 10 controls flagged on the horizontal shift, 14 on the vertical shift and 9 on both axes together. Some appear more than once, leaving 28 distinct controls to check. Align the origin of the icon box first.
 
 At 2× the 1.6-unit path passed this count test at every sampled position and size. For 1×, centre 16 px artwork in a 30 px row with seven whole pixels on either side. Prefer 16 or 18 px when a detail matters. At 12 px even well-aligned artwork can lose lines. The control’s label and hit area need their own space.
+
+[Alarm clock off](https://icons.keypaste.com/grid/#alarm-clock-off) keeps the dial, bells and feet in place. Its diagonal runs through the dial, replacing the hands. A full-canvas slash had obscured a bell and a foot. The [server family](https://icons.keypaste.com/grid/#registry) uses the same two trays across states. These controls retained their stroke and opening counts at all four placements from 14 px up. Check their silhouettes separately at 12 px.
 
 ## After the redraw
 
@@ -77,7 +79,7 @@ The first two columns use the same 439 IDs on a 1× display with aligned origins
 
 | Size | Before | Revised | Added | Standard alone |
 | --- | --- | --- | --- | --- |
-| 12 px | 141 | 117 | 22 | 146 |
+| 12 px | 141 | 115 | 22 | 144 |
 | 14 px | 75 | 0 | 0 | 15 |
 | 16 px | 44 | 0 | 0 | 5 |
 | 18 px | 17 | 0 | 0 | 2 |
@@ -86,7 +88,7 @@ The first two columns use the same 439 IDs on a 1× display with aligned origins
 | 32 px | 3 | 0 | 0 | 0 |
 | 48 px | 3 | 0 | 0 | 0 |
 
-These are the sizes we used during design. The aligned results are sensitive to that choice. At 16 px, 32 icons still flag at some half-pixel placement. A single 50% cutoff is stricter. See the [nine-weight results](https://icons.keypaste.com/research/weights.json) for that count, the [current review](https://icons.keypaste.com/research/review.json) for the aligned cases and the [original study](https://icons.keypaste.com/research/baseline.json) for the initial paths’ results. A passing count can still hide an uneven junction or an unclear metaphor.
+These are the sizes we used during design. The aligned results are sensitive to that choice. At 16 px, 28 icons still flag at some half-pixel placement. A single 50% cutoff is stricter. See the [nine-weight results](https://icons.keypaste.com/research/weights.json) for that count, the [current review](https://icons.keypaste.com/research/review.json) for the aligned cases and the [original study](https://icons.keypaste.com/research/baseline.json) for the initial paths’ results. A passing count can still hide an uneven junction or an unclear metaphor.
 
 ## Guidelines by size
 
@@ -134,7 +136,7 @@ The [173-name comparison](https://icons.keypaste.com/research/coverage.csv) reco
 | [Devicon](https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons) | One directory per project | 657 |
 | [Simple Icons](https://github.com/simple-icons/simple-icons/tree/e435c5fbddb13e490f4746281cda378a3c9e7001/icons) | Project slugs | 3,478 |
 
-We checked tool marks separately. Among 402 names common to Devicon and Simple Icons, 197 matched a website or tool ID or name in the starting catalog after removing punctuation and spaces. All 402 now resolve to artwork. We added the 205 missing names and separated two misleading matches. Polygon Network has its own mark apart from the publication. Traefik Proxy has its own entry apart from the vendor. Seven more marks complete the [alert channel selection](https://icons.keypaste.com/#search/alert%20channels) alongside four existing services. A website entry can serve the same identity where its artwork matches. See [the project comparison](https://icons.keypaste.com/research/tools.csv). An upstream entry alone is insufficient to publish a logo. Check the owner’s current artwork, attribution and permitted size.
+We checked tool marks separately. Among 402 names common to Devicon and Simple Icons, 197 matched a website or tool ID or name in the starting catalog after removing punctuation and spaces. All 402 now resolve to artwork. We added the 205 missing names and separated two misleading matches. Polygon Network has its own mark apart from the publication. Traefik Proxy has its own entry apart from the vendor. Seven more marks complete the [alert channel selection](https://icons.keypaste.com/#category/alert-channels) alongside four existing services. A website entry can serve the same identity where its artwork matches. See [the project comparison](https://icons.keypaste.com/research/tools.csv). An upstream entry alone is insufficient to publish a logo. Check the owner’s current artwork, attribution and permitted size.
 
 ## How to repeat it
 

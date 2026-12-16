@@ -137,6 +137,7 @@ const selection = JSON.parse(channels.get('channels.json'))
 assert.equal(selection.smallLimit, smallLimit)
 assert.equal(selection.items.length, 11)
 assert.equal(manifest.channels.icons, selection.items.length)
+assert.deepEqual(selection.items.map(i => i.key), json('taxonomy.json').categories.find(c => c.id === 'alert-channels').items)
 for (const { key } of selection.items) {
   assert.deepEqual(channels.get(key + '.svg'), read('icons/' + key + '.svg'))
   if (small.icons[key]) assert.deepEqual(channels.get('small/' + key + '.svg'), read('small/' + key + '.svg'))

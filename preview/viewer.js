@@ -41,11 +41,13 @@ const brands = 'keypaste github openai google claude figma vercel notion apple s
 const categories = new Map(taxonomy.categories.map(c => [c.id, c]))
 const collections = { interface: 'Interface', development: 'Dev tools', websites: 'Everyday sites' }
 const development = new Set()
+const integrationTopics = ['alert-channels', 'monitoring', 'apis']
+const channels = categories.get('alert-channels')
 const featured = {
-  all: ['access', 'containers', 'systems', 'assistants', 'social'],
+  all: [...integrationTopics, 'access', 'containers'],
   interface: ['access', 'forms', 'documents', 'navigation', 'devices', 'editing'],
   services: ['assistants', 'social', 'shopping', 'banking', 'productivity'],
-  'dev-tools': ['containers', 'source', 'languages', 'editors', 'cloud', 'database']
+  'dev-tools': [...integrationTopics, 'containers', 'source', 'languages']
 }
 const toolsFirst = 'linux windows firefox edge javascript bash powershell cplusplus java html5 css csharp safari kotlin'.split(' ')
 const developersFirst = 'services/docker interface/container services/kubernetes services/github services/claude tools/linux services/vscode tools/javascript services/podman services/gitlab tools/bash services/postgresql services/redis services/vercel services/cloudflare services/azure'.split(' ')
@@ -129,9 +131,8 @@ function enrich(i) {
     const section = i.lettermark ? 'lettermarks' : i.pack === 'tools' ? 'tool-marks' : 'website-marks'
     links.append(link('Drawing rules', '/research/construction/#' + section))
   }
-  if (taxonomy.keywords[keyOf(i)]?.includes('alert channels')) {
-    links.append(link('Alert channels', '#search/alert%20channels'),
-      link(manifest.channels.icons + ' marks ZIP', manifest.channels.path, true))
+  if (i.categories.includes(channels)) {
+    links.append(link('Alert channels ZIP', manifest.channels.path, true))
   }
   meta.append(links)
   const topics = make('div', null, 'topics')
@@ -234,7 +235,7 @@ function tile(i) {
   b.addEventListener('click', () => select(i, true, true))
   return b
 }
-function group(title, kind, members, amount) {
+function group(title, kind, members, amount, sections) {
   if (!members.length) return
   const section = make('section')
   const head = make('div', null, 'section-head')
@@ -251,6 +252,20 @@ function group(title, kind, members, amount) {
   }
   const grid = make('div', null, 'tiles')
   section.append(head, grid)
+  if (sections) {
+    grid.classList.add('sections')
+    for (const { name, items } of sections) {
+      const entries = members.filter(i => items.includes(keyOf(i)))
+      if (!entries.length) continue
+      const tiles = make('div', null, 'tiles')
+      const caption = make('h3', name)
+      caption.append(make('small', format(entries.length)))
+      tiles.append(...entries.map(tile))
+      grid.append(caption, tiles)
+    }
+    results.append(section)
+    return
+  }
   const more = make('button', '', 'more')
   let shown = 0
   const append = () => {
@@ -283,6 +298,7 @@ function categoryLink(c, detail = false) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     if (picker.open) picker.close()
+    if ($('#packs').open) $('#packs').close()
     if (mobileDialog.open) mobileDialog.close()
     history.pushState(null, '', a.href)
     showCategory(c)
@@ -296,9 +312,11 @@ function categoryList() {
   const q = clean(categorySearch.value)
   const list = $('#category-list')
   list.replaceChildren()
-  for (const [id, name] of Object.entries(collections)) {
-    const items = [...categories.values()].filter(c => c.collection === id &&
-      (!q || c.search.includes(q) || c.items.some(key => byKey.get(key).search.includes(q))))
+  for (const [id, name] of Object.entries({ integrations: 'Integrations', ...collections })) {
+    const source = id === 'integrations' ? integrationTopics.map(key => categories.get(key)) :
+      [...categories.values()].filter(c => c.collection === id && !integrationTopics.includes(c.id))
+    const items = source.filter(c =>
+      !q || c.search.includes(q) || c.items.some(key => byKey.get(key).search.includes(q)))
     if (!items.length) continue
     const group = make('div', null, 'category-grid')
     group.append(...items.map(c => categoryLink(c, true)))
@@ -315,6 +333,7 @@ function showCategory(c) {
   category = c
   $('#clear-category span').textContent = c.name
   $('#clear-category').setAttribute('aria-label', 'Clear category, ' + c.name)
+  $('#category-download').textContent = c === channels ? 'Download all ' + channels.items.length + ' SVGs' : 'Download category ZIP'
   $('#category-download').href = manifest.categories[c.id].path
   $('#category-download').download = 'keypaste-' + c.id + '.zip'
   render()
@@ -330,7 +349,7 @@ function render() {
   const columns = Math.max(3, Math.floor((results.clientWidth + 6) / (innerWidth <= 540 ? 81 : innerWidth <= 1040 ? 90 : 97)))
   results.replaceChildren()
   if (family === 'dev-tools') group('Dev tools', 'dev-tools', filtered, pageSize)
-  else if (category) group(category.name, 'category', filtered, pageSize)
+  else if (category) group(category.name, 'category', filtered, pageSize, category.sections)
   else {
     const rows = [
       ['Interface', 'interface', 2],
@@ -464,6 +483,7 @@ for (const [kind, title] of Object.entries(packs)) {
   row.append(desc, link('SVG ZIP', manifest.archives[kind].path, true), link('JSON', packFile, true))
   $('#downloads').append(row)
 }
+$('#channel-download').append(categoryLink(channels), ' · ', link('All ' + channels.items.length + ' SVGs', manifest.channels.path, true))
 $('#small-download').append(manifest.small.icons + ' optional small versions through ' + smallLimit + ' px. ',
   link('SVG ZIP', manifest.small.archive.path, true), ' · ', link('JSON', manifest.small.path, true))
 $('#check').onclick = async () => {
@@ -669,7 +689,8 @@ function followLink(initial = false) {
   }
   if (initial) select(selected)
   if (['changes', 'packs', 'categories'].includes(hash)) { openDialog(hash); return }
-  const c = hash.startsWith('category/') && categories.get(hash.slice(9))
+  const c = ['integrations', 'alert-channels'].includes(hash) ? channels :
+    hash.startsWith('category/') && categories.get(hash.slice(9))
   if (c) { showCategory(c); return }
   query.value = ''
   if (['interface', 'services', 'tools', 'dev-tools'].includes(hash)) switchFamily(hash, false, false)

@@ -219,10 +219,10 @@ group('Calendar', 'square', 'Keep both binding rings, header line and outer turn
 group('Clock', 'circle', 'Keep the hands meeting on the pivot. Use one shortened rim for every lower-right modifier. Keep both ends of the rim clear.', {
   object: 'clock history', state: 'clock-alert clock-check clock-x clock-plus clock-pause'
 })
-group('Timer', 'circle', 'Keep the crown, side button and circle together. Allow the six dots room to separate in the compact drawing by enlarging both timer faces alike.', {
+group('Timer', 'timer', 'Keep the crown, side button and circle together. Allow the six dots room to separate in the compact drawing by enlarging both timer faces alike.', {
   object: 'timer', detail: 'one-time-code'
 })
-group('Alarm clock', 'circle', 'Place both bells at equal distances above the dial. Keep the feet aligned. Replace the hands with one clear state.', {
+group('Alarm clock', 'alarm', 'Keep the 16-unit dial centred on (12, 13). Preserve both curved bells and feet. Only the hands, check or diagonal inside the dial change. The diagonal joins the rim at the right foot.', {
   object: 'alarm-clock', state: 'alarm-clock-check alarm-clock-off'
 })
 group('Duration', 'axis', 'Match the two halves. Show a deliberate crossing or a clear opening at the waist.', {
@@ -329,10 +329,10 @@ group('Packages', 'square', 'Align edges at a shared vertex and continue the cen
   object: 'box package package-open'
 })
 group('Containers', 'wide', 'Keep repeated units aligned and equidistant. Leave one readable distinction between a single container, a stack and a connected cluster.', {
-  object: 'container containers registry cluster pipeline'
+  object: 'container containers cluster pipeline'
 })
-group('Server', 'square', 'Align rack corners and status lights. For a state, keep the upper rack intact and end the lower rack before the modifier.', {
-  object: 'server', state: 'server-cog server-off server-check server-x server-alert'
+group('Server', 'rack', 'Keep two 18-unit trays on the same centreline with 2.4 units of air between them. Centre each indicator inside its tray. For a lower-right state, end the lower tray before the modifier.', {
+  object: 'server registry', state: 'server-cog server-off server-check server-x server-alert'
 })
 group('Launch', 'diagonal', 'Align the nose and exhaust to the same diagonal. Keep the porthole open and mirror the fins. Use a single exhaust stroke at small sizes.', {
   detail: 'rocket'

@@ -74,6 +74,27 @@ space.onkeydown = event => {
   event.preventDefault()
   position(...delta.map((v, i) => gridPosition[i] + v * (event.shiftKey ? 1 : 0.25)))
 }
+// Covered area is a useful comparison within a family. Supersample once
+// per path and pen so the value stays stable as the grid is resized.
+const coverageCanvas = make('canvas')
+coverageCanvas.width = coverageCanvas.height = 384
+let lastInk
+function coverage() {
+  const d = $('#ink').getAttribute('d')
+  if (!d || lastInk === pen + d) return
+  lastInk = pen + d
+  const ctx = coverageCanvas.getContext('2d', { willReadFrequently: true })
+  ctx.setTransform(16, 0, 0, 16, 0, 0)
+  ctx.clearRect(0, 0, 24, 24)
+  ctx.lineWidth = pen
+  ctx.lineCap = ctx.lineJoin = 'round'
+  ctx.stroke(new Path2D(d))
+  const pixels = ctx.getImageData(0, 0, 384, 384).data
+  let total = 0
+  for (let i = 3; i < pixels.length; i += 4) total += pixels[i]
+  $('#ink-coverage').textContent = 'Ink covers ' + number(total * 100 / (255 * 384 * 384), 1) +
+    '% of the canvas. Compare within this family.'
+}
 function layers() {
   const gridOn = pressed('#grid-layer')
   const measuring = pressed('#grid-ruler')
@@ -85,8 +106,10 @@ function layers() {
   show('#comparison', Boolean(comparison) && pressed('#overlay'))
   $('#paper').classList.toggle('light', pressed('#tone'))
   space.toggleAttribute('data-measure', measuring)
-  if (measuring) space.setAttribute('tabindex', '0')
-  else space.removeAttribute('tabindex')
+  if (measuring) {
+    space.setAttribute('tabindex', '0')
+    coverage()
+  } else space.removeAttribute('tabindex')
   position(...gridPosition)
 }
 for (const selector of ['#grid-layer', '#frame-layer', '#point-layer', '#grid-ruler', '#tone', '#overlay']) {
@@ -106,7 +129,7 @@ function drawGrid() {
   const compact = Boolean(current.small) && size <= smallLimit
   const shape = compact ? current.compact : current.standard
   const d = drawingAtSize(current, size)
-  const [label, dimension, path] = keylines[current.group.frame]
+  const [label, dimension, path] = keylines[shape.frame || current.group.frame]
   $('#frame-label').textContent = label + ' · ' + dimension
   $('#keyline').setAttribute('d', path)
   $('#ink').setAttribute('d', d)
@@ -131,6 +154,19 @@ function drawGrid() {
     $('#gap').textContent = 'One shape'
     $('#gap-note').textContent = 'The strokes connect. Use Measure to inspect openings within the outline.'
   }
+  const strips = shape.bands.map(([axis, low, high]) => {
+    const start = low + adjust / 2
+    const width = high - low - adjust
+    return { axis, start, width }
+  }).filter(band => band.width > 0.005)
+  $('#clear-bands').replaceChildren(...strips.map(({ axis, start, width }) =>
+    vector('rect', axis === 'y' ? { x, y: start, width: right - x, height: width } :
+      { x: start, y, width, height: bottom - y })))
+  const distinct = [...new Set(strips.map(({ axis, width }) =>
+    number(width) + (axis === 'y' ? ' units between rows' : ' units between columns')))]
+  $('#band-note').textContent = distinct.length ? 'Clear space · ' + distinct.join(' · ') : ''
+  $('#space-note').textContent = strips.some(b => b.width > 3.001) ?
+    current.spacingNote || 'Wide opening. Check that these parts still read as a group.' : ''
   $('#exception').textContent = [current.joinNote, compact && current.smallReason].filter(Boolean).join(' ')
   if (comparison) $('#comparison').setAttribute('d', drawingAtSize(comparison, size))
   $('#comparison').setAttribute('stroke-width', pen)

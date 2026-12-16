@@ -76,7 +76,7 @@ if (!interfaceOnly) {
   manifest.taxonomy = { path: 'taxonomy.json', bytes: Buffer.byteLength(index), sha256: sha256(index) }
   const byKey = new Map(gallery.map(i => [iconKey(i), i]))
   manifest.categories = {}
-  for (const { id, name, items } of categories.categories) {
+  for (const { id, name, items, sections } of categories.categories) {
     const entries = new Map()
     const metadata = []
     for (const key of items) {
@@ -84,19 +84,18 @@ if (!interfaceOnly) {
       metadata.push({ key, ...record })
       entries.set(key + '.svg', files.get('icons/' + key + '.svg'))
     }
-    entries.set('category.json', JSON.stringify({ id, name, items: metadata }, null, 2) + '\n')
+    entries.set('category.json', JSON.stringify({ id, name, sections, items: metadata }, null, 2) + '\n')
     addCredits(entries, metadata.some(i => i.pack !== 'interface'))
     const path = 'categories/' + id + '.zip'
     const archive = zip(entries)
     files.set(path, archive)
     manifest.categories[id] = { path, bytes: archive.length, sha256: sha256(archive) }
   }
-  // A search can span websites and products. Keep the integration selection
-  // available as one download without adding another category to the gallery.
+  // Keep the original download URL and its compact files. Both downloads
+  // follow the same reviewed provider list, independent of search terms.
   const channels = new Map()
   const selection = []
-  for (const [key, terms] of Object.entries(categories.keywords)) {
-    if (!terms.includes('alert channels')) continue
+  for (const key of categories.categories.find(c => c.id === 'alert-channels').items) {
     const { d, small, ...record } = byKey.get(key)
     selection.push({ key, ...record })
     channels.set(key + '.svg', files.get('icons/' + key + '.svg'))
