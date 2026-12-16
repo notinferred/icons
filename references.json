@@ -547,8 +547,10 @@
     "cronradar.com": {
       "url": "https://cronradar.com/favicon.ico",
       "linked": true,
-      "alternates": [],
-      "sha256": "cebf08ed8092171590888e557698bf6b5c7646eff7fd4906a01f563e7a4d684d"
+      "alternates": [
+        "https://cronradar.com/icon.svg"
+      ],
+      "sha256": "1623e23053f18709d1accc892731e80aeec4e4cccf059539380d475fd32378aa"
     },
     "crontab.guru": {
       "sha256": "d4304af96d4844d7beaf1a36f2efc2cde67e8feebd19476c0381e250de854206"
