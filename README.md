@@ -11,14 +11,14 @@
 
 [Gallery](https://icons.notinferred.com/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
 
-**1,744 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing uses a 24 × 24 view box and inherits `currentColor`. The library includes 43 alternate drawings for small sizes.
+**1,746 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing uses a 24 × 24 view box and inherits `currentColor`. The library includes 45 alternate drawings for small sizes.
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
 | [Interface](https://icons.notinferred.com/#interface) | 512 | 16.7 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
 | [Core websites](https://icons.notinferred.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
 | Extra websites | 833 | 167.9 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
-| [Tools and platforms](https://icons.notinferred.com/#tools) | 299 | 85.3 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
+| [Tools and platforms](https://icons.notinferred.com/#tools) | 301 | 86.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
 
 The two website collections cover 1,005 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
@@ -30,7 +30,7 @@ The two website collections cover 1,005 exact hostnames. Related sites can share
 
 [Browse 85 categories](https://icons.notinferred.com/#categories) across interface, development and everyday sites. Search by subject, action, tool, name or exact hostname. Each drawing links to its categories and related icons. Each category has a direct link and its own ZIP.
 
-For a scheduled job, start with [Calendar clock](https://icons.notinferred.com/#interface/calendar-clock) in [Dates & time](https://icons.notinferred.com/#category/time). Follow [Monitoring & analytics](https://icons.notinferred.com/#category/monitoring) to check a heartbeat, inspect a run or pause a monitor. [CronRadar](https://icons.notinferred.com/#tools/cronradar) links directly to the radar control and the tools that run the jobs.
+For a scheduled job, start with [Calendar clock](https://icons.notinferred.com/#interface/calendar-clock) in [Dates & time](https://icons.notinferred.com/#category/time). Follow [Monitoring & analytics](https://icons.notinferred.com/#category/monitoring) to check a heartbeat, inspect a run or pause a monitor. [CronRadar](https://icons.notinferred.com/#tools/cronradar) links directly to the radar control and job runners including [BullMQ](https://icons.notinferred.com/#tools/bullmq) and [node-cron](https://icons.notinferred.com/#tools/nodecron).
 
 **Related icons** shows close variants first. A product can link to a different symbol for its parent service, as [Claude Code](https://icons.notinferred.com/#tools/claudecode) does for Claude. Two names for the same shape share a drawing. For instance, [circle-stop](https://icons.notinferred.com/#interface/circle-stop) opens [stop](https://icons.notinferred.com/#interface/stop). Either name works in the gallery, the size comparison and the individual SVG URL.
 

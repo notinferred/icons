@@ -1084,6 +1084,8 @@
         "tools/hangfire",
         "tools/quartznet",
         "tools/celery",
+        "tools/bullmq",
+        "tools/nodecron",
         "tools/laravelhorizon",
         "tools/temporal",
         "tools/sidekiq",
@@ -1383,6 +1385,8 @@
         "tools/hangfire",
         "tools/quartznet",
         "tools/celery",
+        "tools/bullmq",
+        "tools/nodecron",
         "services/grafana",
         "services/prometheus",
         "services/elastic",
@@ -3257,6 +3261,7 @@
     "tools/argo": "argo cd argocd",
     "tools/bash": "gnu shell",
     "tools/betterstack": "better stack uptime incidents logs monitoring",
+    "tools/bullmq": "bull mq nodejs node js redis jobs queues scheduler cronradar",
     "tools/celery": "python task queue",
     "tools/claudecode": "anthropic claude code cli coding agent terminal",
     "tools/codex": "codex openai coding agent",
@@ -3277,6 +3282,7 @@
     "tools/modelcontextprotocol": "mcp model context protocol",
     "tools/opencode": "open code cli coding agent terminal",
     "tools/opentelemetry": "otel telemetry traces metrics logs observability",
+    "tools/nodecron": "node cron node-cron nodejs node.js javascript scheduled tasks scheduler cronradar",
     "tools/quartznet": "quartz .net scheduler",
     "tools/rabbitmq": "broker message queue amqp",
     "tools/sidekiq": "ruby rails background jobs redis queue worker",
@@ -3393,6 +3399,8 @@
     [
       "tools/cronradar",
       "interface/radar",
+      "tools/bullmq",
+      "tools/nodecron",
       "tools/hangfire",
       "tools/quartznet",
       "tools/celery",
@@ -3773,6 +3781,14 @@
       "tools/julia",
       "services/python",
       "services/jupyter"
+    ],
+    [
+      "tools/bullmq",
+      "tools/nodecron",
+      "services/nodedotjs",
+      "tools/celery",
+      "tools/sidekiq",
+      "tools/rabbitmq"
     ]
   ]
 }
