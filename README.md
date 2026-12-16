@@ -17,8 +17,8 @@
 | --- | ---: | ---: | --- |
 | [Interface](https://icons.notinferred.com/#interface) | 512 | 16.7 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
 | [Core websites](https://icons.notinferred.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
-| Extra websites | 833 | 167.9 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
-| [Tools and platforms](https://icons.notinferred.com/#tools) | 301 | 86.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
+| Extra websites | 833 | 167.4 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
+| [Tools and platforms](https://icons.notinferred.com/#tools) | 301 | 85.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
 
 The two website collections cover 1,005 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
