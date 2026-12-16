@@ -14,7 +14,7 @@ test('only the former hostname redirects, retaining the entire asset path', () =
   assert.equal(former.assets.directory, './assets')
   assert.equal(read('redirect/assets/_redirects').trim(), '/* https://' + current.routes[0].pattern + '/:splat 308')
   for (const file of ['README.md', 'PRINCIPLES.md', 'SOURCES.md', 'preview/viewer.js',
-    'preview/index.html', 'preview/principles.html', 'research/README.md', 'research/construction.md', 'research/motion.md']) {
+    'preview/index.html', 'preview/packages.html', 'preview/principles.html', 'research/README.md', 'research/construction.md', 'research/motion.md']) {
     assert.doesNotMatch(read(file), /icons\.keypaste\.com|notinferred\/keypaste-icons/, file)
   }
 })

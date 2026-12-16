@@ -9,7 +9,7 @@ const types = {
   '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json',
   '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.jpg': 'image/jpeg',
   '.woff2': 'font/woff2', '.md': 'text/plain', '.txt': 'text/plain', '.zip': 'application/zip', '.gz': 'application/gzip',
-  '.csv': 'text/csv;charset=utf-8'
+  '.csv': 'text/csv;charset=utf-8', '.tgz': 'application/gzip'
 }
 
 const clients = new Set()
@@ -63,6 +63,9 @@ const inputs = new Set(['services.json', 'tools.json', 'taxonomy.json', 'service
   'interface-aliases.json', 'PRINCIPLES.md', 'SOURCES.md', 'LICENSE'])
 watch(root, (_event, name) => {
   if (inputs.has(name)) schedule()
+})
+watch(root + 'packages', (_event, name) => {
+  if (name?.endsWith('.mjs') || name?.endsWith('.json')) schedule()
 })
 for (const path of ['icons', 'small', 'collections', 'preview', 'identity', 'lib', 'licenses', 'scripts', 'research']) {
   watch(root + path, { recursive: true }, schedule)

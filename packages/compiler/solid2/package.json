@@ -1,0 +1,9 @@
+{
+  "name": "icon-compiler-solid2",
+  "private": true,
+  "devDependencies": {
+    "@babel/core": "7.29.20",
+    "babel-preset-solid": "2.0.0-rc.2",
+    "solid-js": "2.0.5"
+  }
+}

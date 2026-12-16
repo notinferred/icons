@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171817">
+  <meta name="description" content="Install SVG icons for JavaScript, React, Vue, Angular, Svelte, React Native and more. Download typed paths, a sprite and icon fonts.">
+  <title>Packages · Icons</title>
+  <link rel="icon" type="image/svg+xml" href="/identity/favicon.svg">
+  <link rel="preload" href="/gantari-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/packages.css">
+  <script type="module" src="/packages.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <a href="/" class="brand" aria-label="notinferred icons home">
+        <img src="/identity/notinferred-reverse.svg" width="165" height="30" alt="notinferred">
+        <span>icons</span>
+      </a>
+      <nav aria-label="Resources">
+        <a class="nav-text" href="/grid/">Drawing grid</a>
+        <a class="nav-text" href="/principles/">Design principles</a>
+        <a class="nav-text" href="https://github.com/notinferred/icons">GitHub</a>
+        <a href="/" class="button">Browse icons</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap packages">
+    <div class="intro">
+      <h1>Packages</h1>
+      <p>Install a preview with npm. Each URL pins a version hosted on icons.notinferred.com.</p>
+    </div>
+    <div class="package-layout">
+      <aside aria-label="Choose a package">
+        <div class="chooser"><!-- choices --></div>
+        <label for="picker">Package</label>
+        <div class="picker"><select id="picker"><!-- options --></select><!-- arrow --></div>
+      </aside>
+      <div class="code-area">
+        <div role="status" id="message"></div>
+        <!-- packages -->
+      </div>
+    </div>
+    <section id="archives" aria-labelledby="download-title">
+      <h2 id="download-title">Downloads</h2>
+      <div class="download-list"><!-- archives --></div>
+      <p><a href="/packages/manifest.json">Package manifest</a> · <a href="/packages/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/notinferred/icons/blob/main/CHANGELOG.md">Changelog</a></p>
+    </section>
+    <section class="tips" aria-label="Usage notes">
+      <div>
+        <h3>Load one drawing</h3>
+        <p>Use a named import for a core icon or import one module by path. The extra controls live under <code>/ui</code>. Import <code>/dynamic</code> or <code>/ui/dynamic</code> only when the name is chosen at runtime.</p>
+      </div>
+      <div>
+        <h3>Choose the right size</h3>
+        <p>Pass a numeric size to select compact artwork through 18 px when available. If your layout uses <code>1em</code>, set <code>opticalSize</code> in pixels. The <a href="/grid/">drawing grid</a> shows the tested weights for each core icon.</p>
+      </div>
+      <div>
+        <h3>Look up a site locally</h3>
+        <p>The data package maps hostnames to marks without a network request. Import <code>/hosts</code> for IDs, <code>/sites</code> for the complete set or <code>/catalog</code> to load a verified group on demand.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap row">
+      <a href="https://notinferred.com" class="publisher">by notinferred</a>
+      <a href="https://github.com/notinferred/icons/blob/main/SOURCES.md">Sources and licenses</a>
+      <a href="https://github.com/notinferred/icons/blob/main/CONTRIBUTING.md">Contribute</a>
+      <a href="/principles/">Design principles</a>
+    </div>
+  </footer>
+  <script id="examples" type="application/json"><!-- examples --></script>
+</body>
+</html>

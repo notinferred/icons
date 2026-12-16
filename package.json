@@ -7,8 +7,12 @@
   "engines": { "node": ">=22.2" },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "build:site": "npm run build && node scripts/retain.mjs",
+    "build:site": "npm run build && node scripts/verify-output.mjs && node scripts/retain.mjs && node packages/restore.mjs",
     "build:interface": "node scripts/build.mjs --interface",
+    "setup:packages": "npm ci --ignore-scripts --prefix packages/compiler --no-audit --no-fund",
+    "build:packages": "node packages/build.mjs",
+    "check:packages": "node packages/checks/run.mjs",
+    "check:font": "node packages/checks/font.mjs",
     "preview": "node scripts/preview.mjs",
     "changes": "node scripts/changes.mjs",
     "references": "node scripts/references.mjs",

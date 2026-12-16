@@ -1,0 +1,37 @@
+# Contributing to Icons
+
+Start with the [gallery](https://icons.notinferred.com/), [drawing grid](https://icons.notinferred.com/grid/) and [principles](PRINCIPLES.md). Search by action, product, domain and synonyms. A search term, compatible name or category link may cover a request with an existing drawing.
+
+## Draw on the right grid
+
+| Subject | Where to work | What to preserve |
+| --- | --- | --- |
+| Core control | `icons/interface/` | 24-unit grid, 1.6-unit pen, round caps, established bases and modifiers |
+| Additional UI control | `collections/ui/` | Family geometry, light and dark readability, counters at both alternate weights |
+| Website | `icons/services/` and `services.json` | Recognizable silhouette, exact hosts and source credit |
+| Tool or product | `icons/tools/` and `tools.json` | Its distinct product mark, source and search terms |
+| Compact drawing | Matching path under `small/` | Same identity through 18 px, with the reason in `small/notes.json` |
+| Experimental control | `packages/lab/` | An original, canonical control with an unused name |
+
+Use a lowercase hyphenated ID. Keep shared contours unchanged wherever possible. Measure narrow gaps and large empty bands. Inspect joins, cap overlaps and the negative space at actual sizes. A brand can use an expanded silhouette with counters. A control inherits its color. A separate accent needs support in the source metadata, renderer, monochrome fallback and tests.
+
+Include only the artwork you can distribute, source links and the notices required for it. Document any usage restrictions in [SOURCES.md](SOURCES.md). Keep local comparison sheets, screenshots and working selections outside the published assets.
+
+## Check a change
+
+```sh
+npm run preview
+npm run verify
+```
+
+1. Inspect related items together at 12, 14, 16, 18, 20, 24, 32 and 48 px, on light and dark surfaces. Use the grid to inspect joins and optical alignment.
+2. For a core control, update the [drawing families](scripts/families.mjs), geometry tests and [measurements](research/README.md#how-to-repeat-it). Assign a new unused [font codepoint](packages/font/codepoints.json). Preserve existing names and mappings.
+3. For additional UI paths, regenerate and [check the alternate weights](collections/README.md#verification). Confirm that openings and joins survive in both browser engines.
+4. For a mark, verify its reference, attribution, compact version and category links. Use the [reference checks](README.md#detect-changes) to flag changes for inspection. An upstream change requires a visual decision.
+5. For package behavior or public exports, run the [archive tests](packages/README.md#build-and-test). Include a small consumer example for a new API.
+
+## Send a pull request
+
+Describe the action or product, the reason for changing it and the checks you ran. Mention compatible aliases and any changes an existing user must make. Link the public reference for new marks. Keep one family or closely related change together.
+
+The license for original contributions is [AGPL-3.0-only](LICENSE). Third-party marks keep their own credits and terms.

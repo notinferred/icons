@@ -6,6 +6,7 @@ import { createCatalog } from '../lib/catalog.mjs'
 import { compareCatalogs } from '../lib/changes.mjs'
 import { readSvg, toSvg, smallLimit } from '../lib/drawing.mjs'
 import { collectionItems } from '../collections/catalog.mjs'
+import { releases, matches } from '../packages/archives.mjs'
 import { controlSvg } from '../collections/render.mjs'
 
 const read = file => readFileSync(new URL('../dist/' + file, import.meta.url))
@@ -75,10 +76,12 @@ for (const [kind, archive] of Object.entries(manifest.archives)) {
 }
 const controls = collectionItems()
 // Only downloadable SVGs belong in the UI formats directory.
+const filenames = controls.items.map(i => i.id + '.svg').sort()
+assert.deepEqual(readdirSync(new URL('../dist/icons/ui/', import.meta.url)).sort(), filenames)
 const formats = new URL('../dist/ui/', import.meta.url)
 assert.deepEqual(readdirSync(formats).sort(), ['bold', 'editable', 'regular'])
 for (const style of readdirSync(formats)) {
-  assert.deepEqual(readdirSync(new URL(style + '/', formats)).sort(), controls.items.map(i => i.id + '.svg').sort())
+  assert.deepEqual(readdirSync(new URL(style + '/', formats)).sort(), filenames)
 }
 const extension = json('ui.json')
 const coreControls = json('interface.json')
@@ -169,12 +172,13 @@ for (const { key } of selection.items) {
 for (const filename of ['SOURCES.md', 'licenses/tool-notices.txt', 'licenses/Unlicense.txt']) {
   assert.deepEqual(channels.get(filename), read(filename))
 }
+const packages = read('packages/index.html').toString()
 const guide = read('principles/index.html').toString()
 const grid = read('grid/index.html').toString()
 const research = read('research/index.html').toString()
 const construction = read('research/construction/index.html').toString()
 const motion = read('motion/index.html').toString()
-assert.doesNotMatch(html + guide + grid + research + construction + motion, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
+assert.doesNotMatch(html + packages + guide + grid + research + construction + motion, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
 const embedded = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1])
 assert.equal(embedded.gallery.length, keys.size)
 assert.deepEqual(embedded.uiAliases, extension.aliases)
@@ -199,13 +203,23 @@ for (const i of fit.items) {
   assert.equal(i.small, small.icons['interface/' + i.id])
   assert.ok(i.standard.points.length)
 }
-for (const page of [html, guide, research, construction, motion, grid]) {
+for (const page of [html, packages, guide, research, construction, motion, grid]) {
   for (const [, path] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const { pathname, hash } = new URL(path, 'https://icons.notinferred.com')
     if (pathname === '/grid/' && hash) assert.ok(ui.icons[hash.slice(1)], path)
     if (pathname !== '/') read(pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : ''))
   }
 }
+const downloads = releases()
+assert.deepEqual(json('packages/manifest.json'), downloads.current)
+for (const name of readdirSync(new URL('../dist/packages/', import.meta.url))) {
+  if (['index.html', 'manifest.json', 'SHA256SUMS.txt'].includes(name)) continue
+  const entry = downloads.all.get(name)
+  assert.ok(entry && matches(read('packages/' + name), entry), 'Unexpected package file ' + name)
+}
+const packageSamples = JSON.parse(packages.match(/id="examples" type="application\/json">(.+?)<\/script>/)[1])
+assert.deepEqual(Object.keys(packageSamples.names).sort(), [...keys].sort())
+assert.equal(Object.keys(packageSamples.examples).length, json('packages/manifest.json').packages.length)
 assert.match(read('lib/parts.mjs').toString(), /function interfaceParts/)
 assert.ok(!grid.includes('<!-- drawing-guides -->'))
 assert.equal((construction.match(/<figure class="examples">/g) ?? []).length, 3)

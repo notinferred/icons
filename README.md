@@ -9,9 +9,53 @@
 
 # Icons
 
-[Gallery](https://icons.notinferred.com/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
+[Gallery](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
 
-**2,344 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing uses a 24 × 24 view box and inherits `currentColor`. The library includes 45 alternate drawings for small sizes.
+**2,344 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 45 compact drawings.
+
+## Get started
+
+Choose an icon in the [gallery](https://icons.notinferred.com/) and select **Use in code**. Or try [Skiing in React](https://icons.notinferred.com/packages/?icon=ui/skiing#react).
+
+```sh
+npm install https://icons.notinferred.com/packages/notinferred-icons-react-0.1.0-next.0.tgz
+```
+
+```tsx
+import { Key } from '@notinferred/icons-react'
+import Skiing from '@notinferred/icons-react/ui/skiing'
+
+export function Examples() {
+  return (
+    <div>
+      <button><Key size={16} /> Unlock</button>
+      <Skiing size={24} title="Skiing" />
+    </div>
+  )
+}
+```
+
+The package URL installs a versioned preview with npm. [See all install commands](https://icons.notinferred.com/packages/) and [check the downloads](https://icons.notinferred.com/packages/SHA256SUMS.txt). Registry publication is pending.
+
+## Packages
+
+Each framework supports a direct import for one icon. The root exports the core controls. The optional `/ui` collection has its own names and dynamic loader. Website and tool marks live in the data and static packages.
+
+| Target | Packages and examples |
+| --- | --- |
+| JavaScript | [DOM and server rendering](https://icons.notinferred.com/packages/#web) |
+| Web frameworks | [React](https://icons.notinferred.com/packages/#react) · [Preact](https://icons.notinferred.com/packages/#preact) · [Vue](https://icons.notinferred.com/packages/#vue) · [Angular](https://icons.notinferred.com/packages/#angular) · [Svelte](https://icons.notinferred.com/packages/#svelte) |
+| Solid | [Solid 1](https://icons.notinferred.com/packages/#solid) · [Solid 2](https://icons.notinferred.com/packages/#solid2) |
+| Native | [React Native](https://icons.notinferred.com/packages/#react-native) |
+| Server templates | [Astro](https://icons.notinferred.com/packages/#astro) · [Hono JSX](https://icons.notinferred.com/packages/#hono) |
+| Drawings | [Typed data](https://icons.notinferred.com/packages/#data) · [Static SVGs, sprite and fonts](https://icons.notinferred.com/packages/#static) · [Lab](https://icons.notinferred.com/packages/#lab) |
+| Developer tools | [SVG helpers](https://icons.notinferred.com/packages/#helpers) · [Icon builder](https://icons.notinferred.com/packages/#build) · [Rollup](https://icons.notinferred.com/packages/#rollup) |
+
+Choose `size` in pixels or use `opticalSize` when sizing with CSS. At 18 px and below, a renderer selects the compact path where one exists. `strokeWidth` adjusts a centerline. Solid controls and brands have filled paths. A meaningful image needs an accessible name. If the adjacent text already names the action, leave the icon decorative.
+
+[Package guide](packages/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Release process](RELEASING.md)
+
+## Collections
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
@@ -90,7 +134,7 @@ Use the displayed width in CSS pixels, independent of screen density. At 19 px a
 
 ## Build locally
 
-Use Node.js 22.2 or later. Building and testing are offline and need no package install.
+Use Node.js 22.2 or later. The following gallery commands work offline without a package install. The [package builds and integration checks](packages/README.md#build-and-test) have their own setup.
 
 ```sh
 npm run build:interface
@@ -98,7 +142,7 @@ npm run build
 npm run preview
 ```
 
-The first command reads only the interface sources and writes `dist-interface/`. The second builds the full gallery, SVG archives, packs, manifest and comparison snapshot in `dist/`. The preview command builds and serves a live local copy at the loopback address it prints. Set `PORT` to select a port. Stop it with Ctrl+C.
+The first command reads only the interface sources and writes `dist-interface/`. The second builds the full gallery, SVG archives, packs, manifest and catalog snapshot in `dist/`. The preview command builds and serves a live local copy at the loopback address it prints. Set `PORT` to select a port. Stop it with Ctrl+C.
 
 Interface JSON holds an `icons` map from ID to path and a separate `aliases` map from older names to IDs. Website JSON contains a version, a pack kind and rows of `[id, hostnames, path]`. Titles, notes, source links, upstream fingerprints and fonts stay out of these runtime files. [Former website IDs](service-aliases.json) keep gallery links and direct SVG downloads working after a consolidation.
 
@@ -167,6 +211,8 @@ Open the local review sheet to compare the supplied file with the current drawin
 3. For an optional small version, add the same relative filename under `small/` and a reason in [small/notes.json](small/notes.json). Keep all defining parts of the standard drawing.
 4. For a new core interface control add it to [a drawing family](scripts/families.mjs). When an interface path changes, follow the [measurement instructions](research/README.md#how-to-repeat-it) and refresh both results. Compare the drawings and review the placement flags before committing.
 5. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. For the additional controls, [check the UI outlines in both browser engines](collections/README.md#verification).
+
+See [Contributing](CONTRIBUTING.md) for the review checklist and [Releasing](RELEASING.md) for package archive retention.
 
 The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.notinferred.com. Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. Deploy the main site first. The [old hostname](redirect/wrangler.jsonc) serves an independent static 308 redirect. Verify the new domain and TLS before deploying that configuration. The old domain preserves paths and query strings. Browsers carry over fragments.
 

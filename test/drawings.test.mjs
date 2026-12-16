@@ -18,7 +18,7 @@ test('the library uses the supplied transparent publisher symbol and adaptive fa
     assert.match(mark, /<ellipse /)
   }
   assert.match(read('identity/favicon.svg'), /prefers-color-scheme:dark/)
-  for (const page of ['index', 'principles', 'grid', '404']) {
+  for (const page of ['index', 'principles', 'grid', 'packages', '404']) {
     const html = read('preview/' + page + '.html')
     assert.match(html, /rel="icon"[^>]+href="\/identity\/favicon.svg"/)
     assert.ok(html.includes(page === '404' ? '/identity/symbol-reverse.svg' : '/identity/notinferred-reverse.svg'))
