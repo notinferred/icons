@@ -158,6 +158,13 @@
     "source": "https://www.usebruno.com"
   },
   {
+    "id": "bullmq",
+    "name": "BullMQ",
+    "source": "https://bullmq.io/images/bullmq-logo.png",
+    "art": "original",
+    "drawing": "Keep the charging bull, turned tail, lowered head and four running legs. Open the spaces between the legs and leave out the wordmark."
+  },
+  {
     "id": "bulma",
     "name": "Bulma",
     "source": "https://bulma.io/brand"
@@ -973,6 +980,13 @@
     "name": "NixOS",
     "source": "https://brand.nixos.org/logos/nixos-logomark-black-flat-minimal.svg",
     "guidelines": "https://brand.nixos.org/documents/nixos-branding-guide.pdf"
+  },
+  {
+    "id": "nodecron",
+    "name": "node-cron",
+    "source": "https://nodecron.com/node-cron.png",
+    "art": "original",
+    "drawing": "Use the continuous loop inside the upright hexagon. Separate the ends of the loop from the frame and keep both openings clear."
   },
   {
     "id": "nodemon",
