@@ -25,6 +25,11 @@ function link(text, href, download) {
 const label = i => i.pack === 'interface' ? i.name.charAt(0).toUpperCase() + i.name.slice(1) : i.name
 const byKey = new Map(gallery.map(i => [keyOf(i), i]))
 const ui = gallery.filter(i => i.pack === 'interface')
+const aliasKeys = new Map([
+  ...ui.flatMap(i => i.aliases.map(name => ['interface/' + name, keyOf(i)])),
+  ...Object.entries(redirects).map(([name, id]) => ['services/' + name, 'services/' + id])
+])
+const findEntry = key => byKey.get(aliasKeys.get(key) ?? key)
 const sites = gallery.filter(i => familyOf(i) === 'services')
 const tools = gallery.filter(i => i.pack === 'tools')
 const small = matchMedia('(max-width: 820px)')
@@ -66,7 +71,7 @@ $('#save-snapshot').download = 'keypaste-catalog-' + revision + '.json'
 let category
 let family = 'all'
 let pack = 'all'
-let selected = byKey.get(location.hash.slice(1)) ?? byKey.get('services/keypaste')
+let selected = findEntry(location.hash.slice(1)) ?? byKey.get('services/keypaste')
 const pageSize = 84
 let toastTimer
 const query = $('#search')
@@ -126,19 +131,21 @@ function enrich(i) {
   meta.append(topics)
   const related = make('div', null, 'related')
   const ids = new Set()
-  // Include a peer from each family before filling the rest of the row.
+  // Start with the closest variants, then fill unused places from the topic.
+  const current = keyOf(i)
+  const add = key => {
+    if (key && key !== current && ids.size < 5) ids.add(key)
+  }
+  for (const group of taxonomy.related ?? []) {
+    if (group.includes(current)) group.forEach(add)
+  }
   const primary = i.categories.find(c => c.collection === 'development') ?? i.categories[0]
-  const others = primary.items.filter(key => key !== keyOf(i))
-  const counterpart = others.find(key => byKey.get(key).id === i.id)
-  if (counterpart) ids.add(counterpart)
+  const others = primary.items.filter(key => key !== current)
+  add(others.find(key => byKey.get(key).id === i.id))
   for (const prefix of ['interface/', 'services/', 'tools/']) {
-    const key = others.find(k => k.startsWith(prefix))
-    if (key) ids.add(key)
+    add(others.find(k => k.startsWith(prefix)))
   }
-  for (const key of others) {
-    if (ids.size >= 5) break
-    ids.add(key)
-  }
+  others.forEach(add)
   for (const key of ids) {
     const other = byKey.get(key)
     const a = link('', '#' + key)
@@ -173,7 +180,8 @@ function select(i, updateHash = false, open = false) {
   $('#download').download = i.id + '.svg'
   enrich(i)
   inspector.scrollTop = 0
-  if (open && small.matches && !mobileDialog.open) {
+  // A deep link can arrive before WebKit dispatches the media query change.
+  if (open && !mobileDialog.open && matchMedia(small.media).matches) {
     mobileDialog.append(inspector)
     mobileDialog.showModal()
     $('#name').focus({ preventScroll: true })
@@ -630,14 +638,13 @@ function followLink(initial = false) {
   const hash = location.hash.slice(1)
   for (const dialog of $$('dialog[open]')) dialog.close()
   const proof = hash.match(/^size\/(.+)\/(\d+)$/)
-  if (proof && byKey.has(proof[1]) && widths.includes(+proof[2])) {
-    const entry = byKey.get(proof[1])
+  if (proof && findEntry(proof[1]) && widths.includes(+proof[2])) {
+    const entry = findEntry(proof[1])
     select(entry, false, true)
     compareSize(entry, +proof[2])
     return
   }
-  const old = hash.startsWith('services/') && hash.slice(9)
-  const item = byKey.get(hash) ?? (old && Object.hasOwn(redirects, old) && byKey.get('services/' + redirects[old]))
+  const item = findEntry(hash)
   if (item) {
     if (keyOf(item) !== hash) history.replaceState(null, '', '#' + keyOf(item))
     if (initial) select(item, false, true)

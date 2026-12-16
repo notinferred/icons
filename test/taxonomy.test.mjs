@@ -7,6 +7,16 @@ import { taxonomy } from '../scripts/taxonomy.mjs'
 const { packs, gallery } = collect()
 const data = taxonomy(gallery)
 
+test('related drawings link variants and tools without changing their collections', () => {
+  const together = (...keys) => data.related.some(group => keys.every(key => group.includes(key)))
+  assert.ok(together('interface/clock', 'interface/clock-pause', 'interface/clock-check'))
+  assert.ok(together('tools/cronradar', 'tools/hangfire', 'tools/quartznet', 'tools/celery', 'services/laravel'))
+  assert.ok(together('tools/codex', 'tools/githubcopilot', 'tools/claudecode'))
+  for (const invalid of [[], ['interface/clock'], ['tools/curl', 'tools/curl'], ['tools/missing', 'tools/curl']]) {
+    assert.throws(() => taxonomy(gallery, { ...data, related: [invalid] }), /related icons/)
+  }
+})
+
 test('interface categories stand alone and cover field types', () => {
   const controls = new Set(data.categories.filter(c => c.collection === 'interface').flatMap(c => c.items))
   assert.deepEqual(controls, new Set(gallery.filter(i => i.pack === 'interface').map(iconKey)))

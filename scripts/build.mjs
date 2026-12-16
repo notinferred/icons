@@ -21,7 +21,7 @@ function addCredits(entries, marks) {
   entries.set('LICENSE', read('LICENSE'))
   if (!marks) return
   entries.set('SOURCES.md', read('SOURCES.md'))
-  for (const name of ['simple-icons.md', 'simple-icons-disclaimer.md', 'lobe-icons.txt',
+  for (const name of ['simple-icons.md', 'simple-icons-disclaimer.md', 'lobe-icons.txt', 'apache-2.0.txt',
     'gantari-OFL.txt', 'hepta-slab-OFL.txt']) {
     entries.set('licenses/' + name, read('licenses/' + name))
   }
@@ -98,6 +98,9 @@ files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n')
 
 if (!interfaceOnly) {
   const ui = packs[0].icons
+  for (const [alias, id] of Object.entries(packs[0].aliases)) {
+    files.set('icons/interface/' + alias + '.svg', files.get('icons/interface/' + id + '.svg'))
+  }
   const redirects = JSON.parse(read('service-aliases.json'))
   for (const [old, id] of Object.entries(redirects)) {
     const name = 'icons/services/' + old + '.svg'

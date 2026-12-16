@@ -94,7 +94,9 @@
         "interface/pin",
         "interface/pin-off",
         "interface/funnel-x",
-        "interface/file-search"
+        "interface/file-search",
+        "interface/calendar-search",
+        "interface/list-search"
       ]
     },
     {
@@ -130,7 +132,8 @@
         "interface/rotate-ccw",
         "interface/select-all",
         "interface/list-checks",
-        "interface/check-check"
+        "interface/check-check",
+        "interface/list-restart"
       ]
     },
     {
@@ -292,7 +295,10 @@
         "interface/notebook",
         "interface/file-json",
         "interface/file-search",
-        "interface/archive-restore"
+        "interface/archive-restore",
+        "interface/file-clock",
+        "interface/file-diff",
+        "interface/file-warning"
       ]
     },
     {
@@ -351,7 +357,14 @@
         "interface/bell-ring",
         "interface/check-check",
         "interface/circle-off",
-        "interface/circle-pause"
+        "interface/circle-pause",
+        "interface/bell-check",
+        "interface/bell-plus",
+        "interface/bell-minus",
+        "interface/bell-z",
+        "interface/circle-dashed",
+        "interface/circle-dashed-check",
+        "interface/heart-pulse"
       ]
     },
     {
@@ -373,7 +386,19 @@
         "interface/clock-alert",
         "interface/calendar-range",
         "interface/repeat",
-        "interface/infinity"
+        "interface/infinity",
+        "interface/calendar-minus",
+        "interface/calendar-x",
+        "interface/calendar-clock",
+        "interface/calendar-search",
+        "interface/clock-check",
+        "interface/clock-x",
+        "interface/clock-plus",
+        "interface/clock-pause",
+        "interface/alarm-clock-check",
+        "interface/alarm-clock-off",
+        "interface/list-clock",
+        "interface/file-clock"
       ]
     },
     {
@@ -404,7 +429,8 @@
         "interface/battery",
         "interface/battery-charging",
         "interface/bluetooth",
-        "interface/monitor-off"
+        "interface/monitor-off",
+        "interface/plug-off"
       ]
     },
     {
@@ -430,7 +456,10 @@
         "interface/waypoints",
         "interface/browser",
         "interface/plug-zap",
-        "interface/rss"
+        "interface/rss",
+        "interface/cloud-x",
+        "interface/plug-off",
+        "interface/webhook-off"
       ]
     },
     {
@@ -511,7 +540,8 @@
         "interface/web-app",
         "interface/file-terminal",
         "interface/bot-message",
-        "interface/braces-variable"
+        "interface/braces-variable",
+        "interface/webhook-off"
       ]
     },
     {
@@ -529,7 +559,10 @@
         "interface/git-compare",
         "interface/repository",
         "interface/diff",
-        "interface/branch-delete"
+        "interface/branch-delete",
+        "interface/git-pull-request-draft",
+        "interface/git-pull-request-closed",
+        "interface/file-diff"
       ]
     },
     {
@@ -557,7 +590,10 @@
         "interface/bolt",
         "interface/wrench",
         "interface/hammer",
-        "interface/puzzle-piece"
+        "interface/puzzle-piece",
+        "interface/server-check",
+        "interface/server-x",
+        "interface/server-alert"
       ]
     },
     {
@@ -680,7 +716,12 @@
         "interface/hammer",
         "interface/test-tube",
         "interface/flask",
-        "interface/bug"
+        "interface/bug",
+        "interface/git-pull-request-draft",
+        "interface/git-pull-request-closed",
+        "interface/file-diff",
+        "interface/list-restart",
+        "interface/list-clock"
       ]
     },
     {
@@ -713,7 +754,12 @@
         "interface/code",
         "interface/file-code",
         "interface/app-code",
-        "interface/brackets"
+        "interface/brackets",
+        "tools/codex",
+        "tools/claudecode",
+        "tools/opencode",
+        "tools/antigravity",
+        "tools/githubcopilot"
       ]
     },
     {
@@ -739,7 +785,10 @@
         "interface/command",
         "interface/variable",
         "tools/curl",
-        "tools/codex"
+        "tools/codex",
+        "tools/claudecode",
+        "tools/opencode",
+        "tools/antigravity"
       ]
     },
     {
@@ -851,7 +900,13 @@
         "interface/cable",
         "tools/hangfire",
         "tools/quartznet",
-        "tools/celery"
+        "tools/celery",
+        "tools/laravelhorizon",
+        "tools/temporal",
+        "tools/sidekiq",
+        "tools/apacheairflow",
+        "tools/apachekafka",
+        "tools/rabbitmq"
       ]
     },
     {
@@ -928,7 +983,8 @@
         "interface/database-backup",
         "interface/database-zap",
         "interface/table-properties",
-        "interface/file-spreadsheet"
+        "interface/file-spreadsheet",
+        "tools/victoriametrics"
       ]
     },
     {
@@ -999,7 +1055,17 @@
         "interface/server-cog",
         "interface/plug",
         "interface/globe",
-        "interface/cluster"
+        "interface/cluster",
+        "tools/opentelemetry",
+        "tools/fluentbit",
+        "tools/apacheairflow",
+        "tools/temporal",
+        "tools/uptimekuma",
+        "interface/server-check",
+        "interface/server-alert",
+        "interface/server-x",
+        "interface/cloud-x",
+        "interface/plug-off"
       ]
     },
     {
@@ -1007,7 +1073,7 @@
       "name": "Monitoring & analytics",
       "collection": "development",
       "icon": "activity",
-      "terms": "observability metrics performance analytics",
+      "terms": "observability metrics performance analytics uptime incidents schedules",
       "items": [
         "services/grafana",
         "services/prometheus",
@@ -1040,7 +1106,40 @@
         "interface/circle-off",
         "interface/circle-pause",
         "interface/file-search",
-        "interface/archive-restore"
+        "interface/archive-restore",
+        "services/laravel",
+        "tools/githubactions",
+        "tools/apacheairflow",
+        "tools/laravelhorizon",
+        "tools/temporal",
+        "tools/sidekiq",
+        "tools/uptimekuma",
+        "tools/betterstack",
+        "tools/opentelemetry",
+        "tools/fluentbit",
+        "tools/victoriametrics",
+        "interface/heart-pulse",
+        "interface/clock-alert",
+        "interface/clock-check",
+        "interface/clock-x",
+        "interface/clock-pause",
+        "interface/calendar-clock",
+        "interface/list-clock",
+        "interface/list-restart",
+        "interface/list-search",
+        "interface/history",
+        "interface/file-clock",
+        "interface/file-warning",
+        "interface/bell-check",
+        "interface/bell-z",
+        "interface/circle-dashed",
+        "interface/circle-play",
+        "interface/stop",
+        "interface/server-check",
+        "interface/server-alert",
+        "interface/server-x",
+        "interface/webhook",
+        "interface/webhook-off"
       ]
     },
     {
@@ -1076,7 +1175,10 @@
         "interface/workflow",
         "interface/send",
         "tools/curl",
-        "tools/modelcontextprotocol"
+        "tools/modelcontextprotocol",
+        "tools/apachekafka",
+        "tools/rabbitmq",
+        "interface/webhook-off"
       ]
     },
     {
@@ -1400,7 +1502,10 @@
         "interface/sparkles",
         "tools/codex",
         "tools/modelcontextprotocol",
-        "tools/githubcopilot"
+        "tools/githubcopilot",
+        "tools/claudecode",
+        "tools/opencode",
+        "tools/antigravity"
       ]
     },
     {
@@ -2333,8 +2438,10 @@
     }
   ],
   "keywords": {
-    "interface/activity": "heartbeat pulse",
+    "interface/activity": "heartbeat pulse health check timeline",
     "interface/alarm-clock": "reminder",
+    "interface/alarm-clock-check": "alarm set enabled confirmed wake",
+    "interface/alarm-clock-off": "alarm disabled silence reminder muted",
     "interface/alert-triangle": "warning alert caution",
     "interface/align-center": "paragraph center",
     "interface/align-left": "paragraph justify",
@@ -2360,9 +2467,13 @@
     "interface/battery": "batt system energy",
     "interface/battery-charging": "power",
     "interface/bell": "notifications alert",
+    "interface/bell-check": "acknowledge notification acknowledged alert read",
     "interface/bell-dot": "notifications new",
+    "interface/bell-minus": "unsubscribe remove alert notification",
     "interface/bell-off": "silent notifications disabled",
+    "interface/bell-plus": "subscribe create alert add notification",
     "interface/bell-ring": "send test alert notify notification",
+    "interface/bell-z": "snooze notifications quiet hours mute temporarily",
     "interface/binary": "machine bit number",
     "interface/binary-tree": "structure hierarchy organization",
     "interface/blocks": "component module",
@@ -2383,9 +2494,13 @@
     "interface/cable": "connector integration api",
     "interface/calculator": "math numbers",
     "interface/calendar-check": "date verified",
+    "interface/calendar-clock": "schedule scheduled run next run cron job recurring event",
     "interface/calendar-days": "month schedule date picker",
+    "interface/calendar-minus": "remove schedule event date",
     "interface/calendar-plus": "add date schedule",
     "interface/calendar-range": "date duration",
+    "interface/calendar-search": "find schedule lookup date event",
+    "interface/calendar-x": "cancel skip date exception excluded day",
     "interface/camera": "photo capture",
     "interface/certificate": "public key identity ssl tls verified award",
     "interface/chart-area": "statistics",
@@ -2405,11 +2520,13 @@
     "interface/chevrons-up": "collapse top",
     "interface/circle": "radio empty unselected",
     "interface/circle-alert": "warning error",
+    "interface/circle-dashed": "pending queued waiting not started placeholder incomplete",
+    "interface/circle-dashed-check": "provisional check pending confirmation",
     "interface/circle-help": "question support",
     "interface/circle-minus": "remove",
     "interface/circle-off": "no data disabled monitoring",
     "interface/circle-pause": "paused monitoring suspend",
-    "interface/circle-play": "video run",
+    "interface/circle-play": "video run resume monitoring start job trigger now",
     "interface/circle-plus": "add new",
     "interface/circle-user": "profile avatar account",
     "interface/circle-x": "failed error cancel",
@@ -2418,11 +2535,16 @@
     "interface/clipboard-lock": "secure clipboard secret copied",
     "interface/clipboard-x": "clear clipboard erase",
     "interface/clock-alert": "expiration deadline timeout",
+    "interface/clock-check": "on time finished within deadline successful run",
+    "interface/clock-pause": "delay hold pause timer paused schedule defer",
+    "interface/clock-plus": "add time grace period extend delay",
+    "interface/clock-x": "missed run missed deadline timeout overdue late",
     "interface/cloud": "remote sync storage",
     "interface/cloud-check": "synced connected",
     "interface/cloud-download": "sync pull restore",
     "interface/cloud-off": "offline disconnected",
     "interface/cloud-upload": "sync push backup",
+    "interface/cloud-x": "cloud failed error outage",
     "interface/cluster": "kubernetes nodes network",
     "interface/code": "html brackets markup",
     "interface/code-xml": "source html markup",
@@ -2455,6 +2577,8 @@
     "interface/file-archive": "zip compressed",
     "interface/file-chart": "report analytics statistics",
     "interface/file-check": "done",
+    "interface/file-clock": "run history timestamp log previous version",
+    "interface/file-diff": "compare changes log patch differences",
     "interface/file-image": "picture photo",
     "interface/file-json": "structured data settings",
     "interface/file-key": "ssh private keyfile",
@@ -2465,7 +2589,8 @@
     "interface/file-spreadsheet": "csv xlsx data table",
     "interface/file-terminal": "script command",
     "interface/file-text": "note document",
-    "interface/file-x": "delete",
+    "interface/file-warning": "failed run log error incident report alert",
+    "interface/file-x": "delete failed run log",
     "interface/files": "documents duplicate",
     "interface/fingerprint": "finger biometric touch id",
     "interface/flag": "report finding",
@@ -2487,6 +2612,8 @@
     "interface/git-fork": "branch repository source",
     "interface/git-merge": "join branch",
     "interface/git-pull-request": "pr code review",
+    "interface/git-pull-request-closed": "closed pr rejected pull request",
+    "interface/git-pull-request-draft": "draft pr pull request work in progress",
     "interface/globe": "web website browser login url",
     "interface/grip-dots": "app launcher keypad",
     "interface/grip-horizontal": "drag handle reorder",
@@ -2496,6 +2623,9 @@
     "interface/hash": "number otp",
     "interface/headphones": "music audio support",
     "interface/heart": "favorite like",
+    "interface/heart-pulse": "heartbeat health check uptime live pulse",
+    "interface/history": "run history past events audit timeline",
+    "interface/hourglass": "waiting queued pending duration",
     "interface/id-card": "identity document card",
     "interface/image": "picture photo",
     "interface/infinity": "unlimited forever always",
@@ -2514,7 +2644,10 @@
     "interface/link": "url reference hyperlink",
     "interface/list": "bullets view items",
     "interface/list-checks": "checklist tasks multiple",
+    "interface/list-clock": "queue queued jobs scheduled jobs upcoming executions",
     "interface/list-ordered": "numbered list",
+    "interface/list-restart": "retry rerun batch requeue restart failed jobs",
+    "interface/list-search": "inspect runs find log entries lookup queue filter",
     "interface/list-select": "dropdown picker combo select",
     "interface/list-tree": "dependency folders structure",
     "interface/loader": "loading progress spinner",
@@ -2525,7 +2658,7 @@
     "interface/lock-off": "disabled unencrypted",
     "interface/lock-open": "unlock open",
     "interface/log-in": "sign in unlock login",
-    "interface/logs": "audit events list",
+    "interface/logs": "audit events list run log execution history",
     "interface/mail": "email envelope",
     "interface/mail-open": "email read",
     "interface/map": "address trip directions",
@@ -2563,6 +2696,7 @@
     "interface/pin-off": "unpin",
     "interface/pipeline": "ci cd continuous integration",
     "interface/plug": "integration bridge connector",
+    "interface/plug-off": "disconnected integration unplug disabled",
     "interface/plug-zap": "connect bridge integration connector",
     "interface/plus": "add new create",
     "interface/pointer": "cursor mouse select",
@@ -2580,7 +2714,7 @@
     "interface/recovery-code": "backup mfa codes rescue",
     "interface/redo": "forward repeat",
     "interface/reference": "field relation alias",
-    "interface/refresh-cw": "refresh sync",
+    "interface/refresh-cw": "refresh sync retry reload",
     "interface/regex": "pattern regular expression",
     "interface/registry": "packages repository storage",
     "interface/repeat": "sync recurring renew",
@@ -2590,7 +2724,7 @@
     "interface/return": "enter keyboard",
     "interface/rocket": "deploy launch release",
     "interface/rotate-ccw": "reset rotate counterclockwise",
-    "interface/rotate-cw": "refresh reload",
+    "interface/rotate-cw": "refresh reload retry rerun replay",
     "interface/router": "wireless access point",
     "interface/rows": "three stack table",
     "interface/rss": "feed blog subscribe",
@@ -2604,8 +2738,11 @@
     "interface/security-key": "fido yubikey usb hardware",
     "interface/select-all": "selection bulk",
     "interface/send": "message plane submit",
+    "interface/server-alert": "server warning degraded incident",
+    "interface/server-check": "healthy server up online service available",
     "interface/server-cog": "hosting configuration administration",
     "interface/server-off": "outage disconnected",
+    "interface/server-x": "server crash outage down failed offline",
     "interface/settings": "gear preferences",
     "interface/share": "export",
     "interface/shield": "security",
@@ -2636,7 +2773,7 @@
     "interface/square-x": "cancel remove",
     "interface/star": "favorite favourite bookmark",
     "interface/sticky-note": "note memo",
-    "interface/stop": "halt end media",
+    "interface/stop": "halt end media stop run cancel execution",
     "interface/strikethrough": "format strike delete",
     "interface/sun-moon": "theme dark light automatic",
     "interface/table": "spreadsheet cells csv",
@@ -2676,6 +2813,7 @@
     "interface/waypoints": "connections nodes mesh",
     "interface/web-app": "application page editor",
     "interface/webhook": "api hooks event",
+    "interface/webhook-off": "webhook disabled paused callback delivery off",
     "interface/wifi": "wi-fi wireless network",
     "interface/wifi-off": "offline disconnected",
     "interface/window-maximize": "winmax maximize window",
@@ -2690,7 +2828,7 @@
     "services/amazon": "shopping",
     "services/apple": "macos mac ios iphone ipad mac os",
     "services/aws": "amazon web services",
-    "services/claude": "claude code anthropic",
+    "services/claude": "anthropic assistant chat",
     "services/cplusplus": "c++ reference",
     "services/cronradar": "scheduled jobs monitor",
     "services/docker": "moby whale docker desktop docker hub docker compose container containers registry",
@@ -2701,6 +2839,7 @@
     "services/keypaste": "iris password manager",
     "services/kofi": "ko-fi",
     "services/kubernetes": "k8s kubectl",
+    "services/laravel": "php scheduler scheduled jobs cron",
     "services/microsoft": "windows microsoft 365",
     "services/nodedotjs": "nodejs node js",
     "services/openai": "chatgpt gpt codex",
@@ -2711,9 +2850,14 @@
     "services/stackoverflow": "stack exchange stack overflow community questions answers",
     "services/typescript": "ts",
     "services/vscode": "vs code visual studio code editor",
+    "tools/antigravity": "google antigravity cli ide coding agent terminal",
+    "tools/apacheairflow": "airflow dag scheduled jobs python workflow orchestration cron",
+    "tools/apachekafka": "event streaming queue kafka messages",
     "tools/argo": "argo cd argocd",
     "tools/bash": "gnu shell",
+    "tools/betterstack": "better stack uptime incidents logs monitoring",
     "tools/celery": "python task queue",
+    "tools/claudecode": "anthropic claude code cli coding agent terminal",
     "tools/codex": "codex openai coding agent",
     "tools/cplusplus": "c++ cpp",
     "tools/cronradar": "cron schedule job monitoring",
@@ -2721,15 +2865,232 @@
     "tools/curl": "curl command line http client",
     "tools/dotenv": "env environment variables",
     "tools/edge": "edge browser",
+    "tools/fluentbit": "fluent bit logs telemetry collector",
+    "tools/githubactions": "github actions ci scheduled workflows cron",
     "tools/githubcopilot": "github copilot coding assistant",
     "tools/hangfire": "dotnet background jobs",
     "tools/javascript": "js ecmascript",
+    "tools/laravelhorizon": "horizon php laravel redis queues workers",
     "tools/linode": "classic cubes cloud",
     "tools/linux": "tux kernel",
     "tools/modelcontextprotocol": "mcp model context protocol",
+    "tools/opencode": "open code cli coding agent terminal",
+    "tools/opentelemetry": "otel telemetry traces metrics logs observability",
     "tools/quartznet": "quartz .net scheduler",
+    "tools/rabbitmq": "broker message queue amqp",
+    "tools/sidekiq": "ruby rails background jobs redis queue worker",
+    "tools/temporal": "workflows schedules tasks durable execution workers",
+    "tools/uptimekuma": "self hosted uptime monitor heartbeat status page",
     "tools/vault": "hashicorp secrets manager",
+    "tools/victoriametrics": "victoria metrics observability timeseries",
     "tools/webassembly": "wasm",
     "tools/windows": "win os"
-  }
+  },
+  "related": [
+    [
+      "tools/cronradar",
+      "interface/radar",
+      "tools/hangfire",
+      "tools/quartznet",
+      "tools/celery",
+      "services/laravel"
+    ],
+    [
+      "services/cronradar",
+      "interface/radar",
+      "interface/siren",
+      "interface/bell-ring",
+      "interface/check-check",
+      "interface/circle-pause"
+    ],
+    [
+      "tools/laravelhorizon",
+      "services/laravel",
+      "tools/sidekiq",
+      "tools/celery",
+      "tools/rabbitmq",
+      "tools/apachekafka"
+    ],
+    [
+      "tools/apacheairflow",
+      "tools/temporal",
+      "tools/githubactions",
+      "tools/sidekiq",
+      "tools/laravelhorizon",
+      "interface/workflow"
+    ],
+    [
+      "tools/opentelemetry",
+      "tools/jaeger",
+      "tools/fluentbit",
+      "tools/victoriametrics",
+      "services/grafana",
+      "services/prometheus"
+    ],
+    [
+      "tools/uptimekuma",
+      "tools/betterstack",
+      "services/uptimerobot",
+      "services/pagerduty",
+      "interface/heart-pulse",
+      "interface/radar"
+    ],
+    [
+      "services/claude",
+      "tools/claudecode",
+      "services/anthropic"
+    ],
+    [
+      "services/github",
+      "tools/githubcopilot",
+      "services/copilot"
+    ],
+    [
+      "services/openai",
+      "tools/codex"
+    ],
+    [
+      "services/googlegemini",
+      "tools/antigravity"
+    ],
+    [
+      "tools/codex",
+      "tools/claudecode",
+      "tools/githubcopilot",
+      "tools/opencode",
+      "tools/antigravity",
+      "tools/modelcontextprotocol"
+    ],
+    [
+      "tools/curl",
+      "services/curlconverter",
+      "services/postman",
+      "services/insomnia",
+      "interface/webhook",
+      "interface/terminal"
+    ],
+    [
+      "interface/calendar-clock",
+      "interface/calendar-search",
+      "interface/file-clock",
+      "interface/list-clock"
+    ],
+    [
+      "interface/calendar",
+      "interface/calendar-clock",
+      "interface/calendar-check",
+      "interface/calendar-plus",
+      "interface/calendar-minus",
+      "interface/calendar-x"
+    ],
+    [
+      "interface/clock",
+      "interface/clock-check",
+      "interface/clock-x",
+      "interface/clock-pause",
+      "interface/clock-plus",
+      "interface/clock-alert"
+    ],
+    [
+      "interface/alarm-clock",
+      "interface/alarm-clock-check",
+      "interface/alarm-clock-off",
+      "interface/timer",
+      "interface/bell-z"
+    ],
+    [
+      "interface/bell-plus",
+      "interface/bell-minus",
+      "interface/bell-check",
+      "interface/bell-dot",
+      "interface/bell-ring"
+    ],
+    [
+      "interface/bell",
+      "interface/bell-ring",
+      "interface/bell-check",
+      "interface/bell-off",
+      "interface/bell-z",
+      "interface/bell-dot"
+    ],
+    [
+      "interface/circle-play",
+      "interface/circle-pause",
+      "interface/stop",
+      "interface/circle-off",
+      "interface/circle-dashed",
+      "interface/circle-check"
+    ],
+    [
+      "interface/circle-dashed",
+      "interface/circle-dashed-check",
+      "interface/circle-check",
+      "interface/circle-x",
+      "interface/circle-alert",
+      "interface/circle-off"
+    ],
+    [
+      "interface/server",
+      "interface/server-check",
+      "interface/server-alert",
+      "interface/server-x",
+      "interface/server-off",
+      "interface/server-cog"
+    ],
+    [
+      "interface/file-clock",
+      "interface/file-search",
+      "interface/file-check",
+      "interface/file-warning",
+      "interface/file-x",
+      "interface/file-diff"
+    ],
+    [
+      "interface/list-clock",
+      "interface/list-restart",
+      "interface/list-search",
+      "interface/list-checks",
+      "interface/list",
+      "interface/logs"
+    ],
+    [
+      "interface/cloud",
+      "interface/cloud-check",
+      "interface/cloud-x",
+      "interface/cloud-off",
+      "interface/cloud-upload",
+      "interface/cloud-download"
+    ],
+    [
+      "interface/heart-pulse",
+      "interface/activity",
+      "interface/gauge",
+      "interface/radar",
+      "interface/siren",
+      "interface/bell-ring"
+    ],
+    [
+      "interface/git-pull-request",
+      "interface/git-pull-request-draft",
+      "interface/git-pull-request-closed",
+      "interface/git-merge",
+      "interface/git-branch",
+      "interface/git-compare"
+    ],
+    [
+      "interface/plug",
+      "interface/plug-off",
+      "interface/plug-zap",
+      "interface/cable",
+      "interface/webhook",
+      "interface/webhook-off"
+    ],
+    [
+      "interface/archive",
+      "interface/archive-restore",
+      "interface/restore",
+      "interface/file-archive",
+      "interface/folder-open"
+    ]
+  ]
 }

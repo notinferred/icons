@@ -11,16 +11,20 @@ Small, single-colour SVGs for a dark interface and the pages it meets. Interface
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
-| [Interface](https://icons.keypaste.com/#interface) | 408 | 12.4 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
+| [Interface](https://icons.keypaste.com/#interface) | 439 | 13.2 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
 | [Core websites](https://icons.keypaste.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
 | Extra websites | 833 | 168.2 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
-| [Tools and platforms](https://icons.keypaste.com/#tools) | 72 | 21.5 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-tools.zip) · [JSON](https://icons.keypaste.com/tools.json) |
+| [Tools and platforms](https://icons.keypaste.com/#tools) | 85 | 23.8 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-tools.zip) · [JSON](https://icons.keypaste.com/tools.json) |
 
 The two website collections cover 1,005 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.keypaste.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
 ## Find related drawings
 
 [Browse 84 categories](https://icons.keypaste.com/#categories) across interface, development and everyday sites. Search by subject, action, tool, name or exact hostname. Each drawing links to its categories and related icons. Each category has a direct link and its own ZIP.
+
+For a scheduled job, start with [Calendar clock](https://icons.keypaste.com/#interface/calendar-clock) in [Dates & time](https://icons.keypaste.com/#category/time). Follow [Monitoring & analytics](https://icons.keypaste.com/#category/monitoring) to check a heartbeat, inspect a run or pause a monitor. [CronRadar](https://icons.keypaste.com/#tools/cronradar) links directly to the radar control and the tools that run the jobs.
+
+**Related icons** shows close variants first. A product can link to a different symbol for its parent service, as [Claude Code](https://icons.keypaste.com/#tools/claudecode) does for Claude. Two names for the same shape share a drawing. For instance, [circle-stop](https://icons.keypaste.com/#interface/circle-stop) opens [stop](https://icons.keypaste.com/#interface/stop). Either name works in the gallery, the size comparison and the individual SVG URL.
 
 [Dev tools](https://icons.keypaste.com/#dev-tools) brings together related entries from all four packs. For example, [Containers & orchestration](https://icons.keypaste.com/#category/containers) links Docker and Kubernetes to containerd and the generic container, cluster and registry controls. A category refers to each drawing by its existing key. The [ZIP](https://icons.keypaste.com/categories/containers.zip) preserves those folders so identical names in different families stay distinct.
 

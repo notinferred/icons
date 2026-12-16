@@ -10,6 +10,29 @@
     "source": "https://developer.android.com/studio"
   },
   {
+    "id": "antigravity",
+    "name": "Google Antigravity",
+    "source": "https://antigravity.google/favicon.svg",
+    "drawing": "Retain the arch from the tab symbol without the gradient or browser disc.",
+    "art": "owner"
+  },
+  {
+    "id": "apacheairflow",
+    "name": "Apache Airflow",
+    "source": "https://airflow.apache.org/favicons/apple-touch-icon-180x180.png",
+    "drawing": "Separate the four blades with open seams so the pinwheel reads in one colour.",
+    "guidelines": "https://www.apache.org/foundation/marks/",
+    "art": "keypaste"
+  },
+  {
+    "id": "apachekafka",
+    "name": "Apache Kafka",
+    "source": "https://kafka.apache.org/logos/kafka_logo--simple.png",
+    "drawing": "Rebuild the five connected rings around common centres. Keep all five openings.",
+    "guidelines": "https://www.apache.org/foundation/marks/",
+    "art": "keypaste"
+  },
+  {
     "id": "argo",
     "name": "Argo",
     "source": "https://github.com/cncf/artwork/blob/c2e619cdf85e8bac090ceca7c0834c5cfedf9426/projects/argo/icon/black/argo-icon-black.svg",
@@ -21,6 +44,13 @@
     "source": "https://www.gnu.org/software/bash/",
     "art": "keypaste",
     "drawing": "A simple shell prompt in a hexagon."
+  },
+  {
+    "id": "betterstack",
+    "name": "Better Stack",
+    "source": "https://betterstack.com/assets/favicon-64296699.png",
+    "drawing": "Keep the three sloping bands from the tab mark, with straight edges where the seams would otherwise close.",
+    "art": "keypaste"
   },
   {
     "id": "c",
@@ -39,6 +69,12 @@
     "source": "https://www.centos.org/assets/icons/favicon.svg",
     "art": "keypaste",
     "drawing": "Use the current eight-point mark with open radial slots and a small centre."
+  },
+  {
+    "id": "claudecode",
+    "name": "Claude Code",
+    "source": "https://claude.com/product/claude-code",
+    "drawing": "Keep the pixel mascot with both eyes open. The Claude service uses its own symbol."
   },
   {
     "id": "clojure",
@@ -123,6 +159,12 @@
     "name": "Firefox",
     "source": "https://mozilla.design/firefox/logos-usage/",
     "guidelines": "https://mozilla.design/firefox/logos-usage/"
+  },
+  {
+    "id": "fluentbit",
+    "name": "Fluent Bit",
+    "source": "https://fluentbit.io/images/favicon-32x32.png",
+    "drawing": "Smooth the wing and beak of the hummingbird and leave its small eye open."
   },
   {
     "id": "freebsd",
@@ -222,6 +264,13 @@
     "source": "https://www.elastic.co/brand"
   },
   {
+    "id": "laravelhorizon",
+    "name": "Laravel Horizon",
+    "source": "https://github.com/laravel/horizon/blob/79ed572422d0ff789e9673a6dd9579026f14233a/public/img/horizon.svg",
+    "drawing": "Draw concentric arcs above the wave from the Horizon logotype. The Laravel framework has its own entry.",
+    "art": "keypaste"
+  },
+  {
     "id": "less",
     "name": "Less",
     "source": "https://github.com/less/logo/blob/c9c10c328cfc00071e92443934b35e389310abf8/less_logo.ai"
@@ -272,6 +321,14 @@
     "source": "https://modelcontextprotocol.io/"
   },
   {
+    "id": "opencode",
+    "name": "OpenCode",
+    "source": "https://opencode.ai/brand/files/opencode-logo-light.svg",
+    "drawing": "Use the current four-to-five frame with a clear interior in one colour.",
+    "guidelines": "https://opencode.ai/brand",
+    "art": "owner"
+  },
+  {
     "id": "opengl",
     "name": "OpenGL",
     "source": "https://www.khronos.org/legal/trademarks",
@@ -284,6 +341,14 @@
     "name": "openSUSE",
     "source": "https://github.com/openSUSE/artwork/blob/33e94aa76837c09f03d1712705949b71a246a53b/logos/buttons/button-colour.svg",
     "guidelines": "https://en.opensuse.org/Portal:Artwork"
+  },
+  {
+    "id": "opentelemetry",
+    "name": "OpenTelemetry",
+    "source": "https://github.com/cncf/artwork/blob/main/projects/opentelemetry/icon/black/opentelemetry-icon-black.svg",
+    "drawing": "Fit the monochrome telescope to the icon grid and preserve the circular joint.",
+    "guidelines": "https://www.linuxfoundation.org/legal/trademark-usage",
+    "art": "owner"
   },
   {
     "id": "openvpn",
@@ -355,6 +420,21 @@
     "source": "https://www.scala-lang.org"
   },
   {
+    "id": "sidekiq",
+    "name": "Sidekiq",
+    "source": "https://sidekiq.org/assets/2018/circle.svg",
+    "drawing": "Fit the circular media asset to the grid and retain the figure in negative space.",
+    "guidelines": "https://sidekiq.org/about/"
+  },
+  {
+    "id": "temporal",
+    "name": "Temporal",
+    "source": "https://temporal.io/favicon.svg",
+    "drawing": "Keep the two loops and their open lower-right intersection. Omit the gradient background.",
+    "guidelines": "https://temporal.io/brand",
+    "art": "owner"
+  },
+  {
     "id": "tmux",
     "name": "tmux",
     "source": "https://github.com/tmux/tmux/blob/e26356607e38cbb4676a7c91815ae2d5734443c3/logo/tmux-logo-1-color.svg",
@@ -367,10 +447,23 @@
     "source": "https://styleguide.torproject.org/brand-assets"
   },
   {
+    "id": "uptimekuma",
+    "name": "Uptime Kuma",
+    "source": "https://uptime.kuma.pet/img/icon.svg",
+    "drawing": "Use the rounded outline of the green status mark with a transparent centre."
+  },
+  {
     "id": "vault",
     "name": "Vault",
     "source": "https://www.hashicorp.com/brand",
     "guidelines": "https://www.hashicorp.com/brand"
+  },
+  {
+    "id": "victoriametrics",
+    "name": "VictoriaMetrics",
+    "source": "https://victoriametrics.com/icons/safari-pinned-tab.svg",
+    "drawing": "Preserve both gaps between the three chevrons.",
+    "guidelines": "https://docs.victoriametrics.com/victoriametrics/"
   },
   {
     "id": "vulkan",

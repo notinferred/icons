@@ -55,7 +55,7 @@ export function collectTools(entries, base = root) {
     const { id, name, source, guidelines, art, drawing } = entry
     if (!icons.has(id) || id <= previous || Object.keys(entry).some(k => !allowed.has(k)) ||
         typeof name !== 'string' || !name.trim() ||
-        ('art' in entry && !['keypaste', 'simple-icons-8', 'lobe-icons/codex'].includes(art)) ||
+        ('art' in entry && !['keypaste', 'owner', 'simple-icons-8', 'lobe-icons/codex'].includes(art)) ||
         (('art' in entry || 'drawing' in entry) && (typeof drawing !== 'string' || !drawing.trim()))) {
       throw Error('Invalid tool metadata for ' + id)
     }

@@ -1,6 +1,6 @@
 # Sources and credits
 
-The [source repository](https://github.com/notinferred/keypaste-icons) contains the drawings, review notes, pack format and gallery code. The license for keypaste’s original work is [AGPL-3.0-only](LICENSE). The third-party notices below travel with the website collections. Names and marks belong to their respective owners. Identifying a website does not imply affiliation, endorsement or permission to use its brand in another context.
+The [source repository](https://github.com/notinferred/keypaste-icons) contains the drawings, review notes, pack format and gallery code. The license for keypaste’s original work is [AGPL-3.0-only](LICENSE). The third-party notices below travel with archives that include marks. Names and marks belong to their respective owners. Identifying a website does not imply affiliation, endorsement or permission to use its brand in another context.
 
 ## Interface
 
@@ -24,6 +24,12 @@ Owner artwork includes the [Apache oak leaf](https://www.apache.org/foundation/p
 [Tool entries](https://github.com/notinferred/keypaste-icons/blob/main/tools.json) follow the same source and drawing conventions. Entries without an `art` field use Simple Icons 16.36.0 as above. Microsoft Edge uses [Simple Icons 8.15.0](https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/microsoftedge.svg) under the [CC0 dedication](licenses/simple-icons.md). Entries marked `keypaste` are small-size interpretations. A category archive carries its member records in `category.json`.
 
 [OpenAI Codex](https://openai.com/codex/) uses the LobeHub Codex drawing under the MIT notice above. The [CronRadar](https://cronradar.com/) tool and website share one interpretation of its tab icon. [Hangfire](https://www.hangfire.io/logo.svg) and [Quartz.NET](https://www.quartz-scheduler.net/favicon.svg) use the projects’ own symbols as references. The optional [small drawings](https://github.com/notinferred/keypaste-icons/blob/main/small/notes.json) follow their standard entries’ credits.
+
+[Google Antigravity](https://antigravity.google/), [OpenCode](https://opencode.ai/brand) and [Temporal](https://temporal.io/brand) use monochrome reductions of the owners’ artwork. Additional credits for the tools follow.
+
+- [Apache Airflow](https://airflow.apache.org/), [Apache Kafka](https://kafka.apache.org/) and their logos are trademarks of the [Apache Software Foundation](https://www.apache.org/). The pinwheel has open seams between blades and the connected rings use simplified circles. See the [Apache License 2.0](licenses/apache-2.0.txt) and [trademark policy](https://www.apache.org/foundation/marks/).
+- The [OpenTelemetry icon](https://github.com/cncf/artwork/blob/main/projects/opentelemetry/icon/black/opentelemetry-icon-black.svg) from the Cloud Native Computing Foundation artwork collection is scaled and rounded for this grid. See [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the [Linux Foundation trademark guidelines](https://www.linuxfoundation.org/legal/trademark-usage).
+- The [Sidekiq circle](https://sidekiq.org/assets/2018/circle.svg) by [Sidekiq](https://sidekiq.org/about/) comes via Simple Icons. The resized and simplified drawing remains under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The Linux drawing is a small interpretation of [Tux](https://github.com/torvalds/linux/blob/master/Documentation/images/logo.gif) by Larry Ewing, created with the GIMP. The classic Linode cubes use the [earlier Linode mark](https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/linode.svg) as a reference. The current website uses the Akamai symbol.
 

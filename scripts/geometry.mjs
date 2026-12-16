@@ -93,6 +93,23 @@ function subpaths(d) {
   return paths
 }
 
+// SVG uses nonzero winding. Trace a horizontal ray through a known opening,
+// counting crossings of each contour, including the implicit closing edge.
+export function filledAt(d, x, y) {
+  let winding = 0
+  for (const path of subpaths(d)) {
+    let a = path.at(-1)
+    for (const b of path) {
+      if ((a[1] > y) !== (b[1] > y)) {
+        const at = a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])
+        if (at > x) winding += b[1] > a[1] ? 1 : -1
+      }
+      a = b
+    }
+  }
+  return winding !== 0
+}
+
 // A short overrun after a crossing leaves the round end visible on the far side.
 // Longer crossings (e.g. calendar rings) and open gaps need visual judgement.
 export function overhangs(d) {
