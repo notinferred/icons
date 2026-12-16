@@ -4988,6 +4988,18 @@
     "source": "https://marriott-hotels.marriott.com"
   },
   {
+    "id": "massoutage",
+    "name": "MassOutage",
+    "source": "https://massoutage.com/icon.svg",
+    "art": "owner",
+    "accent": "#F5A623",
+    "drawing": "Keep both tilted contour rings open around the amber centre. The single-colour path includes the centre dot.",
+    "pack": "extra",
+    "sites": [
+      "massoutage.com"
+    ]
+  },
+  {
     "id": "mastodon",
     "name": "Mastodon",
     "sites": [

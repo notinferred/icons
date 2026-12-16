@@ -2546,6 +2546,7 @@
         "services/weathergov",
         "services/gismeteo",
         "services/accuweather",
+        "services/massoutage",
         "services/timeanddate",
         "services/speedtest"
       ]
@@ -3245,6 +3246,7 @@
     "services/kofi": "ko-fi",
     "services/kubernetes": "k8s kubectl",
     "services/laravel": "php scheduler scheduled jobs cron",
+    "services/massoutage": "mass outage power outages electricity electric utility map alerts grid",
     "services/microsoft": "windows microsoft 365",
     "services/nodedotjs": "nodejs node js",
     "services/openai": "chatgpt gpt codex",
@@ -3413,6 +3415,13 @@
       "interface/bell-ring",
       "interface/check-check",
       "interface/circle-pause"
+    ],
+    [
+      "services/massoutage",
+      "interface/bolt",
+      "interface/map-pin",
+      "interface/bell-ring",
+      "services/weathergov"
     ],
     [
       "tools/laravelhorizon",

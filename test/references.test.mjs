@@ -23,6 +23,15 @@ test('the baseline only names catalog hosts and public image references', () => 
   }
 })
 
+test('MassOutage tracks the adaptive tab SVG and the PNG and ICO fallbacks', () => {
+  const ref = file('references.json').sites['massoutage.com']
+  const links = '<link rel="icon" href="/icon.svg?v=2"><link rel="icon" href="/favicon.ico?v=2">' +
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">'
+  assert.equal(ref.linked, true)
+  assert.equal(ref.url, 'https://massoutage.com/icon.svg')
+  assert.equal(inspectLinks(links, 'https://massoutage.com/', ref.url, ref.alternates), 'same')
+})
+
 test('a new tab icon alongside a retained fallback triggers review for a complete link set', async () => {
   const home = 'https://example.test/'
   const head = '<link rel=icon href="/a.svg?v=1"><link rel=icon href="/other.svg">'

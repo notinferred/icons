@@ -63,6 +63,8 @@ test('filled artwork preserves the openings and ink that identify the mark', () 
       for (const [x, y] of ink) assert.equal(filledAt(d, x, y), true, key + ' ink at ' + [x, y])
     }
   }
+  inspect('services/massoutage', [[4, 12], [8, 12], [16, 12], [20, 12]],
+    [[2, 12], [6, 12], [12, 12], [18, 12], [22, 12]])
   inspect('services/keypaste', [[12, 12], [12, 17], [12, 20]], [[12, 6]])
   inspect('services/spotify', [[12, 9], [12, 12], [12, 14.4]], [[12, 6], [12, 10.5], [12, 13.3], [12, 16]])
   inspect('services/accuweather', [[12, 6], [12, 18], [6, 12], [18, 12]], [[12, 12], [12, 4]])

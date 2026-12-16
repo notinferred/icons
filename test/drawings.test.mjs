@@ -31,7 +31,7 @@ test('owner symbols track the reviewed source and link any separate brand guidan
   const { sites } = JSON.parse(readFileSync(new URL('../references.json', import.meta.url), 'utf8'))
   assert.equal(source.find(i => i.id === 'docker').art, 'owner')
   for (const entry of source.filter(i => i.art === 'owner')) {
-    if (entry.id !== 'cronradar') assert.ok(entry.guidelines && entry.source !== entry.guidelines)
+    if (!['cronradar', 'massoutage'].includes(entry.id)) assert.ok(entry.guidelines && entry.source !== entry.guidelines)
     assert.ok(entry.sites.some(host => sites[host]?.url === entry.source), entry.id)
   }
 })
@@ -56,7 +56,9 @@ test('every SVG round-trips to one interchange path and its approved ink', () =>
 
 test('brand accents preserve a complete path and accept only a separate approved contour', () => {
   const { manifest } = compile(packs, gallery)
-  assert.deepEqual(manifest.accents, { 'services/cronradar': '#4B93FF', 'tools/cronradar': '#4B93FF' })
+  assert.deepEqual(manifest.accents, {
+    'services/cronradar': '#4B93FF', 'tools/cronradar': '#4B93FF', 'services/massoutage': '#F5A623'
+  })
   const { d, accent } = gallery.find(i => i.id === 'cronradar')
   const svg = toSvg('tools', d, accent)
   assert.match(svg, / fill="#4B93FF"/)

@@ -11,16 +11,16 @@
 
 [Gallery](https://icons.notinferred.com/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
 
-**1,746 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing uses a 24 × 24 view box and inherits `currentColor`. The library includes 45 alternate drawings for small sizes.
+**1,747 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing uses a 24 × 24 view box and inherits `currentColor`. The library includes 45 alternate drawings for small sizes.
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
 | [Interface](https://icons.notinferred.com/#interface) | 512 | 16.7 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
 | [Core websites](https://icons.notinferred.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
-| Extra websites | 833 | 167.4 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
+| Extra websites | 834 | 168.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
 | [Tools and platforms](https://icons.notinferred.com/#tools) | 301 | 85.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
 
-The two website collections cover 1,005 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
+The two website collections cover 1,006 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
 [Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). Each control has a keyline, family notes, measured spacing and results at eight sizes. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
 
@@ -45,6 +45,7 @@ Find a drawing by name, alias or hostname. Open its preview to check it at 12–
 - [Interface example](icons/interface/key.svg) uses a 1.6-unit stroke, round caps and joins, and no fill.
 - [Website example](icons/services/spotify.svg) uses a solid path with transparent openings.
 - [CronRadar](icons/tools/cronradar.svg) uses the owner’s blue dot. The tool and website JSON each keep the complete shape in one ink. To restore the accent with [the SVG helper](lib/drawing.mjs), pass `toSvg('tools', d, manifest.accents?.['tools/cronradar'])`.
+- [MassOutage](https://icons.notinferred.com/#services/massoutage) uses two tilted contours and an amber centre. The [site SVG](https://icons.notinferred.com/icons/services/massoutage.svg) includes the accent. The extra website pack also supports the one-colour drawing.
 - Hide decorative repeats with `aria-hidden="true"`. Give a button that only shows an icon an accessible name for its action.
 
 ## Optional motion anchors

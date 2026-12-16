@@ -19,6 +19,8 @@ The controls are original drawings. They share a 24-unit grid, round joins and a
 
 Owner artwork includes the [Apache oak leaf](https://www.apache.org/foundation/press/kit/), [Docker’s Moby](https://www.docker.com/company/newsroom/media-resources/), [LangChain](https://www.langchain.com/brand-assets), [n8n](https://blog.n8n.io/n8n-brand-refresh-2026/), [OpenRouter](https://openrouter.ai/blog/announcements/brand-refresh/), [Spotify](https://newsroom.spotify.com/media-kit/logo-and-brand-assets/) and the [Stack Overflow network](https://meta.stackexchange.com/questions/419259/how-we-talk-about-ourselves-and-to-you). The Docker mark belongs to Docker, Inc. Several references use the equivalent tab image to track changes to symbols shown in a brand guide or site header.
 
+The [MassOutage](https://massoutage.com/) website drawing follows its [adaptive tab icon](https://massoutage.com/icon.svg). Both contour strokes are expanded into rings. The amber centre is a separate path in the SVG and remains visible in the one-colour pack.
+
 ## Tools and platforms
 
 [Tool entries](https://github.com/notinferred/icons/blob/main/tools.json) follow the same source and drawing conventions. Entries without an `art` field use Simple Icons 16.41.0 as above. Microsoft Edge uses [Simple Icons 8.15.0](https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/microsoftedge.svg) under the [CC0 dedication](licenses/simple-icons.md). Entries marked `original` are small-size interpretations. A category archive carries its member records in `category.json`.

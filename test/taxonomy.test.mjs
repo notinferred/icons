@@ -9,6 +9,8 @@ const data = taxonomy(gallery)
 
 test('related drawings link variants and tools without changing their collections', () => {
   const together = (...keys) => data.related.some(group => keys.every(key => group.includes(key)))
+  assert.ok(together('services/massoutage', 'interface/bolt', 'interface/map-pin'))
+  assert.ok(data.categories.find(c => c.id === 'utilities').items.includes('services/massoutage'))
   assert.ok(together('interface/clock', 'interface/clock-pause', 'interface/clock-check'))
   assert.ok(together('tools/cronradar', 'tools/hangfire', 'tools/quartznet', 'tools/celery', 'services/laravel'))
   assert.ok(together('tools/cronradar', 'tools/bullmq', 'tools/nodecron'))
