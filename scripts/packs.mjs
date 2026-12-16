@@ -48,11 +48,14 @@ export function collectInterface(base = root) {
 export function collectTools(entries, base = root) {
   if (entries === undefined) entries = JSON.parse(readFileSync(new URL('tools.json', base)))
   const icons = drawings('tools', base)
-  const allowed = new Set(['id', 'name', 'source', 'guidelines', 'art', 'drawing'])
+  const allowed = new Set(['id', 'name', 'source', 'guidelines', 'art', 'drawing', 'lettermark'])
   const gallery = []
   let previous = ''
   for (const entry of entries) {
     const { id, name, source, guidelines, art, drawing } = entry
+    if ('lettermark' in entry && (art !== 'keypaste' || entry.lettermark !== true)) {
+      throw Error('Check tool lettermark for ' + id)
+    }
     if (!icons.has(id) || id <= previous || Object.keys(entry).some(k => !allowed.has(k)) ||
         typeof name !== 'string' || !name.trim() ||
         ('art' in entry && !['keypaste', 'owner', 'simple-icons-8', 'lobe-icons/codex'].includes(art)) ||

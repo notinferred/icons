@@ -11,14 +11,18 @@ Small, single-colour SVGs for a dark interface and the pages it meets. Interface
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
-| [Interface](https://icons.keypaste.com/#interface) | 439 | 13.2 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
+| [Interface](https://icons.keypaste.com/#interface) | 512 | 16.7 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
 | [Core websites](https://icons.keypaste.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
-| Extra websites | 833 | 168.2 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
-| [Tools and platforms](https://icons.keypaste.com/#tools) | 85 | 23.8 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-tools.zip) · [JSON](https://icons.keypaste.com/tools.json) |
+| Extra websites | 833 | 167.9 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
+| [Tools and platforms](https://icons.keypaste.com/#tools) | 299 | 85.3 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-tools.zip) · [JSON](https://icons.keypaste.com/tools.json) |
 
 The two website collections cover 1,005 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.keypaste.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
+[Open the drawing grid](https://icons.keypaste.com/grid/#globe) or [download the SVG template](https://icons.keypaste.com/keypaste-grid.svg). Each control has a keyline, family notes, measured spacing and results at eight sizes. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and Iris.
+
 ## Find related drawings
+
+[Alert channels](https://icons.keypaste.com/#search/alert%20channels) brings together five incident services and six chat platforms. The [11-mark ZIP](https://icons.keypaste.com/keypaste-alert-channels.zip) includes the source notes and credits. The search spans existing categories.
 
 [Browse 84 categories](https://icons.keypaste.com/#categories) across interface, development and everyday sites. Search by subject, action, tool, name or exact hostname. Each drawing links to its categories and related icons. Each category has a direct link and its own ZIP.
 
@@ -37,6 +41,19 @@ Find a drawing by name, alias or hostname. Open its preview to check it at 12–
 - [Interface example](icons/interface/key.svg) uses a 1.6-unit stroke, round caps and joins, and no fill.
 - [Website example](icons/services/keypaste.svg) uses a solid path with an open keyhole and transparent surroundings.
 - Hide decorative repeats with `aria-hidden="true"`. Give a button that only shows an icon an accessible name for its action.
+
+## Optional motion anchors
+
+[Try a pose](https://icons.keypaste.com/grid/?motion=1#radar) or download a layered SVG from the grid. The [optional helper](lib/parts.mjs) works on the same paths used by the static packs. [Motion anchors](research/motion.md) describes the part names and coordinates.
+
+```js
+import { interfaceParts, poseAt } from './lib/parts.mjs'
+
+// ui is the decoded interface.json pack.
+const parts = interfaceParts({ pack: 'interface', id: 'radar', d: ui.icons.radar }, 16)
+const sweep = parts.find(p => p.name === 'sweep')
+poseAt(sweep, 0.5) // { transform: 'rotate(6 12 12)' }
+```
 
 ## Inspect small sizes
 
@@ -112,6 +129,8 @@ npm run changes -- previous/catalog.json
 npm run changes -- previous/catalog.json dist/catalog.json
 ```
 
+For the 663 website and tool marks following Simple Icons, unpack the [current reference release](https://www.npmjs.com/package/simple-icons/v/16.41.0) and the proposed release into local directories. Run `npm run references -- --marks ./baseline/package ./candidate/package`. It reads SVGs, attribution, metadata and notices. Review changed artwork against the owner’s symbol. A missing entry can indicate a rename. The comparison leaves all drawings untouched. Marks with other sources still need an owner check.
+
 The upstream image check is a separate maintainer tool. With no arguments it only reports coverage. Offline checks read one file named exactly like its hostname from the chosen directory. Online checks explicitly contact the listed public sites. They never run as part of building, testing or using the gallery.
 
 ```sh
@@ -133,7 +152,8 @@ Open the local review sheet to compare the supplied file with the current drawin
 1. Read [PRINCIPLES.md](PRINCIPLES.md). Use a lowercase, hyphenated ID and one canonical path under `icons/interface/`, `icons/services/` or `icons/tools/`. Add a public reference in [services.json](services.json) or [tools.json](tools.json) for each mark. Keep entries sorted, explain redraws and assign every drawing to a category.
 2. Check the entire family at actual sizes on dark and light grounds. Compare unchanged parts of the base and its variants in place. Add a shared shape to the [family tests](test/families.test.mjs) when introducing a new modifier. Use the larger grid to inspect paths and gaps.
 3. For an optional small version, add the same relative filename under `small/` and a reason in [small/notes.json](small/notes.json). Keep all defining parts of the standard drawing.
-4. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. The source tree excludes generated output and reference images.
+4. For a new interface control add it to [a drawing family](scripts/families.mjs). When an interface path changes, follow the [measurement instructions](research/README.md#how-to-repeat-it) and refresh both results. Compare the drawings and review the placement flags before committing.
+5. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. The source tree excludes generated output and reference images.
 
 The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.keypaste.com. Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. An authorised maintainer can publish the checked revision with `wrangler deploy`.
 

@@ -10,6 +10,14 @@
   ! Cache-Control
   Cache-Control: public, no-transform, max-age=0, must-revalidate
 
+/motion/
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/grid/
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
 /principles/
   ! Cache-Control
   Cache-Control: public, no-transform, max-age=0, must-revalidate
@@ -17,6 +25,17 @@
 /brand/
   ! Cache-Control
   Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/research/
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/research/construction/
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/research/*.csv
+  Content-Type: text/csv;charset=utf-8
 
 /404.html
   ! Cache-Control

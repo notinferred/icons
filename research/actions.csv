@@ -1,0 +1,34 @@
+name,catalogs,Lucide,Tabler,Phosphor,Octicons,Heroicons,Carbon
+mic-off,4,mic-off,microphone-off,microphone-slash,,,microphone-off
+video-off,5,video-off,video-off,video-camera-slash,,video-camera-slash,video-off
+bluetooth-off,4,bluetooth-off,bluetooth-off,bluetooth-slash,,,bluetooth-off
+circle-arrow-down,4,circle-arrow-down,circle-arrow-down arrow-down-circle,arrow-circle-down,,arrow-down-circle,
+circle-arrow-up,4,circle-arrow-up,circle-arrow-up arrow-up-circle,arrow-circle-up,,arrow-up-circle,
+circle-arrow-left,4,circle-arrow-left,circle-arrow-left arrow-left-circle,arrow-circle-left,,arrow-left-circle,
+circle-arrow-right,4,circle-arrow-right,circle-arrow-right arrow-right-circle,arrow-circle-right,,arrow-right-circle,
+folder-user,4,folder-user folder-users,folder-user folder-share,folder-user,,,folder-shared
+align-justify,3,text-align-justify,,text-align-justify,,,text-align-justify
+reply,6,reply,arrow-back-up,arrow-bend-up-left,reply,arrow-uturn-left,reply
+thumbs-up,6,thumbs-up,thumb-up,thumbs-up,thumbsup,hand-thumb-up,thumbs-up
+thumbs-down,6,thumbs-down,thumb-down,thumbs-down,thumbsdown,hand-thumb-down,thumbs-down
+skip-back,4,skip-back,player-skip-back,skip-back,,,skip-back
+skip-forward,4,skip-forward,player-skip-forward,skip-forward,,,skip-forward
+shield-lock,3,shield-lock,shield-lock,,shield-lock,,
+copy-check,2,copy-check,copy-check,,,,
+copy-x,2,copy-x,copy-x,,,,
+phone-off,4,phone-off,phone-off,phone-slash,,,phone-off
+keyboard-off,3,keyboard-off,keyboard-off,,,,keyboard-off
+cloud-alert,3,,cloud-exclamation,cloud-warning,,,cloud-alerting
+camera-off,3,camera-off,camera-off,camera-slash,,,
+phone-call,3,phone-call,phone-call,phone-call,,,
+folder-key,2,folder-key,folder-key,,,,
+key-check,0,,,,,,
+key-minus,0,,,,,,
+file-output,2,file-output,file-export,,,,
+folder-output,1,folder-output,,,,,
+mail-check,2,mail-check,mail-check,,,,
+cloud-sync,1,cloud-sync,,,,,
+reply-all,2,reply-all,,,,,reply-all
+forward,3,forward,mail-forward arrow-forward-up,arrow-bend-up-right,,,
+fast-forward,4,fast-forward,player-track-next,fast-forward,,forward,
+rewind,4,rewind,player-track-prev,rewind,,backward,

@@ -14,7 +14,9 @@ Choose what people need to recognise. Draw the fewest shapes that preserve it. C
 | Lettermark | The letterforms, open spaces inside letters and spacing between letters | Use outlined lettering. Open a cramped counter or adjust spacing. Label a fallback as a lettermark. |
 | keypaste Iris | The approved blades, open centre and lower gap | Change ink for contrast. Keep the master geometry and clear space. |
 
-These rules follow the drawing. A website and a tool may share a symbol. A lettermark is a kind of website drawing. Which pack delivers an icon has no bearing on its shape.
+See [construction rules by type](https://icons.keypaste.com/research/construction/) for worked examples, the spacing experiment and corner choices.
+
+These rules follow the drawing. A website and a tool may share a symbol. Lettermarks can identify websites or tools. Which pack delivers an icon has no bearing on its shape.
 
 ## 1. Give each shape one job
 
@@ -46,7 +48,7 @@ Draw on a 24 × 24 grid. Put the result in its actual place early. Zoom in to re
 | Interface icon | 16 px in a 30 px row | It sits comfortably beside the name. |
 | Item header | 18 px in a 36 px tile | The identifying opening or edge survives. The host draws the tile. |
 
-Compare the standard drawing at 12, 14, 16, 18, 24, 32 and 48 px. Start at 16 and 18 px on both 1× and 2× displays. At 12 px prefer a simple shape. Use the name or a simpler control if a detailed mark cannot work that small.
+Compare the standard drawing at 12, 14, 16, 18, 20, 24, 32 and 48 px. Start at 16 and 18 px on both 1× and 2× displays. At 12 px prefer a simple shape. Use the name or a simpler control if a detailed mark cannot work that small.
 
 When a defining gap closes, a stem fades or details merge, try fixing the standard drawing first. If that costs useful detail at larger sizes, draw a **small version** for 18 px and below. Preserve the silhouette and meaning. Open the gap, align the stem or remove the least important detail. Compare both drawings at exactly the same size. Record the reason alongside the small version.
 
@@ -60,11 +62,41 @@ Use a centred 1.6-unit stroke on the 24-unit grid, round caps and joins, and no 
 
 Start with about two units of air between separate parts and at least one unit outside the painted edge. A circle can reach a little further than a square. A chevron can leave much more room. Try whole or half units for straight edges and use the control points a smooth curve needs.
 
+For two strokes, 2 units of air means 3.6 units between centrelines. Start at 2.5 units of air across parallel diagonals at 16 px. Inspect fine dots separately. Test the painted gaps inside a shape as well as between shapes. Compare the [spacing trials](https://icons.keypaste.com/research/construction/#what-happened-on-the-pixel-grid) at the displayed size.
+
+Keep a turn where a smooth outside corner belongs. Preserve points on folds, arrowheads and teeth. At a T, fork or crossing, let all branches meet at one point. A curve wrapped around the junction can introduce a pinhole or a lump. See [corners and junctions](https://icons.keypaste.com/research/construction/#corners-and-junctions).
+
 These distances guide the eye. A sharp tooth, a narrow join or an off-grid curve earns its place when it improves recognition at the intended size.
+
+Scale the stroke with the drawing. A 16 px icon has a stroke about 1.07 px wide. A 24 px icon has a stroke 1.6 px wide. Apply the scale once. Holding a 1.6 px pen at every size closes small gaps. See the [size and stroke trials](https://icons.keypaste.com/research/).
+
+Use **optical sizing** for small controls. Keep the 1.6-unit pen steady through the set. Change the drawing locally when an opening needs space. Use a stable layout box with an aligned origin. Avoid half-pixel translations on the final icon when the layout allows. Compare the [nine weights](https://icons.keypaste.com/research/#optical-sizing) before introducing a weight change.
+
+## Choose a keyline
+
+[Open the interactive grid](https://icons.keypaste.com/grid/#contrast) to choose a control, inspect its family, try a two-unit gap and see it at actual size. Use the guides for controls. A logo keeps its own proportions.
+
+The white lines show where to put the centre of the stroke. Blue marks the axes at 12. The dashed gold line leaves one unit of clear space around the **painted** icon. A round cap adds 0.8 units at each end, so a line pointing towards an edge must stop at least 1.8 units from that edge.
+
+| Shape | Starting points | Why |
+| --- | --- | --- |
+| Circle | Centre (12, 12), radius 9.5 | The extra half unit on each side gives a circle similar weight to a square. |
+| Square | From (3, 3) to (21, 21). Start each corner turn 3 units before the corner. | A circle and square of identical width make the square look larger. |
+| Landscape and portrait | Start at (2.5, 4) or (4, 2.5). Turn 2.5 units before the corner. | Keep the long edge on the circle’s outer line. Use the other dimension to show orientation. |
+| Page | From (4.5, 2.5) to (19.5, 21.5). Turn 2 units before the corners. | The 6 × 6 fold starts at x = 13.5 and stops at y = 8.5. Reserve it before placing a symbol. |
+| Diagonal | Use (3, 3) to (21, 21) for off. Reverse the slope for rising marks. | A constant angle and endpoints keep state changes steady. Cut the obscured strokes back from the slash. |
+| Inset | From 5.5 to 18.5 on the long axis | A chevron or a grip needs room around it. Keep opposite directions the same distance from centre. |
+| Axes | Begin at (12, 12) and balance the visible weight | For irregular subjects, keep the distinguishing tip or opening and let the body sit off centre when necessary. |
+
+Use the family drawing first when it exists. These guides help start a new family. The square’s corners use a quadratic turn through the corner itself. A circular arc with the same nominal radius has a different silhouette.
+
+[Download the layered SVG grid](https://icons.keypaste.com/keypaste-grid.svg). Keep the drawing layer and the guide you need. Hide the guides and inspect the icon in a row before export. The grid applies to interface drawings. A website or tool mark keeps its original proportions.
 
 ## 4. Reuse established shapes
 
 Start a variant with the existing drawing. Preserve its contour, size, position and direction. Change only the part that carries the new meaning. The API and SSH keys have the same blade and hole. One has a round head and the other a square head. Adding a plus leaves the entire key in place.
+
+Place an inner symbol on the host’s available space. The circle check sits on the middle axes. The file check sits below the fold. For an attached search lens, reuse the circle at (16.5, 15) with radius 3.75 and a handle to (22, 20.5). For a small key, keep the tip at (21.5, 11.5). The two modifiers have different optical centres.
 
 Reuse a modifier at the same size and position on related shapes. A file, folder, clipboard, database and person use the same lower-right padlock. Leave room behind the padlock by interrupting the host outline. Keep every visible edge on its original line. A disabled state uses the same diagonal across the family.
 
@@ -79,6 +111,8 @@ Switch between the two drawings at 16 px. The shared parts should stand still. I
 **Separate.** Measure the gap between painted edges. At the smallest intended size you should still see the dot clear of the bracket in Regex. Avoid a near miss that turns into a join on one display.
 
 Inspect both sides of a contour enlarged, then check at actual size on light and dark. For filled marks, look for stray islands, slivers and pinched openings. Preserve a deliberate point or cut that identifies the mark.
+
+Check **how the strokes leave a shared point**. On [Globe](https://icons.keypaste.com/grid/#globe), the longitude and outer circle must separate promptly at both poles. On [Wrench](https://icons.keypaste.com/grid/#wrench), compare the jaw opening on both sides of the handle axis. Draw shared edges once. Inspect an enlarged junction and then its weight at 16 px. Record a reason for an intentional tangent such as a note stem.
 
 ## 6. Keep the part people remember
 
@@ -117,6 +151,10 @@ Use a line for a straight edge, an arc for a circle and the simplest curve that 
 Keep the canonical SVG to a single path on the 24-unit grid, with at most three decimal places. Spend precision on a join or curve where rounding would move the ink. Compare the rendering before and after simplifying, and measure the compressed pack. Keep optional small versions separate.
 
 The [geometry checks](https://github.com/notinferred/keypaste-icons/blob/main/test/geometry.test.mjs) flag empty moves, repeated contours, zero-length lines and arcs, and stroke ends that cross a contour by less than a cap radius. In a filled mark, tracing a hole twice can fill it back in. Test a point inside each defining opening and another on the surrounding ink. Check the image too. A curve can be valid while its gap is too small to see.
+
+## Optional motion
+
+Give a moving part a name and a pivot in the same 24-unit space. Keep the resting path intact and the state readable without movement. Transform only the part that explains the action. The [motion anchors](https://icons.keypaste.com/motion/) describe the optional static export.
 
 ## Review a drawing
 

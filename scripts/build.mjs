@@ -4,7 +4,9 @@ import { collect, collectInterface, compile, iconKey, family, sha256 } from './p
 import { taxonomy } from './taxonomy.mjs'
 import { zip } from './zip.mjs'
 import { brand } from './brand.mjs'
-import { guide } from './guide.mjs'
+import { drawingGuides } from './fit.mjs'
+import { template } from './grid.mjs'
+import { guide, research, construction, motion } from './guide.mjs'
 
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root))
@@ -22,7 +24,7 @@ function addCredits(entries, marks) {
   if (!marks) return
   entries.set('SOURCES.md', read('SOURCES.md'))
   for (const name of ['simple-icons.md', 'simple-icons-disclaimer.md', 'lobe-icons.txt', 'apache-2.0.txt',
-    'gantari-OFL.txt', 'hepta-slab-OFL.txt']) {
+    'gantari-OFL.txt', 'hepta-slab-OFL.txt', 'tool-notices.txt', 'Unlicense.txt']) {
     entries.set('licenses/' + name, read('licenses/' + name))
   }
 }
@@ -89,6 +91,23 @@ if (!interfaceOnly) {
     files.set(path, archive)
     manifest.categories[id] = { path, bytes: archive.length, sha256: sha256(archive) }
   }
+  // A search can span websites and products. Keep the integration selection
+  // available as one download without adding another category to the gallery.
+  const channels = new Map()
+  const selection = []
+  for (const [key, terms] of Object.entries(categories.keywords)) {
+    if (!terms.includes('alert channels')) continue
+    const { d, small, ...record } = byKey.get(key)
+    selection.push({ key, ...record })
+    channels.set(key + '.svg', files.get('icons/' + key + '.svg'))
+    if (small) channels.set('small/' + key + '.svg', files.get('small/' + key + '.svg'))
+  }
+  channels.set('channels.json', JSON.stringify({ smallLimit, items: selection }, null, 2) + '\n')
+  addCredits(channels, true)
+  const dataZip = zip(channels)
+  const channelPath = 'keypaste-alert-channels.zip'
+  files.set(channelPath, dataZip)
+  manifest.channels = { path: channelPath, icons: selection.length, bytes: dataZip.length, sha256: sha256(dataZip) }
   brand(read, files)
   const path = 'keypaste-brand.zip'
   manifest.brand = { path, bytes: files.get(path).length, sha256: sha256(files.get(path)) }
@@ -113,11 +132,22 @@ if (!interfaceOnly) {
       .replace('<svg ', '<svg aria-hidden="true" width="16" height="16" '))
     .replace('<!-- catalog -->', () => json({ gallery, manifest, taxonomy: categories, redirects }))
   files.set('index.html', html)
-  files.set('principles/index.html', guide(read('preview/principles.html').toString(), read('PRINCIPLES.md').toString(), gallery))
+  const article = read('preview/principles.html').toString()
+  files.set('keypaste-grid.svg', template())
+  const fit = drawingGuides(gallery, JSON.parse(read('research/review.json')), JSON.parse(read('research/weights.json')))
+  files.set('grid/index.html', read('preview/grid.html').toString()
+    .replace('<!-- drawing-guides -->', () => json(fit)))
+  files.set('principles/index.html', guide(article, read('PRINCIPLES.md').toString(), gallery))
+  files.set('motion/index.html', motion(article, read('research/motion.md').toString(), gallery))
+  files.set('research/index.html', research(article, read('research/README.md').toString(), gallery))
+  files.set('research/construction/index.html', construction(article, read('research/construction.md').toString(), gallery))
+  for (const file of ['spacing.csv', 'coverage.csv', 'actions.csv', 'tools.csv', 'baseline.json', 'review.json', 'weights.json']) {
+    files.set('research/' + file, read('research/' + file))
+  }
   files.set('guide.css', read('preview/guide.css'))
-  for (const file of ['style.css', 'viewer.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2', 'backdrop.jpg',
+  for (const file of ['style.css', 'grid.css', 'grid.js', 'viewer.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2', 'backdrop.jpg',
     '_headers', '404.html']) files.set(file, read('preview/' + file))
-  for (const file of ['lib/drawing.mjs', 'lib/changes.mjs', 'SOURCES.md', 'LICENSE', 'PRINCIPLES.md',
+  for (const file of ['lib/drawing.mjs', 'lib/parts.mjs', 'lib/changes.mjs', 'SOURCES.md', 'LICENSE', 'PRINCIPLES.md',
     'services.json']) files.set(file, read(file))
 }
 

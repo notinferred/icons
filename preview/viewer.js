@@ -109,7 +109,7 @@ function enrich(i) {
   const links = make('div', null, 'links')
   if (i.pack === 'interface') {
     meta.append(make('p', '24 × 24 grid · 1.6 stroke · Round caps and joins'))
-    links.append(link('Design principles', '/principles/'))
+    links.append(link('Drawing guide', '/grid/#' + i.id), link('Design principles', '/principles/'))
   } else {
     if (i.drawing) meta.append(make('p', i.drawing))
     links.append(link('Reference', i.source))
@@ -125,6 +125,14 @@ function enrich(i) {
     links.append(link('Small SVG', 'small/' + keyOf(i) + '.svg', true))
   }
   if (i.id === 'keypaste') links.prepend(link('Brand guidelines', '/brand/'))
+  else if (i.pack !== 'interface') {
+    const section = i.lettermark ? 'lettermarks' : i.pack === 'tools' ? 'tool-marks' : 'website-marks'
+    links.append(link('Drawing rules', '/research/construction/#' + section))
+  }
+  if (taxonomy.keywords[keyOf(i)]?.includes('alert channels')) {
+    links.append(link('Alert channels', '#search/alert%20channels'),
+      link(manifest.channels.icons + ' marks ZIP', manifest.channels.path, true))
+  }
   meta.append(links)
   const topics = make('div', null, 'topics')
   for (const c of i.categories) topics.append(categoryLink(c))
@@ -164,7 +172,7 @@ function select(i, updateHash = false, open = false) {
   if (updateHash) history.replaceState(null, '', '#' + key)
   for (const el of $$('.tile')) el.setAttribute('aria-pressed', String(el.dataset.key === key))
   $('#name').textContent = label(i)
-  $('#kind').textContent = i.pack === 'interface' ? 'Interface icon' : i.pack === 'tools' ? 'Tool or platform' :
+  $('#kind').textContent = i.pack === 'interface' ? 'Interface icon' : i.pack === 'tools' ? (i.lettermark ? 'Tool lettermark' : 'Tool or platform') :
     (i.lettermark ? 'Lettermark' : 'Website mark') + (i.pack === 'core' ? ' · Core' : ' · Extra')
   $('#zoom-name').textContent = label(i)
   $('#magnify').replaceChildren(icon(i, 192))
@@ -377,7 +385,10 @@ for (const el of $$('button[data-size]')) el.onclick = () => {
   }
   press('size', el.dataset.size)
 }
-query.oninput = render
+query.oninput = () => {
+  if (location.hash.startsWith('#search/')) history.replaceState(null, '', location.pathname)
+  render()
+}
 $('#reset').onclick = () => { query.value = ''; switchFamily('all'); query.focus() }
 document.addEventListener('keydown', event => {
   if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !$('dialog[open]') &&
@@ -642,6 +653,11 @@ function followLink(initial = false) {
     const entry = findEntry(proof[1])
     select(entry, false, true)
     compareSize(entry, +proof[2])
+    return
+  }
+  if (hash.startsWith('search/')) {
+    try { query.value = decodeURIComponent(hash.slice(7)).slice(0, 120) } catch { query.value = '' }
+    switchFamily('all', false, false)
     return
   }
   const item = findEntry(hash)

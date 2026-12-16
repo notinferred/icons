@@ -62,7 +62,7 @@ function arc(start, [rx, ry, rotation, large, sweep, x, y]) {
   }
 }
 
-function subpaths(d) {
+function subpaths(d, knots) {
   const paths = []
   let path, last = '', handle
   for (const [op, ...args] of segments(d)) {
@@ -88,6 +88,7 @@ function subpaths(d) {
       if (point) for (let i = 1; i < 96; i++) path.push(point(i / 96))
       path.push(end)
     }
+    if (knots) knots.push({ path, index: path.length - 1 })
     last = op
   }
   return paths
@@ -148,4 +149,157 @@ export function overhangs(d) {
     }
   }
   return tips
+}
+
+// With round joins and caps, stroke bounds are the centreline bounds plus
+// half a pen in every direction. Keep extra precision until display time.
+export function inkBounds(d, pen = 1.6, transform) {
+  const raw = subpaths(d).flat()
+  const points = transform ? raw.map(transform) : raw
+  const x = points.map(p => p[0]), y = points.map(p => p[1])
+  const half = pen / 2
+  return [Math.min(...x) - half, Math.min(...y) - half, Math.max(...x) + half, Math.max(...y) + half]
+}
+
+// Detect a rounded endpoint relying on the thickness of another stroke
+// to complete a join. A shared centreline or an intentional crossing wins
+// over other nearby samples of the same curved path.
+export function shortJoins(d) {
+  const paths = subpaths(d)
+  const tips = []
+  for (const part of paths) {
+    if (distance(part[0], part.at(-1)) < 0.01) continue
+    for (const tip of [part[0], part.at(-1)]) {
+      for (const host of paths) {
+        if (part === host) continue
+        let gap = Infinity
+        for (let i = 1; i < host.length; i++) {
+          const a = host[i - 1], [x, y] = minus(host[i], a)
+          const [tx, ty] = minus(tip, a)
+          const t = Math.min(1, Math.max(0, (x * tx + y * ty) / (x * x + y * y) || 0))
+          gap = Math.min(gap, Math.hypot(tx - t * x, ty - t * y))
+        }
+        if (gap > 0.012 && gap < 1.599) tips.push({ tip, gap: Number(gap.toFixed(3)) })
+      }
+    }
+  }
+  return tips
+}
+
+// Return the shortest connector of two polylines, including proper crossings.
+// For disjoint line segments a nearest pair always contains an endpoint.
+function connector(left, right) {
+  let pointA, pointB, best = Infinity
+  function consider(p, a, b, reverse) {
+    const x = b[0] - a[0], y = b[1] - a[1]
+    const t = Math.min(1, Math.max(0, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y) || 0))
+    const u = a[0] + t * x, v = a[1] + t * y
+    const d = (p[0] - u) ** 2 + (p[1] - v) ** 2
+    if (d >= best) return
+    best = d
+    pointA = reverse ? [u, v] : p
+    pointB = reverse ? p : [u, v]
+  }
+  for (let i = 1; i < left.length; i++) {
+    const a = left[i - 1], b = left[i]
+    const x = b[0] - a[0], y = b[1] - a[1]
+    for (let j = 1; j < right.length; j++) {
+      const c = right[j - 1], d = right[j]
+      const u = d[0] - c[0], v = d[1] - c[1]
+      const det = x * v - y * u
+      if (det) {
+        const dx = c[0] - a[0], dy = c[1] - a[1]
+        const t = (dx * v - dy * u) / det, s = (dx * y - dy * x) / det
+        if (s >= 0 && s <= 1 && t >= 0 && t <= 1) return { length: 0 }
+      }
+      consider(a, c, d, false)
+      consider(b, c, d, false)
+      consider(c, a, b, true)
+      consider(d, a, b, true)
+    }
+  }
+  return { length: Math.sqrt(best), a: pointA, b: pointB }
+}
+
+// Merge centreline-connected paths first. A dot and its host are independent,
+// while both sleeves joined to a shirt belong to a single contour group.
+// Internal apertures in a continuous silhouette still need a raster check.
+export function closestGap(d, pen = 1.6) {
+  const paths = subpaths(d)
+  const groups = paths.map((_, i) => i)
+  const pairs = []
+  for (let a = 0; a < paths.length; a++) {
+    for (let b = a + 1; b < paths.length; b++) {
+      if (groups[a] === groups[b]) continue
+      const pair = connector(paths[a], paths[b])
+      if (pair.length <= 0.012) {
+        const group = groups[b]
+        for (let i = 0; i < paths.length; i++) if (groups[i] === group) groups[i] = groups[a]
+      } else {
+        pairs.push({ first: a, second: b, ...pair })
+      }
+    }
+  }
+  const closest = pairs.filter(p => groups[p.first] !== groups[p.second])
+    .sort((a, b) => a.length - b.length)[0]
+  if (!closest) return null
+  const { a, b, length } = closest
+  const edge = (p, q) => p.map((n, j) => n + pen * (q[j] - n) / (2 * length))
+  return { gap: length - pen, a: edge(a, b), b: edge(b, a) }
+}
+
+// Measure how quickly branches leave a shared point. The gap between paths
+// is zero by design at a joint. Following both branches by one pen reveals
+// a nearly parallel departure (for example, longitude at a pole).
+function rays(path, origin, index, span) {
+  const end = path.length - 1
+  const closed = distance(path[0], path[end]) < 0.012
+  const result = []
+  for (const sign of [-1, 1]) {
+    let p = origin, len = 0
+    for (let i = 0; i <= end; i++) {
+      let j = (sign === 1 ? Math.floor(index) : Math.ceil(index)) + (i + 1) * sign
+      if (closed) j = (j % end + end) % end
+      if (!path[j]) break
+      const d = distance(p, path[j])
+      if (len + d >= span) {
+        result.push(p.map((n, k) => n + (span - len) * (path[j][k] - n) / d))
+        break
+      }
+      len += d
+      p = path[j]
+    }
+  }
+  return result
+}
+
+export function shallowJoins(d, pen = 1.6) {
+  const knots = []
+  const paths = subpaths(d, knots)
+  const joints = new Map()
+  for (const { path, index } of knots) {
+    const point = path[index]
+    for (const other of paths) {
+      if (path === other) continue
+      for (let i = 0; i < other.length - 1; i++) {
+        const a = other[i], b = other[i + 1]
+        const [x, y] = minus(b, a)
+        const [u, v] = minus(point, a)
+        const t = Math.min(1, Math.max(0, (x * u + y * v) / (x * x + y * y) || 0))
+        if (Math.hypot(u - x * t, v - y * t) > 0.012) continue
+        const first = rays(path, point, index, pen)
+        const second = rays(other, point, i + t, pen)
+        for (const from of first) {
+          for (const to of second) {
+            const spread = distance(from, to)
+            const key = point.join(',')
+            if (spread < pen / 2 && spread < (joints.get(key)?.spread ?? Infinity)) {
+              joints.set(key, { point, spread: Number(spread.toFixed(3)) })
+            }
+          }
+        }
+      }
+    }
+  }
+  return [...joints.values()]
 }

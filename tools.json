@@ -1,5 +1,30 @@
 [
   {
+    "id": "adonisjs",
+    "name": "AdonisJS",
+    "source": "https://adonisjs.com",
+    "guidelines": "https://adonisjs.notion.site/adonisjs/Welcome-to-the-AdonisJS-Brand-Assets-Guidelines-a042a6d0be7640c6bc78eb32e1bbaaa1"
+  },
+  {
+    "id": "aframe",
+    "name": "A-Frame",
+    "source": "https://aframe.io/docs",
+    "art": "keypaste",
+    "drawing": "Keep the triangular opening in the A and strengthen the crossbar."
+  },
+  {
+    "id": "algolia",
+    "name": "Algolia",
+    "source": "https://algolia.frontify.com/d/1AZwVNcFZiu7/style-guide#/basics/algolia-logo",
+    "guidelines": "https://algolia.frontify.com/d/1AZwVNcFZiu7/style-guide"
+  },
+  {
+    "id": "almalinux",
+    "name": "AlmaLinux",
+    "source": "https://almalinux.org",
+    "guidelines": "https://almalinux.org/p/the-almalinux-os-trademark-usage-policy/"
+  },
+  {
     "id": "alpinelinux",
     "name": "Alpine Linux",
     "source": "https://alpinelinux.org"
@@ -8,6 +33,13 @@
     "id": "androidstudio",
     "name": "Android Studio",
     "source": "https://developer.android.com/studio"
+  },
+  {
+    "id": "ansys",
+    "name": "Ansys",
+    "source": "https://www.ansys.com/content/dam/ansysincprogram/favicon.ico",
+    "art": "keypaste",
+    "drawing": "Use the open A from the site icon. Keep the diagonal channel where yellow meets white."
   },
   {
     "id": "antigravity",
@@ -33,10 +65,42 @@
     "art": "keypaste"
   },
   {
+    "id": "apachespark",
+    "name": "Apache Spark",
+    "source": "https://apache.org/logos",
+    "guidelines": "https://www.apache.org/foundation/marks"
+  },
+  {
+    "id": "appwrite",
+    "name": "Appwrite",
+    "source": "https://appwrite.io/assets"
+  },
+  {
     "id": "argo",
     "name": "Argo",
     "source": "https://github.com/cncf/artwork/blob/c2e619cdf85e8bac090ceca7c0834c5cfedf9426/projects/argo/icon/black/argo-icon-black.svg",
     "drawing": "Keep the tentacles and eyes. Simplify the fine reflections on the helmet."
+  },
+  {
+    "id": "artixlinux",
+    "name": "Artix Linux",
+    "source": "https://gitea.artixlinux.org/artix/artwork/src/commit/256432e3d06b3e9024bfd6912768e80281ea3746/icons/logo-gray.svg"
+  },
+  {
+    "id": "aspire",
+    "name": "Aspire",
+    "source": "https://github.com/microsoft/aspire-brand/blob/f9eb464dec47870de23d55dd7b3c00d39122813d/logo/developer-tools/aspire-plain.svg",
+    "guidelines": "https://github.com/microsoft/aspire-brand/tree/main/logo/developer-tools#developer-icon-usage-permission"
+  },
+  {
+    "id": "axios",
+    "name": "Axios",
+    "source": "https://github.com/axios/axios-docs/blob/ba35d67160f94419c1b0292831cd1a4b378adb42/assets/logo.svg"
+  },
+  {
+    "id": "bamboo",
+    "name": "Bamboo",
+    "source": "https://www.atlassian.design/guidelines/marketing/resources/logo-files"
   },
   {
     "id": "bash",
@@ -46,6 +110,22 @@
     "drawing": "A simple shell prompt in a hexagon."
   },
   {
+    "id": "bazel",
+    "name": "Bazel",
+    "source": "https://bazel.build"
+  },
+  {
+    "id": "beats",
+    "name": "Beats",
+    "source": "https://www.elastic.co/beats",
+    "guidelines": "https://www.elastic.co/legal/trademarks"
+  },
+  {
+    "id": "behance",
+    "name": "Behance",
+    "source": "https://www.behance.net"
+  },
+  {
     "id": "betterstack",
     "name": "Better Stack",
     "source": "https://betterstack.com/assets/favicon-64296699.png",
@@ -53,9 +133,59 @@
     "art": "keypaste"
   },
   {
+    "id": "biome",
+    "name": "Biome",
+    "source": "https://github.com/biomejs/resources/blob/551f36498dfe34b24bc7755fcdd0fa501b757cf4/svg/icon-light-mono.svg"
+  },
+  {
+    "id": "blazor",
+    "name": "Blazor",
+    "source": "https://commons.wikimedia.org/wiki/File:Blazor.png"
+  },
+  {
+    "id": "blender",
+    "name": "Blender",
+    "source": "https://www.blender.org/about/logo"
+  },
+  {
+    "id": "bower",
+    "name": "Bower",
+    "source": "https://bower.io/docs/about/#brand"
+  },
+  {
+    "id": "bruno",
+    "name": "Bruno",
+    "source": "https://www.usebruno.com"
+  },
+  {
+    "id": "bulma",
+    "name": "Bulma",
+    "source": "https://bulma.io/brand"
+  },
+  {
+    "id": "burpsuite",
+    "name": "Burp Suite",
+    "source": "https://portswigger.net"
+  },
+  {
     "id": "c",
     "name": "C",
     "source": "https://commons.wikimedia.org/wiki/File:The_C_Programming_Language_logo.svg"
+  },
+  {
+    "id": "cachyos",
+    "name": "CachyOS",
+    "source": "https://commons.wikimedia.org/wiki/File:CachyOS_Logo.svg"
+  },
+  {
+    "id": "cakephp",
+    "name": "CakePHP",
+    "source": "https://cakephp.org/logos"
+  },
+  {
+    "id": "capacitor",
+    "name": "Capacitor",
+    "source": "https://github.com/ionic-team/ionicons-site/blob/b0c97018d737b763301154231b34e1b882c0c84d/docs/ionicons/svg/logo-capacitor.svg"
   },
   {
     "id": "celery",
@@ -71,15 +201,53 @@
     "drawing": "Use the current eight-point mark with open radial slots and a small centre."
   },
   {
+    "id": "ceph",
+    "name": "Ceph",
+    "source": "https://github.com/ceph/ceph/blob/b106a03dcddaee80493825e85bc5e399ab4d8746/src/pybind/mgr/dashboard/frontend/src/assets/Ceph_Logo.svg"
+  },
+  {
     "id": "claudecode",
     "name": "Claude Code",
     "source": "https://claude.com/product/claude-code",
     "drawing": "Keep the pixel mascot with both eyes open. The Claude service uses its own symbol."
   },
   {
+    "id": "clion",
+    "name": "CLion",
+    "source": "https://www.jetbrains.com/company/brand/logos/",
+    "guidelines": "https://www.jetbrains.com/company/brand/"
+  },
+  {
     "id": "clojure",
     "name": "Clojure",
     "source": "https://commons.wikimedia.org/wiki/File:Clojure_logo.svg"
+  },
+  {
+    "id": "cloudflareworkers",
+    "name": "Cloudflare Workers",
+    "source": "https://www.cloudflare.com/developer-platform/products/",
+    "guidelines": "https://www.cloudflare.com/trademark/"
+  },
+  {
+    "id": "cmake",
+    "name": "CMake",
+    "source": "https://www.kitware.com/platforms/"
+  },
+  {
+    "id": "codeberg",
+    "name": "Codeberg",
+    "source": "https://codeberg.org/Codeberg/Design/src/commit/ac514aa9aaa2457d4af3c3e13df3ab136d22a49a/logo/special/codeberg-logo_special_fake-transaprency.svg",
+    "guidelines": "https://codeberg.org/Codeberg/Design"
+  },
+  {
+    "id": "codecov",
+    "name": "Codecov",
+    "source": "https://codecov.io"
+  },
+  {
+    "id": "codeigniter",
+    "name": "CodeIgniter",
+    "source": "https://www.codeigniter.com/help/legal"
   },
   {
     "id": "codex",
@@ -89,9 +257,51 @@
     "drawing": "Keep the terminal prompt cut into the Codex cloud. The OpenAI symbol has a separate entry."
   },
   {
+    "id": "coffeescript",
+    "name": "CoffeeScript",
+    "source": "https://coffeescript.org"
+  },
+  {
+    "id": "composer",
+    "name": "Composer",
+    "source": "https://getcomposer.org/favicon.ico",
+    "art": "keypaste",
+    "drawing": "The conductor keeps both raised arms, the baton, hair and bow tie. Leave out the wordmark and fine hatching."
+  },
+  {
+    "id": "confluence",
+    "name": "Confluence",
+    "source": "https://unpkg.com/@atlaskit/logo@23.4.1/dist/esm/artifacts/logo-components/confluence/icon.js",
+    "art": "owner",
+    "drawing": "Keep the open channel between the two ribbons. The product glyph stands alone without the launcher tile.",
+    "guidelines": "https://atlassian.design/resources/logo-library/"
+  },
+  {
+    "id": "consul",
+    "name": "Consul",
+    "source": "https://www.hashicorp.com/brand"
+  },
+  {
     "id": "containerd",
     "name": "containerd",
     "source": "https://cncf-branding.netlify.app/projects/containerd/"
+  },
+  {
+    "id": "contao",
+    "name": "Contao",
+    "source": "https://contao.org",
+    "guidelines": "https://contao.org/en/media"
+  },
+  {
+    "id": "couchbase",
+    "name": "Couchbase",
+    "source": "https://www.couchbase.com"
+  },
+  {
+    "id": "cpanel",
+    "name": "cPanel",
+    "source": "https://cpanel.net/company/cpanel-brand-guide/",
+    "drawing": "Use the cP pair from the wordmark as in the site icon."
   },
   {
     "id": "cplusplus",
@@ -104,6 +314,11 @@
     "source": "https://cronradar.com/favicon.ico",
     "art": "keypaste",
     "drawing": "The live segmented radar has five outer windows and four inner ones. Keep its centre open and check the site icon before replacing this drawing."
+  },
+  {
+    "id": "crystal",
+    "name": "Crystal",
+    "source": "https://crystal-lang.org/media/"
   },
   {
     "id": "csharp",
@@ -119,15 +334,59 @@
     "guidelines": "https://github.com/CSS-Next/logo.css"
   },
   {
+    "id": "cucumber",
+    "name": "Cucumber",
+    "source": "https://cucumber.io"
+  },
+  {
     "id": "curl",
     "name": "curl",
     "source": "https://curl.se/logo/curl-symbol.svg",
     "guidelines": "https://curl.se/logo/"
   },
   {
+    "id": "datadogoncall",
+    "name": "Datadog On-Call",
+    "source": "https://docs.datadoghq.com/incident_response/on-call/",
+    "art": "keypaste",
+    "drawing": "Use the On-Call navigation symbol. A handset completes the lower arc of the clock. The Datadog dog identifies the parent service."
+  },
+  {
+    "id": "datagrip",
+    "name": "DataGrip",
+    "source": "https://www.jetbrains.com/company/brand/logos/",
+    "guidelines": "https://www.jetbrains.com/company/brand/"
+  },
+  {
+    "id": "delphi",
+    "name": "Delphi",
+    "source": "https://www.embarcadero.com/news/logo",
+    "guidelines": "https://www.ideracorp.com/legal/embarcadero"
+  },
+  {
+    "id": "doctrine",
+    "name": "Doctrine",
+    "source": "https://www.doctrine-project.org"
+  },
+  {
     "id": "dotenv",
     "name": ".ENV",
     "source": "https://github.com/motdotla/dotenv/blob/40e75440337d1de2345dc8326d6108331f583fd8/dotenv.svg"
+  },
+  {
+    "id": "dovecot",
+    "name": "Dovecot",
+    "source": "https://commons.wikimedia.org/wiki/File:Dovecot_logo.svg"
+  },
+  {
+    "id": "duckdb",
+    "name": "DuckDB",
+    "source": "https://duckdb.org"
+  },
+  {
+    "id": "dynatrace",
+    "name": "Dynatrace",
+    "source": "https://www.dynatrace.com/company/press-kit/"
   },
   {
     "id": "edge",
@@ -142,10 +401,35 @@
     "source": "https://www.elastic.co/brand"
   },
   {
+    "id": "electron",
+    "name": "Electron",
+    "source": "https://www.electronjs.org"
+  },
+  {
+    "id": "eleventy",
+    "name": "Eleventy",
+    "source": "https://www.11ty.dev"
+  },
+  {
     "id": "elixir",
     "name": "Elixir",
     "source": "https://github.com/elixir-lang/elixir-lang.github.com/tree/031746384ee23b9be19298c92a9699c56cc05845/images/logo",
     "guidelines": "https://elixir-lang.org/trademarks/"
+  },
+  {
+    "id": "elm",
+    "name": "Elm",
+    "source": "https://github.com/elm/foundation.elm-lang.org/blob/2d097b317d8af2aaeab49284830260a32d817305/assets/elm_logo.svg"
+  },
+  {
+    "id": "erlang",
+    "name": "Erlang",
+    "source": "https://github.com/erlang/erlide_eclipse/blob/99d1d61fde8e32ef1630ca0e1b05a6822b3d6489/meta/media/erlang-logo.svg"
+  },
+  {
+    "id": "fastify",
+    "name": "Fastify",
+    "source": "https://github.com/fastify/graphics/blob/91e8a3d4754807de3b69440f66c72a737a5fde94/fastify-1000px-square-02.svg"
   },
   {
     "id": "ffmpeg",
@@ -153,6 +437,11 @@
     "source": "https://ffmpeg.org/favicon.ico",
     "art": "keypaste",
     "drawing": "Open the diagonal channels in the interlocking strokes."
+  },
+  {
+    "id": "filezilla",
+    "name": "FileZilla",
+    "source": "https://commons.wikimedia.org/wiki/File:FileZilla_logo.svg"
   },
   {
     "id": "firefox",
@@ -167,14 +456,61 @@
     "drawing": "Smooth the wing and beak of the hummingbird and leave its small eye open."
   },
   {
+    "id": "flyway",
+    "name": "Flyway",
+    "source": "https://github.com/flyway/flywaydb.org/blob/8a7923cb9ead016442d4c5caf2e8ba5a9bfad5cf/assets/logo/flyway-logo.png"
+  },
+  {
+    "id": "forgejo",
+    "name": "Forgejo",
+    "source": "https://codeberg.org/forgejo/meta/raw/branch/readme/branding/logo/forgejo-monochrome.svg",
+    "guidelines": "https://codeberg.org/forgejo/meta/src/branch/readme/branding/README.md#logo"
+  },
+  {
+    "id": "fortran",
+    "name": "Fortran",
+    "source": "https://github.com/fortran-lang/fortran-lang.org/blob/5469465d08d3fcbf16d048e651ca5c9ba050839c/assets/img/fortran-logo.svg"
+  },
+  {
+    "id": "framework7",
+    "name": "Framework7",
+    "source": "https://github.com/framework7io/framework7-website/blob/2a1e32290c795c2070ffc7019ba7276614e00de0/public/i/logo.svg"
+  },
+  {
     "id": "freebsd",
     "name": "FreeBSD",
     "source": "https://www.freebsdfoundation.org/about/project/"
   },
   {
+    "id": "fsharp",
+    "name": "F#",
+    "source": "https://foundation.fsharp.org/logo"
+  },
+  {
+    "id": "gatling",
+    "name": "Gatling",
+    "source": "https://gatling.io"
+  },
+  {
+    "id": "gatsby",
+    "name": "Gatsby",
+    "source": "https://www.gatsbyjs.com/guidelines/logo"
+  },
+  {
+    "id": "gentoo",
+    "name": "Gentoo",
+    "source": "https://wiki.gentoo.org/wiki/Project:Artwork/Artwork#Variations_of_the_.22g.22_logo",
+    "guidelines": "https://www.gentoo.org/inside-gentoo/foundation/name-logo-guidelines.html"
+  },
+  {
     "id": "ghostty",
     "name": "Ghostty",
     "source": "https://github.com/ghostty-org/website/blob/7093f052a2f35e0247fcb828ede644ed74a749a0/public/ghostty-logo.svg"
+  },
+  {
+    "id": "gimp",
+    "name": "GIMP",
+    "source": "https://gitlab.gnome.org/GNOME/gimp-data/-/blob/e62f1905dcef7ec831ea6c052bb035eb37eaa69e/images/logo/gimp-logo-unicolor.svg"
   },
   {
     "id": "githubactions",
@@ -187,16 +523,60 @@
     "source": "https://github.com/features/copilot"
   },
   {
+    "id": "gitpod",
+    "name": "Gitpod",
+    "source": "https://www.gitpod.io"
+  },
+  {
+    "id": "gitter",
+    "name": "Gitter",
+    "source": "https://gitter.im"
+  },
+  {
+    "id": "gleam",
+    "name": "Gleam",
+    "source": "https://gleam.run",
+    "guidelines": "https://gleam.run/branding"
+  },
+  {
     "id": "gnome",
     "name": "GNOME",
     "source": "https://wiki.gnome.org/Engagement/BrandGuidelines",
     "guidelines": "https://gitlab.gnome.org/Teams/Design/brand/-/blob/master/brand-book.pdf"
   },
   {
+    "id": "goland",
+    "name": "GoLand",
+    "source": "https://www.jetbrains.com/company/brand/#logos-and-icons-jetbrains-logos",
+    "guidelines": "https://www.jetbrains.com/company/brand/#brand-guidelines"
+  },
+  {
+    "id": "googlechat",
+    "name": "Google Chat",
+    "source": "https://storage.googleapis.com/gweb-workspace-assets/uploads/7uffzv9dk4sn-6I8ogkoKfsr1dWyertE3pB-3cca5f1fd50bf74be7b96e0ea5ee8b77-chat_2026-192px.optimized.svg",
+    "art": "owner",
+    "drawing": "Use the rounded 2026 speech bubble, curved smile and tail. Separate the upper layer for one ink.",
+    "guidelines": "https://workspace.google.com/products/chat/"
+  },
+  {
     "id": "gradle",
     "name": "Gradle",
     "source": "https://gradle.com/brand",
     "guidelines": "https://gradle.com/brand"
+  },
+  {
+    "id": "grunt",
+    "name": "Grunt",
+    "source": "https://github.com/gruntjs/gruntjs.com/blob/70f43898d9ce8e6cc862ad72bf8a7aee5ca199a9/src/media/grunt-logo-no-wordmark.svg",
+    "guidelines": "https://github.com/gruntjs/grunt-docs/blob/main/Grunt-Brand-Guide.md"
+  },
+  {
+    "id": "gulp",
+    "name": "gulp",
+    "source": "https://github.com/gulpjs/artwork/blob/4e14158817ac88e9a5c02b3b307e6f630fe222fb/gulp-white-text.svg",
+    "guidelines": "https://github.com/gulpjs/artwork",
+    "art": "keypaste",
+    "drawing": "The standard edition uses the Gulp logotype via Simple Icons. The small drawing uses the project cup."
   },
   {
     "id": "hangfire",
@@ -206,14 +586,78 @@
     "drawing": "Keep the H and rounded square from the project symbol."
   },
   {
+    "id": "haproxy",
+    "name": "HAProxy",
+    "source": "https://github.com/simple-icons/simple-icons/pull/15025#issuecomment-5835041111"
+  },
+  {
+    "id": "harbor",
+    "name": "Harbor",
+    "source": "https://github.com/cncf/artwork/blob/ff2b2b5216e22f001ddd444ca580c484dd10302e/projects/harbor/icon/black/harbor-icon-black.svg",
+    "guidelines": "https://github.com/cncf/artwork/blob/ff2b2b5216e22f001ddd444ca580c484dd10302e/README.md"
+  },
+  {
     "id": "haskell",
     "name": "Haskell",
     "source": "https://wiki.haskell.org/Thompson-Wheeler_logo"
   },
   {
+    "id": "haxe",
+    "name": "Haxe",
+    "source": "https://haxe.org/favicon.ico",
+    "art": "keypaste",
+    "drawing": "Keep the central diamond clear of the four angular corners."
+  },
+  {
+    "id": "helix",
+    "name": "Helix",
+    "source": "https://helix-editor.com"
+  },
+  {
+    "id": "hibernate",
+    "name": "Hibernate",
+    "source": "https://hibernate.org"
+  },
+  {
     "id": "html5",
     "name": "HTML5",
     "source": "https://www.w3.org/html/logo/"
+  },
+  {
+    "id": "htmx",
+    "name": "htmx",
+    "source": "https://github.com/bigskysoftware/htmx/blob/f690d928342b6334fa539cfbd4be515748d2ba0f/www/static/img/htmx_logo.2.png"
+  },
+  {
+    "id": "hugo",
+    "name": "Hugo",
+    "source": "https://gohugo.io"
+  },
+  {
+    "id": "hyprland",
+    "name": "Hyprland",
+    "source": "https://hyprland.org"
+  },
+  {
+    "id": "icinga",
+    "name": "Icinga",
+    "source": "https://github.com/Icinga/icingaweb2/blob/293021b2000e9d459387153ca5690f97e0184aaa/public/img/icinga-logo-compact.svg"
+  },
+  {
+    "id": "ifttt",
+    "name": "IFTTT",
+    "source": "https://ifttt.com/discover/brand-guidelines"
+  },
+  {
+    "id": "influxdb",
+    "name": "InfluxDB",
+    "source": "https://influxdata.github.io/branding/logo/downloads/",
+    "guidelines": "https://influxdata.github.io/branding/logo/usage/"
+  },
+  {
+    "id": "inkscape",
+    "name": "Inkscape",
+    "source": "https://inkscape.org/gallery/=inkscape-branding/inkscape-brand-assets/"
   },
   {
     "id": "intellijidea",
@@ -222,11 +666,31 @@
     "guidelines": "https://www.jetbrains.com/company/brand/"
   },
   {
+    "id": "ionic",
+    "name": "Ionic",
+    "source": "https://ionicframework.com/press"
+  },
+  {
+    "id": "istio",
+    "name": "Istio",
+    "source": "https://github.com/istio/istio/blob/5a047251817eb2523af297607b7614120812e47a/logo/istio-bluelogo-whitebackground-unframed.svg"
+  },
+  {
     "id": "jaeger",
     "name": "Jaeger",
     "source": "https://github.com/cncf/artwork/blob/e7e09686c20db6ddac06e482cf3338b0c8b2e22d/projects/jaeger/icon/black/jaeger-icon-black.svg",
     "guidelines": "https://github.com/cncf/artwork/blob/e7e09686c20db6ddac06e482cf3338b0c8b2e22d/projects/jaeger/jaeger-logo-guide.pdf",
     "drawing": "Keep the tilted hat and the two round eyes. Simplify the feather and remove the tiny shadow details."
+  },
+  {
+    "id": "jamstack",
+    "name": "Jamstack",
+    "source": "https://github.com/jamstack/jamstack.org/blob/a7de230798f98bdde78f0a0eeb5ebfc488c563aa/src/site/img/logo/svg/Jamstack_Icon_Original.svg"
+  },
+  {
+    "id": "jasmine",
+    "name": "Jasmine",
+    "source": "https://github.com/jasmine/jasmine/blob/8991b1bba39b5b7e89fc5eeb07ae271a684cb1a4/images/jasmine-horizontal.svg"
   },
   {
     "id": "java",
@@ -243,14 +707,57 @@
     "drawing": "A Gantari JS monogram cut into the corner of a square."
   },
   {
+    "id": "jekyll",
+    "name": "Jekyll",
+    "source": "https://github.com/jekyll/brand/blob/8302ad3ecf045054a095020729a8d2cc7005faf8/jekyll-logo-black.svg",
+    "guidelines": "https://github.com/jekyll/brand"
+  },
+  {
+    "id": "jetpackcompose",
+    "name": "Jetpack Compose",
+    "source": "https://developer.android.com/jetpack/compose/"
+  },
+  {
+    "id": "jhipster",
+    "name": "JHipster",
+    "source": "https://github.com/jhipster/jhipster-artwork/blob/1085d85ab6d819b9ef7f6cc710ec8a4977b95e90/logos/JHipster%20bowtie.svg",
+    "guidelines": "https://www.jhipster.tech/artwork"
+  },
+  {
+    "id": "jira",
+    "name": "Jira",
+    "source": "https://unpkg.com/@atlaskit/logo@23.4.1/dist/esm/artifacts/logo-components/jira/icon.js",
+    "art": "owner",
+    "drawing": "Preserve the three folded corners in their ascending sequence. The product glyph stands alone without the launcher tile.",
+    "guidelines": "https://atlassian.design/resources/logo-library/"
+  },
+  {
+    "id": "jiraservicemanagement",
+    "name": "Jira Service Management",
+    "source": "https://unpkg.com/@atlaskit/logo@23.4.1/dist/esm/artifacts/logo-components/jira-service-management/icon.js",
+    "art": "owner",
+    "drawing": "Keep the two separated strokes of the service management bolt. The product glyph stands alone without the launcher tile.",
+    "guidelines": "https://atlassian.design/resources/logo-library/"
+  },
+  {
     "id": "json",
     "name": "JSON",
     "source": "https://commons.wikimedia.org/wiki/File:JSON_vector_logo.svg"
   },
   {
+    "id": "julia",
+    "name": "Julia",
+    "source": "https://github.com/JuliaLang/julia-logo-graphics/blob/b5551ca7946b4a25746c045c15fbb8806610f8d0/images/julia-dots.svg"
+  },
+  {
     "id": "k3s",
     "name": "K3s",
     "source": "https://k3s.io"
+  },
+  {
+    "id": "k6",
+    "name": "k6",
+    "source": "https://commons.wikimedia.org/wiki/File:K6-logo.svg"
   },
   {
     "id": "kde",
@@ -259,9 +766,26 @@
     "guidelines": "https://kde.org/stuff/clipart"
   },
   {
+    "id": "kdeneon",
+    "name": "KDE neon",
+    "source": "https://community.kde.org/Neon"
+  },
+  {
     "id": "kibana",
     "name": "Kibana",
     "source": "https://www.elastic.co/brand"
+  },
+  {
+    "id": "ktor",
+    "name": "Ktor",
+    "source": "https://www.jetbrains.com/company/brand/#logos-and-icons-product-icons",
+    "guidelines": "https://www.jetbrains.com/company/brand/#brand-guidelines"
+  },
+  {
+    "id": "labview",
+    "name": "LabVIEW",
+    "source": "https://forums.ni.com/t5/NI-Partner-Network/New-Partner-Co-Marketing-Style-Guide/ba-p/3786987",
+    "drawing": "Keep the triangular instrument symbol from the logo. Omit the wordmark."
   },
   {
     "id": "laravelhorizon",
@@ -269,6 +793,19 @@
     "source": "https://github.com/laravel/horizon/blob/79ed572422d0ff789e9673a6dd9579026f14233a/public/img/horizon.svg",
     "drawing": "Draw concentric arcs above the wave from the Horizon logotype. The Laravel framework has its own entry.",
     "art": "keypaste"
+  },
+  {
+    "id": "lark",
+    "name": "Lark",
+    "source": "https://www.larksuite.com/",
+    "art": "keypaste",
+    "drawing": "Use the shared Lark and Feishu bird. Separate the upper feather, rising head and lower wing.",
+    "guidelines": "https://www.feishu.cn/"
+  },
+  {
+    "id": "latex",
+    "name": "LaTeX",
+    "source": "https://github.com/latex3/branding/tree/9def6b5f6075567d62b67424e11dbe6d4d5245b4"
   },
   {
     "id": "less",
@@ -297,12 +834,42 @@
     "drawing": "Separate the three top blocks and the lower course with wide isometric joints."
   },
   {
+    "id": "liquibase",
+    "name": "Liquibase",
+    "source": "https://www.liquibase.com/brand"
+  },
+  {
+    "id": "livewire",
+    "name": "Livewire",
+    "source": "https://laravel-livewire.com"
+  },
+  {
+    "id": "llvm",
+    "name": "LLVM",
+    "source": "https://llvm.org/Logo.html"
+  },
+  {
+    "id": "logstash",
+    "name": "Logstash",
+    "source": "https://www.elastic.co/brand"
+  },
+  {
     "id": "lua",
     "name": "Lua",
     "source": "https://www.lua.org/images/",
     "guidelines": "https://www.lua.org/images/",
     "art": "keypaste",
     "drawing": "The two satellites and name remain. The dashed orbit drops out at small sizes."
+  },
+  {
+    "id": "luau",
+    "name": "Luau",
+    "source": "https://github.com/luau-lang/site/blob/96af82d9c8a22f337908676facf999310f4d87ba/logo.svg"
+  },
+  {
+    "id": "lumen",
+    "name": "Lumen",
+    "source": "https://lumen.laravel.com"
   },
   {
     "id": "manjaro",
@@ -316,9 +883,121 @@
     "guidelines": "https://github.com/dcurtis/markdown-mark"
   },
   {
+    "id": "mattermost",
+    "name": "Mattermost",
+    "source": "https://www.mattermost.org/brand-guidelines/"
+  },
+  {
+    "id": "mercurial",
+    "name": "Mercurial",
+    "source": "https://www.mercurial-scm.org/hg-logo/",
+    "lettermark": true,
+    "art": "keypaste",
+    "drawing": "Gantari lettermark “Hg” for Mercurial. A typographic fallback. The project logo is separate."
+  },
+  {
+    "id": "metabase",
+    "name": "Metabase",
+    "source": "https://www.metabase.com"
+  },
+  {
+    "id": "meteor",
+    "name": "Meteor",
+    "source": "https://meteor.com/brand-assets"
+  },
+  {
+    "id": "microsoftteams",
+    "name": "Microsoft Teams",
+    "source": "https://apps.apple.com/us/app/microsoft-teams/id1113153706",
+    "art": "keypaste",
+    "drawing": "Use the paired figures from the current app icon. Leave a seam between the bodies where the colour changes.",
+    "guidelines": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software"
+  },
+  {
+    "id": "mobx",
+    "name": "MobX",
+    "source": "https://github.com/mobxjs/mobx/blob/248e25e37af31c2e71ff452bc662a85816fa40d8/docs/assets/mobservable.svg"
+  },
+  {
+    "id": "mocha",
+    "name": "Mocha",
+    "source": "https://mochajs.org"
+  },
+  {
     "id": "modelcontextprotocol",
     "name": "Model Context Protocol (MCP)",
     "source": "https://modelcontextprotocol.io/"
+  },
+  {
+    "id": "modx",
+    "name": "MODX",
+    "source": "https://docs.modx.com"
+  },
+  {
+    "id": "moleculer",
+    "name": "Moleculer",
+    "source": "https://moleculer.services"
+  },
+  {
+    "id": "mongoose",
+    "name": "Mongoose",
+    "source": "https://github.com/Automattic/mongoose/blob/7971a4dbd55888f0b005e65b06024109af8352f7/docs/images/mongoose.svg"
+  },
+  {
+    "id": "monogame",
+    "name": "MonoGame",
+    "source": "https://www.monogame.net"
+  },
+  {
+    "id": "moodle",
+    "name": "Moodle",
+    "source": "https://moodle.com/trademarks"
+  },
+  {
+    "id": "nano",
+    "name": "Nano",
+    "source": "https://nano.org/en/currency"
+  },
+  {
+    "id": "ngrx",
+    "name": "NgRx",
+    "source": "https://ngrx.io"
+  },
+  {
+    "id": "nim",
+    "name": "Nim",
+    "source": "https://nim-lang.org"
+  },
+  {
+    "id": "nixos",
+    "name": "NixOS",
+    "source": "https://brand.nixos.org/logos/nixos-logomark-black-flat-minimal.svg",
+    "guidelines": "https://brand.nixos.org/documents/nixos-branding-guide.pdf"
+  },
+  {
+    "id": "nodemon",
+    "name": "Nodemon",
+    "source": "https://nodemon.io"
+  },
+  {
+    "id": "nodered",
+    "name": "Node-RED",
+    "source": "https://nodered.org/about/resources/"
+  },
+  {
+    "id": "nomad",
+    "name": "Nomad",
+    "source": "https://www.hashicorp.com/brand"
+  },
+  {
+    "id": "ocaml",
+    "name": "OCaml",
+    "source": "https://ocaml.org/logo"
+  },
+  {
+    "id": "odin",
+    "name": "Odin",
+    "source": "https://github.com/odin-lang/artwork/blob/5f887a73f3cc5a4b61971ec15854ae456b886426/logo/emblem-without-background.svg"
   },
   {
     "id": "opencode",
@@ -335,6 +1014,11 @@
     "guidelines": "https://www.khronos.org/files/legal/Khronos-Logo-Usage-Guide.pdf",
     "art": "keypaste",
     "drawing": "The GL initials sit inside a shortened orbital arc."
+  },
+  {
+    "id": "openstack",
+    "name": "OpenStack",
+    "source": "https://www.openstack.org/brand/openstack-logo/"
   },
   {
     "id": "opensuse",
@@ -363,9 +1047,71 @@
     "guidelines": "https://brand.opera.com"
   },
   {
+    "id": "opnsense",
+    "name": "OPNsense",
+    "source": "https://github.com/opnsense/core/blob/f4b69b9b565d2747eb40d7d23e060f4a3c81a071/src/opnsense/www/themes/opnsense/build/images/icon-logo.svg"
+  },
+  {
+    "id": "opsgenie",
+    "name": "Opsgenie",
+    "source": "https://unpkg.com/@atlaskit/logo@23.4.1/dist/esm/artifacts/logo-components/opsgenie/icon.js",
+    "art": "owner",
+    "drawing": "Use the round head above the cupped chevron. The product glyph stands alone without the launcher tile.",
+    "guidelines": "https://atlassian.design/resources/logo-library/"
+  },
+  {
+    "id": "ory",
+    "name": "Ory",
+    "source": "https://www.ory.com/brand"
+  },
+  {
+    "id": "packer",
+    "name": "Packer",
+    "source": "https://www.hashicorp.com/brand"
+  },
+  {
+    "id": "passport",
+    "name": "Passport",
+    "source": "https://www.passportjs.org"
+  },
+  {
+    "id": "payloadcms",
+    "name": "Payload CMS",
+    "source": "https://payloadcms.com"
+  },
+  {
     "id": "perl",
     "name": "Perl",
     "source": "https://github.com/metacpan/perl-assets/blob/56b555711934dde8fd0b20ec29ecc3bf81a3d493/blessed/src/010.svg"
+  },
+  {
+    "id": "pfsense",
+    "name": "pfSense",
+    "source": "https://www.pfsense.org"
+  },
+  {
+    "id": "phpstorm",
+    "name": "PhpStorm",
+    "source": "https://www.jetbrains.com/company/brand/logos/",
+    "guidelines": "https://www.jetbrains.com/company/brand/"
+  },
+  {
+    "id": "pm2",
+    "name": "PM2",
+    "source": "https://pm2.keymetrics.io",
+    "art": "keypaste",
+    "drawing": "Separate the stacked flow lines and the diamond. Omit the hairline bevels."
+  },
+  {
+    "id": "poetry",
+    "name": "Poetry",
+    "source": "https://python-poetry.org"
+  },
+  {
+    "id": "polygon",
+    "name": "Polygon Network",
+    "source": "https://www.polygon.technology",
+    "guidelines": "https://polygon.technology/brandguidelines"
   },
   {
     "id": "postcss",
@@ -382,10 +1128,73 @@
     "drawing": "Pitched console with a short cursor."
   },
   {
+    "id": "prestashop",
+    "name": "PrestaShop",
+    "source": "https://prestashop.com/brand-book"
+  },
+  {
+    "id": "primeng",
+    "name": "PrimeNG",
+    "source": "https://www.primefaces.org/press-kit"
+  },
+  {
+    "id": "processwire",
+    "name": "ProcessWire",
+    "source": "https://processwire.com"
+  },
+  {
+    "id": "protractor",
+    "name": "Protractor",
+    "source": "https://github.com/angular/protractor/blob/4bc80d1a459542d883ea9200e4e1f48d265d0fda/logo.svg"
+  },
+  {
+    "id": "proxmox",
+    "name": "Proxmox",
+    "source": "https://www.proxmox.com/en/news/media-kit"
+  },
+  {
+    "id": "pug",
+    "name": "Pug",
+    "source": "https://github.com/pugjs/pug-logo/blob/61429fc45b5a411b83bdb5c99a61084d3054d1e6/SVG/pug-final-logo_-mono-64.svg"
+  },
+  {
+    "id": "puppeteer",
+    "name": "Puppeteer",
+    "source": "https://pptr.dev/img/favicon.ico",
+    "art": "keypaste",
+    "drawing": "Preserve the crossed control bars, strings and suspended placard without the small lettering."
+  },
+  {
+    "id": "purescript",
+    "name": "PureScript",
+    "source": "https://github.com/purescript/logo/tree/1e7a57affdaeaf88ff594c08bd2b5a78fe2ed13c"
+  },
+  {
     "id": "pycharm",
     "name": "PyCharm",
     "source": "https://www.jetbrains.com/company/brand/logos/",
     "guidelines": "https://www.jetbrains.com/company/brand/"
+  },
+  {
+    "id": "pytest",
+    "name": "Pytest",
+    "source": "https://github.com/pytest-dev/design/blob/081f06cd2d6cd742e68f593560a2e8c1802feb7c/pytest_logo/pytest_logo.svg"
+  },
+  {
+    "id": "qiskit",
+    "name": "Qiskit",
+    "source": "https://qiskit.org"
+  },
+  {
+    "id": "qt",
+    "name": "Qt",
+    "source": "https://www.qt.io",
+    "guidelines": "https://www.qt.io/brand"
+  },
+  {
+    "id": "quarkus",
+    "name": "Quarkus",
+    "source": "https://design.jboss.org/quarkus"
   },
   {
     "id": "quartznet",
@@ -395,10 +1204,42 @@
     "drawing": "Combine the clock hand with the tail of the Q. The project’s small symbol omits the ticks and inner arrow."
   },
   {
+    "id": "quasar",
+    "name": "Quasar",
+    "source": "https://github.com/quasarframework/quasar-art/blob/6300e95687a923cd027dc4b8c356dd4e0cea618f/Brand/Logo/RGB/Icon/Monochrome/Cold%20Black/QUASAR_icon_mono_cold_black_RGB.svg",
+    "lettermark": true,
+    "art": "keypaste",
+    "drawing": "Gantari lettermark “Qu” for Quasar. A typographic fallback. The project logo is separate."
+  },
+  {
+    "id": "qwik",
+    "name": "Qwik",
+    "source": "https://github.com/BuilderIO/qwik/blob/c88e53d49dc65020899d770338f4e51f3134611e/packages/docs/public/logos/qwik-logo.svg"
+  },
+  {
+    "id": "r",
+    "name": "R",
+    "source": "https://www.r-project.org/logo/",
+    "art": "keypaste",
+    "drawing": "Share the R Project lettermark with the website.",
+    "lettermark": true
+  },
+  {
     "id": "rabbitmq",
     "name": "RabbitMQ",
     "source": "https://www.rabbitmq.com",
     "guidelines": "https://www.rabbitmq.com/trademark-guidelines.html"
+  },
+  {
+    "id": "racket",
+    "name": "Racket",
+    "source": "https://racket-lang.org"
+  },
+  {
+    "id": "radstudio",
+    "name": "RAD Studio",
+    "source": "https://www.embarcadero.com/news/logo",
+    "guidelines": "https://www.ideracorp.com/legal/embarcadero"
   },
   {
     "id": "rancher",
@@ -408,6 +1249,56 @@
     "drawing": "Preserve the long body and the division between the face and horns."
   },
   {
+    "id": "reactbootstrap",
+    "name": "React Bootstrap",
+    "source": "https://github.com/react-bootstrap/react-bootstrap/blob/be23c304fa40ddb209919b0faac1e5dd8cef53ad/www/static/img/logo.svg"
+  },
+  {
+    "id": "reactrouter",
+    "name": "React Router",
+    "source": "https://github.com/ReactTraining/react-router/blob/c94bcd8cef0c811f80b02777ec26fee3618f8e86/website/static/safari-pinned-tab.svg"
+  },
+  {
+    "id": "reflex",
+    "name": "Reflex",
+    "source": "https://reflex.dev/logos/light/reflex.svg"
+  },
+  {
+    "id": "renpy",
+    "name": "Ren'Py",
+    "source": "https://renpy.org",
+    "lettermark": true,
+    "art": "keypaste",
+    "drawing": "Gantari lettermark “R’” for Ren'Py. Avoid shrinking the detailed character artwork into a control."
+  },
+  {
+    "id": "rider",
+    "name": "Rider",
+    "source": "https://www.jetbrains.com/company/brand/logos/",
+    "guidelines": "https://www.jetbrains.com/company/brand/"
+  },
+  {
+    "id": "rocksdb",
+    "name": "RocksDB",
+    "source": "https://github.com/facebook/rocksdb/blob/9ed96703d11a1cf4af0e1c1db0e4a6057a8e5d42/docs/static/logo.svg"
+  },
+  {
+    "id": "rockylinux",
+    "name": "Rocky Linux",
+    "source": "https://github.com/rocky-linux/branding/blob/94e97dd30b87d909cc4f6a6838a2926f77f9ac47/logo/src/icon-black.svg"
+  },
+  {
+    "id": "ros",
+    "name": "ROS",
+    "source": "https://www.ros.org/press-kit/"
+  },
+  {
+    "id": "rubymine",
+    "name": "RubyMine",
+    "source": "https://www.jetbrains.com/company/brand/logos",
+    "guidelines": "https://www.jetbrains.com/company/brand"
+  },
+  {
     "id": "safari",
     "name": "Safari",
     "source": "https://apps.apple.com/us/app/safari/id1146562112",
@@ -415,9 +1306,37 @@
     "drawing": "Eight cardinal ticks and a split compass needle replace the fine scale."
   },
   {
+    "id": "sass",
+    "name": "Sass",
+    "source": "https://sass-lang.com/styleguide/brand",
+    "lettermark": true,
+    "art": "keypaste",
+    "drawing": "Gantari lettermark “Sa” for Sass. A typographic fallback. The project logo is separate."
+  },
+  {
     "id": "scala",
     "name": "Scala",
     "source": "https://www.scala-lang.org"
+  },
+  {
+    "id": "scaleway",
+    "name": "Scaleway",
+    "source": "https://ultraviolet.scaleway.com"
+  },
+  {
+    "id": "sequelize",
+    "name": "Sequelize",
+    "source": "https://github.com/sequelize/website/blob/e6a482fa58a839b15ace80e3c8901ed2887be45e/static/img/logo-simple.svg"
+  },
+  {
+    "id": "sfml",
+    "name": "SFML",
+    "source": "https://www.sfml-dev.org/download/goodies/"
+  },
+  {
+    "id": "shopware",
+    "name": "Shopware",
+    "source": "https://www.shopware.com/en/press/press-material/"
   },
   {
     "id": "sidekiq",
@@ -425,6 +1344,114 @@
     "source": "https://sidekiq.org/assets/2018/circle.svg",
     "drawing": "Fit the circular media asset to the grid and retain the figure in negative space.",
     "guidelines": "https://sidekiq.org/about/"
+  },
+  {
+    "id": "sketch",
+    "name": "Sketch",
+    "source": "https://www.sketch.com/about-us/#press"
+  },
+  {
+    "id": "solidity",
+    "name": "Solidity",
+    "source": "https://docs.soliditylang.org/en/v0.8.6/brand-guide.html"
+  },
+  {
+    "id": "sourceengine",
+    "name": "Source Engine",
+    "source": "https://developer.valvesoftware.com/favicon.ico"
+  },
+  {
+    "id": "splunk",
+    "name": "Splunk",
+    "source": "https://www.splunk.com"
+  },
+  {
+    "id": "splunkoncall",
+    "name": "Splunk On-Call",
+    "source": "https://apps.apple.com/us/app/splunk-on-call/id696974262",
+    "art": "keypaste",
+    "drawing": "The On-Call app uses the VictorOps feather inside a disc. Keep the central stem and stepped vanes.",
+    "guidelines": "https://www.splunk.com/en_us/products/on-call.html"
+  },
+  {
+    "id": "sqlalchemy",
+    "name": "SQLAlchemy",
+    "source": "https://www.sqlalchemy.org/favicon.ico",
+    "art": "keypaste",
+    "drawing": "Use the spiral from the website instead of reducing the four-letter wordmark."
+  },
+  {
+    "id": "starship",
+    "name": "Starship",
+    "source": "https://starship.rs"
+  },
+  {
+    "id": "stimulus",
+    "name": "Stimulus",
+    "source": "https://stimulus.hotwire.dev"
+  },
+  {
+    "id": "storybook",
+    "name": "Storybook",
+    "source": "https://github.com/storybookjs/brand/tree/6f4d67f65f8275c53c310a73a8da6c6e96c8488c"
+  },
+  {
+    "id": "styledcomponents",
+    "name": "styled-components",
+    "source": "https://styled-components.com/favicon.svg",
+    "art": "owner",
+    "drawing": "Use the tilted cube in the project’s current tab artwork. Open its three visible faces at the original angles."
+  },
+  {
+    "id": "stylus",
+    "name": "Stylus",
+    "source": "https://github.com/stylus/stylus-lang.com/blob/c833bf697e39e1174c7c6e679e0e5a23d0baeb90/img/stylus-logo.svg"
+  },
+  {
+    "id": "subversion",
+    "name": "Subversion",
+    "source": "https://subversion.apache.org/logo"
+  },
+  {
+    "id": "surrealdb",
+    "name": "SurrealDB",
+    "source": "https://github.com/surrealdb/surrealdb/blob/b5b4601b09b8f1c1334675bbeb4e7408df8dc882/img/logo.svg"
+  },
+  {
+    "id": "svgo",
+    "name": "SVGO",
+    "source": "https://github.com/svg/svgo/blob/93a5db197ca32990131bf41becf2e002bb0841bf/logo/isotype.svg"
+  },
+  {
+    "id": "swiper",
+    "name": "Swiper",
+    "source": "https://swiperjs.com"
+  },
+  {
+    "id": "symfony",
+    "name": "Symfony",
+    "source": "https://symfony.com/logo",
+    "guidelines": "https://symfony.com/trademark"
+  },
+  {
+    "id": "talos",
+    "name": "Talos",
+    "source": "https://github.com/siderolabs/talos/blob/e3fda049fee62f3c5cef4ae08eaf848826a6dbed/website/assets/icons/logo.svg"
+  },
+  {
+    "id": "tauri",
+    "name": "Tauri",
+    "source": "https://github.com/tauri-apps/tauri-docs/blob/b1cdfa9d7c6d0b17dae60a90266ddced40a7b384/static/img/tauri.svg",
+    "guidelines": "https://github.com/tauri-apps/tauri-docs/blob/b1cdfa9d7c6d0b17dae60a90266ddced40a7b384/static/img/Brand_Guidelines.pdf",
+    "lettermark": true,
+    "art": "keypaste",
+    "drawing": "Gantari lettermark “Ta” for Tauri. A typographic fallback. The project logo is separate."
+  },
+  {
+    "id": "teamcity",
+    "name": "TeamCity",
+    "source": "https://www.jetbrains.com/company/brand/logos",
+    "guidelines": "https://www.jetbrains.com/company/brand"
   },
   {
     "id": "temporal",
@@ -435,6 +1462,22 @@
     "art": "owner"
   },
   {
+    "id": "testrail",
+    "name": "TestRail",
+    "source": "https://www.testrail.com",
+    "guidelines": "https://www.ideracorp.com/Legal/idera-trademark-usage-guidelines-and-abuse-policy"
+  },
+  {
+    "id": "thealgorithms",
+    "name": "The Algorithms",
+    "source": "https://github.com/TheAlgorithms/website/blob/f4e439578c88fed3b21c70898605238602975d2d/public/logo_t.svg"
+  },
+  {
+    "id": "thymeleaf",
+    "name": "Thymeleaf",
+    "source": "https://github.com/thymeleaf/thymeleaf-org/blob/0427d4d4c6f08d3a1fbed3bc90ceeebcf094b532/artwork/thymeleaf%202016/thymeleaf.svg"
+  },
+  {
     "id": "tmux",
     "name": "tmux",
     "source": "https://github.com/tmux/tmux/blob/e26356607e38cbb4676a7c91815ae2d5734443c3/logo/tmux-logo-1-color.svg",
@@ -442,15 +1485,88 @@
     "drawing": "Leave a clear gutter between the panes and the bottom status line."
   },
   {
+    "id": "toml",
+    "name": "TOML",
+    "source": "https://github.com/toml-lang/toml/blob/625f62b55c5acdfb9924c78e1d0bf4cf0be23d91/logos/toml.svg"
+  },
+  {
     "id": "torbrowser",
     "name": "Tor Browser",
     "source": "https://styleguide.torproject.org/brand-assets"
+  },
+  {
+    "id": "traefikmesh",
+    "name": "Traefik Mesh",
+    "source": "https://github.com/traefik/mesh/blob/ef03c40b78c08931d47fdad0be10d1986f4e21bc/docs/content/assets/img/traefik-mesh-logo.svg"
+  },
+  {
+    "id": "traefikproxy",
+    "name": "Traefik Proxy",
+    "source": "https://traefik.io/traefik"
+  },
+  {
+    "id": "trpc",
+    "name": "tRPC",
+    "source": "https://github.com/trpc/trpc/blob/e0df4a2d5b498dd953a65901e04915c6e3f7ecc5/www/static/img/logo-no-text.svg"
+  },
+  {
+    "id": "turbo",
+    "name": "Turbo",
+    "source": "https://turbo.hotwired.dev"
+  },
+  {
+    "id": "typeorm",
+    "name": "TypeORM",
+    "source": "https://typeorm.io/img/favicon.ico",
+    "art": "keypaste",
+    "drawing": "Use the current open crescent and diamond in the documentation favicon."
+  },
+  {
+    "id": "typer",
+    "name": "Typer",
+    "source": "https://typer.tiangolo.com"
+  },
+  {
+    "id": "typo3",
+    "name": "TYPO3",
+    "source": "https://styleguide.typo3.com/styleguide/logo",
+    "guidelines": "https://styleguide.typo3.com"
   },
   {
     "id": "uptimekuma",
     "name": "Uptime Kuma",
     "source": "https://uptime.kuma.pet/img/icon.svg",
     "drawing": "Use the rounded outline of the green status mark with a transparent centre."
+  },
+  {
+    "id": "uv",
+    "name": "uv",
+    "source": "https://docs.astral.sh/uv/"
+  },
+  {
+    "id": "v8",
+    "name": "V8",
+    "source": "https://v8.dev/logo"
+  },
+  {
+    "id": "vaadin",
+    "name": "Vaadin",
+    "source": "https://vaadin.com/trademark"
+  },
+  {
+    "id": "vagrant",
+    "name": "Vagrant",
+    "source": "https://www.hashicorp.com/brand"
+  },
+  {
+    "id": "vala",
+    "name": "Vala",
+    "source": "https://commons.wikimedia.org/wiki/File:Vala_Logo.svg"
+  },
+  {
+    "id": "vapor",
+    "name": "Vapor",
+    "source": "https://vapor.codes"
   },
   {
     "id": "vault",
@@ -466,6 +1582,21 @@
     "guidelines": "https://docs.victoriametrics.com/victoriametrics/"
   },
   {
+    "id": "vitess",
+    "name": "Vitess",
+    "source": "https://cncf-branding.netlify.app/projects/vitess/"
+  },
+  {
+    "id": "vscodium",
+    "name": "VSCodium",
+    "source": "https://github.com/VSCodium/vscodium.github.io/blob/ed028c57f10e6432ec55dfc34d4db1a83fba941d/img/codium_cnl.svg"
+  },
+  {
+    "id": "vuetify",
+    "name": "Vuetify",
+    "source": "https://vuetifyjs.com/resources/brand-kit"
+  },
+  {
     "id": "vulkan",
     "name": "Vulkan",
     "source": "https://www.khronos.org/legal/trademarks",
@@ -477,6 +1608,25 @@
     "id": "webassembly",
     "name": "WebAssembly",
     "source": "https://webassembly.org"
+  },
+  {
+    "id": "webgl",
+    "name": "WebGL",
+    "source": "https://www.khronos.org/legal/trademarks",
+    "guidelines": "https://www.khronos.org/files/legal/Khronos-Logo-Usage-Guide.pdf"
+  },
+  {
+    "id": "webgpu",
+    "name": "WebGPU",
+    "source": "https://www.w3.org/2023/02/webgpu-logos.html"
+  },
+  {
+    "id": "weblate",
+    "name": "Weblate",
+    "source": "https://github.com/WeblateOrg/graphics/blob/669e4f910abd9ec36fda172d2ea6f2f424a32ace/logo/weblate-black.svg",
+    "lettermark": true,
+    "art": "keypaste",
+    "drawing": "Gantari lettermark “We” for Weblate. A typographic fallback. The project logo is separate."
   },
   {
     "id": "webstorm",
@@ -503,6 +1653,11 @@
     "guidelines": "https://www.wireguard.com/trademark-policy"
   },
   {
+    "id": "wolfram",
+    "name": "Wolfram",
+    "source": "https://company.wolfram.com/press-center/wolfram-corporate"
+  },
+  {
     "id": "xcode",
     "name": "Xcode",
     "source": "https://developer.apple.com/develop"
@@ -518,6 +1673,26 @@
     "id": "yaml",
     "name": "YAML",
     "source": "https://commons.wikimedia.org/wiki/File:Official_YAML_Logo.svg"
+  },
+  {
+    "id": "yii",
+    "name": "Yii",
+    "source": "https://www.yiiframework.com"
+  },
+  {
+    "id": "yunohost",
+    "name": "YunoHost",
+    "source": "https://github.com/YunoHost/doc/blob/0157b052481407b3c06cc2892de225f14c42520b/images/ynh_logo_black.svg"
+  },
+  {
+    "id": "zend",
+    "name": "Zend",
+    "source": "https://www.zend.com"
+  },
+  {
+    "id": "zig",
+    "name": "Zig",
+    "source": "https://github.com/ziglang/logo/blob/6446ba8e37a0651da720d8869e1ce9264fa0c0b9/zig-mark.svg"
   },
   {
     "id": "zsh",

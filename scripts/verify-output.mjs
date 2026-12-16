@@ -130,8 +130,26 @@ for (const i of catalog.icons) {
   for (const site of i.aliases) assert.equal('services/' + runtime.markForSite(site).id, i.key)
 }
 const html = read('index.html').toString()
+const bundle = read(manifest.channels.path)
+verify(bundle, manifest.channels)
+const channels = unpack(bundle)
+const selection = JSON.parse(channels.get('channels.json'))
+assert.equal(selection.smallLimit, smallLimit)
+assert.equal(selection.items.length, 11)
+assert.equal(manifest.channels.icons, selection.items.length)
+for (const { key } of selection.items) {
+  assert.deepEqual(channels.get(key + '.svg'), read('icons/' + key + '.svg'))
+  if (small.icons[key]) assert.deepEqual(channels.get('small/' + key + '.svg'), read('small/' + key + '.svg'))
+}
+for (const filename of ['SOURCES.md', 'licenses/tool-notices.txt', 'licenses/Unlicense.txt']) {
+  assert.deepEqual(channels.get(filename), read(filename))
+}
 const guide = read('principles/index.html').toString()
-assert.doesNotMatch(html + guide + brand, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
+const grid = read('grid/index.html').toString()
+const research = read('research/index.html').toString()
+const construction = read('research/construction/index.html').toString()
+const motion = read('motion/index.html').toString()
+assert.doesNotMatch(html + guide + brand + grid + research + construction + motion, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
 const embedded = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1])
 assert.equal(embedded.gallery.length, keys.size)
 for (const item of embedded.gallery) {
@@ -139,6 +157,32 @@ for (const item of embedded.gallery) {
   assert.equal(item.small, small.icons[family + '/' + item.id])
 }
 assert.deepEqual(embedded.taxonomy, json('taxonomy.json'))
+const fit = JSON.parse(grid.match(/id="data">(.+?)<\/script>/)[1])
+assert.deepEqual(fit.aligned, json('research/review.json').review)
+assert.deepEqual(fit.shifted, json('research/weights.json').review)
+assert.deepEqual(fit.offsets, json('research/weights.json').offsets)
+assert.equal(fit.items.length, manifest.files['interface.json'].icons)
+assert.equal(fit.groups.flatMap(group => group.entries).length, fit.items.length)
+const ui = json('interface.json')
+// A matching page element steals the hash and scrolls to that control on load.
+for (const [, id] of grid.matchAll(/ id="([^"]+)"/g)) {
+  assert.ok(!Object.hasOwn(ui.icons, id) && !Object.hasOwn(ui.aliases, id), 'Grid id shadows icon ' + id)
+}
+for (const i of fit.items) {
+  assert.equal(i.d, ui.icons[i.id])
+  assert.equal(i.small, small.icons['interface/' + i.id])
+  assert.ok(i.standard.points.length)
+}
+for (const page of [guide, research, construction, motion, grid]) {
+  for (const [, path] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+    const { pathname, hash } = new URL(path, 'https://icons.keypaste.com')
+    if (pathname === '/grid/' && hash) assert.ok(ui.icons[hash.slice(1)], path)
+    if (pathname !== '/') read(pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : ''))
+  }
+}
+assert.match(read('lib/parts.mjs').toString(), /function interfaceParts/)
+assert.ok(!grid.includes('<!-- drawing-guides -->'))
+assert.equal((construction.match(/<figure class="examples">/g) ?? []).length, 3)
 for (const [alias, id] of Object.entries(json('interface.json').aliases)) {
   assert.ok(!keys.has('interface/' + alias))
   assert.deepEqual(read('icons/interface/' + alias + '.svg'), read('icons/interface/' + id + '.svg'))
@@ -147,7 +191,12 @@ for (const [alias, id] of Object.entries(embedded.redirects)) {
   assert.ok(keys.has('services/' + id) && !keys.has('services/' + alias))
   assert.deepEqual(read('icons/services/' + alias + '.svg'), read('icons/services/' + id + '.svg'))
 }
-const examples = [...guide.matchAll(/href="\/#([^"]+)"/g)]
+const examples = [...(guide + research + construction + motion).matchAll(/href="\/#([^"]+)"/g)]
 assert.ok(examples.length)
-for (const [, key] of examples) assert.ok(keys.has(key))
+for (const [, key] of examples) {
+  if (key.startsWith('search/')) assert.ok(key.slice(7))
+  else if (key.startsWith('category/')) assert.ok(embedded.taxonomy.categories.some(c => c.id === key.slice(9)))
+  else if (key.startsWith('size/')) assert.ok(keys.has(key.split('/').slice(1, 3).join('/')))
+  else assert.ok(keys.has(key))
+}
 console.log('Verified archives, individual drawings, aliases, pack checksums and guide examples.')

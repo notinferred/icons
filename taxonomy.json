@@ -36,7 +36,13 @@
         "interface/ellipsis-vertical",
         "interface/compass",
         "interface/move",
-        "interface/pointer"
+        "interface/pointer",
+        "interface/circle-arrow-left",
+        "interface/circle-arrow-right",
+        "interface/circle-arrow-up",
+        "interface/circle-arrow-down",
+        "interface/reply",
+        "interface/forward"
       ]
     },
     {
@@ -96,7 +102,10 @@
         "interface/funnel-x",
         "interface/file-search",
         "interface/calendar-search",
-        "interface/list-search"
+        "interface/list-search",
+        "interface/binoculars",
+        "interface/target",
+        "interface/lasso"
       ]
     },
     {
@@ -133,7 +142,11 @@
         "interface/select-all",
         "interface/list-checks",
         "interface/check-check",
-        "interface/list-restart"
+        "interface/list-restart",
+        "interface/crop",
+        "interface/ruler",
+        "interface/copy-check",
+        "interface/copy-x"
       ]
     },
     {
@@ -158,7 +171,12 @@
         "interface/input",
         "interface/list-select",
         "interface/radio-group",
-        "interface/grip-dots"
+        "interface/grip-dots",
+        "interface/asterisk",
+        "interface/triangle",
+        "interface/copy-check",
+        "interface/copy-x",
+        "interface/barcode"
       ]
     },
     {
@@ -182,7 +200,8 @@
         "interface/wrap-text",
         "interface/quote",
         "interface/languages",
-        "interface/list-ordered"
+        "interface/list-ordered",
+        "interface/align-justify"
       ]
     },
     {
@@ -227,7 +246,15 @@
         "interface/vault-backup",
         "interface/user-lock",
         "interface/clipboard-lock",
-        "interface/private-key"
+        "interface/private-key",
+        "interface/barcode",
+        "interface/cookie",
+        "interface/eye-closed",
+        "interface/key-check",
+        "interface/key-minus",
+        "interface/shield-lock",
+        "interface/folder-key",
+        "interface/copy-check"
       ]
     },
     {
@@ -248,7 +275,9 @@
         "interface/contact",
         "interface/building",
         "interface/briefcase",
-        "interface/user-round-cog"
+        "interface/user-round-cog",
+        "interface/thumbs-up",
+        "interface/thumbs-down"
       ]
     },
     {
@@ -298,7 +327,11 @@
         "interface/archive-restore",
         "interface/file-clock",
         "interface/file-diff",
-        "interface/file-warning"
+        "interface/file-warning",
+        "interface/folder-user",
+        "interface/file-output",
+        "interface/folder-output",
+        "interface/folder-key"
       ]
     },
     {
@@ -323,7 +356,17 @@
         "interface/phone",
         "interface/at-sign",
         "interface/arrow-down-to-line",
-        "interface/arrow-up-from-line"
+        "interface/arrow-up-from-line",
+        "interface/megaphone",
+        "interface/phone-incoming",
+        "interface/phone-outgoing",
+        "interface/phone-call",
+        "interface/phone-off",
+        "interface/reply",
+        "interface/reply-all",
+        "interface/forward",
+        "interface/mail-check",
+        "interface/headset"
       ]
     },
     {
@@ -364,7 +407,18 @@
         "interface/bell-z",
         "interface/circle-dashed",
         "interface/circle-dashed-check",
-        "interface/heart-pulse"
+        "interface/heart-pulse",
+        "interface/gift",
+        "interface/trophy",
+        "interface/cake",
+        "interface/flame",
+        "interface/star-half",
+        "interface/thumbs-up",
+        "interface/thumbs-down",
+        "interface/snowflake",
+        "interface/tornado",
+        "interface/umbrella",
+        "interface/cloud-alert"
       ]
     },
     {
@@ -398,7 +452,8 @@
         "interface/alarm-clock-check",
         "interface/alarm-clock-off",
         "interface/list-clock",
-        "interface/file-clock"
+        "interface/file-clock",
+        "interface/cake"
       ]
     },
     {
@@ -430,7 +485,14 @@
         "interface/battery-charging",
         "interface/bluetooth",
         "interface/monitor-off",
-        "interface/plug-off"
+        "interface/plug-off",
+        "interface/devices",
+        "interface/drone",
+        "interface/headset",
+        "interface/bluetooth-off",
+        "interface/keyboard-off",
+        "interface/microscope",
+        "interface/solar-panel"
       ]
     },
     {
@@ -459,7 +521,11 @@
         "interface/rss",
         "interface/cloud-x",
         "interface/plug-off",
-        "interface/webhook-off"
+        "interface/webhook-off",
+        "interface/anchor",
+        "interface/cloud-alert",
+        "interface/cloud-sync",
+        "interface/bluetooth-off"
       ]
     },
     {
@@ -489,7 +555,18 @@
         "interface/paintbrush",
         "interface/sparkles",
         "interface/sun-moon",
-        "interface/focus"
+        "interface/focus",
+        "interface/aperture",
+        "interface/gif",
+        "interface/mic-off",
+        "interface/camera-off",
+        "interface/video-off",
+        "interface/skip-back",
+        "interface/skip-forward",
+        "interface/rewind",
+        "interface/fast-forward",
+        "interface/headset",
+        "interface/crop"
       ]
     },
     {
@@ -509,7 +586,17 @@
         "interface/receipt",
         "interface/map-pin",
         "interface/map",
-        "interface/truck"
+        "interface/truck",
+        "interface/bus",
+        "interface/car",
+        "interface/currency-dollar",
+        "interface/fish",
+        "interface/hospital",
+        "interface/recycle",
+        "interface/scale",
+        "interface/scooter",
+        "interface/stethoscope",
+        "interface/gift"
       ]
     },
     {
@@ -593,7 +680,10 @@
         "interface/puzzle-piece",
         "interface/server-check",
         "interface/server-x",
-        "interface/server-alert"
+        "interface/server-alert",
+        "interface/microscope",
+        "interface/solar-panel",
+        "interface/traffic-cone"
       ]
     },
     {
@@ -624,7 +714,10 @@
         "interface/scatter-chart",
         "interface/sigma",
         "interface/calculator",
-        "interface/file-spreadsheet"
+        "interface/file-spreadsheet",
+        "interface/divide",
+        "interface/scale",
+        "interface/ruler"
       ]
     },
     {
@@ -651,7 +744,12 @@
         "interface/package",
         "interface/registry",
         "interface/cluster",
-        "interface/server"
+        "interface/server",
+        "tools/harbor",
+        "tools/istio",
+        "tools/nomad",
+        "tools/openstack",
+        "tools/talos"
       ]
     },
     {
@@ -681,7 +779,12 @@
         "interface/diff",
         "interface/branch-delete",
         "interface/folder-git-2",
-        "tools/githubcopilot"
+        "tools/githubcopilot",
+        "tools/codeberg",
+        "tools/codecov",
+        "tools/forgejo",
+        "tools/mercurial",
+        "tools/subversion"
       ]
     },
     {
@@ -721,7 +824,28 @@
         "interface/git-pull-request-closed",
         "interface/file-diff",
         "interface/list-restart",
-        "interface/list-clock"
+        "interface/list-clock",
+        "tools/turbo",
+        "tools/bamboo",
+        "tools/bazel",
+        "tools/biome",
+        "tools/cmake",
+        "tools/cucumber",
+        "tools/flyway",
+        "tools/gatling",
+        "tools/grunt",
+        "tools/gulp",
+        "tools/jasmine",
+        "tools/jekyll",
+        "tools/jhipster",
+        "tools/k6",
+        "tools/liquibase",
+        "tools/mocha",
+        "tools/protractor",
+        "tools/puppeteer",
+        "tools/pytest",
+        "tools/teamcity",
+        "tools/testrail"
       ]
     },
     {
@@ -759,7 +883,19 @@
         "tools/claudecode",
         "tools/opencode",
         "tools/antigravity",
-        "tools/githubcopilot"
+        "tools/githubcopilot",
+        "tools/bruno",
+        "tools/clion",
+        "tools/datagrip",
+        "tools/delphi",
+        "tools/goland",
+        "tools/helix",
+        "tools/nano",
+        "tools/phpstorm",
+        "tools/radstudio",
+        "tools/rider",
+        "tools/rubymine",
+        "tools/vscodium"
       ]
     },
     {
@@ -788,7 +924,8 @@
         "tools/codex",
         "tools/claudecode",
         "tools/opencode",
-        "tools/antigravity"
+        "tools/antigravity",
+        "tools/starship"
       ]
     },
     {
@@ -827,7 +964,28 @@
         "interface/code",
         "interface/braces",
         "interface/parentheses",
-        "interface/function"
+        "interface/function",
+        "tools/coffeescript",
+        "tools/crystal",
+        "tools/delphi",
+        "tools/elm",
+        "tools/erlang",
+        "tools/fortran",
+        "tools/fsharp",
+        "tools/gleam",
+        "tools/haxe",
+        "tools/julia",
+        "tools/llvm",
+        "tools/luau",
+        "tools/nim",
+        "tools/ocaml",
+        "tools/odin",
+        "tools/purescript",
+        "tools/r",
+        "tools/racket",
+        "tools/solidity",
+        "tools/vala",
+        "tools/zig"
       ]
     },
     {
@@ -871,7 +1029,32 @@
         "interface/browser",
         "interface/web-app",
         "interface/palette",
-        "interface/blocks"
+        "interface/blocks",
+        "tools/jamstack",
+        "tools/axios",
+        "tools/blazor",
+        "tools/bulma",
+        "tools/capacitor",
+        "tools/elm",
+        "tools/framework7",
+        "tools/gatsby",
+        "tools/htmx",
+        "tools/livewire",
+        "tools/mobx",
+        "tools/ngrx",
+        "tools/primeng",
+        "tools/quasar",
+        "tools/qwik",
+        "tools/reactbootstrap",
+        "tools/reactrouter",
+        "tools/reflex",
+        "tools/sass",
+        "tools/stimulus",
+        "tools/storybook",
+        "tools/styledcomponents",
+        "tools/stylus",
+        "tools/swiper",
+        "tools/vuetify"
       ]
     },
     {
@@ -906,7 +1089,50 @@
         "tools/sidekiq",
         "tools/apacheairflow",
         "tools/apachekafka",
-        "tools/rabbitmq"
+        "tools/rabbitmq",
+        "tools/aspire",
+        "tools/doctrine",
+        "tools/pug",
+        "tools/qt",
+        "tools/v8",
+        "tools/vaadin",
+        "tools/adonisjs",
+        "tools/appwrite",
+        "tools/cakephp",
+        "tools/codeigniter",
+        "tools/dovecot",
+        "tools/electron",
+        "tools/eleventy",
+        "tools/fastify",
+        "tools/gitter",
+        "tools/haproxy",
+        "tools/hibernate",
+        "tools/hugo",
+        "tools/ionic",
+        "tools/jekyll",
+        "tools/ktor",
+        "tools/lumen",
+        "tools/meteor",
+        "tools/moleculer",
+        "tools/mongoose",
+        "tools/nodemon",
+        "tools/nodered",
+        "tools/ory",
+        "tools/passport",
+        "tools/payloadcms",
+        "tools/pm2",
+        "tools/quarkus",
+        "tools/sequelize",
+        "tools/sqlalchemy",
+        "tools/symfony",
+        "tools/tauri",
+        "tools/thymeleaf",
+        "tools/trpc",
+        "tools/typer",
+        "tools/typeorm",
+        "tools/vapor",
+        "tools/yii",
+        "tools/zend"
       ]
     },
     {
@@ -939,7 +1165,11 @@
         "interface/package",
         "interface/package-open",
         "interface/registry",
-        "interface/box"
+        "interface/box",
+        "tools/bower",
+        "tools/composer",
+        "tools/poetry",
+        "tools/uv"
       ]
     },
     {
@@ -984,7 +1214,15 @@
         "interface/database-zap",
         "interface/table-properties",
         "interface/file-spreadsheet",
-        "tools/victoriametrics"
+        "tools/victoriametrics",
+        "tools/ceph",
+        "tools/couchbase",
+        "tools/duckdb",
+        "tools/influxdb",
+        "tools/metabase",
+        "tools/rocksdb",
+        "tools/surrealdb",
+        "tools/vitess"
       ]
     },
     {
@@ -1026,7 +1264,10 @@
         "interface/cloud-upload",
         "interface/cloud-download",
         "interface/server",
-        "interface/rocket"
+        "interface/rocket",
+        "tools/cloudflareworkers",
+        "tools/gitpod",
+        "tools/scaleway"
       ]
     },
     {
@@ -1065,7 +1306,19 @@
         "interface/server-alert",
         "interface/server-x",
         "interface/cloud-x",
-        "interface/plug-off"
+        "interface/plug-off",
+        "tools/consul",
+        "tools/cpanel",
+        "tools/filezilla",
+        "tools/nomad",
+        "tools/openstack",
+        "tools/opnsense",
+        "tools/packer",
+        "tools/pfsense",
+        "tools/proxmox",
+        "tools/traefikmesh",
+        "tools/traefikproxy",
+        "tools/vagrant"
       ]
     },
     {
@@ -1139,7 +1392,26 @@
         "interface/server-alert",
         "interface/server-x",
         "interface/webhook",
-        "interface/webhook-off"
+        "interface/webhook-off",
+        "tools/beats",
+        "tools/dynatrace",
+        "tools/haproxy",
+        "tools/icinga",
+        "tools/influxdb",
+        "tools/k6",
+        "tools/logstash",
+        "tools/metabase",
+        "tools/splunk",
+        "tools/opsgenie",
+        "tools/jiraservicemanagement",
+        "tools/datadogoncall",
+        "tools/splunkoncall",
+        "services/slack",
+        "services/discord",
+        "tools/microsoftteams",
+        "tools/googlechat",
+        "tools/lark",
+        "services/telegram"
       ]
     },
     {
@@ -1178,7 +1450,25 @@
         "tools/modelcontextprotocol",
         "tools/apachekafka",
         "tools/rabbitmq",
-        "interface/webhook-off"
+        "interface/webhook-off",
+        "tools/algolia",
+        "tools/axios",
+        "tools/bruno",
+        "tools/ifttt",
+        "tools/lark",
+        "tools/microsoftteams",
+        "tools/googlechat",
+        "tools/mattermost",
+        "tools/gitter",
+        "tools/trpc",
+        "services/pagerduty",
+        "tools/opsgenie",
+        "tools/jiraservicemanagement",
+        "tools/splunkoncall",
+        "tools/datadogoncall",
+        "services/slack",
+        "services/discord",
+        "services/telegram"
       ]
     },
     {
@@ -1215,7 +1505,12 @@
         "interface/lock",
         "interface/vault",
         "interface/certificate",
-        "interface/one-time-code"
+        "interface/one-time-code",
+        "tools/burpsuite",
+        "tools/opnsense",
+        "tools/ory",
+        "tools/passport",
+        "tools/pfsense"
       ]
     },
     {
@@ -1249,7 +1544,16 @@
         "tools/windows",
         "interface/monitor",
         "interface/laptop",
-        "interface/cpu"
+        "interface/cpu",
+        "tools/almalinux",
+        "tools/artixlinux",
+        "tools/cachyos",
+        "tools/gentoo",
+        "tools/hyprland",
+        "tools/kdeneon",
+        "tools/nixos",
+        "tools/rockylinux",
+        "tools/yunohost"
       ]
     },
     {
@@ -1307,7 +1611,11 @@
         "interface/file-json",
         "interface/braces-variable",
         "interface/regex",
-        "interface/binary"
+        "interface/binary",
+        "tools/cmake",
+        "tools/latex",
+        "tools/svgo",
+        "tools/toml"
       ]
     },
     {
@@ -1331,7 +1639,8 @@
         "services/codeshare",
         "services/pastebin",
         "interface/square-terminal",
-        "interface/app-code"
+        "interface/app-code",
+        "tools/gitpod"
       ]
     },
     {
@@ -1378,7 +1687,9 @@
         "services/adventofcode",
         "services/roadmap",
         "interface/book-open",
-        "interface/code"
+        "interface/code",
+        "tools/moodle",
+        "tools/thealgorithms"
       ]
     },
     {
@@ -1425,7 +1736,10 @@
         "services/oschina",
         "services/cto51",
         "interface/book",
-        "interface/file-code"
+        "interface/file-code",
+        "tools/confluence",
+        "tools/jira",
+        "tools/weblate"
       ]
     },
     {
@@ -1460,7 +1774,13 @@
         "interface/chart-line",
         "interface/scatter-chart",
         "interface/bot",
-        "interface/sigma"
+        "interface/sigma",
+        "tools/apachespark",
+        "tools/duckdb",
+        "tools/julia",
+        "tools/metabase",
+        "tools/r",
+        "tools/wolfram"
       ]
     },
     {
@@ -1526,7 +1846,11 @@
         "services/nvidia",
         "interface/cpu",
         "interface/memory-stick",
-        "interface/usb"
+        "interface/usb",
+        "tools/ansys",
+        "tools/labview",
+        "tools/qiskit",
+        "tools/ros"
       ]
     },
     {
@@ -1550,7 +1874,18 @@
         "tools/vulkan",
         "interface/layers",
         "interface/image",
-        "interface/map"
+        "interface/map",
+        "tools/aframe",
+        "tools/blender",
+        "tools/gimp",
+        "tools/inkscape",
+        "tools/monogame",
+        "tools/renpy",
+        "tools/sfml",
+        "tools/sketch",
+        "tools/sourceengine",
+        "tools/webgl",
+        "tools/webgpu"
       ]
     },
     {
@@ -1567,7 +1902,11 @@
         "services/apple",
         "services/appstoreconnect",
         "interface/smartphone",
-        "interface/tablet"
+        "interface/tablet",
+        "tools/capacitor",
+        "tools/framework7",
+        "tools/ionic",
+        "tools/jetpackcompose"
       ]
     },
     {
@@ -1591,7 +1930,19 @@
         "services/shopify",
         "services/woocommerce",
         "interface/web-app",
-        "interface/pencil"
+        "interface/pencil",
+        "tools/contao",
+        "tools/eleventy",
+        "tools/gatsby",
+        "tools/hugo",
+        "tools/jekyll",
+        "tools/modx",
+        "tools/payloadcms",
+        "tools/prestashop",
+        "tools/processwire",
+        "tools/shopware",
+        "tools/typo3",
+        "tools/weblate"
       ]
     },
     {
@@ -1608,7 +1959,10 @@
         "services/razorpay",
         "services/paypal",
         "interface/credit-card",
-        "interface/wallet"
+        "interface/wallet",
+        "tools/polygon",
+        "tools/prestashop",
+        "tools/shopware"
       ]
     },
     {
@@ -1628,7 +1982,11 @@
         "services/unsplash",
         "services/shutterstock",
         "interface/palette",
-        "interface/image"
+        "interface/image",
+        "tools/behance",
+        "tools/inkscape",
+        "tools/sketch",
+        "tools/storybook"
       ]
     },
     {
@@ -2884,7 +3242,109 @@
     "tools/vault": "hashicorp secrets manager",
     "tools/victoriametrics": "victoria metrics observability timeseries",
     "tools/webassembly": "wasm",
-    "tools/windows": "win os"
+    "tools/windows": "win os",
+    "interface/contrast": "light dark shades high contrast theme brightness half circle",
+    "interface/binoculars": "scout observe view discover",
+    "interface/target": "goal focus bullseye aim",
+    "interface/lasso": "freeform select draw outline",
+    "interface/ruler": "size distance units dimensions measure",
+    "interface/crop": "trim clip frame image",
+    "interface/copy-check": "copied clipboard success",
+    "interface/copy-x": "copy failed clipboard error",
+    "interface/asterisk": "required wildcard star",
+    "interface/triangle": "shape geometry polygon",
+    "interface/barcode": "scan inventory code",
+    "interface/cookie": "tracking browser storage consent",
+    "interface/eye-closed": "hide privacy invisible",
+    "interface/key-check": "verified valid approved authorized",
+    "interface/key-minus": "remove revoke access",
+    "interface/shield-lock": "protected private secure encrypted",
+    "interface/folder-user": "shared owner account",
+    "interface/file-output": "export send out",
+    "interface/folder-output": "export send out",
+    "interface/folder-key": "credentials private encrypted",
+    "interface/megaphone": "announcement broadcast notices",
+    "interface/phone-incoming": "incoming call answer",
+    "interface/phone-outgoing": "outgoing call dial",
+    "interface/phone-call": "ring dial contact",
+    "interface/phone-off": "disconnect end call decline",
+    "interface/reply": "email answer",
+    "interface/reply-all": "email everyone answer",
+    "interface/forward": "email resend share",
+    "interface/mail-check": "email verified read sent",
+    "interface/gift": "present reward bonus",
+    "interface/trophy": "achievement win prize award",
+    "interface/cake": "birthday anniversary",
+    "interface/flame": "fire hot trending",
+    "interface/star-half": "rating partial score",
+    "interface/thumbs-up": "like approve feedback positive",
+    "interface/thumbs-down": "dislike reject feedback negative",
+    "interface/snowflake": "cold freeze winter",
+    "interface/tornado": "weather wind funnel",
+    "interface/umbrella": "weather rain protection",
+    "interface/devices": "desktop mobile screens responsive",
+    "interface/drone": "quadcopter aerial",
+    "interface/headset": "support contact call help",
+    "interface/bluetooth-off": "wireless disabled disconnected",
+    "interface/keyboard-off": "typing disabled input",
+    "interface/anchor": "nautical port link reference",
+    "interface/cloud-alert": "warning storage issue",
+    "interface/cloud-sync": "backup refresh synchronize",
+    "interface/aperture": "camera shutter photography",
+    "interface/gif": "image animation format",
+    "interface/mic-off": "microphone muted audio",
+    "interface/camera-off": "photo disabled",
+    "interface/video-off": "call camera disabled",
+    "interface/skip-back": "previous track media",
+    "interface/skip-forward": "next track media",
+    "interface/rewind": "seek backward media",
+    "interface/fast-forward": "seek ahead media",
+    "interface/bus": "transport transit travel",
+    "interface/car": "vehicle transport travel",
+    "interface/currency-dollar": "usd money payment price",
+    "interface/fish": "animal food aquatic",
+    "interface/hospital": "health care medical clinic",
+    "interface/recycle": "recycling waste reuse sustainability",
+    "interface/scale": "balance justice law compare",
+    "interface/scooter": "transport mobility vehicle",
+    "interface/stethoscope": "medical doctor health check",
+    "interface/microscope": "science research experiment",
+    "interface/solar-panel": "renewable energy power",
+    "interface/traffic-cone": "construction road maintenance",
+    "interface/divide": "division math operator calculator",
+    "interface/circle-arrow-up": "navigation direction top",
+    "interface/circle-arrow-down": "navigation direction bottom",
+    "interface/circle-arrow-left": "navigation direction previous back",
+    "interface/circle-arrow-right": "navigation direction next",
+    "tools/polygon": "Matic matic polygon technology blockchain",
+    "tools/opsgenie": "atlassian ops genie opsgenie.com alert channels notification integration on-call on call oncall escalation incident paging recovery resolve",
+    "tools/jiraservicemanagement": "atlassian jira service desk jsm alert channels notification integration on-call on call oncall escalation incident paging recovery resolve",
+    "tools/splunkoncall": "splunk on call victorops victorops.com incident response alert channels notification integration on-call on call oncall escalation incident paging recovery resolve",
+    "tools/datadogoncall": "datadog on call events api incident response alert channels notification integration on-call on call oncall escalation incident paging recovery resolve",
+    "tools/lark": "feishu 飞书 larksuite.com feishu.cn alert channels notification integration chat message team groups webhook failure recovery",
+    "tools/googlechat": "google workspace chat.google.com google hangouts chat alert channels notification integration chat message team groups webhook failure recovery",
+    "tools/microsoftteams": "teams.microsoft.com ms teams ms-teams adaptive card alert channels notification integration chat message team groups webhook failure recovery",
+    "tools/r": "lettermark initials rstats r language r project statistics",
+    "tools/styledcomponents": "styled-components",
+    "tools/puppeteer": "headless browser automation pptr",
+    "tools/jetpackcompose": "android compose",
+    "tools/splunk": "observability search",
+    "tools/mercurial": "lettermark initials hg",
+    "tools/ifttt": "if this then that",
+    "tools/traefikmesh": "traefik mesh maesh",
+    "services/pagerduty": "alert channels notification integration on-call on call oncall escalation incident paging recovery resolve",
+    "services/slack": "alert channels notification integration chat message team groups webhook failure recovery",
+    "services/discord": "alert channels notification integration chat message team groups webhook failure recovery",
+    "services/telegram": "alert channels notification integration chat message team groups webhook failure recovery",
+    "tools/eleventy": "11ty",
+    "tools/fsharp": "F sharp",
+    "tools/gimp": "GNU Image Manipulation Program",
+    "tools/k6": "Grafana k6",
+    "tools/quasar": "lettermark initials",
+    "tools/renpy": "lettermark initials",
+    "tools/sass": "lettermark initials",
+    "tools/tauri": "lettermark initials",
+    "tools/weblate": "lettermark initials"
   },
   "related": [
     [
@@ -3091,6 +3551,185 @@
       "interface/restore",
       "interface/file-archive",
       "interface/folder-open"
+    ],
+    [
+      "interface/eye",
+      "interface/eye-closed",
+      "interface/eye-off"
+    ],
+    [
+      "interface/circle-arrow-up",
+      "interface/circle-arrow-right",
+      "interface/circle-arrow-down",
+      "interface/circle-arrow-left"
+    ],
+    [
+      "interface/key",
+      "interface/key-check",
+      "interface/key-plus",
+      "interface/key-minus",
+      "interface/key-off",
+      "interface/key-square"
+    ],
+    [
+      "interface/file-key",
+      "interface/folder-key",
+      "interface/private-key",
+      "interface/passkey",
+      "interface/key"
+    ],
+    [
+      "interface/folder-lock",
+      "interface/folder-key",
+      "interface/folder-user"
+    ],
+    [
+      "interface/file-input",
+      "interface/file-output",
+      "interface/folder-input",
+      "interface/folder-output"
+    ],
+    [
+      "interface/mail",
+      "interface/mail-open",
+      "interface/mail-check",
+      "interface/reply",
+      "interface/reply-all",
+      "interface/forward"
+    ],
+    [
+      "interface/phone",
+      "interface/phone-call",
+      "interface/phone-incoming",
+      "interface/phone-outgoing",
+      "interface/phone-off",
+      "interface/headset"
+    ],
+    [
+      "interface/camera",
+      "interface/camera-off",
+      "interface/mic",
+      "interface/mic-off",
+      "interface/video",
+      "interface/video-off"
+    ],
+    [
+      "interface/skip-back",
+      "interface/rewind",
+      "interface/play",
+      "interface/pause",
+      "interface/fast-forward",
+      "interface/skip-forward"
+    ],
+    [
+      "interface/bell-ring",
+      "interface/megaphone",
+      "interface/siren"
+    ],
+    [
+      "interface/car",
+      "interface/truck",
+      "interface/bus",
+      "interface/scooter"
+    ],
+    [
+      "interface/umbrella",
+      "interface/snowflake",
+      "interface/tornado",
+      "interface/sun"
+    ],
+    [
+      "interface/copy",
+      "interface/copy-check",
+      "interface/copy-x",
+      "interface/copy-plus"
+    ],
+    [
+      "interface/cloud",
+      "interface/cloud-sync",
+      "interface/cloud-alert",
+      "interface/cloud-check",
+      "interface/cloud-x"
+    ],
+    [
+      "interface/thumbs-up",
+      "interface/thumbs-down",
+      "interface/star",
+      "interface/star-half",
+      "interface/trophy"
+    ],
+    [
+      "interface/keyboard",
+      "interface/keyboard-off"
+    ],
+    [
+      "interface/lock",
+      "interface/lock-open",
+      "interface/lock-keyhole",
+      "interface/shield-lock"
+    ],
+    [
+      "interface/bluetooth",
+      "interface/bluetooth-off"
+    ],
+    [
+      "interface/alert-triangle",
+      "interface/triangle"
+    ],
+    [
+      "interface/align-left",
+      "interface/align-center",
+      "interface/align-right",
+      "interface/align-justify"
+    ],
+    [
+      "interface/contrast",
+      "interface/sun-moon",
+      "interface/sun",
+      "interface/moon"
+    ],
+    [
+      "interface/monitor",
+      "interface/devices",
+      "interface/laptop",
+      "interface/smartphone",
+      "interface/tablet"
+    ],
+    [
+      "services/pagerduty",
+      "tools/opsgenie",
+      "tools/jiraservicemanagement",
+      "tools/splunkoncall",
+      "tools/datadogoncall"
+    ],
+    [
+      "services/slack",
+      "services/discord",
+      "tools/microsoftteams",
+      "tools/googlechat",
+      "tools/lark",
+      "services/telegram"
+    ],
+    [
+      "tools/jira",
+      "tools/jiraservicemanagement",
+      "tools/opsgenie",
+      "tools/confluence",
+      "tools/bamboo",
+      "services/atlassian"
+    ],
+    [
+      "tools/datadogoncall",
+      "services/datadog",
+      "tools/splunkoncall",
+      "tools/splunk"
+    ],
+    [
+      "tools/r",
+      "services/rproject",
+      "tools/julia",
+      "services/python",
+      "services/jupyter"
     ]
   ]
 }
