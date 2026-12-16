@@ -34,9 +34,10 @@
     </div>
     <div class="package-layout">
       <aside aria-label="Choose a package">
-        <div class="chooser"><!-- choices --></div>
-        <label for="picker">Package</label>
-        <div class="picker"><select id="picker"><!-- options --></select><!-- arrow --></div>
+        <button type="button" id="picker" aria-expanded="false" aria-controls="package-options">
+          <span>Package</span> <b>JavaScript</b><!-- arrow -->
+        </button>
+        <div class="chooser" id="package-options"><!-- choices --></div>
       </aside>
       <div class="code-area">
         <div role="status" id="message"></div>

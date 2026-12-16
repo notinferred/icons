@@ -5,7 +5,7 @@
 .intro p { text-wrap: pretty; margin-top: 10px; color: var(--muted) }
 .package-layout { display: grid; grid-template-columns: 207px minmax(0, 1fr); gap: clamp(36px, 6vw, 86px) }
 .package-layout aside { border-right: 1px solid var(--line); padding-right: 20px }
-.chooser h3, .package-layout label {
+.chooser h3 {
   font-size: 13px; color: var(--muted); font-weight: 500; padding: 0 10px 6px;
 }
 .chooser h3:not(:first-child) { margin-top: 21px }
@@ -18,7 +18,7 @@
 .chooser a:hover { background-color: var(--hover); color: var(--ink); text-decoration: none }
 .chooser a[aria-current] { color: var(--link); background-color: var(--selected) }
 .chooser a[aria-current] svg { visibility: visible }
-.package-layout label, .picker { display: none }
+#picker { display: none }
 .package-head { display: flex; align-items: center; justify-content: space-between; gap: 20px }
 .package-head h2 { font: 400 clamp(19px, 2.25vw, 26px)/1.3 var(--mono); letter-spacing: -.04em; overflow-wrap: anywhere }
 .package-head p { margin-top: 6px }
@@ -80,16 +80,20 @@
   .intro { margin: 29px 0 22px }
   .intro h1 { font-size: 37px }
   .package-layout aside { border: 0; padding: 0; margin-bottom: 24px }
-  .ready .chooser { display: none }
-  .ready .package-layout label { display: block; padding-left: 0 }
-  .ready .picker { display: block; position: relative }
-  .picker svg { position: absolute; top: 50%; right: 14px; pointer-events: none; transform: translateY(-50%) }
-  .ready .package-layout select {
-    display: block; width: 100%; padding: 10px 44px 10px 14px; appearance: none;
-    min-height: 42px; font: 500 15px Gantari,sans-serif;
-    background: var(--surface); color: var(--ink); border: 1px solid var(--ring); border-radius: 8px;
+  .ready #picker {
+    display: flex; width: 100%; padding: 10px 14px; gap: 11px;
+    min-height: 44px; background: var(--surface); color: var(--ink);
+    border: 1px solid var(--ring); border-radius: 8px; font-size: 15px;
   }
-  .package-layout select:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 2px }
+  #picker span { color: var(--muted); font-size: 14px }
+  #picker svg { margin-left: auto }
+  #picker[aria-expanded="true"] svg { transform: rotate(180deg) }
+  #picker:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 2px; box-shadow: none }
+  .ready #picker[aria-expanded="false"] + .chooser { display: none }
+  .chooser { display: grid; grid-template-columns: repeat(2, 1fr); padding-block: 14px; gap: 1px 6px }
+  .chooser h3 { grid-column: span 2; padding-bottom: 3px }
+  .chooser h3:not(:first-child) { margin-top: 8px }
+  .chooser a { min-height: 40px }
   .package-head { flex-wrap: wrap; gap: 10px }
   .package-head h2 { font-size: 20px }
   .tips, .download-list { grid-template-columns: 1fr }
