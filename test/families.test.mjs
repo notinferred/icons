@@ -1,44 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { collectInterface } from '../scripts/packs.mjs'
-
-// The loader has already validated the paths. Compare absolute segments so a
-// change of shorthand, spacing or relative coordinates doesn't move a shape.
-function segments(path) {
-  const size = { M: 2, L: 2, H: 1, V: 1, Q: 4, T: 2, C: 6, S: 4, A: 7, Z: 0 }
-  const result = []
-  let x = 0, y = 0, start
-  for (const [, command, data] of path.matchAll(/([a-z])([^a-z]*)/gi)) {
-    let op = command.toUpperCase()
-    if (op === 'Z') {
-      [x, y] = start
-      result.push(['Z'])
-      continue
-    }
-    const values = data.match(/-?(?:\d*\.)?\d+/g).map(Number)
-    for (let i = 0; i < values.length; i += size[op]) {
-      const args = values.slice(i, i + size[op])
-      if (command === command.toLowerCase()) {
-        // An arc's radii, rotation and flags do not depend on the cursor.
-        const from = op === 'A' ? 5 : 0
-        for (let j = from; j < args.length; j++) {
-          const origin = op === 'V' || (j - from) % 2 ? y : x
-          args[j] = Number((args[j] + origin).toFixed(3))
-        }
-      }
-      if (op === 'H') args.push(y)
-      if (op === 'V') args.unshift(x)
-      x = args.at(-2)
-      y = args.at(-1)
-      result.push([op === 'H' || op === 'V' ? 'L' : op, ...args])
-      if (op === 'M') {
-        start = [x, y]
-        op = 'L'
-      }
-    }
-  }
-  return result
-}
+import { segments } from '../scripts/geometry.mjs'
 
 const { icons } = collectInterface().packs[0]
 const ui = Object.fromEntries(Object.entries(icons).map(([id, d]) => [id, segments(d)]))
@@ -64,7 +27,8 @@ test('adding a detail preserves the whole base shape', () => {
   const families = {
     bookmark: 'check',
     calendar: 'check days plus range',
-    circle: 'alert check dot help minus play plus user x',
+    circle: 'alert check dot help minus pause play plus user x',
+    bell: 'ring',
     clipboard: 'check list x',
     copy: 'plus',
     file: 'archive chart check code down image json minus plus spreadsheet terminal text up x',
@@ -104,7 +68,11 @@ test('related controls use the same hosts and lower-right modifiers', () => {
   startsWith(ui.server.slice(0, 12), 'server-cog')
   startsWith(ui.server.slice(0, 10), 'registry')
   assert.deepEqual(ui.registry.slice(10, 20), ui.server.slice(12, 22))
-  startsWith(ui['cloud-download'].slice(0, 7), 'cloud-upload')
+  startsWith(ui.cloud.slice(0, -1), 'cloud-download', 'cloud-upload')
+  startsWith(ui.archive.slice(0, -2), 'archive-restore')
+  startsWith(ui['file-lock-2'].slice(0, 10), 'file-search')
+  endsWith(ui['folder-search'].slice(-6), 'file-search')
+  startsWith(ui['rotate-ccw'], 'history', 'restore')
   startsWith(ui['app-window'].slice(0, 10), 'app-code', 'browser')
   endsWith(ui['user-lock'].slice(8), 'file-lock-2', 'folder-lock', 'clipboard-lock', 'database-lock')
   endsWith(ui['user-round-cog'].slice(8), 'server-cog')

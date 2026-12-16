@@ -1,5 +1,5 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { toSvg } from '../lib/drawing.mjs'
+import { smallLimit, toSvg } from '../lib/drawing.mjs'
 import { collect, collectInterface, compile, iconKey, family, sha256 } from './packs.mjs'
 import { taxonomy } from './taxonomy.mjs'
 import { zip } from './zip.mjs'
@@ -39,7 +39,7 @@ for (const { kind } of packs) {
   addCredits(entries, kind !== 'interface')
   if (kind === 'interface') entries.set('aliases.json', read('interface-aliases.json'))
   else {
-    const metadata = members.map(({ d, ...record }) => record)
+    const metadata = members.map(({ d, small, smallReason, ...record }) => record)
     entries.set(family(members[0]) + '.json', JSON.stringify(metadata, null, 2) + '\n')
   }
   const archive = zip(entries)
@@ -49,6 +49,26 @@ for (const { kind } of packs) {
 }
 
 if (!interfaceOnly) {
+  const small = { version: 1, maxSize: smallLimit, icons: {} }
+  const drawings = new Map()
+  for (const item of gallery.filter(i => i.small)) {
+    const key = iconKey(item)
+    const svg = toSvg(family(item), item.small)
+    small.icons[key] = item.small
+    drawings.set(key + '.svg', svg)
+    files.set('small/' + key + '.svg', svg)
+  }
+  addCredits(drawings, true)
+  drawings.set('notes.json', read('small/notes.json'))
+  const data = Buffer.from(json(small) + '\n')
+  const archive = zip(drawings)
+  files.set('small.json', data)
+  files.set('keypaste-small.zip', archive)
+  manifest.small = {
+    icons: Object.keys(small.icons).length, maxSize: smallLimit,
+    path: 'small.json', bytes: data.length, sha256: sha256(data),
+    archive: { path: 'keypaste-small.zip', bytes: archive.length, sha256: sha256(archive) }
+  }
   const index = json(categories) + '\n'
   files.set('taxonomy.json', index)
   manifest.taxonomy = { path: 'taxonomy.json', bytes: Buffer.byteLength(index), sha256: sha256(index) }
@@ -58,7 +78,7 @@ if (!interfaceOnly) {
     const entries = new Map()
     const metadata = []
     for (const key of items) {
-      const { d, ...record } = byKey.get(key)
+      const { d, small, smallReason, ...record } = byKey.get(key)
       metadata.push({ key, ...record })
       entries.set(key + '.svg', files.get('icons/' + key + '.svg'))
     }
@@ -92,7 +112,7 @@ if (!interfaceOnly) {
   files.set('index.html', html)
   files.set('principles/index.html', guide(read('preview/principles.html').toString(), read('PRINCIPLES.md').toString(), gallery))
   files.set('guide.css', read('preview/guide.css'))
-  for (const file of ['style.css', 'viewer.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2', 'backdrop.jpg',
+  for (const file of ['style.css', 'viewer.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2', 'backdrop.jpg',
     '_headers', '404.html']) files.set(file, read('preview/' + file))
   for (const file of ['lib/drawing.mjs', 'lib/changes.mjs', 'SOURCES.md', 'LICENSE', 'PRINCIPLES.md',
     'services.json']) files.set(file, read(file))

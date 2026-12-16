@@ -13,6 +13,10 @@
     "abc.net.au": {
       "sha256": "f6a7dadcb54ab831684d46d1a2425d3425367975bb00ce691df962044b2466f3"
     },
+    "accuweather.com": {
+      "url": "https://corporate.accuweather.com/wp-content/uploads/sites/3/2021/02/awx-logo.svg",
+      "sha256": "5f001a42c703b8ebaaf346e1d6dcd8b3c465714b174c3dfb793dd8944b0e52fb"
+    },
     "acmicpc.net": {
       "sha256": "318738e27a93e17a50e7a22e3f61fd0cbe615d32d7fa7954ad875a1040ba9ffb"
     },
@@ -539,6 +543,12 @@
     },
     "cricbuzz.com": {
       "sha256": "f4c6db72e589ea416f31df9a9abe926e3201077c2c9e0393abdfe7fbc9064c43"
+    },
+    "cronradar.com": {
+      "url": "https://cronradar.com/favicon.ico",
+      "linked": true,
+      "alternates": [],
+      "sha256": "cebf08ed8092171590888e557698bf6b5c7646eff7fd4906a01f563e7a4d684d"
     },
     "crontab.guru": {
       "sha256": "d4304af96d4844d7beaf1a36f2efc2cde67e8feebd19476c0381e250de854206"
@@ -2468,7 +2478,8 @@
       "sha256": "fc427e70f22a1e7b164f15c37f239a4c6550ea74dce8a827397880ab68cf2403"
     },
     "spotify.com": {
-      "sha256": "d2534e9fb333a6e277f1edf9b9843564e094027fb79979081e41fd778c339ae5"
+      "url": "https://storage.googleapis.com/pr-newsroom-wp/1/2023/05/Spotify_Primary_Logo_RGB_Black.png",
+      "sha256": "14113bb619ec259ae51a713e4098038c2a51bc2e65ed5dd97da25aa72702d7a5"
     },
     "spring.io": {
       "url": "https://spring.io/favicon-32x32.png",
