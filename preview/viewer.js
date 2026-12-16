@@ -119,6 +119,8 @@ function enrich(i) {
   // Include a peer from each family before filling the rest of the row.
   const primary = i.categories.find(c => c.collection === 'development') ?? i.categories[0]
   const others = primary.items.filter(key => key !== keyOf(i))
+  const counterpart = others.find(key => byKey.get(key).id === i.id)
+  if (counterpart) ids.add(counterpart)
   for (const prefix of ['interface/', 'services/', 'tools/']) {
     const key = others.find(k => k.startsWith(prefix))
     if (key) ids.add(key)
@@ -162,6 +164,7 @@ function select(i, updateHash = false, open = false) {
   if (open && small.matches && !mobileDialog.open) {
     mobileDialog.append(inspector)
     mobileDialog.showModal()
+    $('#name').focus({ preventScroll: true })
     mobileDialog.scrollTop = 0
   }
 }

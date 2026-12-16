@@ -352,9 +352,10 @@
       "apache.org"
     ],
     "pack": "extra",
-    "source": "https://apache.org/favicon.ico",
-    "art": "keypaste",
-    "drawing": "A single feather and stem keep the diagonal silhouette."
+    "source": "https://www.apache.org/images/oakleaf.svg",
+    "art": "owner",
+    "drawing": "The current ASF oak leaf keeps the lobes and the open centre vein.",
+    "guidelines": "https://www.apache.org/foundation/press/kit/"
   },
   {
     "id": "aparat",
@@ -403,9 +404,9 @@
       "appstoreconnect.apple.com"
     ],
     "pack": "extra",
-    "source": "https://appstoreconnect.apple.com/favicon.ico",
+    "source": "https://appstoreconnect.apple.com/access/static/assets/AppStoreConnectIcon-1024.png",
     "art": "keypaste",
-    "drawing": "Three round-ended cuts form the store A."
+    "drawing": "Three rounded strokes form the A. The joints stay open without a background plate."
   },
   {
     "id": "archiveofourown",
@@ -414,7 +415,8 @@
       "archiveofourown.org"
     ],
     "pack": "extra",
-    "source": "https://archiveofourown.org"
+    "source": "https://archiveofourown.org",
+    "drawing": "Retain the original proportions and keep a clear margin around the outermost point."
   },
   {
     "id": "archlinux",
@@ -443,7 +445,9 @@
       "argos.co.uk"
     ],
     "pack": "extra",
-    "source": "https://www.argos.co.uk"
+    "source": "https://www.argos.co.uk/",
+    "drawing": "Keep the compact A and smile from the site tab. Omit the full wordmark at small sizes.",
+    "art": "keypaste"
   },
   {
     "id": "artificialanalysis",
@@ -463,9 +467,9 @@
       "arxiv.org"
     ],
     "pack": "extra",
-    "source": "https://arxiv.org/favicon.ico",
+    "source": "https://arxiv.org/static/browse/0.3.4/images/icons/apple-touch-icon.png",
     "art": "keypaste",
-    "drawing": "The crossed strips use a thicker centre to preserve the tab silhouette."
+    "drawing": "The linked touch icon uses two folded strips. Open the crossing so they stay distinct in one colour."
   },
   {
     "id": "as",
@@ -510,7 +514,7 @@
     "pack": "extra",
     "source": "https://asos.com/",
     "art": "keypaste",
-    "drawing": "Gantari lettermark using as with open spacing for small sizes.",
+    "drawing": "Keep all four rounded letters to distinguish the retailer from AS.",
     "lettermark": true
   },
   {
@@ -622,7 +626,8 @@
       "babeljs.io"
     ],
     "pack": "extra",
-    "source": "https://github.com/babel/website/blob/93330158b6ecca1ab88d3be8dbf661f5c2da6c76/website/static/img/babel-black.svg"
+    "source": "https://github.com/babel/website/blob/93330158b6ecca1ab88d3be8dbf661f5c2da6c76/website/static/img/babel-black.svg",
+    "drawing": "Keep the brush silhouette and both bowls of the B. Remove the tiny flecks inside the brush stroke."
   },
   {
     "id": "backblaze",
@@ -877,8 +882,7 @@
     "pack": "extra",
     "source": "https://britannica.com/",
     "art": "keypaste",
-    "drawing": "A small leaf above the B recalls the thistle.",
-    "lettermark": true
+    "drawing": "Simplify the thistle into a single stem, mirrored leaves and a crown of four seeds."
   },
   {
     "id": "browserstack",
@@ -939,7 +943,7 @@
     "pack": "extra",
     "source": "https://caixa.gov.br/",
     "art": "keypaste",
-    "drawing": "The crossing bands meet in a thick X.",
+    "drawing": "Two folded bands form the X. A diagonal gap keeps the crossing leg distinct.",
     "lettermark": true
   },
   {
@@ -985,7 +989,7 @@
     "pack": "extra",
     "source": "https://sf16-web-tos-buz.capcutstatic.com/obj/capcut-web-buz-sg/common/images/lv_web-2.ico",
     "art": "keypaste",
-    "drawing": "The two diagonal cuts cross in a single ribbon."
+    "drawing": "Use the folded ribbon with two open ends at the right and a clear crossover."
   },
   {
     "id": "capitalone",
@@ -1134,7 +1138,7 @@
     "pack": "extra",
     "source": "https://chegg.com/favicon.ico",
     "art": "keypaste",
-    "drawing": "Gantari lettermark using C reversed out of a compact square.",
+    "drawing": "The C uses flat ends and a narrow opening inside a softly squared plate.",
     "lettermark": true
   },
   {
@@ -1157,7 +1161,7 @@
     "pack": "extra",
     "source": "https://chewy.com/favicon.ico",
     "art": "keypaste",
-    "drawing": "Gantari lettermark using c reversed out of a compact square.",
+    "drawing": "Reproduce the round ends and generous bowl of the lowercase c.",
     "lettermark": true
   },
   {
@@ -1251,7 +1255,7 @@
     "pack": "extra",
     "source": "https://clevelandclinic.org/",
     "art": "keypaste",
-    "drawing": "Four linked rectangles leave the central counter clear."
+    "drawing": "Use four independent corners around an open centre. Each quadrant keeps the same outer radius."
   },
   {
     "id": "clickhouse",
@@ -1435,7 +1439,7 @@
     "pack": "extra",
     "source": "https://codeshare.io/",
     "art": "keypaste",
-    "drawing": "The central node connects the two facing brackets."
+    "drawing": "Four separate diagonal strokes point towards the central dot."
   },
   {
     "id": "codewars",
@@ -1795,7 +1799,7 @@
     "pack": "extra",
     "source": "https://dailymail.co.uk/",
     "art": "keypaste",
-    "drawing": "Slab-serif lettermark using M with open spacing for small sizes.",
+    "drawing": "A blackletter M with simplified vertical strokes follows the masthead.",
     "lettermark": true
   },
   {
@@ -1854,8 +1858,7 @@
     ],
     "pack": "core",
     "source": "https://datadoghq.com/favicon.ico",
-    "art": "keypaste",
-    "drawing": "Keep the tilted frame and a dog’s face. Use a single rising line on the screen.",
+    "drawing": "Preserve the dog in profile, floppy ear, tilted square and chart. Open the small facial cuts.",
     "guidelines": "https://www.datadoghq.com/about/resources/"
   },
   {
@@ -2446,8 +2449,7 @@
     "pack": "extra",
     "source": "https://epochconverter.com/",
     "art": "keypaste",
-    "drawing": "A seconds indicator occupies the centre of a clock.",
-    "lettermark": true
+    "drawing": "Four hour marks and a single hub keep the clock readable in a list."
   },
   {
     "id": "eslint",
@@ -2727,7 +2729,8 @@
       "flask.palletsprojects.com"
     ],
     "pack": "extra",
-    "source": "https://github.com/pallets/flask/blob/85c5d93cbd049c4bd0679c36fd1ddcae8c37b642/docs/_static/flask-icon.svg"
+    "source": "https://github.com/pallets/flask/blob/85c5d93cbd049c4bd0679c36fd1ddcae8c37b642/docs/_static/flask-icon.svg",
+    "drawing": "Retain the original proportions and keep a clear margin around the outermost point."
   },
   {
     "id": "flaticon",
@@ -2951,7 +2954,8 @@
     "pack": "extra",
     "source": "https://gismeteo.ru/",
     "art": "keypaste",
-    "drawing": "Keep the upper disc visible behind the cloud."
+    "drawing": "Keep the flat inner bar and squared opening in the G.",
+    "lettermark": true
   },
   {
     "id": "git",
@@ -3087,9 +3091,9 @@
       "gnu.org"
     ],
     "pack": "extra",
-    "source": "https://gnu.org/favicon.ico",
+    "source": "https://www.gnu.org/graphics/agnuhead.html",
     "art": "keypaste",
-    "drawing": "Two swept horns and three facial cuts reduce the fine drawing."
+    "drawing": "A long muzzle, pointed beard and curved horns replace the fine linework of the gnu."
   },
   {
     "id": "go",
@@ -3141,7 +3145,7 @@
     "pack": "extra",
     "source": "https://godotengine.org/favicon.ico",
     "art": "keypaste",
-    "drawing": "Larger eyes and a single stepped mouth preserve the face."
+    "drawing": "Keep the three crown teeth, round eyes and stepped jaw. Enlarge the face openings for small sizes."
   },
   {
     "id": "gofundme",
@@ -3212,7 +3216,7 @@
     "pack": "extra",
     "source": "https://colab.research.google.com/favicon.ico",
     "art": "keypaste",
-    "drawing": "Open the left curve and remove the small seams between coloured segments."
+    "drawing": "The open C meets the O at a narrow open joint."
   },
   {
     "id": "googledevelopers",
@@ -3261,7 +3265,7 @@
     "pack": "extra",
     "source": "https://gosuslugi.ru/",
     "art": "keypaste",
-    "drawing": "Use the portico with a clear break below its roof."
+    "drawing": "Three bands follow the rounded hexagonal silhouette of the site symbol."
   },
   {
     "id": "govuk",
@@ -3482,7 +3486,7 @@
     "pack": "extra",
     "source": "https://hepsiburada.com/",
     "art": "keypaste",
-    "drawing": "Three segments below the h preserve the rhythm of the colour bar.",
+    "drawing": "Keep the h and b together. Open the counter of the b.",
     "lettermark": true
   },
   {
@@ -3639,8 +3643,7 @@
     ],
     "pack": "extra",
     "source": "https://huggingface.co/favicon.ico",
-    "art": "keypaste",
-    "drawing": "The smile and open palms carry the expression at a small size."
+    "drawing": "Keep both hands, the smile and crescent eyes. Remove the small cheek dots to separate the face from the palms."
   },
   {
     "id": "hulu",
@@ -3674,7 +3677,7 @@
     "pack": "extra",
     "source": "https://cloud.ibm.com/favicon.ico",
     "art": "keypaste",
-    "drawing": "Three rays sit clear of the cloud outline."
+    "drawing": "Use a rising cloud with the light rays fanned around the upper left curve."
   },
   {
     "id": "icloud",
@@ -3694,7 +3697,7 @@
     "pack": "extra",
     "source": "https://idealo.de/",
     "art": "keypaste",
-    "drawing": "Shorten the orange underline to the width of the compact i mark.",
+    "drawing": "Use a square dot above the stem and a separate square at the baseline.",
     "lettermark": true
   },
   {
@@ -3940,7 +3943,8 @@
     "pack": "extra",
     "source": "https://investing.com/",
     "art": "keypaste",
-    "drawing": "The small version keeps the three rising bars."
+    "drawing": "Use the first three letters with a separate sloped accent above the v.",
+    "lettermark": true
   },
   {
     "id": "iqiyi",
@@ -3961,9 +3965,9 @@
       "irctc.co.in"
     ],
     "pack": "extra",
-    "source": "https://irctc.co.in/",
+    "source": "https://www.irctc.com/images/favicon.png",
     "art": "keypaste",
-    "drawing": "Three curved tracks surround a centre dot."
+    "drawing": "The three curved tracks stay apart around a square hub."
   },
   {
     "id": "irs",
@@ -4016,8 +4020,7 @@
     "pack": "extra",
     "source": "https://janitorai.com/",
     "art": "keypaste",
-    "drawing": "Place the small spark above the hook of the J.",
-    "lettermark": true
+    "drawing": "Keep both ears and the curl. Open the end of the spiral at the chin."
   },
   {
     "id": "javascriptinfo",
@@ -4071,7 +4074,8 @@
     "pack": "extra",
     "source": "https://jenkins.io/favicon.ico",
     "art": "keypaste",
-    "drawing": "Keep the face and bow tie, with open space between them."
+    "drawing": "The butler has a high forehead, a long nose and a bow tie. Omit the tray and cup at this size.",
+    "guidelines": "https://www.jenkins.io/artwork/"
   },
   {
     "id": "jest",
@@ -4100,8 +4104,7 @@
     ],
     "pack": "extra",
     "source": "https://jfrog.com/",
-    "art": "keypaste",
-    "drawing": "Reduce the splashes above the two curved bands to three drops and two pointed highlights."
+    "drawing": "Keep the liquid crown without the lettering below it."
   },
   {
     "id": "jiohotstar",
@@ -4110,9 +4113,9 @@
       "jiohotstar.com"
     ],
     "pack": "extra",
-    "source": "https://jiohotstar.com/",
+    "source": "https://img10.hotstar.com/image/upload/f_auto,q_90,w_3840/v1737554969/web-assets/prod/images/rebrand/logo.png",
     "art": "keypaste",
-    "drawing": "The central opening separates the star from the app favourite icon."
+    "drawing": "Preserve the seven asymmetric rays and the long diagonal tip of the spark."
   },
   {
     "id": "jlcpcb",
@@ -4453,8 +4456,7 @@
     "pack": "extra",
     "source": "https://kroger.com/",
     "art": "keypaste",
-    "drawing": "Retain the extended upper and lower sweeps of the K.",
-    "lettermark": true
+    "drawing": "Keep the swept cart, two wheels and three citrus segments. Leave space above the wheels."
   },
   {
     "id": "kuaishou",
@@ -4476,15 +4478,16 @@
   },
   {
     "id": "lambdatest",
-    "name": "LambdaTest",
+    "name": "TestMu AI · LambdaTest",
     "sites": [
-      "lambdatest.com"
+      "lambdatest.com",
+      "testmuai.com"
     ],
     "pack": "extra",
-    "source": "https://lambdatest.com/",
+    "source": "https://www.testmuai.com/favicon.png",
     "art": "keypaste",
-    "drawing": "A single lambda is the identifying cut.",
-    "lettermark": true
+    "drawing": "Four pieces form the TestMu AI symbol. Both domains share this drawing and the earlier lookup ID.",
+    "guidelines": "https://www.testmuai.com/lambdatest-is-now-testmuai/"
   },
   {
     "id": "langchain",
@@ -4517,7 +4520,7 @@
     "pack": "extra",
     "source": "https://lazada.co.th/favicon.ico",
     "art": "keypaste",
-    "drawing": "Two flaps make the heart-shaped top of an open parcel."
+    "drawing": "The heart-shaped parcel encloses the short Laz wordmark. Keep it distinct from the three faces of the AWS cube."
   },
   {
     "id": "leaflet",
@@ -4675,14 +4678,14 @@
   },
   {
     "id": "linode",
-    "name": "Linode",
+    "name": "Linode · Akamai Cloud",
     "sites": [
       "linode.com"
     ],
     "pack": "extra",
-    "source": "https://linode.com/favicon.ico",
+    "source": "https://assets.linode.com/icons/favicon.ico",
     "art": "keypaste",
-    "drawing": "Retain three nested sweeps with a wider central opening."
+    "drawing": "The current website uses the Akamai symbol. Three tapered curves leave space between the arcs."
   },
   {
     "id": "linuxfoundation",
@@ -4996,9 +4999,9 @@
       "max.com"
     ],
     "pack": "extra",
-    "source": "https://max.com/",
+    "source": "https://press.wbd.com/us/media-release/hbo-max/hbo-max-back",
     "art": "keypaste",
-    "drawing": "A lowercase m and open target distinguish the streaming service from other products named Max.",
+    "drawing": "Stack HBO above max so the mark keeps both names at a small size.",
     "lettermark": true
   },
   {
@@ -5368,8 +5371,7 @@
     "pack": "extra",
     "source": "https://naukri.com/",
     "art": "keypaste",
-    "drawing": "Gantari lettermark using n reversed out of a disc.",
-    "lettermark": true
+    "drawing": "A folded ribbon and dot form a running figure inside the disc."
   },
   {
     "id": "naver",
@@ -5655,7 +5657,8 @@
       "nike.com"
     ],
     "pack": "extra",
-    "source": "https://www.nike.com"
+    "source": "https://www.nike.com",
+    "drawing": "Retain the original proportions and keep a clear margin around the outermost point."
   },
   {
     "id": "nintendo",
@@ -5708,7 +5711,7 @@
     "pack": "extra",
     "source": "https://notepad-plus-plus.org/favicon.ico",
     "art": "keypaste",
-    "drawing": "A diagonal cut separates the pencil and the page."
+    "drawing": "Keep the chameleon perched on the pencil, with two eyes and a curled tail. Omit the sheet and fine text."
   },
   {
     "id": "notion",
@@ -5878,7 +5881,7 @@
     "pack": "extra",
     "source": "https://olx.pl/",
     "art": "keypaste",
-    "drawing": "Gantari lettermark using OLX with open spacing for small sizes.",
+    "drawing": "Raise the L between the round O and crossed strokes of the X.",
     "lettermark": true
   },
   {
@@ -5967,7 +5970,7 @@
     "pack": "extra",
     "source": "https://openstreetmap.org/favicon.ico",
     "art": "keypaste",
-    "drawing": "Leave the lens clear of the two visible folded corners of the map."
+    "drawing": "A bold loupe crosses the folds of the map. Leave clear space around the lens and handle."
   },
   {
     "id": "opentofu",
@@ -6082,7 +6085,7 @@
     "pack": "extra",
     "source": "https://packagist.org/favicon.ico",
     "art": "keypaste",
-    "drawing": "Keep the ears, muzzle and collar isolated from the outline."
+    "drawing": "The ears frame a long face and upturned trunk. Keep the curl clear of the right ear."
   },
   {
     "id": "paddle",
@@ -6094,7 +6097,7 @@
     "source": "https://www.paddle.com/icon2.png",
     "guidelines": "https://www.paddle.com/",
     "art": "owner",
-    "drawing": "Use the four-point sparkle from the small icon. The crossbar also appears in the full wordmark."
+    "drawing": "Keep the four-point sparkle as negative space in the square from the tab image. This separates it from Gemini."
   },
   {
     "id": "pagerduty",
@@ -6152,7 +6155,7 @@
     "pack": "extra",
     "source": "https://pastebin.com/",
     "art": "keypaste",
-    "drawing": "Three text lines replace the miniature digits on the page."
+    "drawing": "Use binary strokes and a folded corner to distinguish the paste from a generic note."
   },
   {
     "id": "patreon",
@@ -6428,7 +6431,7 @@
     "pack": "extra",
     "source": "https://podman.io/favicon.ico",
     "art": "keypaste",
-    "drawing": "The small version keeps one open face inside the hexagonal outline."
+    "drawing": "Pair the polygon with the seal’s eyes, nose and whiskers. The small drawing shows one face."
   },
   {
     "id": "poe",
@@ -6478,7 +6481,9 @@
       "portainer.io"
     ],
     "pack": "extra",
-    "source": "https://www.portainer.io"
+    "source": "https://www.portainer.io/",
+    "drawing": "The crane forms the stem of the P. Keep the square load open below the cable.",
+    "art": "keypaste"
   },
   {
     "id": "portswigger",
@@ -6526,7 +6531,10 @@
       "postman.com"
     ],
     "pack": "extra",
-    "source": "https://www.getpostman.com/resources/media-assets/"
+    "source": "https://voyager.postman.com/uploads/postman-postman-logo-full-white-1-2026-09-29-2042.svg",
+    "drawing": "The site header retains the astronaut. Keep the visor, suit and trail distinct in a small circle.",
+    "guidelines": "https://www.postman.com/company/press-media/",
+    "art": "keypaste"
   },
   {
     "id": "postmark",
@@ -6726,7 +6734,7 @@
     "pack": "extra",
     "source": "https://quillbot.com/",
     "art": "keypaste",
-    "drawing": "Keep the two eyes and the leaf antenna over the face."
+    "drawing": "A stacked quill sits above the flat robot face. Keep the two eyes round and separate."
   },
   {
     "id": "quizlet",
@@ -6735,7 +6743,8 @@
       "quizlet.com"
     ],
     "pack": "extra",
-    "source": "https://quizlet.com"
+    "source": "https://quizlet.com",
+    "drawing": "The squared tail of the Q sits inside the rounded tab tile. Preserve the open centre to distinguish it from Quora."
   },
   {
     "id": "quora",
@@ -6790,8 +6799,8 @@
     ],
     "pack": "extra",
     "source": "https://raspberrypi.com/favicon.ico",
-    "art": "keypaste",
-    "drawing": "Two leaves sit above seven separated berries. The nested contour lines disappear at a small size."
+    "drawing": "Keep the scalloped outline, eleven berry openings and the veins in both leaves. Widen the bridges between openings for small sizes.",
+    "guidelines": "https://www.raspberrypi.com/trademark-rules/"
   },
   {
     "id": "raycast",
@@ -6894,7 +6903,7 @@
     "pack": "extra",
     "source": "https://redfin.com/",
     "art": "keypaste",
-    "drawing": "A second diagonal below the roof opens above the doorway."
+    "drawing": "Use the open redfin loop with a flat inner stem and diagonal cut on the right."
   },
   {
     "id": "redhat",
@@ -6944,8 +6953,7 @@
     "pack": "extra",
     "source": "https://regexr.com/",
     "art": "keypaste",
-    "drawing": "Keep the wildcard separate from the R.",
-    "lettermark": true
+    "drawing": "Use the dot and five-arm asterisk from the tab symbol. Keep them separate at small sizes."
   },
   {
     "id": "remix",
@@ -7096,7 +7104,8 @@
       "robinhood.com"
     ],
     "pack": "extra",
-    "source": "https://press.robinhood.com"
+    "source": "https://press.robinhood.com",
+    "drawing": "Centre the plume and leave a full unit of air below the stem."
   },
   {
     "id": "roblox",
@@ -7338,7 +7347,8 @@
     "pack": "extra",
     "source": "https://sciencedirect.com/",
     "art": "keypaste",
-    "drawing": "A direct line connects the dot and outer ring."
+    "drawing": "The small serif E keeps its long middle arm and projecting terminals.",
+    "lettermark": true
   },
   {
     "id": "scikitlearn",
@@ -7564,7 +7574,7 @@
     "pack": "extra",
     "source": "https://sina.com.cn/favicon.ico",
     "art": "keypaste",
-    "drawing": "A single pupil and three flame tips replace the tonal shading."
+    "drawing": "Keep a single pupil and three flame tips. Remove a pinhole at the eyelid."
   },
   {
     "id": "sinaweibo",
@@ -7664,7 +7674,7 @@
     "pack": "extra",
     "source": "https://socket.io/images/favicon.png",
     "art": "keypaste",
-    "drawing": "The narrow flash crosses an open ring, as on the Socket.IO tab."
+    "drawing": "Leave a clear gap between the angled flash and the outer ring."
   },
   {
     "id": "sofascore",
@@ -7673,10 +7683,9 @@
       "sofascore.com"
     ],
     "pack": "extra",
-    "source": "https://sofascore.com/",
+    "source": "https://corporate.sofascore.com/favicon.png",
     "art": "keypaste",
-    "drawing": "Gantari lettermark using S reversed out of a disc.",
-    "lettermark": true
+    "drawing": "Opposite right angles leave the diagonal gap open in the centre of the S."
   },
   {
     "id": "sohu",
@@ -7687,7 +7696,7 @@
     "pack": "extra",
     "source": "https://sohu.com/",
     "art": "keypaste",
-    "drawing": "Gantari lettermark using S reversed out of a compact square.",
+    "drawing": "Use the four initials together to distinguish the service from single S lettermarks.",
     "lettermark": true
   },
   {
@@ -7795,7 +7804,7 @@
     "pack": "extra",
     "source": "https://spiegel.de/favicon.ico",
     "art": "keypaste",
-    "drawing": "Gantari lettermark using S reversed out of a compact square.",
+    "drawing": "A tall square-ended S is cut through a compact rectangular field.",
     "lettermark": true
   },
   {
@@ -7881,7 +7890,8 @@
     "pack": "extra",
     "source": "https://ssa.gov/",
     "art": "keypaste",
-    "drawing": "Use an S between two points in place of the seal lettering."
+    "drawing": "Retain the three initials and the wave underneath the name.",
+    "lettermark": true
   },
   {
     "id": "ssllabs",
@@ -7975,7 +7985,8 @@
     "pack": "extra",
     "source": "https://studentaid.gov/",
     "art": "keypaste",
-    "drawing": "The top of the cap sits clear of the lower fold and tassel."
+    "drawing": "Set FSA above the short underline in the disc.",
+    "lettermark": true
   },
   {
     "id": "subito",
@@ -8090,7 +8101,7 @@
     "pack": "extra",
     "source": "https://tableplus.com/resources/favicons/favicon-96x96.png",
     "art": "keypaste",
-    "drawing": "Keep the folded elephant’s front profile and square feet."
+    "drawing": "Preserve the raised trunk, folded ear and separated feet of the origami elephant."
   },
   {
     "id": "tailscale",
@@ -8139,7 +8150,7 @@
     "pack": "extra",
     "source": "https://taobao.com/",
     "art": "keypaste",
-    "drawing": "Use two clear letters on a square tile."
+    "drawing": "A compact 淘 with simplified strokes replaces the Latin initials."
   },
   {
     "id": "target",
@@ -8181,7 +8192,8 @@
     "pack": "extra",
     "source": "https://temu.com/",
     "art": "keypaste",
-    "drawing": "A small shopping bag stands in for the group of products in the wordmark."
+    "drawing": "Keep the word below a dress, shoe and handbag. Three large silhouettes replace the fine details in the row of products.",
+    "lettermark": true
   },
   {
     "id": "tencentcloud",
@@ -8536,7 +8548,7 @@
     "pack": "extra",
     "source": "https://trendyol.com/favicon.ico",
     "art": "keypaste",
-    "drawing": "Leave the frame open at the foot of the t.",
+    "drawing": "The foot of the t sits clear of the circular frame.",
     "lettermark": true
   },
   {
@@ -8996,7 +9008,7 @@
     "pack": "extra",
     "source": "https://visualstudio.microsoft.com/",
     "art": "keypaste",
-    "drawing": "The small and large triangular counters distinguish the IDE from Code."
+    "drawing": "Two triangular counters separate the small loop from the large loop of the ribbon."
   },
   {
     "id": "vite",
@@ -9034,7 +9046,7 @@
     "pack": "extra",
     "source": "https://vnexpress.net/",
     "art": "keypaste",
-    "drawing": "Pair a sans V with a heavier slab E to recall the newspaper name.",
+    "drawing": "The reversed E has a short middle bar and a broad outer edge.",
     "lettermark": true
   },
   {
@@ -9057,7 +9069,8 @@
     "pack": "extra",
     "source": "https://code.visualstudio.com/favicon.ico",
     "art": "keypaste",
-    "drawing": "The folded right edge stays solid. The crossed ribbons share a single join."
+    "drawing": "Open the triangular centre of the folded ribbon and keep the tall spine at the right.",
+    "guidelines": "https://code.visualstudio.com/brand"
   },
   {
     "id": "vuedotjs",
@@ -9566,7 +9579,7 @@
     "pack": "extra",
     "source": "https://yarnpkg.com/img/yarn-favicon.svg",
     "art": "keypaste",
-    "drawing": "The small cat and raised tail sit in one continuous opening."
+    "drawing": "Keep the raised tail and two ears of the seated cat. The silhouette cuts through the circular field."
   },
   {
     "id": "ycombinator",
@@ -9660,7 +9673,7 @@
     "pack": "extra",
     "source": "https://zara.com/",
     "art": "keypaste",
-    "drawing": "Slab-serif lettermark using Z with open spacing for small sizes.",
+    "drawing": "The initial Z carries the high contrast between the thin serifs and its broad diagonal.",
     "lettermark": true
   },
   {
@@ -9681,7 +9694,7 @@
     "pack": "extra",
     "source": "https://zeit.de/favicon.ico",
     "art": "keypaste",
-    "drawing": "Slab-serif lettermark using Z with open spacing for small sizes.",
+    "drawing": "A thin italic Z has long slanting terminals and a light diagonal.",
     "lettermark": true
   },
   {

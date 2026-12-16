@@ -40,7 +40,15 @@ Start with about two units of air between separate parts and at least one unit o
 
 These distances guide the eye. A sharp tooth, a narrow join or an off-grid curve earns its place when it improves recognition at the intended size.
 
-## 4. Keep the part people remember
+## 4. Reuse established shapes
+
+Start a variant with the existing drawing. Preserve its contour, size, position and direction. Change only the part that carries the new meaning. The API and SSH keys have the same blade and hole. One has a round head and the other a square head. Adding a plus leaves the entire key in place.
+
+Reuse a modifier at the same size and position on related shapes. A file, folder, clipboard, database and person use the same lower-right padlock. Leave room behind the padlock by interrupting the host outline. Keep every visible edge on its original line. A disabled state uses the same diagonal across the family.
+
+Switch between the two drawings at 16 px. The shared parts should stand still. If an exact copy crowds a neighbour, closes a gap or obscures the meaning, make the smallest useful adjustment. Compare both sizes and record why. The small key on a file keeps its stepped blade and drops the pinhole so the head stays open.
+
+## 5. Keep the part people remember
 
 For a website, begin with the symbol people see in the tab. Check it against the owner's small mark or vector artwork. A supplied ICO can show which details the owner kept at 16 px. Reconstruct the useful geometry with lines, arcs and curves. Leave out pixel stair-steps, baked shadows and browser backgrounds.
 
@@ -52,19 +60,19 @@ Prefer an approved single-colour version. If the brand needs colour, a long name
 
 Respect size limits when placing a mark. [Docker](https://www.docker.com/company/newsroom/media-resources/) specifies a minimum symbol height of 24 px. Measure the painted shape inside the view box. At 18 px, use the container control and the name instead. The gallery includes small samples for inspection.
 
-## 5. Match apparent weight
+## 6. Match apparent weight
 
 Compare a new mark with a globe, a folder and two neighbouring service marks. A solid disc usually wants less space than a fine outline. A triangle usually wants to sit a little high because most of its ink is at the base. Keep the aspect ratio.
 
 Squint at the row. If one shape pulls attention away from the text, reduce its area or simplify its densest part. If it disappears, open the gaps or strengthen its main contour. Compare again in the tile. Equal bounding boxes rarely give equal weight.
 
-## 6. Let the surface supply colour
+## 7. Let the surface supply colour
 
 Use `currentColor`. The host chooses muted ink at rest and the accent on selection. The same geometry must work on dark surfaces, in high contrast and on a light page where the extension needs it. Keep selection fills, tile corners, focus rings, timers and badges outside the SVG.
 
 Keep the name visible. Hide a repeated decorative mark from assistive technology. Give an icon-only control an accessible action name such as “Copy address”. State changes need words or a change of shape as well as colour.
 
-## 7. Recognise a site locally
+## 8. Recognise a site locally
 
 A mark is a visual hint. It makes no claim about a site's ownership, permissions or safety. The caller supplies the site it has already identified. Look up the exact catalog entry. Keep the address available wherever someone makes a decision.
 
@@ -76,6 +84,7 @@ A missing drawing falls back immediately. Looking at a row must never request a 
 2. Compare the unlabelled silhouette with the reference. Check openings, stroke endings, apparent size and centre against its neighbours.
 3. Check selected, unselected, high-contrast and monochrome versions. Make sure the icon cannot be mistaken for an agent, warning or approval indicator.
 4. Remove unnecessary points, metadata and backgrounds. Check the rendered result again. Record the source and the reason for any deliberate exception.
+5. Compare the previous drawing and the candidate at the same scale and ink. Review every member of a changed family together, including unchanged drawings. A passing file check or an unchanged reference image cannot tell you whether the result reads well.
 
 ## References
 

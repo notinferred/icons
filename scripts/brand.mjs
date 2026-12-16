@@ -1,4 +1,5 @@
 import { zip } from './zip.mjs'
+import { readSvg } from '../lib/drawing.mjs'
 
 const labels = {
   apricot: ['Apricot', 'Small illustration details'],
@@ -53,6 +54,7 @@ export function brand(read, files) {
     '}\n#palette[data-mode="high"] {\n' + declarations(highContrast) + '}\n')
   files.set('keypaste-brand.zip', zip(entries))
   files.set('brand/index.html', read('preview/brand.html').toString()
+    .replace('<!-- key illustration -->', '<path d="' + readSvg('interface', read('icons/interface/key.svg').toString()) + '"/>')
     .replace('<!-- artwork -->', swatches(artwork))
     .replace('<!-- swatches -->', swatches(dark))
     .replace('<!-- contrast -->', swatches({ ...dark, ...highContrast })))

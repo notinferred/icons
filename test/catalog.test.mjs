@@ -55,6 +55,8 @@ test('the explicit extra install is one shared call with no site argument', asyn
   await catalog.installExtras(load)
   assert.equal(calls, 1)
   assert.equal(catalog.hasExtras, true)
+  assert.equal(catalog.markForSite('testmuai.com').id, 'lambdatest')
+  assert.equal(catalog.markForSite('testmuai.com'), catalog.markForSite('lambdatest.com'))
   for (const [id, sites, d] of extra.icons) {
     for (const site of sites) {
       assert.equal(catalog.markForSite(site).d, d)
