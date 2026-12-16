@@ -40,6 +40,9 @@
 #nodes path { stroke: var(--axis); opacity: .84; fill: none; stroke-width: .08 }
 #measurements { stroke: var(--gold); stroke-width: .13; pointer-events: none }
 #probe circle { fill: var(--gold); fill-opacity: .16 }
+#clear-bands { fill: var(--axis); fill-opacity: .2; stroke: var(--axis); stroke-dasharray: .31 .18; stroke-width: .06 }
+.spec .guidance #band-note { font-variant-numeric: tabular-nums; color: var(--text) }
+#band-note:empty, #space-note:empty { display: none }
 #clearance { stroke-linecap: round; stroke-width: .23 }
 .legend { flex-wrap: wrap; color: var(--caption); font-size: 12px; gap: 7px 16px }
 .legend span { display: inline-flex; align-items: center; gap: 6px }

@@ -55,8 +55,8 @@ test('run and notification states preserve the shared body and the attachment po
   startsWith(ui['file-search'].slice(0, 11), 'file-clock')
   startsWith(ui['list-clock'].slice(0, 15), 'list-search', 'list-restart')
   startsWith(ui['git-pull-request'].slice(0, 14), 'git-pull-request-closed', 'git-pull-request-draft')
-  startsWith(ui['alarm-clock'].slice(0, 4), 'alarm-clock-check')
-  endsWith(ui['alarm-clock'].slice(-8), 'alarm-clock-check')
+  startsWith(ui['alarm-clock'].slice(0, 4), 'alarm-clock-check', 'alarm-clock-off')
+  endsWith(ui['alarm-clock'].slice(-8), 'alarm-clock-check', 'alarm-clock-off')
   endsWith(ui['file-clock'].slice(-7), 'calendar-clock', 'list-clock')
   endsWith(ui['file-search'].slice(-6), 'calendar-search', 'list-search')
   endsWith(ui['database-backup'].slice(11), 'list-restart')
@@ -103,7 +103,24 @@ test('related controls use the same hosts and lower-right modifiers', () => {
   endsWith(ui['user-lock'].slice(8), 'file-lock-2', 'folder-lock', 'clipboard-lock', 'database-lock')
   endsWith(ui['user-round-cog'].slice(8), 'server-cog')
   endsWith(ui['database-backup'].slice(11), 'vault-backup')
-  startsWith([['M', 3, 3], ['L', 21, 21]], ...Object.keys(ui).filter(id => id.endsWith('-off')))
+})
+
+test('off strokes follow the fixed diagonal or the exact diameter of a framed dial', () => {
+  for (const [id, path] of Object.entries(ui)) {
+    if (!id.endsWith('-off')) continue
+    if (id === 'alarm-clock-off') {
+      // The clock has an interior state slot. Covering the whole canvas
+      // would run through one bell and almost parallel with a foot.
+      const dial = ui['alarm-clock'].slice(0, 4)
+      const bellsAndFeet = ui['alarm-clock'].slice(-8)
+      const slash = [['M', 6.343, 7.343], ['L', 17.657, 18.657]]
+      assert.deepEqual(path, [...dial, ...slash, ...bellsAndFeet])
+      assert.deepEqual(slash[1].slice(1), bellsAndFeet.at(-2).slice(1))
+      for (const [, x, y] of slash) assert.ok(Math.abs(Math.hypot(x - 12, y - 13) - 8) < 0.001)
+    } else {
+      startsWith([['M', 3, 3], ['L', 21, 21]], id)
+    }
+  }
 })
 
 test('one-time code keeps the timer body and six separate dots', () => {

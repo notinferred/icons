@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { collect, iconKey } from '../scripts/packs.mjs'
-import { drawingGuides, drawingHash, junctions } from '../scripts/fit.mjs'
-import { closestGap, shallowJoins, shortJoins, segments } from '../scripts/geometry.mjs'
+import { drawingGuides, drawingHash, junctions, wideSpaces } from '../scripts/fit.mjs'
+import { clearBands, closestGap, shallowJoins, shortJoins, segments } from '../scripts/geometry.mjs'
 import { taxonomy } from '../scripts/taxonomy.mjs'
 
 const { gallery, packs } = collect()
@@ -64,6 +64,10 @@ test('the alert channel download contains precisely the 11 integrations', () => 
     'tools/microsoftteams', 'tools/opsgenie', 'tools/splunkoncall'
   ])
   assert.equal(new Set(selection.map(k => byKey.get(k).d)).size, selection.length)
+  const group = taxonomy(gallery).categories.find(c => c.id === 'alert-channels')
+  assert.deepEqual([...group.items].sort(), selection)
+  assert.deepEqual(group.sections.map(s => [s.name, s.items.length]), [['On-call', 5], ['Chat', 6]])
+  assert.deepEqual(group.sections.flatMap(s => s.items), group.items)
 })
 
 test('each control has construction guidance and current aligned and offset measurements', () => {
@@ -89,6 +93,70 @@ test('each control has construction guidance and current aligned and offset meas
         assert.equal(weights.counts[check].aligned, review.counts[check])
       }
     }
+  }
+})
+
+test('the published stroke table matches all eight sizes at 1×', () => {
+  const article = read('README.md')
+  for (const n of review.sizes) {
+    const values = [1.55, 1.6, 1.65, 1.7, 1.8, 2].map(pen => {
+      const row = weights.counts[[n, 1, pen].join('/')]
+      return row.aligned + ' / ' + row.anyPhase
+    })
+    assert.ok(article.includes('| ' + n + ' px | ' + values.join(' | ') + ' |'), n + ' px')
+  }
+})
+
+test('measure clear strips separately from the tightest space inside each component', () => {
+  const previous = 'M5 2.75H19V9H5ZM5 15H19V21.25H5ZM7 5.75h4'
+  const wide = clearBands(previous)
+  assert.equal(wide.length, 1)
+  assert.equal((wide[0].end - wide[0].start).toFixed(1), '4.4')
+  assert.ok(closestGap(previous).gap < 1.5)
+  assert.deepEqual(clearBands('M2 2H22V22H2ZM7 7H17V17H7Z'), [])
+  assert.deepEqual(clearBands('M2 2v20M22 2v20'), [{ axis: 'x', start: 2.8, end: 21.2 }])
+  assert.deepEqual(clearBands(previous + 'M12 9v6'), [])
+  const seen = new Set()
+  for (const { id, standard, compact } of guides.items) {
+    for (const drawing of [standard, compact].filter(Boolean)) {
+      for (const [, low, high] of drawing.bands) {
+        if (high - low <= 3.001) continue
+        seen.add(id)
+        assert.ok(wideSpaces[id]?.note, 'Review the opening on ' + id)
+        assert.ok(high - low <= wideSpaces[id].limit + 0.001, 'Opening grew on ' + id)
+      }
+    }
+  }
+  assert.deepEqual(seen, new Set(Object.keys(wideSpaces)))
+})
+
+test('the composite guides fit the dials and both server trays', () => {
+  const forId = id => guides.items.find(i => i.id === id)
+  const frame = (id, small) => {
+    const item = forId(id)
+    const family = guides.groups.find(g => g.entries.some(([name]) => name === id))
+    return guides.keylines[(small ? item.compact : item.standard).frame || family.frame][2]
+  }
+  for (const i of ui) {
+    for (const compact of [false, true]) {
+      if (compact && !i.small) continue
+      const d = compact ? i.small : i.d
+      if (/^(alarm-clock|clock-)/.test(i.id) || ['timer', 'one-time-code', 'gauge'].includes(i.id)) {
+        assert.ok(d.startsWith(frame(i.id, compact)), i.id)
+      }
+    }
+    if (/^(alarm-clock|server|registry)/.test(i.id)) {
+      for (const size of [14, 16, 18, 20, 24, 32, 48]) {
+        for (const density of [1, 2]) assert.ok(!guides.shifted[[size, density, 1.6].join('/')].includes(i.id), i.id)
+      }
+    }
+  }
+  const tray = frame('registry')
+  assert.equal(tray, frame('server'))
+  assert.ok(forId('registry').d.startsWith(tray))
+  for (const id of ['server', 'registry', 'server-check', 'server-alert', 'server-cog', 'server-x']) {
+    assert.deepEqual(forId(id).standard.bands, [['y', 10.8, 13.2]], id)
+    assert.ok(closestGap(forId(id).d).gap >= 2, id)
   }
 })
 

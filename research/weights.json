@@ -1,5 +1,5 @@
 {
-  "sha256": "878cdc9dbdce3a838aa2dfe620b4fe284acb2e5bd4c5eeb8371d6a84e882bcca",
+  "sha256": "8e97771a54794d0f58948f8ed22765625f8e1401e601ea02a625befd79dfb93a",
   "icons": 512,
   "engines": {
     "chromium": "149.0.7827.55",
@@ -40,47 +40,47 @@
   "smallLimit": 18,
   "counts": {
     "12/1/1.4": {
-      "aligned": 153,
+      "aligned": 150,
       "anyPhase": 259,
       "midpoint": 498
     },
     "12/1/1.5": {
-      "aligned": 154,
+      "aligned": 151,
       "anyPhase": 270,
       "midpoint": 498
     },
     "12/1/1.55": {
-      "aligned": 156,
+      "aligned": 154,
       "anyPhase": 269,
       "midpoint": 496
     },
     "12/1/1.6": {
-      "aligned": 139,
+      "aligned": 137,
       "anyPhase": 254,
       "midpoint": 493
     },
     "12/1/1.65": {
-      "aligned": 150,
+      "aligned": 147,
       "anyPhase": 265,
       "midpoint": 486
     },
     "12/1/1.7": {
-      "aligned": 152,
+      "aligned": 149,
       "anyPhase": 270,
       "midpoint": 486
     },
     "12/1/1.75": {
-      "aligned": 152,
+      "aligned": 149,
       "anyPhase": 269,
       "midpoint": 485
     },
     "12/1/1.8": {
-      "aligned": 138,
+      "aligned": 136,
       "anyPhase": 255,
       "midpoint": 484
     },
     "12/1/2": {
-      "aligned": 143,
+      "aligned": 140,
       "anyPhase": 257,
       "midpoint": 422
     },
@@ -107,72 +107,72 @@
     "12/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 18
+      "midpoint": 17
     },
     "12/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 16
+      "midpoint": 15
     },
     "12/2/1.75": {
       "aligned": 0,
       "anyPhase": 1,
-      "midpoint": 23
+      "midpoint": 22
     },
     "12/2/1.8": {
       "aligned": 1,
       "anyPhase": 2,
-      "midpoint": 28
+      "midpoint": 27
     },
     "12/2/2": {
-      "aligned": 6,
-      "anyPhase": 10,
-      "midpoint": 37
+      "aligned": 5,
+      "anyPhase": 9,
+      "midpoint": 36
     },
     "14/1/1.4": {
       "aligned": 4,
-      "anyPhase": 111,
+      "anyPhase": 107,
       "midpoint": 491
     },
     "14/1/1.5": {
-      "aligned": 14,
-      "anyPhase": 111,
+      "aligned": 13,
+      "anyPhase": 102,
       "midpoint": 469
     },
     "14/1/1.55": {
       "aligned": 4,
-      "anyPhase": 113,
+      "anyPhase": 103,
       "midpoint": 462
     },
     "14/1/1.6": {
       "aligned": 0,
-      "anyPhase": 108,
+      "anyPhase": 98,
       "midpoint": 462
     },
     "14/1/1.65": {
-      "aligned": 12,
-      "anyPhase": 114,
+      "aligned": 10,
+      "anyPhase": 105,
       "midpoint": 448
     },
     "14/1/1.7": {
-      "aligned": 15,
-      "anyPhase": 112,
-      "midpoint": 437
+      "aligned": 14,
+      "anyPhase": 102,
+      "midpoint": 436
     },
     "14/1/1.75": {
       "aligned": 28,
-      "anyPhase": 119,
-      "midpoint": 181
+      "anyPhase": 110,
+      "midpoint": 178
     },
     "14/1/1.8": {
-      "aligned": 35,
-      "anyPhase": 130,
-      "midpoint": 188
+      "aligned": 34,
+      "anyPhase": 121,
+      "midpoint": 185
     },
     "14/1/2": {
-      "aligned": 29,
-      "anyPhase": 127,
-      "midpoint": 230
+      "aligned": 26,
+      "anyPhase": 122,
+      "midpoint": 227
     },
     "14/2/1.4": {
       "aligned": 0,
@@ -217,52 +217,52 @@
     "14/2/2": {
       "aligned": 1,
       "anyPhase": 3,
-      "midpoint": 30
+      "midpoint": 23
     },
     "16/1/1.4": {
       "aligned": 12,
-      "anyPhase": 46,
+      "anyPhase": 42,
       "midpoint": 472
     },
     "16/1/1.5": {
       "aligned": 12,
-      "anyPhase": 44,
+      "anyPhase": 40,
       "midpoint": 346
     },
     "16/1/1.55": {
       "aligned": 5,
-      "anyPhase": 28,
-      "midpoint": 123
+      "anyPhase": 24,
+      "midpoint": 129
     },
     "16/1/1.6": {
       "aligned": 0,
-      "anyPhase": 32,
-      "midpoint": 117
+      "anyPhase": 28,
+      "midpoint": 123
     },
     "16/1/1.65": {
-      "aligned": 10,
-      "anyPhase": 34,
-      "midpoint": 135
+      "aligned": 3,
+      "anyPhase": 24,
+      "midpoint": 125
     },
     "16/1/1.7": {
-      "aligned": 8,
-      "anyPhase": 33,
-      "midpoint": 109
+      "aligned": 1,
+      "anyPhase": 23,
+      "midpoint": 99
     },
     "16/1/1.75": {
-      "aligned": 8,
-      "anyPhase": 32,
-      "midpoint": 111
+      "aligned": 1,
+      "anyPhase": 22,
+      "midpoint": 101
     },
     "16/1/1.8": {
-      "aligned": 15,
-      "anyPhase": 42,
-      "midpoint": 116
+      "aligned": 8,
+      "anyPhase": 32,
+      "midpoint": 107
     },
     "16/1/2": {
       "aligned": 11,
-      "anyPhase": 45,
-      "midpoint": 173
+      "anyPhase": 41,
+      "midpoint": 164
     },
     "16/2/1.4": {
       "aligned": 0,
@@ -312,47 +312,47 @@
     "18/1/1.4": {
       "aligned": 4,
       "anyPhase": 13,
-      "midpoint": 59
+      "midpoint": 64
     },
     "18/1/1.5": {
-      "aligned": 0,
-      "anyPhase": 7,
-      "midpoint": 53
-    },
-    "18/1/1.55": {
       "aligned": 0,
       "anyPhase": 6,
       "midpoint": 55
     },
+    "18/1/1.55": {
+      "aligned": 0,
+      "anyPhase": 5,
+      "midpoint": 57
+    },
     "18/1/1.6": {
       "aligned": 0,
-      "anyPhase": 6,
-      "midpoint": 58
+      "anyPhase": 5,
+      "midpoint": 60
     },
     "18/1/1.65": {
       "aligned": 0,
       "anyPhase": 6,
-      "midpoint": 63
+      "midpoint": 59
     },
     "18/1/1.7": {
       "aligned": 0,
-      "anyPhase": 7,
-      "midpoint": 83
+      "anyPhase": 6,
+      "midpoint": 73
     },
     "18/1/1.75": {
       "aligned": 0,
-      "anyPhase": 6,
-      "midpoint": 82
+      "anyPhase": 5,
+      "midpoint": 76
     },
     "18/1/1.8": {
       "aligned": 0,
-      "anyPhase": 8,
-      "midpoint": 102
+      "anyPhase": 7,
+      "midpoint": 92
     },
     "18/1/2": {
       "aligned": 1,
-      "anyPhase": 20,
-      "midpoint": 148
+      "anyPhase": 16,
+      "midpoint": 139
     },
     "18/2/1.4": {
       "aligned": 0,
@@ -397,12 +397,12 @@
     "18/2/2": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 24
+      "midpoint": 23
     },
     "20/1/1.4": {
       "aligned": 2,
       "anyPhase": 6,
-      "midpoint": 37
+      "midpoint": 43
     },
     "20/1/1.5": {
       "aligned": 1,
@@ -417,32 +417,32 @@
     "20/1/1.6": {
       "aligned": 0,
       "anyPhase": 3,
-      "midpoint": 32
+      "midpoint": 26
     },
     "20/1/1.65": {
       "aligned": 2,
       "anyPhase": 3,
-      "midpoint": 33
+      "midpoint": 27
     },
     "20/1/1.7": {
       "aligned": 1,
       "anyPhase": 2,
-      "midpoint": 49
+      "midpoint": 39
     },
     "20/1/1.75": {
       "aligned": 1,
       "anyPhase": 3,
-      "midpoint": 56
+      "midpoint": 46
     },
     "20/1/1.8": {
       "aligned": 1,
       "anyPhase": 4,
-      "midpoint": 60
+      "midpoint": 50
     },
     "20/1/2": {
       "aligned": 4,
       "anyPhase": 12,
-      "midpoint": 100
+      "midpoint": 90
     },
     "20/2/1.4": {
       "aligned": 0,
@@ -512,27 +512,27 @@
     "24/1/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 21
+      "midpoint": 20
     },
     "24/1/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 18
+      "midpoint": 17
     },
     "24/1/1.75": {
       "aligned": 1,
       "anyPhase": 3,
-      "midpoint": 25
+      "midpoint": 24
     },
     "24/1/1.8": {
       "aligned": 4,
       "anyPhase": 4,
-      "midpoint": 28
+      "midpoint": 27
     },
     "24/1/2": {
-      "aligned": 9,
-      "anyPhase": 12,
-      "midpoint": 39
+      "aligned": 8,
+      "anyPhase": 11,
+      "midpoint": 38
     },
     "24/2/1.4": {
       "aligned": 0,
@@ -1019,9 +1019,6 @@
     ],
     "12/2/1.6": [],
     "14/1/1.6": [
-      "alarm-clock",
-      "alarm-clock-check",
-      "alarm-clock-off",
       "alert-triangle",
       "app-code",
       "app-window",
@@ -1090,7 +1087,6 @@
       "pin-off",
       "plug-off",
       "radio",
-      "registry",
       "reply",
       "reply-all",
       "rocket",
@@ -1099,12 +1095,6 @@
       "scatter-chart",
       "scooter",
       "send",
-      "server",
-      "server-alert",
-      "server-check",
-      "server-cog",
-      "server-off",
-      "server-x",
       "settings",
       "shield-lock",
       "shopping-cart",
@@ -1130,9 +1120,6 @@
     ],
     "14/2/1.6": [],
     "16/1/1.6": [
-      "alarm-clock",
-      "alarm-clock-check",
-      "alarm-clock-off",
       "asterisk",
       "calendar-clock",
       "certificate",
@@ -1155,7 +1142,6 @@
       "pin-off",
       "rocket",
       "send",
-      "server-off",
       "siren",
       "tag",
       "user",
@@ -1165,7 +1151,6 @@
     ],
     "16/2/1.6": [],
     "18/1/1.6": [
-      "alarm-clock-off",
       "certificate",
       "key-off",
       "lock-keyhole",
@@ -1298,6 +1283,7 @@
         "server-alert",
         "server-check",
         "server-cog",
+        "server-off",
         "server-x",
         "shopping-cart",
         "siren",
@@ -1312,6 +1298,7 @@
         "truck",
         "user",
         "user-lock",
+        "user-round-cog",
         "vault",
         "vault-backup",
         "volume",
@@ -1439,7 +1426,6 @@
         "radio",
         "reference",
         "regex",
-        "registry",
         "rocket",
         "router",
         "rss",
@@ -1448,12 +1434,7 @@
         "security-key",
         "select-all",
         "send",
-        "server",
-        "server-alert",
-        "server-check",
-        "server-cog",
         "server-off",
-        "server-x",
         "settings",
         "shield-alert",
         "shield-lock",
@@ -1490,7 +1471,6 @@
       "xy": [
         "alarm-clock",
         "alarm-clock-check",
-        "alarm-clock-off",
         "alert-triangle",
         "anchor",
         "aperture",
@@ -1659,9 +1639,6 @@
     },
     "14/1/1.6": {
       "x": [
-        "alarm-clock",
-        "alarm-clock-check",
-        "alarm-clock-off",
         "alert-triangle",
         "archive-restore",
         "bell-dot",
@@ -1697,7 +1674,6 @@
         "pin-off",
         "rocket",
         "scooter",
-        "server-off",
         "strikethrough",
         "trophy",
         "user",
@@ -1706,7 +1682,6 @@
         "wrench"
       ],
       "y": [
-        "alarm-clock-off",
         "app-code",
         "app-window",
         "blocks",
@@ -1747,18 +1722,12 @@
         "picture-in-picture",
         "pin-off",
         "plug-off",
-        "registry",
         "reply",
         "reply-all",
         "rocket",
         "scan-face",
         "scatter-chart",
         "send",
-        "server",
-        "server-alert",
-        "server-check",
-        "server-cog",
-        "server-x",
         "settings",
         "shield-lock",
         "shopping-cart",
@@ -1808,16 +1777,10 @@
         "one-time-code",
         "passkey",
         "radio",
-        "registry",
         "rocket",
         "router",
         "scan-face",
         "scatter-chart",
-        "server",
-        "server-alert",
-        "server-check",
-        "server-cog",
-        "server-x",
         "shield-lock",
         "shopping-cart",
         "siren",
@@ -1839,9 +1802,6 @@
     },
     "16/1/1.6": {
       "x": [
-        "alarm-clock",
-        "alarm-clock-check",
-        "alarm-clock-off",
         "asterisk",
         "certificate",
         "check-check",
@@ -1850,13 +1810,10 @@
         "key-off",
         "phone-off",
         "rocket",
-        "server-off",
         "siren",
         "user"
       ],
       "y": [
-        "alarm-clock",
-        "alarm-clock-check",
         "calendar-clock",
         "drone",
         "file-clock",
@@ -1870,7 +1827,6 @@
         "phone-off",
         "pin-off",
         "send",
-        "server-off",
         "webhook-off"
       ],
       "xy": [
@@ -1896,7 +1852,6 @@
         "wrench"
       ],
       "y": [
-        "alarm-clock-off",
         "certificate",
         "key-off",
         "lock-keyhole",

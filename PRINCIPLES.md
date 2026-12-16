@@ -66,6 +66,8 @@ For two strokes, 2 units of air means 3.6 units between centrelines. Start at 2.
 
 Keep a turn where a smooth outside corner belongs. Preserve points on folds, arrowheads and teeth. At a T, fork or crossing, let all branches meet at one point. A curve wrapped around the junction can introduce a pinhole or a lump. See [corners and junctions](https://icons.keypaste.com/research/construction/#corners-and-junctions).
 
+**Check the widest space too.** A tight detail inside a stroke can distract from a large gap between parts. Start repeated panels at 2 to 2.5 units apart. Review any clear strip wider than 3 units that spans a whole control. Keep a larger space when it carries meaning, as in brackets, or sets a deliberate rhythm, as in a grip. [See Registry and the ink measurements](https://icons.keypaste.com/research/construction/#when-a-gap-is-too-wide). The review measures controls. Preserve the openings in a logo according to its own design.
+
 These distances guide the eye. A sharp tooth, a narrow join or an off-grid curve earns its place when it improves recognition at the intended size.
 
 Scale the stroke with the drawing. A 16 px icon has a stroke about 1.07 px wide. A 24 px icon has a stroke 1.6 px wide. Apply the scale once. Holding a 1.6 px pen at every size closes small gaps. See the [size and stroke trials](https://icons.keypaste.com/research/).
@@ -84,11 +86,13 @@ The white lines show where to put the centre of the stroke. Blue marks the axes 
 | Square | From (3, 3) to (21, 21). Start each corner turn 3 units before the corner. | A circle and square of identical width make the square look larger. |
 | Landscape and portrait | Start at (2.5, 4) or (4, 2.5). Turn 2.5 units before the corner. | Keep the long edge on the circle’s outer line. Use the other dimension to show orientation. |
 | Page | From (4.5, 2.5) to (19.5, 21.5). Turn 2 units before the corners. | The 6 × 6 fold starts at x = 13.5 and stops at y = 8.5. Reserve it before placing a symbol. |
-| Diagonal | Use (3, 3) to (21, 21) for off. Reverse the slope for rising marks. | A constant angle and endpoints keep state changes steady. Cut the obscured strokes back from the slash. |
+| Diagonal | Use (3, 3) to (21, 21) for a full off slash. On Alarm clock off, use a 45° diameter inside the dial to preserve the bells and feet. Reverse the slope for rising marks. | A constant angle and endpoints keep state changes steady. Cut the obscured strokes back from the slash. |
 | Inset | From 5.5 to 18.5 on the long axis | A chevron or a grip needs room around it. Keep opposite directions the same distance from centre. |
 | Axes | Begin at (12, 12) and balance the visible weight | For irregular subjects, keep the distinguishing tip or opening and let the body sit off centre when necessary. |
 
 Use the family drawing first when it exists. These guides help start a new family. The square’s corners use a quadratic turn through the corner itself. A circular arc with the same nominal radius has a different silhouette.
+
+The grid shows a reference for each family. For a dial or a repeated panel, use the actual shared geometry. [Alarm clock](https://icons.keypaste.com/grid/#alarm-clock-off) has a 16-unit dial centred at (12, 13). [Timer](https://icons.keypaste.com/grid/#timer) moves that centre to (12, 13.5) and shares a 17.25-unit compact dial with One-time code. A control can need a different centre to make room for an attachment. Keep the drawing centred optically as a whole.
 
 [Download the layered SVG grid](https://icons.keypaste.com/keypaste-grid.svg). Keep the drawing layer and the guide you need. Hide the guides and inspect the icon in a row before export. The grid applies to interface drawings. A website or tool mark keeps its original proportions.
 

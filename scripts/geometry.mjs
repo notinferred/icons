@@ -248,6 +248,26 @@ export function closestGap(d, pen = 1.6) {
   return { gap: length - pen, a: edge(a, b), b: edge(b, a) }
 }
 
+// Project each continuous stroke onto both axes. A gap between the merged
+// spans crosses the whole drawing. Counters and a channel between two
+// trays have different jobs, even when a small detail sits inside each tray.
+export function clearBands(d, pen = 1.6) {
+  const paths = subpaths(d)
+  const gaps = []
+  for (const axis of [0, 1]) {
+    const spans = paths.map(path => {
+      const coords = path.map(p => p[axis])
+      return [Math.min(...coords) - pen / 2, Math.max(...coords) + pen / 2]
+    }).sort((a, b) => a[0] - b[0])
+    let end = spans[0][1]
+    for (const [start, last] of spans.slice(1)) {
+      if (start - end > 0.001) gaps.push({ axis: axis ? 'y' : 'x', start: end, end: start })
+      end = Math.max(end, last)
+    }
+  }
+  return gaps
+}
+
 // Measure how quickly branches leave a shared point. The gap between paths
 // is zero by design at a joint. Following both branches by one pen reveals
 // a nearly parallel departure (for example, longitude at a pole).

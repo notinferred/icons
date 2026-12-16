@@ -1322,12 +1322,67 @@
       ]
     },
     {
+      "id": "alert-channels",
+      "name": "Alert channels",
+      "collection": "development",
+      "icon": "bell-ring",
+      "terms": "integrations incident routing notifications on-call and chat paging recovery alerting providers",
+      "items": [
+        "services/pagerduty",
+        "tools/opsgenie",
+        "tools/jiraservicemanagement",
+        "tools/splunkoncall",
+        "tools/datadogoncall",
+        "services/slack",
+        "services/discord",
+        "tools/microsoftteams",
+        "tools/googlechat",
+        "tools/lark",
+        "services/telegram"
+      ],
+      "sections": [
+        {
+          "name": "On-call",
+          "items": [
+            "services/pagerduty",
+            "tools/opsgenie",
+            "tools/jiraservicemanagement",
+            "tools/splunkoncall",
+            "tools/datadogoncall"
+          ]
+        },
+        {
+          "name": "Chat",
+          "items": [
+            "services/slack",
+            "services/discord",
+            "tools/microsoftteams",
+            "tools/googlechat",
+            "tools/lark",
+            "services/telegram"
+          ]
+        }
+      ]
+    },
+    {
       "id": "monitoring",
       "name": "Monitoring & analytics",
       "collection": "development",
       "icon": "activity",
-      "terms": "observability metrics performance analytics uptime incidents schedules",
+      "terms": "observability metrics performance analytics uptime incidents schedules job monitoring scheduled jobs cron integrations",
       "items": [
+        "tools/cronradar",
+        "interface/radar",
+        "interface/siren",
+        "interface/bell-ring",
+        "interface/check-check",
+        "interface/circle-off",
+        "interface/circle-pause",
+        "interface/file-search",
+        "interface/archive-restore",
+        "tools/hangfire",
+        "tools/quartznet",
+        "tools/celery",
         "services/grafana",
         "services/prometheus",
         "services/elastic",
@@ -1348,18 +1403,6 @@
         "interface/logs",
         "interface/chart-line",
         "interface/gauge",
-        "tools/cronradar",
-        "interface/radar",
-        "interface/siren",
-        "tools/hangfire",
-        "tools/quartznet",
-        "tools/celery",
-        "interface/bell-ring",
-        "interface/check-check",
-        "interface/circle-off",
-        "interface/circle-pause",
-        "interface/file-search",
-        "interface/archive-restore",
         "services/laravel",
         "tools/githubactions",
         "tools/apacheairflow",

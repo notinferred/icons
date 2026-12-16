@@ -65,6 +65,7 @@
               <g id="nodes"></g>
               <g id="pivot" hidden><circle r=".38"/><path d="M-.65 0h1.3M0-.65v1.3"/></g>
               <g id="measurements">
+                <g id="clear-bands"></g>
                 <path id="clearance"/>
                 <g id="probe"><circle r="1"/><path d="M-.15 0h.3M0-.15v.3"/></g>
               </g>
@@ -84,7 +85,7 @@
           <button id="grid-ruler" aria-pressed="false">Measure</button>
           <button id="anchors" aria-pressed="false" aria-expanded="false" aria-controls="motion">Motion</button>
         </div>
-        <p id="probe-note" class="note" hidden>Move the 2-unit circle over a gap with your pointer, or focus the drawing and use the arrow keys. Gold marks the nearest separate edges when present. Measurements follow the trial pen.</p>
+        <p id="probe-note" class="note" hidden>Move the 2-unit circle over a gap with your pointer, or focus the drawing and use the arrow keys. Gold marks the nearest separate edges. Blue bands show clear space across the whole drawing. Measurements follow the trial pen. <strong id="ink-coverage"></strong></p>
         <section id="motion" hidden aria-label="Motion anchors">
           <div class="bar">
             <h3 id="part-name">Motion anchors</h3>
@@ -114,6 +115,8 @@
             <div><dt>Closest gap</dt><dd id="gap"></dd></div>
           </dl>
           <p class="note" id="gap-note"></p>
+          <p class="note" id="band-note"></p>
+          <p class="note" id="space-note"></p>
         </div>
         <div class="proof">
           <div class="bar">

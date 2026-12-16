@@ -1,5 +1,17 @@
 // Coordinates describe stroke centrelines. These are drawing aids and must
 // never be added to a distributed icon path.
+// The small set of general templates stays easy to use on its own.
+// Composite controls need their own registered centres and outlines.
+export const frames = {
+  alarm: ['Alarm dial', '16 × 16', 'M4 13a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z'],
+  timer: ['Timer dial', '16 × 16', 'M4 13.5a8 8 0 1 0 16 0 8 8 0 1 0-16 0Z'],
+  smallTimer: ['Timer dial', '17.25 × 17.25', 'M3.375 13.5a8.625 8.625 0 1 0 17.25 0 8.625 8.625 0 1 0-17.25 0Z'],
+  rack: ['Two trays', '18 × 7.75 each',
+    'M5 2.25h14q2 0 2 2v3.75q0 2-2 2H5q-2 0-2-2v-3.75q0-2 2-2Z' +
+    'M5 14h14q2 0 2 2v3.75q0 2-2 2H5q-2 0-2-2v-3.75q0-2 2-2Z'],
+  clockState: ['Clock rim', '18 × 18', 'M20.5 9a9 9 0 1 0-6.5 11.8'],
+  gauge: ['Gauge arc', '20 × 16', 'M4 19a10 10 0 1 1 16 0Z']
+}
 export const keylines = {
   circle: ['Circle', '19 × 19', 'M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0Z'],
   square: ['Square', '18 × 18', 'M6 3h12q3 0 3 3v12q0 3-3 3h-12q-3 0-3-3v-12q0-3 3-3Z'],

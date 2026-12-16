@@ -27,5 +27,8 @@
     "extra.json": "7389cedb4e854e727ca7ccf0bd08057bbb58b5e77220a13e212a60a9c54a03f9",
     "interface.json": "7c4bac6a3689f981f40b96ce5c94f27a2ebbe3e9da09a557a4f70f8b2e6e5e15",
     "tools.json": "c68949d61b6b67dee40db875de822823e02c3e079acd290a2591d896e2271cf1"
+  },
+  "aeb0241261ae98584a35650e98c0a82c4cd3222f": {
+    "interface.json": "d6e88aadb479c67db3d7817d7bfbd12519154549159f5fc3e32ac56c774b8384"
   }
 }

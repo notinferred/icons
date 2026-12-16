@@ -1,6 +1,6 @@
 import { families, roles } from './families.mjs'
-import { closestGap, inkBounds, segments, shallowJoins } from './geometry.mjs'
-import { guides, keylines } from './grid.mjs'
+import { clearBands, closestGap, inkBounds, segments, shallowJoins } from './geometry.mjs'
+import { frames, guides, keylines as templates } from './grid.mjs'
 import { smallLimit } from '../lib/drawing.mjs'
 import { sha256 } from './packs.mjs'
 
@@ -22,8 +22,46 @@ export const junctions = {
 }
 for (const state of ['backup', 'lock', 'plus', 'zap']) junctions['database-' + state] = junctions.database
 
+// These controls have an intentional full-width or full-height strip of
+// clear space over three units. Keep a limit so a widened strip is reviewed.
+export const wideSpaces = {}
+function spacing(ids, limit, note) {
+  for (const id of ids.split(' ')) wideSpaces[id] = { limit, note }
+}
+spacing('align-left align-right align-center align-justify wrap-text', 5.4, 'Three baselines share the same pitch. Preserve room to distinguish the line ends and the return arrow.')
+spacing('list list-clock list-restart list-search', 4.1, 'Keep the bullet centres on the same three rows. The lower attachment may occupy the last two rows.')
+spacing('list-checks logs radio-group', 3.4, 'Allow for the full height of checks, circles or bullets beside the line.')
+spacing('list-filter', 4.9, 'The three shrinking bars use even spacing to keep the shortest bar legible.')
+spacing('text sliders', 3.4, 'The lines share a regular pitch. Preserve the vertical rhythm of the controls.')
+spacing('menu', 3.9, 'Keep the three bars equally spaced, with a little less height than the text alignment controls.')
+spacing('arrow-down-to-line arrow-up-from-line', 3.4, 'A visible break distinguishes the destination from the arrowhead or shaft.')
+spacing('braces parentheses brackets', 4.4, 'The central opening stands for enclosed content. Compare all three pairs together.')
+spacing('code', 6.4, 'The centre is open for the implied code. Keep the angle brackets apart.')
+spacing('chart-column signal', 3.4, 'Keep the column spacing regular and the chart baseline separate from the bars.')
+spacing('chevrons-up-down', 5.4, 'The two directions need separate silhouettes. Keep the points on one vertical axis.')
+spacing('containers', 3.4, 'Keep the same gap between each of the three boxes. The upper one is centred above the pair.')
+spacing('divide', 4.3, 'Centre the rule between the two dots. All three marks should read as one operator.')
+spacing('ellipsis ellipsis-vertical', 4.5, 'Keep the three dots on one axis at equal intervals. Check their diameter in the small drawing.')
+spacing('fullscreen exit-fullscreen', 4.4, 'The empty centre is the viewing area. Move the four corners together when the state changes.')
+spacing('grip-dots grip-horizontal grip-vertical', 4, 'The dots occupy a regular lattice. Their centres stay fixed when the small drawing enlarges the dots.')
+spacing('git-pull-request-closed', 5.65, 'Keep the two branch rails aligned with the open state. Only the branch connection changes.')
+spacing('password', 3.4, 'Leave both masking characters legible as individuals over the shared line.')
+spacing('qr-code', 3.4, 'Preserve the three separate finder squares and the open lane to the lower detail.')
+spacing('quote', 3.4, 'Two matched letterforms share one baseline. Keep the tails distinct.')
+spacing('refresh-cw', 4.4, 'Opposed arrows leave an opening in the middle. Keep both arrowheads visible.')
+spacing('skip-back skip-forward', 3.4, 'The bar stays distinct from the play triangle. Mirror the gap when the direction reverses.')
+spacing('underline', 3.4, 'The underline sits below the rounded base of the letter.')
+
+const keylines = { ...templates, ...frames }
+
+function frameFor(id, compact) {
+  if (compact && ['one-time-code', 'timer'].includes(id)) return 'smallTimer'
+  if (id.startsWith('clock-')) return 'clockState'
+  if (id === 'gauge') return 'gauge'
+}
+
 const round = x => Number(x.toFixed(3))
-function geometry(d) {
+function geometry(d, id, compact = false) {
   const gap = closestGap(d)
   const points = new Map()
   for (const [op, ...args] of segments(d)) {
@@ -33,6 +71,8 @@ function geometry(d) {
   }
   return {
     bounds: inkBounds(d).map(round),
+    frame: frameFor(id, compact),
+    bands: clearBands(d).map(({ axis, start, end }) => [axis, round(start), round(end)]),
     gap: gap && [round(gap.gap), ...gap.a.map(round), ...gap.b.map(round)],
     joints: shallowJoins(d).map(j => j.point),
     points: [...points.values()]
@@ -65,8 +105,8 @@ export function drawingGuides(gallery, review, weights) {
   const current = hash === review.sha256 && hash === weights.sha256
   const items = ui.map(({ id, aliases, d, small, smallReason }) => ({
     id, aliases, d, small, smallReason,
-    standard: geometry(d), compact: small && geometry(small),
-    joinNote: junctions[id]
+    standard: geometry(d, id), compact: small && geometry(small, id, true),
+    joinNote: junctions[id], spacingNote: wideSpaces[id]?.note
   }))
   return { guides, keylines, roles, groups, items, smallLimit, sizes: review.sizes,
     aligned: current ? review.review : null, shifted: current ? weights.review : null,
