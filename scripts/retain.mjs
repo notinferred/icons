@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { collectInterface, collectWebsites, compile, sha256 } from './packs.mjs'
+import { collectInterface, collectTools, collectWebsites, compile, sha256 } from './packs.mjs'
 
 const root = new URL('../', import.meta.url)
 const pins = JSON.parse(readFileSync(new URL('retained-packs.json', root)))
@@ -15,12 +15,16 @@ for (const [revision, expected] of Object.entries(pins)) {
   if (!/^[0-9a-f]{40}$/.test(revision)) throw Error('Expected a full Git revision')
   const directory = mkdtempSync(join(tmpdir(), 'keypaste-pack-'))
   try {
-    const archive = execFileSync('git', [
-      'archive', '--format=tar', revision, '--', 'icons/interface', 'icons/services', 'interface-aliases.json', 'services.json'
-    ], { cwd: root, maxBuffer: 32 * 1024 * 1024 })
+    // The first catalogs predate the independent tools pack.
+    const inputs = ['icons/interface', 'icons/services', 'interface-aliases.json', 'services.json']
+    if (expected['tools.json']) inputs.push('icons/tools', 'tools.json')
+    const archive = execFileSync('git', ['archive', '--format=tar', revision, '--', ...inputs],
+      { cwd: root, maxBuffer: 32 * 1024 * 1024 })
     execFileSync('tar', ['-xf', '-', '-C', directory], { input: archive })
     const base = pathToFileURL(directory + '/')
-    const { manifest, files } = compile([...collectInterface(base).packs, ...collectWebsites(base).packs])
+    const packs = [...collectInterface(base).packs, ...collectWebsites(base).packs]
+    if (expected['tools.json']) packs.push(collectTools(undefined, base).pack)
+    const { manifest, files } = compile(packs)
     for (const [name, hash] of Object.entries(expected)) {
       const file = manifest.files[name]
       if (!file || file.sha256 !== hash) throw Error('Cannot reproduce ' + name + ' from ' + revision)

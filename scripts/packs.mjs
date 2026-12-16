@@ -45,8 +45,9 @@ export function collectInterface(base = root) {
   return { packs: [{ version: 1, kind: 'interface', icons: Object.fromEntries(ui), aliases }], gallery }
 }
 
-export function collectTools(entries = JSON.parse(readFileSync(new URL('tools.json', root)))) {
-  const icons = drawings('tools')
+export function collectTools(entries, base = root) {
+  if (entries === undefined) entries = JSON.parse(readFileSync(new URL('tools.json', base)))
+  const icons = drawings('tools', base)
   const allowed = new Set(['id', 'name', 'source', 'guidelines', 'art', 'drawing'])
   const gallery = []
   let previous = ''

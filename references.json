@@ -126,7 +126,8 @@
       "sha256": "1eef7e8a5f2906ecfcf28e6fc56ee0eb9fd43bf8df73e7f8bb5b47a0c2bbb289"
     },
     "apache.org": {
-      "sha256": "934be7f703ddc4b429a276dfd4387986c25f8cc5f99ac75d7a36af2785ed7ae8"
+      "url": "https://www.apache.org/images/oakleaf.svg",
+      "sha256": "e82ff9aef6da99ec357cc2cc28cd0d129525d71cf9dbedb2e47fbeabd36f1ec0"
     },
     "aparat.com": {
       "sha256": "cf4724b2f736ed1a0ae6bc28f1ead963d9cd2c1fd87b6ef32e7799fc1c5c8bda"
@@ -147,7 +148,9 @@
       "sha256": "5493c61cf725cf3a1d63cd9d07de75b0d6faa5564e772f7d0a6074f341442938"
     },
     "appstoreconnect.apple.com": {
-      "sha256": "3f5086612aae9363c9fb02949219cef19854c18fe5ad4eda78aa1aefcc79cc71"
+      "url": "https://appstoreconnect.apple.com/access/static/assets/AppStoreConnectIcon-1024.png",
+      "linked": true,
+      "sha256": "5847d76a2b7361f5f8b44818f7e35d9885099f44cde68cea788b12c06a56b510"
     },
     "archive.org": {
       "sha256": "bb381eedb9095fd37f9c7e76cb42c2e61411daad6d968da1869da298aeec9fc1"
@@ -164,7 +167,9 @@
       "sha256": "e6ebfbfaca0651bba5a0ad7d148f166f862b1d6a22f790e5e06fdfd7c45d2e60"
     },
     "arxiv.org": {
-      "sha256": "59ebf37bd06e0b93880acd2b49fe537cd5f7b26f2fd211c89854a0ca7bc43356"
+      "url": "https://arxiv.org/static/browse/0.3.4/images/icons/apple-touch-icon.png",
+      "linked": true,
+      "sha256": "a5dd952e72f45dd00688057fe1fc258a41563d57376747c92612b93c0e1981b4"
     },
     "as.com": {
       "sha256": "d45fc1e11a6feb0a3129b8624d7ec38294ffe804c39fdddb3b3832e48ca41d16"
@@ -1253,6 +1258,10 @@
       "url": "https://www.iqiyi.com/favicon.ico",
       "linked": true
     },
+    "irctc.co.in": {
+      "url": "https://www.irctc.com/images/favicon.png",
+      "sha256": "f82398f8d02486e74958f58feb3d66aa0a9403436ccf853131c17fc3124fde2d"
+    },
     "irs.gov": {
       "sha256": "6d63881e43e08ef385e6c809b43b2b289a459fb2f30d5159000e2477d776b456"
     },
@@ -1288,6 +1297,10 @@
     },
     "jetbrains.com": {
       "sha256": "f4c6f47172404b2f797a85f0e598fa6948c728dd3f65760f5bee10c1d8767395"
+    },
+    "jiohotstar.com": {
+      "url": "https://img10.hotstar.com/image/upload/f_auto,q_90,w_3840/v1737554969/web-assets/prod/images/rebrand/logo.png",
+      "sha256": "91712d2dd43416657df7859055f21a5d6560ec8910b37ebf8894f0e272cc884e"
     },
     "jlcpcb.com": {
       "sha256": "e6a348cb267116d179a1246fa79ac57add5ce145d4b20bce724497c6a85753de"
@@ -1477,6 +1490,7 @@
       "url": "https://www.linkedin.com/favicon.ico"
     },
     "linode.com": {
+      "url": "https://assets.linode.com/icons/favicon.ico",
       "sha256": "13d873ff7e95ef45680d6a00d0d4b0b0e6c65809db5279e33d76c99c1b49b96d"
     },
     "linuxfoundation.org": {
@@ -2423,6 +2437,10 @@
       "url": "https://socket.io/images/favicon.png",
       "linked": true
     },
+    "sofascore.com": {
+      "url": "https://corporate.sofascore.com/favicon.png",
+      "sha256": "788d9f79daebea848b24d4b7120a1c9ab9e5c591f6995467d8f47117868e5996"
+    },
     "solidjs.com": {
       "sha256": "358446e49c0157f9b37fcb89c566c01dd778f9b4dea62c6dc1c0ebe81d9f163b",
       "url": "https://solidjs.com/img/logos/icon/solid-icon-flat-light.svg",
@@ -2596,6 +2614,10 @@
     },
     "teratail.com": {
       "sha256": "1571aa17d0cd7d244b5635066f60e4ac957cb7e9954b80e89f7d120eca866642"
+    },
+    "testmuai.com": {
+      "url": "https://www.testmuai.com/favicon.png",
+      "sha256": "0004cf458fc44e2e33c889dc135c83a9409cfa25ddbda42ea89777d99ac6e9fb"
     },
     "theguardian.com": {
       "sha256": "2b67315a14d90101ccee5dd1d14e3e2520289367e335db003ed01328f7121382"

@@ -12,7 +12,8 @@
   {
     "id": "argo",
     "name": "Argo",
-    "source": "https://github.com/cncf/artwork/blob/c2e619cdf85e8bac090ceca7c0834c5cfedf9426/projects/argo/icon/black/argo-icon-black.svg"
+    "source": "https://github.com/cncf/artwork/blob/c2e619cdf85e8bac090ceca7c0834c5cfedf9426/projects/argo/icon/black/argo-icon-black.svg",
+    "drawing": "Keep the tentacles and eyes. Simplify the fine reflections on the helmet."
   },
   {
     "id": "bash",
@@ -29,7 +30,9 @@
   {
     "id": "centos",
     "name": "CentOS",
-    "source": "https://wiki.centos.org/ArtWork/Brand/Logo"
+    "source": "https://www.centos.org/assets/icons/favicon.svg",
+    "art": "keypaste",
+    "drawing": "Use the current eight-point mark with open radial slots and a small centre."
   },
   {
     "id": "clojure",
@@ -85,7 +88,9 @@
   {
     "id": "ffmpeg",
     "name": "FFmpeg",
-    "source": "https://commons.wikimedia.org/wiki/File:FFmpeg_Logo_new.svg"
+    "source": "https://ffmpeg.org/favicon.ico",
+    "art": "keypaste",
+    "drawing": "Open the diagonal channels in the interlocking strokes."
   },
   {
     "id": "firefox",
@@ -141,15 +146,14 @@
     "name": "Jaeger",
     "source": "https://github.com/cncf/artwork/blob/e7e09686c20db6ddac06e482cf3338b0c8b2e22d/projects/jaeger/icon/black/jaeger-icon-black.svg",
     "guidelines": "https://github.com/cncf/artwork/blob/e7e09686c20db6ddac06e482cf3338b0c8b2e22d/projects/jaeger/jaeger-logo-guide.pdf",
-    "art": "keypaste",
-    "drawing": "Compact mascot with a brim and binoculars."
+    "drawing": "Keep the tilted hat and the two round eyes. Simplify the feather and remove the tiny shadow details."
   },
   {
     "id": "java",
     "name": "Java",
     "source": "https://www.java.com/",
     "art": "keypaste",
-    "drawing": "Steam and three stacked curves suggest the cup at small sizes."
+    "drawing": "Keep the two steam trails, cup handle and saucer. Simplify the reflections below the rim."
   },
   {
     "id": "javascript",
@@ -185,16 +189,25 @@
     "source": "https://github.com/less/logo/blob/c9c10c328cfc00071e92443934b35e389310abf8/less_logo.ai"
   },
   {
+    "id": "linode",
+    "name": "Linode (classic)",
+    "source": "https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/linode.svg",
+    "art": "keypaste",
+    "drawing": "Five stepped cubes form the earlier Linode mark. The website now uses Akamai."
+  },
+  {
     "id": "linux",
     "name": "Linux",
-    "source": "https://www.linuxfoundation.org/the-linux-mark/",
-    "art": "keypaste",
-    "drawing": "The penguin uses open eyes, a pale belly and splayed feet."
+    "source": "https://github.com/torvalds/linux/blob/master/Documentation/images/logo.gif",
+    "drawing": "Keep the posture, beak and two splayed feet of Tux by Larry Ewing, made with the GIMP. Strengthen the outline of the feet.",
+    "guidelines": "https://www.linuxfoundation.org/legal/the-linux-mark"
   },
   {
     "id": "linuxcontainers",
     "name": "Linux Containers",
-    "source": "https://github.com/lxc/linuxcontainers.org/blob/29d3299ddf8718099b6de1464570fbbadbaabecb/static/img/containers.svg"
+    "source": "https://linuxcontainers.org/static/img/logo.svg",
+    "art": "keypaste",
+    "drawing": "Separate the three top blocks and the lower course with wide isometric joints."
   },
   {
     "id": "lua",
@@ -251,7 +264,7 @@
     "name": "PostCSS",
     "source": "https://postcss.org",
     "art": "keypaste",
-    "drawing": "Simple arcs and a single triangle preserve the alchemical construction."
+    "drawing": "Align the square and triangle along one base. Keep the inner circle open."
   },
   {
     "id": "powershell",
@@ -276,7 +289,8 @@
     "id": "rancher",
     "name": "Rancher",
     "source": "https://rancher.com/brand-guidelines/",
-    "guidelines": "https://rancher.com/brand-guidelines/"
+    "guidelines": "https://rancher.com/brand-guidelines/",
+    "drawing": "Preserve the long body and the division between the face and horns."
   },
   {
     "id": "safari",
@@ -293,7 +307,9 @@
   {
     "id": "tmux",
     "name": "tmux",
-    "source": "https://github.com/tmux/tmux/blob/e26356607e38cbb4676a7c91815ae2d5734443c3/logo/tmux-logo-1-color.svg"
+    "source": "https://github.com/tmux/tmux/blob/e26356607e38cbb4676a7c91815ae2d5734443c3/logo/tmux-logo-1-color.svg",
+    "art": "keypaste",
+    "drawing": "Leave a clear gutter between the panes and the bottom status line."
   },
   {
     "id": "torbrowser",

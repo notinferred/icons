@@ -6,5 +6,11 @@
     "interface.json": "8ceeb36d2c334cae71124ecb925ba889cd8a3e644c1fd6a60e7f7e0493270610",
     "core.json": "03d27460fc450877b71b7f344f88c78cc6ee51c00f868af1be6d48ebbca055a1",
     "extra.json": "10c77a597825258bab8cf399408f94d9068f28a1f08440082d979d35c4f3b929"
+  },
+  "c5e7666f19f05ccdeb84aa767c4121c89117c8be": {
+    "interface.json": "e6e33362bcf3e55fbfad3d238a32a83d9bd29aed4e6ce66b2ead525e9baef12e",
+    "core.json": "6ec757b913aa3c0225bd650b0a94dea1be957bc3dc03d3409edfff0d0fd9296d",
+    "extra.json": "442693646b41ef702657b331ae050e3105446c3082248cceeee5e88b63ef2467",
+    "tools.json": "591c32037a8d5a179bdf0827843732e0fb371ebf790dd39403cbc8e1e3ad4468"
   }
 }
