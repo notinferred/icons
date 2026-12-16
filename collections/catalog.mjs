@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { iconId } from '../lib/catalog.mjs'
 import { validatePath } from '../lib/drawing.mjs'
 import { collectInterface } from '../scripts/packs.mjs'
@@ -11,6 +11,9 @@ const fields = ['d', 'df', 'b', 'v', 'knock', 'cut']
 // Each UI name has exactly one source of geometry. Explicit links to core
 // controls cannot be captured by an unrelated ID on a later build.
 export function collectionItems() {
+  const paths = readdirSync(new URL('ui/', import.meta.url)).filter(name => !name.startsWith('.'))
+  assert.deepEqual(paths.sort(), [...Object.keys(themes), 'material'].map(id => id + '.json').sort(),
+    'Expected one file per UI theme and the name mapping')
   const { icons } = collectInterface().packs[0]
   const items = []
   const names = new Set()

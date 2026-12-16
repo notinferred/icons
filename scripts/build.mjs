@@ -3,6 +3,7 @@ import { smallLimit, toSvg } from '../lib/drawing.mjs'
 import { collectInterface, compile, iconKey, family, sha256 } from './packs.mjs'
 import { drawingKind } from '../lib/changes.mjs'
 import { collectLibrary } from '../collections/library.mjs'
+import { packageSite } from '../packages/site.mjs'
 import { uiDownloads } from '../collections/downloads.mjs'
 import { zip } from './zip.mjs'
 import { drawingGuides } from './fit.mjs'
@@ -117,6 +118,7 @@ manifest.archives = archives
 files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n')
 
 if (!interfaceOnly) {
+  packageSite(files, library)
   const ui = packs[0].icons
   for (const [alias, id] of Object.entries(packs[0].aliases)) {
     files.set('icons/interface/' + alias + '.svg', files.get('icons/interface/' + id + '.svg'))

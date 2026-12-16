@@ -1,0 +1,201 @@
+[
+  {
+    "schema": 1,
+    "versions": {
+      "core": "0.1.0-next.0",
+      "lab": "0.1.0-alpha.1"
+    },
+    "packages": [
+      {
+        "id": "web",
+        "name": "@notinferred/icons",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-0.1.0-next.0.tgz",
+        "bytes": 305547,
+        "unpackedBytes": 1138823,
+        "sha256": "2ca218edcd57a1025302b35fc4941c8700c2e886785e01350b5a452d07624c56",
+        "integrity": "sha512-8+ToRQAv1xwAbZLBFzaf812DW4WN1XASHa29PBi2WQY4XZdvYxf7ZQXJIU8MoiyGPtRBGlL1npjGGb3rU5CGhg=="
+      },
+      {
+        "id": "react",
+        "name": "@notinferred/icons-react",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-react-0.1.0-next.0.tgz",
+        "bytes": 304055,
+        "unpackedBytes": 1192602,
+        "sha256": "c7952730e6c6cd436af66d03817d3ea951a09ed6ade8f3d359b002ae93dbcd98",
+        "integrity": "sha512-X7CxVL/mk0qcClOSK1Kl0TtdhDwnF+MGsT7FTOWMbcYPojR0m+AkQmj50W8woZU7Thv8FUOh8JGph4su1M1LvQ=="
+      },
+      {
+        "id": "vue",
+        "name": "@notinferred/icons-vue",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-vue-0.1.0-next.0.tgz",
+        "bytes": 304280,
+        "unpackedBytes": 1192876,
+        "sha256": "f5302dec2a53cdc5d0271ef7ea1b04a183f0a44a73382a6ee165e7016d9f7d41",
+        "integrity": "sha512-OJ/TugOGtVlXYqtoTwLPpYF3yy0L0l1qQCbJRNAFlid2YP79rNG3x6F5+EzXhB5mCN2fkwE+SQDDw+ya3FOcYA=="
+      },
+      {
+        "id": "svelte",
+        "name": "@notinferred/icons-svelte",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-svelte-0.1.0-next.0.tgz",
+        "bytes": 304866,
+        "unpackedBytes": 1369268,
+        "sha256": "a0b7f2464aa920042c41d6a692785228f7b90ee544e5718a9d9f41faf4dc2a42",
+        "integrity": "sha512-Mv5CWtbAzf16HQ7xIe6sBaCxlRV6bwUkn0ZpVX/bqmLGmsAmTZitLpPBqSaO7XbpelBqHFUf6OmJCKoevhGyAw=="
+      },
+      {
+        "id": "angular",
+        "name": "@notinferred/icons-angular",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-angular-0.1.0-next.0.tgz",
+        "bytes": 305515,
+        "unpackedBytes": 1139988,
+        "sha256": "fa5d22eeff6919108459c75aae5d9663eb73b88d829a1bdbc0c0ac48b206f4cf",
+        "integrity": "sha512-9NQRppOdIv3bbF81GxNp58DP+MAPBMtaMo5G9LlI/++TYkFr0FVRZ/hKOid4kotb/SJsQ6LsPg8g/1Kqi7JmeQ=="
+      },
+      {
+        "id": "solid",
+        "name": "@notinferred/icons-solid",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-solid-0.1.0-next.0.tgz",
+        "bytes": 305165,
+        "unpackedBytes": 1189695,
+        "sha256": "983f1e02a5c598c0cfa6d692863cb2996adcdaceebde251a4095c474ac33b6c5",
+        "integrity": "sha512-hhZYJ/B8mEiSpaWPLzFJoqSKVpZD01fRXnInbdFu+YfiEKPnSrVeXILWka4Wty/tBDZhCd4wXEEXNIMySZlfkQ=="
+      },
+      {
+        "id": "solid2",
+        "name": "@notinferred/icons-solid2",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-solid2-0.1.0-next.0.tgz",
+        "bytes": 305321,
+        "unpackedBytes": 1190179,
+        "sha256": "daa403b46498b8a29ef99c0d2e0cb99ea338086171a20dcb658948048a1f9c3a",
+        "integrity": "sha512-ASkQopicVz4pCIk8yN6IscI/N/lgenTf/A0bjNSPBVPe0LXQE0IFpkZ95bVAFj/BoRTaWXLVkM65tGNxh2BQKw=="
+      },
+      {
+        "id": "preact",
+        "name": "@notinferred/icons-preact",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-preact-0.1.0-next.0.tgz",
+        "bytes": 303979,
+        "unpackedBytes": 1192458,
+        "sha256": "be3a5799bdaab8f328086577c73a89d199577a88df7093393e9c2fd0ff337dca",
+        "integrity": "sha512-dGav2jrDJZXmH6jBa646Bq6qwVrNH/M5blKPWII14nOxHCGeahrNJYPnruKuroccVq2ICrx+sS0n5EBqDWMRHw=="
+      },
+      {
+        "id": "react-native",
+        "name": "@notinferred/icons-react-native",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-react-native-0.1.0-next.0.tgz",
+        "bytes": 304542,
+        "unpackedBytes": 1193558,
+        "sha256": "b8e7d70284924c42e7ac3689da7df7594c682e851fc99d35d3e6a235a690e968",
+        "integrity": "sha512-I/caLTaE6rfpDOzT16pl7NqGDLOIIwMacTRMBecclSzrmxa5plADt6K40i4YwMkFN4riAaGTUuZemYT8slWArw=="
+      },
+      {
+        "id": "astro",
+        "name": "@notinferred/icons-astro",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-astro-0.1.0-next.0.tgz",
+        "bytes": 304428,
+        "unpackedBytes": 1301964,
+        "sha256": "f0ce8aea6d0acada027f6e3067c7c1569a55d1508c083e73280a49075e50a50f",
+        "integrity": "sha512-G/G0AeFSXoUUz4BzPFgyk/41Kscv1KMxM/+RYwSB3P/LRP3nC6kT4BY1v5oOHvZsy06MuIFqSOtUWoSvznnO0w=="
+      },
+      {
+        "id": "hono",
+        "name": "@notinferred/icons-hono",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-hono-0.1.0-next.0.tgz",
+        "bytes": 303878,
+        "unpackedBytes": 1192176,
+        "sha256": "f0cfadf71ccada8af650225a7da4590ee24128d15e5a25f06d152d58f42529bf",
+        "integrity": "sha512-eM2MqKj/t8UJlaoy49rpW1JYD/INmvVJKVsWFcZrsMlmL8VNH+KsHRPVf2bn/ZZ0Q+pDl6UWgyGc6BEymNeB9Q=="
+      },
+      {
+        "id": "data",
+        "name": "@notinferred/icons-data",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-data-0.1.0-next.0.tgz",
+        "bytes": 968021,
+        "unpackedBytes": 3086581,
+        "sha256": "3c4451fa419ae5b893f229c51ac9e5e845c43346e2a747f321a0ae812b96f575",
+        "integrity": "sha512-cFm8egip+PX7nfiXhTbF+ixC1L67k5TZ5bwygwZtO2f/Q07gcyA/U4jrcqO2/E2mVHNTOFGRlPwcxORioCYV0g=="
+      },
+      {
+        "id": "static",
+        "name": "@notinferred/icons-static",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-static-0.1.0-next.0.tgz",
+        "bytes": 2209104,
+        "unpackedBytes": 7165915,
+        "sha256": "8e96167637e1ce5a116f69f5554e28bafc0e4f895201efc3821e75847706db79",
+        "integrity": "sha512-UezGpkdVCmrMe+wz00dyNt+m84UdEO5sDcjRZkF+y9fIE1gc+OLRC5pSLc4UkegceBGYi5h1cLFkWKwAcnZfTw=="
+      },
+      {
+        "id": "lab",
+        "name": "@notinferred/icons-lab",
+        "version": "0.1.0-alpha.1",
+        "file": "notinferred-icons-lab-0.1.0-alpha.1.tgz",
+        "bytes": 14681,
+        "unpackedBytes": 41808,
+        "sha256": "00ab9ad2360360cd7ec663551bef804fee3a8442796bda0f4f5208badcabddd4",
+        "integrity": "sha512-5cGQaa7a1QQnFXmVq5HrjN21VH8lf0iw2TpfoJc7y2BgQZ96SkfZL2En/5/5P3sQeVlqOdaWnbtQ1igLCM8Peg=="
+      },
+      {
+        "id": "helpers",
+        "name": "@notinferred/icons-helpers",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-helpers-0.1.0-next.0.tgz",
+        "bytes": 15537,
+        "unpackedBytes": 43870,
+        "sha256": "b5a60b5ca59092628468538eb1a1c19ee789d8ea59c7a351352fda43a7039226",
+        "integrity": "sha512-OrdxwS2IxpjodlpZWsP9dzJlpmL3XATfZs3anOVZexU6ne08CYj4KTxavsyNkOQyuYDG3hwfBDGnrg/wkfTWvA=="
+      },
+      {
+        "id": "build",
+        "name": "@notinferred/icons-build",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-build-0.1.0-next.0.tgz",
+        "bytes": 17017,
+        "unpackedBytes": 47921,
+        "sha256": "c7e2150fe65473296cce1adb5200171a11bc71397ec0509b01098c05ba6228ae",
+        "integrity": "sha512-9v+3iUgURE+DsVUAE0jdEWVjhK6jOs+wHZmdPig0gUwhQuqKyg1Vbmn0NKO7nzwPw3RXRWxrexQhWgg6Z1wSRw=="
+      },
+      {
+        "id": "rollup",
+        "name": "@notinferred/icons-rollup",
+        "version": "0.1.0-next.0",
+        "file": "notinferred-icons-rollup-0.1.0-next.0.tgz",
+        "bytes": 16254,
+        "unpackedBytes": 45685,
+        "sha256": "0837a8f2effe8c430056d68b7be3a1b6d5548db5f7e4c44f610509b5cd0c2c0c",
+        "integrity": "sha512-573iUdA+rFTxHPhxGFZjtLiufIzL3i3XdKu102/BT34SshO50OEl1d9bV3fQ5gd6A+q1BwKO+HDiZ3OXbBfZfg=="
+      }
+    ],
+    "archives": [
+      {
+        "kind": "icons",
+        "file": "icons-0.1.0-next.0.zip",
+        "bytes": 212671,
+        "sha256": "e6118d7910b52de272ec5cdc4200e6971eccfae45fb5237f09d4181d0efc7a80"
+      },
+      {
+        "kind": "icons-font",
+        "file": "icons-font-0.1.0-next.0.zip",
+        "bytes": 194210,
+        "sha256": "a1760cebf91479e03b96caf0898949fdfa54dcb8f58424f4ef0d4247bacc2313"
+      },
+      {
+        "kind": "icons-packages",
+        "file": "icons-packages-0.1.0-next.0.zip",
+        "bytes": 6535471,
+        "sha256": "c239cbf1288a6e9a48f733ee4b187b0c8cb6bfd5a3ac14a1e1faf6722a98f4ac"
+      }
+    ]
+  }
+]

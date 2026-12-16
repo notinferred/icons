@@ -55,3 +55,21 @@
 
 /*.zip
   Content-Disposition: attachment
+
+/packages/*.tgz
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=31536000, immutable
+  Content-Disposition: attachment
+  Content-Type: application/gzip
+
+/packages/*.zip
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=31536000, immutable
+
+/packages/manifest.json
+  ! Cache-Control
+  Cache-Control: no-store
+
+/packages/SHA256SUMS.txt
+  ! Cache-Control
+  Cache-Control: no-store

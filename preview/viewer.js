@@ -118,6 +118,7 @@ function enrich(i) {
   for (const alias of i.sites ?? [i.id, ...i.aliases ?? []]) names.append(make('code', alias))
   meta.replaceChildren(names)
   const links = make('div', null, 'links')
+  links.append(link('Use in code', '/packages/?icon=' + keyOf(i)))
   if (i.pack === 'interface') {
     meta.append(make('p', '24 × 24 grid · 1.6 stroke · Round caps and joins'))
     links.append(link('Drawing guide', '/grid/#' + i.id), link('Design principles', '/principles/'))

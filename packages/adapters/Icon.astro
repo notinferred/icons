@@ -1,0 +1,11 @@
+---
+import { paint } from './paint.js'
+const { icon, ...props } = Astro.props
+const { attrs, title, path, accent } = paint(icon, props)
+---
+<svg {...attrs}>
+  {title && <title>{title}</title>}
+  <path {...path}></path>
+  {accent && <path {...accent}></path>}
+  <slot />
+</svg>

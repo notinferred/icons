@@ -1,0 +1,12 @@
+{
+  "name": "icons-solid-one-test",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "solid-js": "1.9.21",
+    "typescript": "5.9.3",
+    "hono": "4.13.27",
+    "preact": "10.29.8",
+    "preact-render-to-string": "6"
+  }
+}
