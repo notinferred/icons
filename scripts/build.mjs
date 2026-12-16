@@ -14,7 +14,10 @@ const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root))
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c')
 const interfaceOnly = process.argv[2] === '--interface'
-if (process.argv.length > (interfaceOnly ? 3 : 2)) throw Error('Usage: node scripts/build.mjs [--interface]')
+const deploy = process.argv[2] === '--site'
+if (process.argv.length > (interfaceOnly || deploy ? 3 : 2)) {
+  throw Error('Usage: node scripts/build.mjs [--interface | --site]')
+}
 
 const library = interfaceOnly ? collectInterface() : collectLibrary()
 const { gallery, packs, categories } = library
@@ -118,7 +121,7 @@ manifest.archives = archives
 files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n')
 
 if (!interfaceOnly) {
-  packageSite(files, library)
+  await packageSite(files, library, deploy)
   const ui = packs[0].icons
   for (const [alias, id] of Object.entries(packs[0].aliases)) {
     files.set('icons/interface/' + alias + '.svg', files.get('icons/interface/' + id + '.svg'))
