@@ -54,7 +54,8 @@ function show() {
   active = current
   const pkg = examples[current]
   const withData = mark && !pkg.tooling && !['lab', 'data', 'static'].includes(current)
-  picker.value = current
+  picker.querySelector('b').textContent = pkg.label
+  picker.setAttribute('aria-expanded', 'false')
   document.title = pkg.label + ' package · Icons'
   for (const a of choices) {
     if (a.dataset.package === current) a.setAttribute('aria-current', 'page')
@@ -71,6 +72,7 @@ function show() {
     highlight(panel.querySelector('.example code'), example(pkg, item))
     panel.querySelector('.mark-note').hidden = !withData
   }
+  message.classList.remove('quiet')
   message.textContent = requested && requested !== key
     ? 'That drawing is unavailable. The examples below use Key.' : ''
   if (fragment === 'archives') $('#archives').scrollIntoView()
@@ -87,7 +89,30 @@ for (const button of $$('[data-lab]')) {
   })
 }
 
-picker.addEventListener('change', () => { location.hash = picker.value })
+function closePicker() {
+  if (picker.getAttribute('aria-expanded') === 'true') {
+    picker.setAttribute('aria-expanded', 'false')
+    picker.focus()
+  }
+}
+
+picker.addEventListener('click', event => {
+  const open = picker.getAttribute('aria-expanded') !== 'true'
+  picker.setAttribute('aria-expanded', String(open))
+  if (open && event.detail === 0) $('.chooser [aria-current]').focus()
+})
+for (const a of choices) a.addEventListener('click', closePicker)
+picker.parentElement.addEventListener('keydown', event => {
+  if (event.key === 'Escape') return closePicker()
+  if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+  const index = choices.indexOf(event.target)
+  const next = { ArrowDown: index + 1, ArrowUp: index < 0 ? -1 : index - 1, Home: 0, End: -1 }
+  if (!Object.hasOwn(next, event.key)) return
+  event.preventDefault()
+  if (event.target === picker) picker.setAttribute('aria-expanded', 'true')
+  choices[(next[event.key] + choices.length) % choices.length].focus()
+})
+matchMedia('(max-width: 820px)').addEventListener('change', () => picker.setAttribute('aria-expanded', 'false'))
 window.addEventListener('hashchange', show)
 for (const button of $$('[data-copy]')) {
   const code = button.closest('.sample').querySelector('code')

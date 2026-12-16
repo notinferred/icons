@@ -39,8 +39,6 @@ export function packageSite(files, { gallery, packs }) {
     const links = ids.map(id => `<a href="#${id}" data-package="${id}">${byId.get(id).label}${icon('chevron-right')}</a>`)
     return `<h3>${label}</h3>\n${links.join('\n')}`
   }).join('\n')
-  const options = collections.map(([label, ids]) => `<optgroup label="${label}">` +
-    ids.map(id => `<option value="${id}">${byId.get(id).label}</option>`).join('') + '</optgroup>').join('\n')
   const block = (label, kind, value) => `<div class="sample ${kind}">
     <div class="sample-title"><span>${label}</span>
       <button type="button" data-copy="${kind}" aria-label="Copy ${kind}">${icon('copy')}<span>Copy</span></button>
@@ -78,7 +76,7 @@ export function packageSite(files, { gallery, packs }) {
     ? i.name[0].toUpperCase() + i.name.slice(1) : i.name]))
   const template = read('preview/packages.html').toString()
   const data = JSON.stringify({ names, examples }).replaceAll('<', '\\u003c')
-  const values = { choices: controls, options, arrow: icon('chevron-down'), packages: panels, archives, examples: data }
+  const values = { choices: controls, arrow: icon('chevron-down'), packages: panels, archives, examples: data }
   files.set('packages/index.html', template.replace(/<!-- (\w+) -->/g, (_, key) => values[key]))
   files.set('packages.css', read('preview/packages.css'))
   files.set('packages.js', read('preview/packages.js'))
