@@ -1,8 +1,8 @@
-# Drawing icons for keypaste
+# Drawing icons
 
 The test is a quick glance at a small icon beside a name. Can you tell what the item is, or which site it belongs to, and still read the name first?
 
-## How we draw for keypaste
+## What to preserve
 
 Choose what people need to recognise. Draw the fewest shapes that preserve it. Check where the ink lands at the size people use. Keep one drawing across sizes whenever it works.
 
@@ -12,30 +12,30 @@ Choose what people need to recognise. Draw the fewest shapes that preserve it. C
 | Website mark | The familiar silhouette and defining openings of the tab symbol | Simplify small texture and remove browser decoration. Check the current owner artwork. |
 | Tool mark | The project's own symbol and distinctive proportions | Reduce fine detail within the project's guidance. A named tool can have its own mark without a website. |
 | Lettermark | The letterforms, open spaces inside letters and spacing between letters | Use outlined lettering. Open a cramped counter or adjust spacing. Label a fallback as a lettermark. |
-| keypaste Iris | The approved blades, open centre and lower gap | Change ink for contrast. Keep the master geometry and clear space. |
+| Product identity | The original proportions and distinctive negative space | Change ink for contrast. Keep the master geometry and clear space. |
 
-See [construction rules by type](https://icons.keypaste.com/research/construction/) for worked examples, the spacing experiment and corner choices.
+See [construction rules by type](https://icons.notinferred.com/research/construction/) for worked examples, the spacing experiment and corner choices.
 
 These rules follow the drawing. A website and a tool may share a symbol. Lettermarks can identify websites or tools. Which pack delivers an icon has no bearing on its shape.
 
 ## 1. Give each shape one job
 
-An **interface icon** describes a kind, place or action. A **service mark** identifies a website. A **tool mark** identifies a technology such as Linux or JavaScript without a site lookup. The keypaste logo identifies the product.
+An **interface icon** describes a kind, place or action. A **service mark** identifies a website. A **tool mark** identifies a technology such as Linux or JavaScript without a site lookup. A product identity tells people which app they are using.
 
-Keep one drawing for each identity and link it wherever it belongs. In [Containers & orchestration](https://icons.keypaste.com/#category/containers), the outlined box means a container, Docker’s symbol identifies Docker and containerd has its own tool mark. The category connects all three. Use a descriptive control for an action, even when one brand is closely associated with it.
+Keep one drawing for each identity and link it wherever it belongs. In [Containers & orchestration](https://icons.notinferred.com/#category/containers), the outlined box means a container, Docker’s symbol identifies Docker and containerd has its own tool mark. The category connects all three. Use a descriptive control for an action, even when one brand is closely associated with it.
 
-Before adding a variant, name the choice someone needs to make. A paused monitor can resume. A disabled one must be enabled. A pending run has yet to start. Use [pause](https://icons.keypaste.com/#interface/circle-pause), [off](https://icons.keypaste.com/#interface/circle-off) and a [dashed circle](https://icons.keypaste.com/#interface/circle-dashed) so those states are distinct without colour. When two names mean the same thing, add a search term or an alias.
+Before adding a variant, name the choice someone needs to make. A paused monitor can resume. A disabled one must be enabled. A pending run has yet to start. Use [pause](https://icons.notinferred.com/#interface/circle-pause), [off](https://icons.notinferred.com/#interface/circle-off) and a [dashed circle](https://icons.notinferred.com/#interface/circle-dashed) so those states are distinct without colour. When two names mean the same thing, add a search term or an alias.
 
 | Place | What belongs there |
 | --- | --- |
-| Item list and search results | The kind icon and the name. A login keeps its globe even when the website is known. |
-| Item header | The existing tile can hold a service mark for a known website. Use the kind when the mark is missing or unclear. Preserve the special treatment for agents and warnings. |
-| Browser and terminal prompts | A globe for the browser, a terminal for the terminal. A service logo cannot identify who made a request. |
-| Browser field, extension toolbar and app launcher | The product mark, with state drawn by the host surface. |
+| List and search results | Show an item’s kind beside its label. Use a product symbol when that product is the subject. |
+| Item header | Identify a known website with a service mark. Fall back to the item kind when the mark is missing or unclear. |
+| Browser and terminal prompts | A globe for the browser, a terminal for the terminal. A logo alone cannot identify who made a request. |
+| Toolbar or launcher | The product mark, with state drawn by the host surface. |
 
-Only the separate lilac diamond indicates that an agent acted or has access. An AI company's logo says which company it is. It says nothing about access.
+Keep status distinct from identity. A service mark names a product. Pair a warning or a permission change with a specific control and text.
 
-Keep the keypaste Iris free of boxes, tiles and background plates. Choose light or dark ink for contrast. Keep the central keyhole and the gap between the lower blades open. When a platform requires a background, apply it only to that platform’s export. If the system already supplies a shape, give it the transparent glyph.
+Preserve transparent cutouts. Choose light or dark ink for contrast. When a platform requires a background, apply it only to that export. If the system supplies a shape, give it the transparent glyph.
 
 ## 2. Start at the size people see
 
@@ -54,7 +54,7 @@ When a defining gap closes, a stem fades or details merge, try fixing the standa
 
 Use the displayed width to choose a version. A 16 px icon still occupies 16 px on a 2× screen. The extra pixels help render the same shape. A brand's minimum size still applies.
 
-Inspect [Keyboard](https://icons.keypaste.com/#size/interface/keyboard/16), [AccuWeather](https://icons.keypaste.com/#size/services/accuweather/16) and [Quartz.NET](https://icons.keypaste.com/#size/tools/quartznet/16) at 16 px. Switch to 24 px to see which details return. [Iris](https://icons.keypaste.com/#size/services/keypaste/16) keeps the same outline throughout.
+Inspect [Keyboard](https://icons.notinferred.com/#size/interface/keyboard/16), [AccuWeather](https://icons.notinferred.com/#size/services/accuweather/16) and [Quartz.NET](https://icons.notinferred.com/#size/tools/quartznet/16) at 16 px. Switch to 24 px to see which details return. [GitHub](https://icons.notinferred.com/#size/services/github/16) keeps the same outline throughout.
 
 ## 3. Use a consistent hand for controls
 
@@ -62,21 +62,21 @@ Use a centred 1.6-unit stroke on the 24-unit grid, round caps and joins, and no 
 
 Start with about two units of air between separate parts and at least one unit outside the painted edge. A circle can reach a little further than a square. A chevron can leave much more room. Try whole or half units for straight edges and use the control points a smooth curve needs.
 
-For two strokes, 2 units of air means 3.6 units between centrelines. Start at 2.5 units of air across parallel diagonals at 16 px. Inspect fine dots separately. Test the painted gaps inside a shape as well as between shapes. Compare the [spacing trials](https://icons.keypaste.com/research/construction/#what-happened-on-the-pixel-grid) at the displayed size.
+For two strokes, 2 units of air means 3.6 units between centrelines. Start at 2.5 units of air across parallel diagonals at 16 px. Inspect fine dots separately. Test the painted gaps inside a shape as well as between shapes. Compare the [spacing trials](https://icons.notinferred.com/research/construction/#what-happened-on-the-pixel-grid) at the displayed size.
 
-Keep a turn where a smooth outside corner belongs. Preserve points on folds, arrowheads and teeth. At a T, fork or crossing, let all branches meet at one point. A curve wrapped around the junction can introduce a pinhole or a lump. See [corners and junctions](https://icons.keypaste.com/research/construction/#corners-and-junctions).
+Keep a turn where a smooth outside corner belongs. Preserve points on folds, arrowheads and teeth. At a T, fork or crossing, let all branches meet at one point. A curve wrapped around the junction can introduce a pinhole or a lump. See [corners and junctions](https://icons.notinferred.com/research/construction/#corners-and-junctions).
 
-**Check the widest space too.** A tight detail inside a stroke can distract from a large gap between parts. Start repeated panels at 2 to 2.5 units apart. Review any clear strip wider than 3 units that spans a whole control. Keep a larger space when it carries meaning, as in brackets, or sets a deliberate rhythm, as in a grip. [See Registry and the ink measurements](https://icons.keypaste.com/research/construction/#when-a-gap-is-too-wide). The review measures controls. Preserve the openings in a logo according to its own design.
+**Check the widest space too.** A tight detail inside a stroke can distract from a large gap between parts. Start repeated panels at 2 to 2.5 units apart. Review any clear strip wider than 3 units that spans a whole control. Keep a larger space when it carries meaning, as in brackets, or sets a deliberate rhythm, as in a grip. [See Registry and the ink measurements](https://icons.notinferred.com/research/construction/#when-a-gap-is-too-wide). The review measures controls. Preserve the openings in a logo according to its own design.
 
 These distances guide the eye. A sharp tooth, a narrow join or an off-grid curve earns its place when it improves recognition at the intended size.
 
-Scale the stroke with the drawing. A 16 px icon has a stroke about 1.07 px wide. A 24 px icon has a stroke 1.6 px wide. Apply the scale once. Holding a 1.6 px pen at every size closes small gaps. See the [size and stroke trials](https://icons.keypaste.com/research/).
+Scale the stroke with the drawing. A 16 px icon has a stroke about 1.07 px wide. A 24 px icon has a stroke 1.6 px wide. Apply the scale once. Holding a 1.6 px pen at every size closes small gaps. See the [size and stroke trials](https://icons.notinferred.com/research/).
 
-Use **optical sizing** for small controls. Keep the 1.6-unit pen steady through the set. Change the drawing locally when an opening needs space. Use a stable layout box with an aligned origin. Avoid half-pixel translations on the final icon when the layout allows. Compare the [nine weights](https://icons.keypaste.com/research/#optical-sizing) before introducing a weight change.
+Use **optical sizing** for small controls. Keep the 1.6-unit pen steady through the set. Change the drawing locally when an opening needs space. Use a stable layout box with an aligned origin. Avoid half-pixel translations on the final icon when the layout allows. Compare the [nine weights](https://icons.notinferred.com/research/#optical-sizing) before introducing a weight change.
 
 ## Choose a keyline
 
-[Open the interactive grid](https://icons.keypaste.com/grid/#contrast) to choose a control, inspect its family, try a two-unit gap and see it at actual size. Use the guides for controls. A logo keeps its own proportions.
+[Open the interactive grid](https://icons.notinferred.com/grid/#contrast) to choose a control, inspect its family, try a two-unit gap and see it at actual size. Use the guides for controls. A logo keeps its own proportions.
 
 The white lines show where to put the centre of the stroke. Blue marks the axes at 12. The dashed gold line leaves one unit of clear space around the **painted** icon. A round cap adds 0.8 units at each end, so a line pointing towards an edge must stop at least 1.8 units from that edge.
 
@@ -92,9 +92,9 @@ The white lines show where to put the centre of the stroke. Blue marks the axes 
 
 Use the family drawing first when it exists. These guides help start a new family. The square’s corners use a quadratic turn through the corner itself. A circular arc with the same nominal radius has a different silhouette.
 
-The grid shows a reference for each family. For a dial or a repeated panel, use the actual shared geometry. [Alarm clock](https://icons.keypaste.com/grid/#alarm-clock-off) has a 16-unit dial centred at (12, 13). [Timer](https://icons.keypaste.com/grid/#timer) moves that centre to (12, 13.5) and shares a 17.25-unit compact dial with One-time code. A control can need a different centre to make room for an attachment. Keep the drawing centred optically as a whole.
+The grid shows a reference for each family. For a dial or a repeated panel, use the actual shared geometry. [Alarm clock](https://icons.notinferred.com/grid/#alarm-clock-off) has a 16-unit dial centred at (12, 13). [Timer](https://icons.notinferred.com/grid/#timer) moves that centre to (12, 13.5) and shares a 17.25-unit compact dial with One-time code. A control can need a different centre to make room for an attachment. Keep the drawing centred optically as a whole.
 
-[Download the layered SVG grid](https://icons.keypaste.com/keypaste-grid.svg). Keep the drawing layer and the guide you need. Hide the guides and inspect the icon in a row before export. The grid applies to interface drawings. A website or tool mark keeps its original proportions.
+[Download the layered SVG grid](https://icons.notinferred.com/icons-grid.svg). Keep the drawing layer and the guide you need. Hide the guides and inspect the icon in a row before export. The grid applies to interface drawings. A website or tool mark keeps its original proportions.
 
 ## 4. Reuse established shapes
 
@@ -116,7 +116,7 @@ Switch between the two drawings at 16 px. The shared parts should stand still. I
 
 Inspect both sides of a contour enlarged, then check at actual size on light and dark. For filled marks, look for stray islands, slivers and pinched openings. Preserve a deliberate point or cut that identifies the mark.
 
-Check **how the strokes leave a shared point**. On [Globe](https://icons.keypaste.com/grid/#globe), the longitude and outer circle must separate promptly at both poles. On [Wrench](https://icons.keypaste.com/grid/#wrench), compare the jaw opening on both sides of the handle axis. Draw shared edges once. Inspect an enlarged junction and then its weight at 16 px. Record a reason for an intentional tangent such as a note stem.
+Check **how the strokes leave a shared point**. On [Globe](https://icons.notinferred.com/grid/#globe), the longitude and outer circle must separate promptly at both poles. On [Wrench](https://icons.notinferred.com/grid/#wrench), compare the jaw opening on both sides of the handle axis. Draw shared edges once. Inspect an enlarged junction and then its weight at 16 px. Record a reason for an intentional tangent such as a note stem.
 
 ## 6. Keep the part people remember
 
@@ -138,7 +138,7 @@ Squint at the row. If one shape pulls attention away from the text, reduce its a
 
 ## 8. Let the surface supply colour
 
-Use `currentColor`. The host chooses muted ink at rest and the accent on selection. The same geometry must work on dark surfaces, in high contrast and on a light page where the extension needs it. Keep selection fills, tile corners, focus rings, timers and badges outside the SVG.
+Use `currentColor`. The host chooses muted ink at rest and the accent on selection. The same geometry must work on dark surfaces, in high contrast and on a light page when needed. Keep selection fills, tile corners, focus rings, timers and badges outside the SVG.
 
 Keep the name visible. Hide a repeated decorative mark from assistive technology. Give an icon-only control an accessible action name such as “Copy address”. State changes need words or a change of shape as well as colour.
 
@@ -154,11 +154,11 @@ Use a line for a straight edge, an arc for a circle and the simplest curve that 
 
 Keep the canonical SVG to a single path on the 24-unit grid, with at most three decimal places. Spend precision on a join or curve where rounding would move the ink. Compare the rendering before and after simplifying, and measure the compressed pack. Keep optional small versions separate.
 
-The [geometry checks](https://github.com/notinferred/keypaste-icons/blob/main/test/geometry.test.mjs) flag empty moves, repeated contours, zero-length lines and arcs, and stroke ends that cross a contour by less than a cap radius. In a filled mark, tracing a hole twice can fill it back in. Test a point inside each defining opening and another on the surrounding ink. Check the image too. A curve can be valid while its gap is too small to see.
+The [geometry checks](https://github.com/notinferred/icons/blob/main/test/geometry.test.mjs) flag empty moves, repeated contours, zero-length lines and arcs, and stroke ends that cross a contour by less than a cap radius. In a filled mark, tracing a hole twice can fill it back in. Test a point inside each defining opening and another on the surrounding ink. Check the image too. A curve can be valid while its gap is too small to see.
 
 ## Optional motion
 
-Give a moving part a name and a pivot in the same 24-unit space. Keep the resting path intact and the state readable without movement. Transform only the part that explains the action. The [motion anchors](https://icons.keypaste.com/motion/) describe the optional static export.
+Give a moving part a name and a pivot in the same 24-unit space. Keep the resting path intact and the state readable without movement. Transform only the part that explains the action. The [motion anchors](https://icons.notinferred.com/motion/) describe the optional static export.
 
 ## Review a drawing
 
@@ -170,6 +170,6 @@ Give a moving part a name and a pivot in the same 24-unit space. Keep the restin
 
 ## References
 
-Compare the tasks other libraries cover before drawing a family. [Lucide](https://lucide.dev/icons/calendar-clock) pairs a calendar with a time. [Tabler](https://tabler.io/icons/icon/clock-check) puts a result on a clock. [Phosphor](https://github.com/phosphor-icons/core/tree/main/assets/regular) distinguishes snoozing from silencing a bell. [Octicons](https://primer.style/octicons/) distinguishes draft and closed pull requests. Choose the states that matter here and draw each from the same keypaste base. For technologies, check the project name against [Devicon](https://github.com/devicons/devicon) and [Simple Icons](https://github.com/simple-icons/simple-icons), then verify the symbol with its owner.
+Compare the tasks other libraries cover before drawing a family. [Lucide](https://lucide.dev/icons/calendar-clock) pairs a calendar with a time. [Tabler](https://tabler.io/icons/icon/clock-check) puts a result on a clock. [Phosphor](https://github.com/phosphor-icons/core/tree/main/assets/regular) distinguishes snoozing from silencing a bell. [Octicons](https://primer.style/octicons/) distinguishes draft and closed pull requests. Choose the states that matter here and draw each from the same base icon. For technologies, check the project name against [Devicon](https://github.com/devicons/devicon) and [Simple Icons](https://github.com/simple-icons/simple-icons), then verify the symbol with its owner.
 
-[Lucide's design language](https://lucide.dev/contribute/icons/design-principles#icon-design-principles) informs the grid, spacing and small-size checks. See also its [specification](https://lucide.dev/contribute/icons/specification) and [code conventions](https://lucide.dev/contribute/icons/code-conventions). Its [position on logos](https://lucide.dev/brand-logo-statement) explains why service marks need different treatment. [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/CONTRIBUTING.md#adding-or-updating-an-icon) informs source tracking and monochrome preparation. [IBM's UI icons](https://www.ibm.com/design/language/iconography/ui-icons/design/) and [Apple's icon guidance](https://developer.apple.com/design/human-interface-guidelines/icons) inform proportional sizing and optical alignment. The sizes, emphasis and roles here follow keypaste.
+[Lucide's design language](https://lucide.dev/contribute/icons/design-principles#icon-design-principles) informs the grid, spacing and small-size checks. See also its [specification](https://lucide.dev/contribute/icons/specification) and [code conventions](https://lucide.dev/contribute/icons/code-conventions). Its [position on logos](https://lucide.dev/brand-logo-statement) explains why service marks need different treatment. [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/CONTRIBUTING.md#adding-or-updating-an-icon) informs source tracking and monochrome preparation. [IBM's UI icons](https://www.ibm.com/design/language/iconography/ui-icons/design/) and [Apple's icon guidance](https://developer.apple.com/design/human-interface-guidelines/icons) inform proportional sizing and optical alignment. Our size choices come from the [rendering study](https://icons.notinferred.com/research/).

@@ -74,10 +74,9 @@ export function sizePreview({ icon, label, copy }) {
       sample(item.d, 'Smooth vector', true)
       sample(item.d, 'Pixels at ' + scale + '×')
     }
-    let detail = item.small
+    const detail = item.small
       ? 'Use the small drawing through ' + smallLimit + ' px. ' + item.smallReason
       : 'One drawing at every size. Select a size above to inspect its pixels.'
-    if (key === 'services/keypaste') detail = 'Iris 02 uses one drawing at every size. Keep the keyhole and lower gap open.'
     if (key === 'services/spotify' || key === 'services/docker') detail = 'Inspection only at small sizes. ' + item.drawing
     note.textContent = detail
     file.textContent = useSmall ? 'Download small SVG' : 'Download standard SVG'

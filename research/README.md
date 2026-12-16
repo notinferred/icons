@@ -2,19 +2,19 @@
 
 Keep 16 px for ordinary controls and 18 px for an item header. Use 14 px for simple hover actions. Reserve 12 px for direction cues. A thicker stroke helps some small marks and closes openings in others.
 
-Read [The space inside an icon](https://icons.keypaste.com/research/construction/) for the construction study, measured gaps, corners and separate rules for website and tool marks.
+Read [The space inside an icon](https://icons.notinferred.com/research/construction/) for the construction study, measured gaps, corners and separate rules for website and tool marks.
 
-The first study measured 439 drawings. We used those findings to redraw families and fill coverage gaps. The [follow-up](https://icons.keypaste.com/research/#optical-sizing) measures all 512 current controls. [Inspect any control on the grid](https://icons.keypaste.com/grid/#passkey).
+The first study measured 439 drawings. We used those findings to redraw families and fill coverage gaps. The [follow-up](https://icons.notinferred.com/research/#optical-sizing) measures all 512 current controls. [Inspect any control on the grid](https://icons.notinferred.com/grid/#passkey).
 
 ## What we tested
 
-On 16 December 2026 we rendered [439 interface drawings](https://github.com/notinferred/keypaste-icons/tree/1c58cf0332be9ebb54b94aeaca492991fa062f0c/icons/interface) at eight sizes, four stroke weights and two pixel densities in Chromium and WebKit. These are **drawing checks**. They measure whether pieces and openings survive rasterisation. A person still has to judge the meaning.
+On 16 December 2026 we rendered [439 interface drawings](https://github.com/notinferred/icons/tree/1c58cf0332be9ebb54b94aeaca492991fa062f0c/icons/interface) at eight sizes, four stroke weights and two pixel densities in Chromium and WebKit. These are **drawing checks**. They measure whether pieces and openings survive rasterisation. A person still has to judge the meaning.
 
 A 1.6-unit stroke on a 24-unit grid is 0.80 CSS px at 12 px, 0.93 at 14 px, 1.07 at 16 px and 1.20 at 18 px. At 2× those widths cover twice as many device pixels. The apparent size on the page stays the same.
 
 ## Stroke experiment
 
-Each cell counts drawings that need a closer look on a 1× display. Lower is better for this test. The **1.6** column uses the existing keypaste stroke. All four columns use the same paths, including the small drawing through 18 px where one existed.
+Each cell counts drawings that need a closer look on a 1× display. Lower is better for this test. The **1.6** column uses the default stroke. All four columns use the same paths, including the small drawing through 18 px where one existed.
 
 | Size | 1.4 | 1.6 | 1.8 | 2.0 |
 | --- | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ A fixed-width pen at 16 px almost doubled the flags, from 44 to 86. In a native 
 
 ## Optical sizing
 
-The current set uses a **1.6-unit stroke**. It scales with the icon. Eighteen controls also have a compact drawing through 18 px. For example, the [six-dot timer](https://icons.keypaste.com/grid/#one-time-code) gains a little space between the marks. The [key attachment](https://icons.keypaste.com/grid/#file-key) keeps its steps and gives the host more room.
+The current set uses a **1.6-unit stroke**. It scales with the icon. Eighteen controls also have a compact drawing through 18 px. For example, the [six-dot timer](https://icons.notinferred.com/grid/#one-time-code) gains a little space between the marks. The [key attachment](https://icons.notinferred.com/grid/#file-key) keeps its steps and gives the host more room.
 
 We tested nine weights between 1.4 and 2.0 on all 512 controls. Each cell below shows the count at a pixel-aligned origin followed by the count across four positions. The latter includes the aligned origin and a half device pixel shift horizontally, vertically and in both directions. Each icon counts once per cell even if several positions fail. Results are for 1×.
 
@@ -67,11 +67,11 @@ We tested nine weights between 1.4 and 2.0 on all 512 controls. Each cell below 
 
 At 16 px, a 1.55-unit pen helps four cases across positions while introducing five aligned failures. At 12 px the 1.8 pen saves one aligned case and adds one across positions. This gives little reason for a universal size curve. A constant 1.6 **screen-pixel** stroke flagged 63 at 16 px. Apply the scale to the pen exactly once.
 
-Try [Globe at 16 px](https://icons.keypaste.com/grid/#globe). Choose **Half-pixel offset** at 1×. The horizontal and vertical placements each passed alone. Moving both axes together changed the count. At this size 10 controls flagged on the horizontal shift, 14 on the vertical shift and 9 on both axes together. Some appear more than once, leaving 28 distinct controls to check. Align the origin of the icon box first.
+Try [Globe at 16 px](https://icons.notinferred.com/grid/#globe). Choose **Half-pixel offset** at 1×. The horizontal and vertical placements each passed alone. Moving both axes together changed the count. At this size 10 controls flagged on the horizontal shift, 14 on the vertical shift and 9 on both axes together. Some appear more than once, leaving 28 distinct controls to check. Align the origin of the icon box first.
 
 At 2× the 1.6-unit path passed this count test at every sampled position and size. For 1×, centre 16 px artwork in a 30 px row with seven whole pixels on either side. Prefer 16 or 18 px when a detail matters. At 12 px even well-aligned artwork can lose lines. The control’s label and hit area need their own space.
 
-[Alarm clock off](https://icons.keypaste.com/grid/#alarm-clock-off) keeps the dial, bells and feet in place. Its diagonal runs through the dial, replacing the hands. A full-canvas slash had obscured a bell and a foot. The [server family](https://icons.keypaste.com/grid/#registry) uses the same two trays across states. These controls retained their stroke and opening counts at all four placements from 14 px up. Check their silhouettes separately at 12 px.
+[Alarm clock off](https://icons.notinferred.com/grid/#alarm-clock-off) keeps the dial, bells and feet in place. Its diagonal runs through the dial, replacing the hands. A full-canvas slash had obscured a bell and a foot. The [server family](https://icons.notinferred.com/grid/#registry) uses the same two trays across states. These controls retained their stroke and opening counts at all four placements from 14 px up. Check their silhouettes separately at 12 px.
 
 ## After the redraw
 
@@ -88,7 +88,7 @@ The first two columns use the same 439 IDs on a 1× display with aligned origins
 | 32 px | 3 | 0 | 0 | 0 |
 | 48 px | 3 | 0 | 0 | 0 |
 
-These are the sizes we used during design. The aligned results are sensitive to that choice. At 16 px, 28 icons still flag at some half-pixel placement. A single 50% cutoff is stricter. See the [nine-weight results](https://icons.keypaste.com/research/weights.json) for that count, the [current review](https://icons.keypaste.com/research/review.json) for the aligned cases and the [original study](https://icons.keypaste.com/research/baseline.json) for the initial paths’ results. A passing count can still hide an uneven junction or an unclear metaphor.
+These are the sizes we used during design. The aligned results are sensitive to that choice. At 16 px, 28 icons still flag at some half-pixel placement. A single 50% cutoff is stricter. See the [nine-weight results](https://icons.notinferred.com/research/weights.json) for that count, the [current review](https://icons.notinferred.com/research/review.json) for the aligned cases and the [original study](https://icons.notinferred.com/research/baseline.json) for the initial paths’ results. A passing count can still hide an uneven junction or an unclear metaphor.
 
 ## Guidelines by size
 
@@ -103,9 +103,9 @@ These are the sizes we used during design. The aligned results are sensitive to 
 
 ## What we learned
 
-[Lucide](https://lucide.dev/contribute/icons/design-principles#icon-design-principles) gives a useful construction grid, a one-unit outside margin and a two-unit gap to try between parts. We keep those starting points. The weight trial above supports retaining the lighter keypaste line at the primary row size.
+[Lucide](https://lucide.dev/contribute/icons/design-principles#icon-design-principles) gives a useful construction grid, a one-unit outside margin and a two-unit gap to try between parts. We keep those starting points. The weight trial above supports retaining the lighter line at the primary row size.
 
-[IBM](https://www.ibm.com/design/language/iconography/ui-icons/design/) draws on a larger source grid and allows optical corrections. [Atlassian](https://atlassian.design/foundations/iconography/) uses reference shapes to balance broad, round and narrow objects. A circle can extend farther than a square with the same apparent weight. The actual keypaste circle, square, file and window provide the guides.
+[IBM](https://www.ibm.com/design/language/iconography/ui-icons/design/) draws on a larger source grid and allows optical corrections. [Atlassian](https://atlassian.design/foundations/iconography/) uses reference shapes to balance broad, round and narrow objects. A circle can extend farther than a square with the same apparent weight. The actual circle, square, file and window provide the guides.
 
 [Carbon](https://carbondesignsystem.com/elements/icons/usage/) pairs icon and text sizes. [Fluent](https://fluent2.microsoft.design/iconography) uses predictable modifier placement. We check the shape in its row, preserve the base and reuse the same lower-right key, search lens or clock when space permits.
 
@@ -121,7 +121,7 @@ We compared the six interface collections below. After lowercasing names and col
 | Reuse eight | Home finds House, Person finds User and Microphone finds Mic. Cube, Chart Scatter, Maximize, Minimize and Sparkle also map to existing controls. |
 | Reserve one | A diamond is reserved for agent activity and access. A general diagram glyph must not imply that permission. |
 
-The [173-name comparison](https://icons.keypaste.com/research/coverage.csv) records the sources and the decision for each name. A second review grouped equivalent actions with different names. For example, all six have a way to show approval with a thumb, with four different spellings. The [33 additional controls](https://icons.keypaste.com/research/actions.csv) also cover specific workflows, including copying successfully, removing a key and moving a file out. An empty row of source matches means we selected the action for its use here. The comparison checks names and purpose. All interface paths are drawn from keypaste shapes.
+The [173-name comparison](https://icons.notinferred.com/research/coverage.csv) records the sources and the decision for each name. A second review grouped equivalent actions with different names. For example, all six have a way to show approval with a thumb, with four different spellings. The [33 additional controls](https://icons.notinferred.com/research/actions.csv) also cover specific workflows, including copying successfully, removing a key and moving a file out. An empty row of source matches means we selected the action for its use here. The comparison checks names and purpose. All interface paths are drawn from shared shapes.
 
 ## Catalogs compared
 
@@ -136,11 +136,11 @@ The [173-name comparison](https://icons.keypaste.com/research/coverage.csv) reco
 | [Devicon](https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons) | One directory per project | 657 |
 | [Simple Icons](https://github.com/simple-icons/simple-icons/tree/e435c5fbddb13e490f4746281cda378a3c9e7001/icons) | Project slugs | 3,478 |
 
-We checked tool marks separately. Among 402 names common to Devicon and Simple Icons, 197 matched a website or tool ID or name in the starting catalog after removing punctuation and spaces. All 402 now resolve to artwork. We added the 205 missing names and separated two misleading matches. Polygon Network has its own mark apart from the publication. Traefik Proxy has its own entry apart from the vendor. Seven more marks complete the [alert channel selection](https://icons.keypaste.com/#category/alert-channels) alongside four existing services. A website entry can serve the same identity where its artwork matches. See [the project comparison](https://icons.keypaste.com/research/tools.csv). An upstream entry alone is insufficient to publish a logo. Check the owner’s current artwork, attribution and permitted size.
+We checked tool marks separately. Among 402 names common to Devicon and Simple Icons, 197 matched a website or tool ID or name in the starting catalog after removing punctuation and spaces. All 402 now resolve to artwork. We added the 205 missing names and separated two misleading matches. Polygon Network has its own mark apart from the publication. Traefik Proxy has its own entry apart from the vendor. Seven more marks complete the [alert channel selection](https://icons.notinferred.com/#category/alert-channels) alongside four existing services. A website entry can serve the same identity where its artwork matches. See [the project comparison](https://icons.notinferred.com/research/tools.csv). An upstream entry alone is insufficient to publish a logo. Check the owner’s current artwork, attribution and permitted size.
 
 ## How to repeat it
 
-The [measurement script](https://github.com/notinferred/keypaste-icons/blob/main/scripts/measure.mjs) uses the local browser engines through Playwright. The gallery and packs have no Playwright dependency. With Playwright and its browsers installed, run `node scripts/measure.mjs` in the icon repository. Append the full Git revision in the [baseline results](https://github.com/notinferred/keypaste-icons/blob/main/research/baseline.json) to repeat the initial trial. The script reads only SVGs and aliases from that revision.
+The [measurement script](https://github.com/notinferred/icons/blob/main/scripts/measure.mjs) uses the local browser engines through Playwright. The gallery and packs have no Playwright dependency. With Playwright and its browsers installed, run `node scripts/measure.mjs` in the icon repository. Append the full Git revision in the [baseline results](https://github.com/notinferred/icons/blob/main/research/baseline.json) to repeat the initial trial. The script reads only SVGs and aliases from that revision.
 
 For an updated set, save the standard run to `node scripts/measure.mjs > research/review.json` and the second run to `node scripts/measure.mjs --weights > research/weights.json`. The verification suite matches the path digest and the overlapping counts. Update the tables with the new measurements. Regenerate the separate spacing samples with `node scripts/spacing.mjs > research/spacing.csv`.
 

@@ -22,7 +22,7 @@
   ! Cache-Control
   Cache-Control: public, no-transform, max-age=0, must-revalidate
 
-/brand/
+/packages/
   ! Cache-Control
   Cache-Control: public, no-transform, max-age=0, must-revalidate
 

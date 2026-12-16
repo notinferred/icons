@@ -35,9 +35,9 @@ const tools = gallery.filter(i => i.pack === 'tools')
 const small = matchMedia('(max-width: 820px)')
 const quantity = sites.reduce((n, i) => n + i.sites.length, 0)
 const revision = manifest.catalog.sha256.slice(0, 12)
-const source = 'https://github.com/notinferred/keypaste-icons/blob/main/'
+const source = 'https://github.com/notinferred/icons/blob/main/'
 const controls = 'key lock globe copy shield vault fingerprint terminal file-text database folder credit-card wifi eye link user'.split(' ')
-const brands = 'keypaste github openai google claude figma vercel notion apple spotify discord reddit youtube instagram x slack bluesky twitch docker dropbox stripe netlify microsoft googlegemini'.split(' ')
+const brands = 'github openai google claude figma vercel notion apple spotify discord reddit youtube instagram x slack bluesky twitch docker dropbox stripe netlify microsoft googlegemini'.split(' ')
 const categories = new Map(taxonomy.categories.map(c => [c.id, c]))
 const collections = { interface: 'Interface', development: 'Dev tools', websites: 'Everyday sites' }
 const development = new Set()
@@ -68,12 +68,12 @@ const packs = { interface: 'Interface', core: 'Core websites', extra: 'Extra web
 $('#intro').textContent = format(ui.length) + ' interface icons, ' + tools.length + ' tools and ' + format(sites.length) + ' marks for ' + format(quantity) + ' websites.'
 $('#revision').textContent = revision
 $('#current-version').textContent = 'This page shows catalog ' + revision + '.'
-$('#save-snapshot').download = 'keypaste-catalog-' + revision + '.json'
+$('#save-snapshot').download = 'icons-catalog-' + revision + '.json'
 
 let category
 let family = 'all'
 let pack = 'all'
-let selected = findEntry(location.hash.slice(1)) ?? byKey.get('services/keypaste')
+let selected = findEntry(location.hash.slice(1)) ?? byKey.get('interface/key')
 const pageSize = 84
 let toastTimer
 const query = $('#search')
@@ -126,7 +126,6 @@ function enrich(i) {
     meta.append(make('p', 'Small version through ' + smallLimit + ' px. ' + i.smallReason))
     links.append(link('Small SVG', 'small/' + keyOf(i) + '.svg', true))
   }
-  if (i.id === 'keypaste') links.prepend(link('Brand guidelines', '/brand/'))
   else if (i.pack !== 'interface') {
     const section = i.lettermark ? 'lettermarks' : i.pack === 'tools' ? 'tool-marks' : 'website-marks'
     links.append(link('Drawing rules', '/research/construction/#' + section))
@@ -335,7 +334,7 @@ function showCategory(c) {
   $('#clear-category').setAttribute('aria-label', 'Clear category, ' + c.name)
   $('#category-download').textContent = c === channels ? 'Download all ' + channels.items.length + ' SVGs' : 'Download category ZIP'
   $('#category-download').href = manifest.categories[c.id].path
-  $('#category-download').download = 'keypaste-' + c.id + '.zip'
+  $('#category-download').download = 'icons-' + c.id + '.zip'
   render()
   select(byKey.get(c.items[0]))
 }
@@ -505,7 +504,7 @@ $('#check').onclick = async () => {
   } finally { $('#check').disabled = false }
 }
 
-const storageKey = 'keypaste-icons.version.1'
+const storageKey = 'icons.version.1'
 const memory = $('#memory')
 const note = memory.textContent
 const summary = $('#summary')

@@ -36,7 +36,7 @@ figcaption { grid-column: 1 / -1; text-align: center; margin-top: 12px; font-siz
 .ink a:first-child { color: var(--muted) }
 .ink a:nth-child(2) { background: var(--selected); color: var(--accent) }
 .ink a:nth-child(2) small { color: var(--link) }
-.ink a:nth-child(3) { background: #f6f7f9; color: #03060c }
+.ink a:nth-child(3) { background: #fbfaf7; color: #111211 }
 .ink a:nth-child(3) small { color: #475363 }
 @media (max-width: 960px) {
   .guide { display: block; max-width: 768px; padding-block: 40px 56px }

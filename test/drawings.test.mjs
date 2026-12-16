@@ -9,15 +9,21 @@ import { readSvg, toSvg, validatePath } from '../lib/drawing.mjs'
 const source = JSON.parse(readFileSync(new URL('../services.json', import.meta.url), 'utf8'))
 const { packs, gallery } = collect()
 
-test('Iris uses the same unboxed silhouette in both colour treatments and on every gallery page', () => {
+test('the library uses the supplied transparent publisher symbol and adaptive favicon', () => {
   const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
-  const master = read('brand/iris.svg')
-  assert.match(master, /^<svg [^>]+>\s*<path fill="currentColor" d="[^"]+"\/>\s*<\/svg>\s*$/)
-  assert.equal(read('brand/app-icon.svg'), master.replace('currentColor', '#F2F2F0'))
-  for (const page of ['index', 'principles', 'brand', '404']) {
+  for (const asset of ['symbol', 'symbol-reverse', 'notinferred', 'notinferred-reverse']) {
+    const mark = read('identity/' + asset + '.svg')
+    assert.doesNotMatch(mark, /<rect/)
+    assert.match(mark, /rotate\(-26 50 50\)/)
+    assert.match(mark, /<ellipse /)
+  }
+  assert.match(read('identity/favicon.svg'), /prefers-color-scheme:dark/)
+  for (const page of ['index', 'principles', 'grid', '404']) {
     const html = read('preview/' + page + '.html')
-    assert.match(html, /rel="icon"[^>]+href="\/brand\/iris.svg"/)
-    assert.match(html, /rel="icon"[^>]+href="\/brand\/app-icon.svg" media="\(prefers-color-scheme: dark\)"/)
+    assert.match(html, /rel="icon"[^>]+href="\/identity\/favicon.svg"/)
+    assert.ok(html.includes(page === '404' ? '/identity/symbol-reverse.svg' : '/identity/notinferred-reverse.svg'))
+    if (page !== '404') assert.match(html, /<span>icons<\/span>/)
+    assert.doesNotMatch(html, /\/brand\/|keypaste\.com|Iris/)
   }
 })
 

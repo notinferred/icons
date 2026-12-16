@@ -3,7 +3,6 @@ import { smallLimit, toSvg } from '../lib/drawing.mjs'
 import { collect, collectInterface, compile, iconKey, family, sha256 } from './packs.mjs'
 import { taxonomy } from './taxonomy.mjs'
 import { zip } from './zip.mjs'
-import { brand } from './brand.mjs'
 import { drawingGuides } from './fit.mjs'
 import { template } from './grid.mjs'
 import { guide, research, construction, motion } from './guide.mjs'
@@ -45,7 +44,7 @@ for (const { kind } of packs) {
     entries.set(family(members[0]) + '.json', JSON.stringify(metadata, null, 2) + '\n')
   }
   const archive = zip(entries)
-  const name = 'keypaste-' + kind + '.zip'
+  const name = 'icons-' + kind + '.zip'
   files.set(name, archive)
   archives[kind] = { path: name, bytes: archive.length, sha256: sha256(archive) }
 }
@@ -65,11 +64,11 @@ if (!interfaceOnly) {
   const data = Buffer.from(json(small) + '\n')
   const archive = zip(drawings)
   files.set('small.json', data)
-  files.set('keypaste-small.zip', archive)
+  files.set('icons-small.zip', archive)
   manifest.small = {
     icons: Object.keys(small.icons).length, maxSize: smallLimit,
     path: 'small.json', bytes: data.length, sha256: sha256(data),
-    archive: { path: 'keypaste-small.zip', bytes: archive.length, sha256: sha256(archive) }
+    archive: { path: 'icons-small.zip', bytes: archive.length, sha256: sha256(archive) }
   }
   const index = json(categories) + '\n'
   files.set('taxonomy.json', index)
@@ -104,12 +103,9 @@ if (!interfaceOnly) {
   channels.set('channels.json', JSON.stringify({ smallLimit, items: selection }, null, 2) + '\n')
   addCredits(channels, true)
   const dataZip = zip(channels)
-  const channelPath = 'keypaste-alert-channels.zip'
+  const channelPath = 'icons-alert-channels.zip'
   files.set(channelPath, dataZip)
   manifest.channels = { path: channelPath, icons: selection.length, bytes: dataZip.length, sha256: sha256(dataZip) }
-  brand(read, files)
-  const path = 'keypaste-brand.zip'
-  manifest.brand = { path, bytes: files.get(path).length, sha256: sha256(files.get(path)) }
 }
 manifest.archives = archives
 files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n')
@@ -132,7 +128,7 @@ if (!interfaceOnly) {
     .replace('<!-- catalog -->', () => json({ gallery, manifest, taxonomy: categories, redirects }))
   files.set('index.html', html)
   const article = read('preview/principles.html').toString()
-  files.set('keypaste-grid.svg', template())
+  files.set('icons-grid.svg', template())
   const fit = drawingGuides(gallery, JSON.parse(read('research/review.json')), JSON.parse(read('research/weights.json')))
   files.set('grid/index.html', read('preview/grid.html').toString()
     .replace('<!-- drawing-guides -->', () => json(fit)))
@@ -144,10 +140,16 @@ if (!interfaceOnly) {
     files.set('research/' + file, read('research/' + file))
   }
   files.set('guide.css', read('preview/guide.css'))
-  for (const file of ['style.css', 'grid.css', 'grid.js', 'viewer.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2', 'backdrop.jpg',
+  for (const file of ['style.css', 'grid.css', 'grid.js', 'viewer.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2',
     '_headers', '404.html']) files.set(file, read('preview/' + file))
   for (const file of ['lib/drawing.mjs', 'lib/parts.mjs', 'lib/changes.mjs', 'SOURCES.md', 'LICENSE', 'PRINCIPLES.md',
-    'services.json']) files.set(file, read(file))
+    'services.json', 'identity/notinferred.svg', 'identity/notinferred-reverse.svg',
+    'identity/symbol.svg', 'identity/symbol-reverse.svg', 'identity/favicon.svg']) files.set(file, read(file))
+
+  // Published downloads keep their former URLs. New links and the manifest use the library name.
+  for (const file of ['interface.zip', 'core.zip', 'extra.zip', 'tools.zip', 'small.zip', 'alert-channels.zip', 'grid.svg']) {
+    files.set('keypaste-' + file, files.get('icons-' + file))
+  }
 }
 
 const dist = new URL(interfaceOnly ? 'dist-interface/' : 'dist/', root)
