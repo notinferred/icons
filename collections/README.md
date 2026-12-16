@@ -1,27 +1,25 @@
 # UI drawings
 
-UI Awesome 2.0.0 was supplied by its rights holder for publication under AGPL-3.0-only. This selection contains the 963 interface controls in 25 themes. The material names are lookup aliases. There is no external font or service requirement.
-
-[Compare every drawing](https://icons.notinferred.com/ui/) or [browse the library](https://icons.notinferred.com/#interface). A pair compares the input and the chosen drawing. Updated controls compare the previous library version against its replacement. A single drawing keeps its original shape.
+These [additional controls](https://icons.notinferred.com/#interface) use the same 24-unit grid as the core library. The UI drawings incorporate artwork and Material lookup names from UI Awesome 2.0.0, distributed with permission under AGPL-3.0-only.
 
 ## Using the files
 
-- **Standard** uses the library's 1.6-unit rounded strokes. Solid details and cutouts use one expanded path. All drawings use `currentColor`.
-- **Regular** and **Bold** use filled outlines expanded from the chosen centerlines at 1.5 and 2 units. Use nonzero winding and no stroke.
-- **Editable** keeps the 1.6-unit centerlines, fills and cutouts. Use a separate image for each SVG or make inline mask IDs unique for repeated instances. The standard collection needs no masks.
+- **Standard** uses 1.6-unit rounded strokes. A drawing with solid details or transparent cutouts uses one expanded path. Each SVG inherits `currentColor`.
+- **Regular** and **Bold** use filled outlines expanded from the same centreline at 1.5 and 2 units. Use nonzero winding and no stroke.
+- **Editable** keeps the 1.6-unit centrelines, fills and cutouts. Use a separate image for each SVG or make inline mask IDs unique for repeated instances. The standard collection needs no masks.
 
-`/icons/ui/NAME.svg` works for every input name. `/ui/regular/NAME.svg`, `/ui/bold/NAME.svg` and `/ui/editable/NAME.svg` select the other formats.
+`/icons/ui/NAME.svg` serves the standard drawing. `/ui/regular/NAME.svg`, `/ui/bold/NAME.svg` and `/ui/editable/NAME.svg` select the other formats.
 
-`ui.json` contains only the additional drawings. Use `icons[id]` as a centerline unless `solid` includes the ID. For a name in `aliases`, look up its target in `interface.json`. Use `material.json` from a complete ZIP to translate legacy identifiers.
+`ui.json` contains the additional drawings. Use `icons[id]` as a centreline unless `solid` includes the ID. For a name in `aliases`, look up its target in `interface.json`. Use `material.json` from a complete ZIP to translate older names.
 
-## How the selection is built
+## Editing
 
-`source.json` records the version, count, themes and digest of the supplied inputs. Regenerate `ui/` from a distribution with `node collections/import.mjs /path/to/dist /path/to/staging` and compare it with the committed tables. The build works offline from these tables. Imports are scoped to the UI distribution.
+The theme tables in `collections/ui/` are the editable sources. Each entry has a `base` linking to a core interface icon or a `drawing`. Use `d` for strokes and `df` for fills. An optional `knock` silhouette or `cut` centreline clears space behind the modifier in `b`. A matrix `m` positions the complete drawing.
 
-`adjustments.json` records explicit reuse, revised drawings and the reason for each intervention. An equivalent result suppresses redundant pairs after geometric cleanup. `previous.json` preserves the previous library paths for existing controls that changed during this review.
+Rebuild the expanded paths with `node collections/prepare.mjs`. This contributor step uses uv and pinned Python dependencies. The everyday build checks the digest of the paths and expansion code and needs no Python tooling.
 
-Rebuild the expanded weights with `node collections/prepare.mjs`. This optional contributor step needs uv. The script pins its Python dependencies and records a digest of the selected paths and expansion code. Run `npm run verify` before committing. Verify the small-size samples in a browser on light and dark surfaces as well.
+## Verification
 
-With Playwright and its Chromium and WebKit binaries installed, run `node collections/check-render.mjs` after the full build. It decodes all four SVG styles across the physical sizes used by 12, 14, 16, 18, 20, 24, 32 and 48 px layouts at 1× and 2×. It checks for empty or clipped drawings and compares expanded paths against the same editable controls at the matching pen width. The 96 px comparison flags both a large overall change and concentrated errors such as pinholes at a join. Passing this test does not establish that someone will recognise a subject. Compare the silhouettes at actual size.
+Run `npm run verify`. With Playwright and its Chromium and WebKit binaries installed, follow it with `node collections/check-render.mjs`. It decodes all four SVG styles across the physical sizes used by 12, 14, 16, 18, 20, 24, 32 and 48 px layouts at 1× and 2×. The 96 px comparison detects both large differences and concentrated errors such as pinholes. Check recognition at actual size on both light and dark surfaces.
 
 [Source and license](https://github.com/notinferred/icons)

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { crc32, gunzipSync, inflateRawSync } from 'node:zlib'
 import { sha256 } from './packs.mjs'
 import { createCatalog } from '../lib/catalog.mjs'
 import { compareCatalogs } from '../lib/changes.mjs'
 import { readSvg, toSvg, smallLimit } from '../lib/drawing.mjs'
+import { collectionItems } from '../collections/catalog.mjs'
 import { controlSvg } from '../collections/render.mjs'
 
 const read = file => readFileSync(new URL('../dist/' + file, import.meta.url))
@@ -72,29 +73,12 @@ for (const [kind, archive] of Object.entries(manifest.archives)) {
     assert.deepEqual(entries.get(member.key.split('/')[1] + '.svg'), bytes)
   }
 }
-const controls = json('ui/review.json')
-const names = new Set(controls.items.map(i => i.id))
-for (const [, id] of read('ui/index.html').toString().matchAll(/ id="([^"]+)"/g)) {
-  assert.ok(!names.has(id), 'UI comparison id shadows icon ' + id)
-}
-for (const i of controls.items) {
-  for (const [style, [width, height, margin]] of Object.entries(i.bounds)) {
-    assert.ok(width > 0 && height > 0 && margin >= (style === 'bold' ? .8 : 1), i.id)
-  }
-  assert.ok(controls.advice[i.group])
-}
-const coverage = read('ui/coverage.csv').toString().trim().split('\r\n').slice(1)
-assert.equal(coverage.length, controls.items.length)
-for (const [index, line] of coverage.entries()) {
-  const [id, theme, decision, key, changed, aliases, url] = line.split(',')
-  const i = controls.items[index]
-  assert.equal(i.id, id)
-  assert.equal(i.group, theme)
-  assert.ok(['added', 'cleaned', 'refined', 'kept', 'updated'].includes(decision))
-  assert.equal(key, i.base ? 'interface/' + i.base : 'ui/' + i.id)
-  assert.equal(changed, i.changed ? 'yes' : 'no')
-  for (const name of aliases.split(' ').filter(Boolean)) assert.equal(controls.material[name], id)
-  assert.equal(url, 'https://icons.notinferred.com/ui/#' + id)
+const controls = collectionItems()
+// Only downloadable SVGs belong in the UI formats directory.
+const formats = new URL('../dist/ui/', import.meta.url)
+assert.deepEqual(readdirSync(formats).sort(), ['bold', 'editable', 'regular'])
+for (const style of readdirSync(formats)) {
+  assert.deepEqual(readdirSync(new URL(style + '/', formats)).sort(), controls.items.map(i => i.id + '.svg').sort())
 }
 const extension = json('ui.json')
 const coreControls = json('interface.json')
@@ -185,13 +169,12 @@ for (const { key } of selection.items) {
 for (const filename of ['SOURCES.md', 'licenses/tool-notices.txt', 'licenses/Unlicense.txt']) {
   assert.deepEqual(channels.get(filename), read(filename))
 }
-const comparison = read('ui/index.html').toString()
 const guide = read('principles/index.html').toString()
 const grid = read('grid/index.html').toString()
 const research = read('research/index.html').toString()
 const construction = read('research/construction/index.html').toString()
 const motion = read('motion/index.html').toString()
-assert.doesNotMatch(html + guide + grid + research + construction + motion + comparison, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
+assert.doesNotMatch(html + guide + grid + research + construction + motion, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
 const embedded = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1])
 assert.equal(embedded.gallery.length, keys.size)
 assert.deepEqual(embedded.uiAliases, extension.aliases)
@@ -216,10 +199,9 @@ for (const i of fit.items) {
   assert.equal(i.small, small.icons['interface/' + i.id])
   assert.ok(i.standard.points.length)
 }
-for (const page of [html, guide, research, construction, motion, grid, comparison]) {
+for (const page of [html, guide, research, construction, motion, grid]) {
   for (const [, path] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const { pathname, hash } = new URL(path, 'https://icons.notinferred.com')
-    if (pathname === '/ui/' && hash) assert.ok(names.has(hash.slice(1)), path)
     if (pathname === '/grid/' && hash) assert.ok(ui.icons[hash.slice(1)], path)
     if (pathname !== '/') read(pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : ''))
   }

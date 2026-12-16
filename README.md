@@ -16,7 +16,7 @@
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
 | [Interface](https://icons.notinferred.com/#interface) | 512 | 16.7 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
-| [Additional controls](https://icons.notinferred.com/ui/) | 597 | 136.6 KB | [SVG ZIP](https://icons.notinferred.com/icons-ui.zip) · [JSON](https://icons.notinferred.com/ui.json) |
+| [Additional controls](https://icons.notinferred.com/#interface) | 597 | 136.6 KB | [SVG ZIP](https://icons.notinferred.com/icons-ui.zip) · [JSON](https://icons.notinferred.com/ui.json) |
 | [Core websites](https://icons.notinferred.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
 | Extra websites | 834 | 168.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
 | [Tools and platforms](https://icons.notinferred.com/#tools) | 301 | 85.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
@@ -27,9 +27,7 @@ The two website collections cover 1,006 exact hostnames. Related sites can share
 
 ## Additional UI drawings
 
-[Compare 963 UI Awesome names](https://icons.notinferred.com/ui/) in 25 themes. The optional pack adds 597 drawings to the 512 core controls. The other 366 names reuse core drawings, including [Key](https://icons.notinferred.com/ui/#key). [Updated](https://icons.notinferred.com/ui/?show=updated) shows seven changes to existing controls. [Refined](https://icons.notinferred.com/ui/?show=refined) shows the new drawings with visible edits. Use **Grid** to inspect the edges of [Skiing](https://icons.notinferred.com/ui/?grid=1#skiing) or [Bridge](https://icons.notinferred.com/ui/?grid=1#bridge).
-
-The [coverage CSV](https://icons.notinferred.com/ui/coverage.csv) lists every source ID, theme, decision, destination and Material alias. Of the 453 drawings in Added, 440 keep the supplied geometry and 13 have encoding corrections without visible changes.
+The optional UI pack adds 597 drawings to the 512 core controls. Browse [Skiing](https://icons.notinferred.com/#ui/skiing), [Bridge](https://icons.notinferred.com/#ui/bridge) and [Hand pointer](https://icons.notinferred.com/#ui/hand-pointer) alongside their related controls. The full downloads also accept 366 names linked to core drawings, including [Key](https://icons.notinferred.com/#interface/key).
 
 For all 963 names in one ZIP, choose [Standard](https://icons.notinferred.com/icons-ui-standard.zip), [Regular](https://icons.notinferred.com/icons-ui-regular.zip), [Bold](https://icons.notinferred.com/icons-ui-bold.zip) or [Editable](https://icons.notinferred.com/icons-ui-editable.zip). Each includes the same 1,128 Material name mappings. See the [format and source notes](collections/README.md) for paths, aliases and stroke settings.
 
@@ -168,7 +166,7 @@ Open the local review sheet to compare the supplied file with the current drawin
 2. Check the entire family at actual sizes on dark and light grounds. Compare unchanged parts of the base and its variants in place. Add a shared shape to the [family tests](test/families.test.mjs) when introducing a new modifier. Use the larger grid to inspect paths and gaps.
 3. For an optional small version, add the same relative filename under `small/` and a reason in [small/notes.json](small/notes.json). Keep all defining parts of the standard drawing.
 4. For a new core interface control add it to [a drawing family](scripts/families.mjs). When an interface path changes, follow the [measurement instructions](research/README.md#how-to-repeat-it) and refresh both results. Compare the drawings and review the placement flags before committing.
-5. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. For the additional controls, [check the UI outlines in both browser engines](collections/README.md#how-the-selection-is-built).
+5. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. For the additional controls, [check the UI outlines in both browser engines](collections/README.md#verification).
 
 The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.notinferred.com. Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. Deploy the main site first. The [old hostname](redirect/wrangler.jsonc) serves an independent static 308 redirect. Verify the new domain and TLS before deploying that configuration. The old domain preserves paths and query strings. Browsers carry over fragments.
 
