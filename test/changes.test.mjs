@@ -84,7 +84,7 @@ test('browser copies reproduce the downloadable snapshot using only public field
     sha256(JSON.stringify(catalog) + '\n'))
   assert.deepEqual(Object.keys(copy), ['version', 'sha256', 'icons'])
   for (const item of copy.icons) {
-    assert.deepEqual(Object.keys(item), ['key', 'name', 'pack', 'aliases', 'd', ...(item.small ? ['small'] : [])])
+    assert.deepEqual(Object.keys(item), ['key', 'name', 'pack', 'aliases', 'd', ...(item.accent ? ['accent'] : []), ...(item.small ? ['small'] : [])])
   }
   const saved = JSON.parse(JSON.stringify(copy))
   assert.deepEqual(await restore(saved), catalog)

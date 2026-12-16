@@ -318,9 +318,10 @@
   {
     "id": "cronradar",
     "name": "CronRadar",
-    "source": "https://cronradar.com/favicon.ico",
-    "art": "original",
-    "drawing": "CronRadar’s seven arms and the detached dot share one ink. Keep the upper-right gap open and the background transparent."
+    "source": "https://cronradar.com/icon.svg",
+    "art": "owner",
+    "accent": "#4B93FF",
+    "drawing": "Seven straight arms form the asterisk. Keep the blue dot separate in the upper right. The one-colour path includes the dot."
   },
   {
     "id": "crystal",

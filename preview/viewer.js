@@ -1,4 +1,4 @@
-import { drawingAtSize, smallLimit, toSvg } from './lib/drawing.mjs'
+import { drawingAtSize, smallLimit, splitInk, toSvg } from './lib/drawing.mjs'
 import { sameInk, sizePreview, widths } from './sizes.js'
 import { compareCatalogs, remember, restore, familyOf, keyOf } from './lib/changes.mjs'
 
@@ -97,9 +97,12 @@ function icon(i, size = 24) {
     svg.setAttribute('stroke-linecap', 'round')
     svg.setAttribute('stroke-linejoin', 'round')
   }
-  const path = document.createElementNS(svg.namespaceURI, 'path')
-  path.setAttribute('d', drawingAtSize(i, size))
-  svg.append(path)
+  for (const { d, fill } of splitInk(drawingAtSize(i, size), i.accent)) {
+    const path = document.createElementNS(svg.namespaceURI, 'path')
+    path.setAttribute('d', d)
+    if (fill) path.setAttribute('fill', fill)
+    svg.append(path)
+  }
   return svg
 }
 
@@ -437,7 +440,7 @@ async function copy(text, message) {
     input.select()
   }
 }
-$('#copy').onclick = () => copy(toSvg(familyOf(selected), selected.d), 'SVG copied')
+$('#copy').onclick = () => copy(toSvg(familyOf(selected), selected.d, selected.accent), 'SVG copied')
 $('#permalink').onclick = () => copy(location.origin + location.pathname + '#' + keyOf(selected), 'Link copied')
 function openDialog(id) {
   if ($('#menu').open) $('#menu').close()

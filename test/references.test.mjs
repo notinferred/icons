@@ -35,7 +35,8 @@ test('a new tab icon alongside a retained fallback triggers review for a complet
   assert.equal(result.status, 'link-changed')
   const ref = file('references.json').sites['cronradar.com']
   assert.equal(ref.linked, true)
-  assert.ok(Array.isArray(ref.alternates))
+  assert.equal(ref.url, 'https://cronradar.com/icon.svg')
+  assert.deepEqual(ref.alternates, ['https://cronradar.com/favicon.ico'])
 })
 
 test('unknown, identical, changed and unavailable are distinct results and never rewrite the baseline', () => {

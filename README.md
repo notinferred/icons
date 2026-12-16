@@ -44,6 +44,7 @@ Find a drawing by name, alias or hostname. Open its preview to check it at 12–
 
 - [Interface example](icons/interface/key.svg) uses a 1.6-unit stroke, round caps and joins, and no fill.
 - [Website example](icons/services/spotify.svg) uses a solid path with transparent openings.
+- [CronRadar](icons/tools/cronradar.svg) uses the owner’s blue dot. The tool and website JSON each keep the complete shape in one ink. To restore the accent with [the SVG helper](lib/drawing.mjs), pass `toSvg('tools', d, manifest.accents?.['tools/cronradar'])`.
 - Hide decorative repeats with `aria-hidden="true"`. Give a button that only shows an icon an accessible name for its action.
 
 ## Optional motion anchors
@@ -153,7 +154,7 @@ Open the local review sheet to compare the supplied file with the current drawin
 
 ## Contribute and verify
 
-1. Read [PRINCIPLES.md](PRINCIPLES.md). Use a lowercase, hyphenated ID and one canonical path under `icons/interface/`, `icons/services/` or `icons/tools/`. Add a public reference in [services.json](services.json) or [tools.json](tools.json) for each mark. Keep entries sorted, explain redraws and assign every drawing to a category.
+1. Read [PRINCIPLES.md](PRINCIPLES.md). Use a lowercase, hyphenated ID and one canonical drawing under `icons/interface/`, `icons/services/` or `icons/tools/`. Add a public reference in [services.json](services.json) or [tools.json](tools.json) for each mark. Keep entries sorted, explain redraws and assign every drawing to a category.
 2. Check the entire family at actual sizes on dark and light grounds. Compare unchanged parts of the base and its variants in place. Add a shared shape to the [family tests](test/families.test.mjs) when introducing a new modifier. Use the larger grid to inspect paths and gaps.
 3. For an optional small version, add the same relative filename under `small/` and a reason in [small/notes.json](small/notes.json). Keep all defining parts of the standard drawing.
 4. For a new interface control add it to [a drawing family](scripts/families.mjs). When an interface path changes, follow the [measurement instructions](research/README.md#how-to-repeat-it) and refresh both results. Compare the drawings and review the placement flags before committing.

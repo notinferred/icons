@@ -33,7 +33,7 @@ for (const { kind } of packs) {
   const members = gallery.filter(i => i.pack === kind)
   for (const i of members) {
     const file = 'icons/' + iconKey(i) + '.svg'
-    const svg = toSvg(family(i), i.d)
+    const svg = toSvg(family(i), i.d, i.accent)
     entries.set(i.id + '.svg', svg)
     files.set(file, svg)
   }

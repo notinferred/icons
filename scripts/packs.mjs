@@ -6,7 +6,7 @@ import { describe, familyOf as family, keyOf as iconKey } from '../lib/changes.m
 import { readSvg, toSvg } from '../lib/drawing.mjs'
 
 const root = new URL('../', import.meta.url)
-const keys = new Set(['id', 'name', 'sites', 'pack', 'source', 'guidelines', 'drawing', 'art', 'lettermark'])
+const keys = new Set(['id', 'name', 'sites', 'pack', 'source', 'guidelines', 'drawing', 'art', 'lettermark', 'accent'])
 
 function checkSource(url) {
   const parsed = typeof url === 'string' && URL.canParse(url) && new URL(url)
@@ -15,7 +15,13 @@ function checkSource(url) {
   }
 }
 
-function drawings(family, base = root, folder = 'icons') {
+function drawings(family, base = root, folder = 'icons', metadata = []) {
+  const accents = new Map()
+  for (const { id, art, accent } of metadata) {
+    if (accent === undefined) continue
+    if (art !== 'owner') throw Error('A brand accent requires owner artwork for ' + id)
+    accents.set(id, accent)
+  }
   const directory = new URL(folder + '/' + family + '/', base)
   const files = readdirSync(directory, { withFileTypes: true })
   const result = new Map()
@@ -23,7 +29,7 @@ function drawings(family, base = root, folder = 'icons') {
     const id = entry.name.replace(/\.svg$/, '')
     if (!entry.isFile() || !iconId.test(id) || entry.name !== id + '.svg') throw Error(entry.name)
     try {
-      result.set(id, readSvg(family, readFileSync(new URL(entry.name, directory), 'utf8')))
+      result.set(id, readSvg(family, readFileSync(new URL(entry.name, directory), 'utf8'), accents.get(id)))
     } catch (error) {
       throw Error(family + '/' + entry.name + ' — ' + error.message)
     }
@@ -47,8 +53,8 @@ export function collectInterface(base = root) {
 
 export function collectTools(entries, base = root) {
   if (entries === undefined) entries = JSON.parse(readFileSync(new URL('tools.json', base)))
-  const icons = drawings('tools', base)
-  const allowed = new Set(['id', 'name', 'source', 'guidelines', 'art', 'drawing', 'lettermark'])
+  const icons = drawings('tools', base, 'icons', entries)
+  const allowed = new Set(['id', 'name', 'source', 'guidelines', 'art', 'drawing', 'lettermark', 'accent'])
   const gallery = []
   let previous = ''
   for (const entry of entries) {
@@ -73,7 +79,7 @@ export function collectTools(entries, base = root) {
 
 export function collectWebsites(base = root, entries = JSON.parse(readFileSync(new URL('services.json', base), 'utf8'))) {
   const gallery = []
-  const services = drawings('services', base)
+  const services = drawings('services', base, 'icons', entries)
   const core = { version: 1, kind: 'core', icons: [] }
   const extra = { version: 1, kind: 'extra', icons: [] }
   let previous = ''
@@ -122,7 +128,7 @@ export function collect(entries) {
     for (const [id, path] of drawings(family, root, 'small')) {
       const key = family + '/' + id
       const item = byKey.get(key)
-      if (!item || item.d === path || key === 'services/keypaste' ||
+      if (!item || item.accent || item.d === path || key === 'services/keypaste' ||
           typeof notes[key] !== 'string' || !notes[key].trim()) throw Error('Check small drawing for ' + key)
       item.small = path
       item.smallReason = notes[key]
@@ -143,7 +149,7 @@ export function snapshot(gallery) {
   return {
     version: 1,
     icons: gallery.map(i => ({
-      ...describe(i), sha256: sha256(toSvg(family(i), i.d)),
+      ...describe(i), sha256: sha256(toSvg(family(i), i.d, i.accent)),
       ...(i.small && { smallSha256: sha256(toSvg(family(i), i.small)) })
     }))
   }
@@ -169,6 +175,8 @@ export function compile(packs, gallery) {
     }
   }
   if (gallery) {
+    const accents = gallery.filter(i => i.accent)
+    if (accents.length) manifest.accents = Object.fromEntries(accents.map(i => [iconKey(i), i.accent]))
     const data = Buffer.from(JSON.stringify(snapshot(gallery)) + '\n')
     files.set('catalog.json', data)
     manifest.catalog = { sha256: sha256(data), bytes: data.length }

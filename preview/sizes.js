@@ -11,16 +11,18 @@ function pixels(svg, n, ink) {
   canvas.setAttribute('aria-hidden', 'true')
   const context = canvas.getContext('2d')
   context.scale(n / 24, n / 24)
-  const path = new Path2D(svg.querySelector('path').getAttribute('d'))
   if (svg.hasAttribute('stroke')) {
+    const path = new Path2D(svg.querySelector('path').getAttribute('d'))
     context.strokeStyle = ink
     context.lineCap = svg.getAttribute('stroke-linecap')
     context.lineJoin = svg.getAttribute('stroke-linejoin')
     context.lineWidth = Number(svg.getAttribute('stroke-width'))
     context.stroke(path)
   } else {
-    context.fillStyle = ink
-    context.fill(path)
+    for (const path of svg.querySelectorAll('path')) {
+      context.fillStyle = path.getAttribute('fill') || ink
+      context.fill(new Path2D(path.getAttribute('d')))
+    }
   }
   return canvas
 }
@@ -28,16 +30,16 @@ function pixels(svg, n, ink) {
 // The catalog records every byte change. Suppress pairs that look identical
 // after path cleanup when both drawings are available in this browser.
 export function sameInk(a, b) {
-  function alpha(svg, n) {
+  function rgba(svg, n) {
     const canvas = pixels(svg, n, '#000')
     const data = canvas.getContext('2d').getImageData(0, 0, n, n).data
     canvas.width = 0
     return data
   }
   return [16, 24, 144].every(n => {
-    const left = alpha(a, n)
-    const right = alpha(b, n)
-    for (let i = 3; i < left.length; i += 4) if (left[i] !== right[i]) return false
+    const left = rgba(a, n)
+    const right = rgba(b, n)
+    for (let i = 0; i < left.length; i++) if (left[i] !== right[i]) return false
     return true
   })
 }
@@ -74,7 +76,7 @@ export function sizePreview({ icon, label, copy }) {
       sample(item.d, 'Smooth vector', true)
       sample(item.d, 'Pixels at ' + scale + '×')
     }
-    const detail = item.small
+    let detail = item.small
       ? 'Use the small drawing through ' + smallLimit + ' px. ' + item.smallReason
       : 'One drawing at every size. Select a size above to inspect its pixels.'
     if (key === 'services/spotify' || key === 'services/docker') detail = 'Inspection only at small sizes. ' + item.drawing
