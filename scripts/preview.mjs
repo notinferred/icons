@@ -64,6 +64,6 @@ const inputs = new Set(['services.json', 'tools.json', 'taxonomy.json', 'service
 watch(root, (_event, name) => {
   if (inputs.has(name)) schedule()
 })
-for (const path of ['icons', 'small', 'preview', 'brand', 'lib', 'licenses', 'scripts', 'research']) {
+for (const path of ['icons', 'small', 'preview', 'identity', 'lib', 'licenses', 'scripts', 'research']) {
   watch(root + path, { recursive: true }, schedule)
 }

@@ -13,7 +13,7 @@ const dist = new URL('dist/', root)
 // requests are needed, and every published path must reproduce its digest.
 for (const [revision, expected] of Object.entries(pins)) {
   if (!/^[0-9a-f]{40}$/.test(revision)) throw Error('Expected a full Git revision')
-  const directory = mkdtempSync(join(tmpdir(), 'keypaste-pack-'))
+  const directory = mkdtempSync(join(tmpdir(), 'icons-pack-'))
   try {
     // The first catalogs predate the independent tools pack.
     const inputs = ['icons/interface', 'icons/services', 'interface-aliases.json', 'services.json']
@@ -22,8 +22,10 @@ for (const [revision, expected] of Object.entries(pins)) {
       { cwd: root, maxBuffer: 32 * 1024 * 1024 })
     execFileSync('tar', ['-xf', '-', '-C', directory], { input: archive })
     const base = pathToFileURL(directory + '/')
-    const packs = [...collectInterface(base).packs, ...collectWebsites(base).packs]
-    if (expected['tools.json']) packs.push(collectTools(undefined, base).pack)
+    const metadata = file => JSON.parse(readFileSync(new URL(file, base)), (k, v) =>
+      k === 'art' && v === 'keypaste' ? 'original' : v)
+    const packs = [...collectInterface(base).packs, ...collectWebsites(base, metadata('services.json')).packs]
+    if (expected['tools.json']) packs.push(collectTools(metadata('tools.json'), base).pack)
     const { manifest, files } = compile(packs)
     for (const [name, hash] of Object.entries(expected)) {
       const file = manifest.files[name]

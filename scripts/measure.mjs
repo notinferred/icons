@@ -25,7 +25,7 @@ function readDrawings(dir) {
 }
 function input() {
   if (!revision) return readDrawings(root)
-  const dir = mkdtempSync(join(tmpdir(), 'keypaste-study-'))
+  const dir = mkdtempSync(join(tmpdir(), 'icons-study-'))
   try {
     const bytes = execFileSync('git', ['archive', revision, '--', 'icons/interface', 'small/interface',
       'interface-aliases.json'], { cwd: root })

@@ -1,10 +1,10 @@
 # Sources and credits
 
-The [source repository](https://github.com/notinferred/keypaste-icons) contains the drawings, review notes, pack format and gallery code. The license for keypaste’s original work is [AGPL-3.0-only](LICENSE). The third-party notices below travel with archives that include marks. Names and marks belong to their respective owners. Identifying a website does not imply affiliation, endorsement or permission to use its brand in another context.
+The [source repository](https://github.com/notinferred/icons) contains the drawings, review notes, pack format and gallery code. The license for the library’s original work is [AGPL-3.0-only](LICENSE). The third-party notices below travel with archives that include marks. Names and marks belong to their respective owners. Identifying a website does not imply affiliation, endorsement or permission to use its brand in another context.
 
 ## Interface
 
-The controls are separate keypaste drawings. They share a 24-unit grid, round joins and a 1.6-unit stroke. See the [drawing principles](https://github.com/notinferred/keypaste-icons/blob/main/PRINCIPLES.md) for the design references. Search aliases identify the same geometry.
+The controls are original drawings. They share a 24-unit grid, round joins and a 1.6-unit stroke. See the [drawing principles](https://github.com/notinferred/icons/blob/main/PRINCIPLES.md) for the design references. Search aliases identify the same geometry.
 
 ## Websites
 
@@ -14,16 +14,16 @@ The controls are separate keypaste drawings. They share a 24-unit grid, round jo
 | --- | --- |
 | No `art` field | [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/708f8d0e4e09029cd553a6158a8d5620b3696fad/icons), using the entry ID as the slug. Includes size, alignment, precision and small-size redraws. See the [CC0 text](licenses/simple-icons.md), [disclaimer](licenses/simple-icons-disclaimer.md) and individual source and brand links. |
 | `lobe-icons/<slug>` | [LobeHub icons](https://github.com/lobehub/lobe-icons/tree/979a584b5e04a0354532c3ec296092ce57d9a9c9), from `@lobehub/icons-static-svg` 1.107.0. The monochrome contours are combined, optically sized and simplified. See the [MIT notice](licenses/lobe-icons.txt). |
-| `keypaste` | A keypaste drawing or lettermark based on the linked reference. Includes the open Iris product mark. Interpretations may differ from the current owner’s artwork. |
+| `original` | A library drawing or lettermark based on the linked reference. Interpretations may differ from the current owner’s artwork. |
 | `owner` | A monochrome reduction of the owner's artwork, fitted to this grid. The reference is the corresponding symbol or tab image. The drawing note records the identifying detail. |
 
 Owner artwork includes the [Apache oak leaf](https://www.apache.org/foundation/press/kit/), [Docker’s Moby](https://www.docker.com/company/newsroom/media-resources/), [LangChain](https://www.langchain.com/brand-assets), [n8n](https://blog.n8n.io/n8n-brand-refresh-2026/), [OpenRouter](https://openrouter.ai/blog/announcements/brand-refresh/), [Spotify](https://newsroom.spotify.com/media-kit/logo-and-brand-assets/) and the [Stack Overflow network](https://meta.stackexchange.com/questions/419259/how-we-talk-about-ourselves-and-to-you). The Docker mark belongs to Docker, Inc. Several references use the equivalent tab image to track changes to symbols shown in a brand guide or site header.
 
 ## Tools and platforms
 
-[Tool entries](https://github.com/notinferred/keypaste-icons/blob/main/tools.json) follow the same source and drawing conventions. Entries without an `art` field use Simple Icons 16.41.0 as above. Microsoft Edge uses [Simple Icons 8.15.0](https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/microsoftedge.svg) under the [CC0 dedication](licenses/simple-icons.md). Entries marked `keypaste` are small-size interpretations. A category archive carries its member records in `category.json`.
+[Tool entries](https://github.com/notinferred/icons/blob/main/tools.json) follow the same source and drawing conventions. Entries without an `art` field use Simple Icons 16.41.0 as above. Microsoft Edge uses [Simple Icons 8.15.0](https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/microsoftedge.svg) under the [CC0 dedication](licenses/simple-icons.md). Entries marked `original` are small-size interpretations. A category archive carries its member records in `category.json`.
 
-[OpenAI Codex](https://openai.com/codex/) uses the LobeHub Codex drawing under the MIT notice above. The [CronRadar](https://cronradar.com/) tool and website share one interpretation of its tab icon. [Hangfire](https://www.hangfire.io/logo.svg) and [Quartz.NET](https://www.quartz-scheduler.net/favicon.svg) use the projects’ own symbols as references. The optional [small drawings](https://github.com/notinferred/keypaste-icons/blob/main/small/notes.json) follow their standard entries’ credits.
+[OpenAI Codex](https://openai.com/codex/) uses the LobeHub Codex drawing under the MIT notice above. The [CronRadar](https://cronradar.com/) tool and website share one interpretation of its tab icon. [Hangfire](https://www.hangfire.io/logo.svg) and [Quartz.NET](https://www.quartz-scheduler.net/favicon.svg) use the projects’ own symbols as references. The optional [small drawings](https://github.com/notinferred/icons/blob/main/small/notes.json) follow their standard entries’ credits.
 
 [Google Antigravity](https://antigravity.google/), [OpenCode](https://opencode.ai/brand) and [Temporal](https://temporal.io/brand) use monochrome reductions of the owners’ artwork. Additional credits for the tools follow.
 
@@ -33,14 +33,14 @@ Owner artwork includes the [Apache oak leaf](https://www.apache.org/foundation/p
 
 The Linux drawing is a small interpretation of [Tux](https://github.com/torvalds/linux/blob/master/Documentation/images/logo.gif) by Larry Ewing, created with the GIMP. The classic Linode cubes use the [earlier Linode mark](https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/linode.svg) as a reference. The current website uses the Akamai symbol.
 
-The catalog is a recognition aid. Check the current brand guidelines with the owner when using a mark. For corrections, include the ID and a public reference in a [repository issue](https://github.com/notinferred/keypaste-icons/issues).
+The catalog is a recognition aid. Check the current brand guidelines with the owner when using a mark. For corrections, include the ID and a public reference in a [repository issue](https://github.com/notinferred/icons/issues).
 
 ## Lettering and gallery
 
 - [Gantari v2.000](https://github.com/Lafontype/Gantari/releases/tag/v2.000) by Lafontype supplies the upright variable font, wordmark outlines and most lettermarks. The gallery serves the WOFF2 locally. [SIL Open Font License](licenses/gantari-OFL.txt).
 - [Hepta Slab](https://github.com/mjlagattuta/Hepta-Slab), from `@fontsource-variable/hepta-slab` 5.3.0, supplies slab-serif outlines in selected lettermarks. [SIL Open Font License](licenses/hepta-slab-OFL.txt).
-- [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) is used for technical labels on the gallery. [SIL Open Font License](https://github.com/notinferred/keypaste-icons/blob/main/licenses/jetbrains-mono-OFL.txt).
-- The gallery uses the [keypaste backdrop](https://github.com/notinferred/keypaste/blob/d87d39a9ad573e57d0a0fb85666418612e447796/src/Keypaste.Desktop/Assets/backdrop.jpg).
+- [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) is used for technical labels on the gallery. [SIL Open Font License](https://github.com/notinferred/icons/blob/main/licenses/jetbrains-mono-OFL.txt).
+- The [notinferred](https://notinferred.com) wordmark, symbol and adaptive favicon identify the publisher. They come from the supplied Nested terms media kit and are separate from the icon collections.
 
 Only vector path data, names and lookup keys appear in the compact icon packs.
 
@@ -50,7 +50,7 @@ The tool comparison uses public project slugs as a research index. Artwork for e
 
 The Jira, Jira Service Management, Opsgenie and Confluence product glyphs come from [@atlaskit/logo 23.4.1](https://www.npmjs.com/package/@atlaskit/logo/v/23.4.1), copyright 2019 Atlassian Pty Ltd, under the [Apache License 2.0](licenses/apache-2.0.txt). The standalone glyphs omit the launcher plates and have been rescaled and rounded. The Google Chat drawing uses the [Google Workspace](https://workspace.google.com/products/chat/) 2026 speech bubble, with an open smile and a separate upper band.
 
-Keypaste’s Gantari initials for Mercurial, Quasar, Ren’Py, Sass, Tauri and Weblate are typographic fallbacks. They include no project artwork. The R tool reuses the existing R Project lettermark. The standard Gulp logotype comes via Simple Icons. Its compact cup is a separate keypaste drawing.
+The Gantari initials for Mercurial, Quasar, Ren’Py, Sass, Tauri and Weblate are typographic fallbacks. They include no project artwork. The R tool reuses the existing R Project lettermark. The standard Gulp logotype comes via Simple Icons. Its compact cup is a separate drawing.
 
 | Project and source | Credit | Terms for this drawing |
 | --- | --- | --- |

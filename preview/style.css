@@ -12,14 +12,14 @@
 }
 :root {
   color-scheme: dark;
-  --ink: #e6ebf3;
-  --text: #c3cbd7;
-  --muted: #8a96a8;
-  --page: #05080f;
-  --surface: #0b111c;
-  --accent: #4b93ff;
-  --link: #8fb8ff;
-  --selected: rgb(75 147 255 / 14%);
+  --ink: #fbfaf7;
+  --text: #d2d3ce;
+  --muted: #a0a29b;
+  --page: #171817;
+  --surface: #212220;
+  --accent: #58a6ff;
+  --link: #91c6ff;
+  --selected: rgb(88 166 255 / 14%);
   --line: rgb(255 255 255 / 7%);
   --ring: rgb(255 255 255 / 9%);
   --control: rgb(255 255 255 / 5%);
@@ -36,17 +36,6 @@
 [hidden] { display: none !important }
 body, p, h1, h2, h3 { margin: 0 }
 body { min-height: 100vh; display: flex; flex-flow: column; position: relative }
-body::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  height: 720px;
-  background: url("backdrop.jpg") 50% 0 / 2000px auto no-repeat;
-  mask-image: linear-gradient(#000 0%, transparent);
-  opacity: .85;
-  pointer-events: none;
-}
 h1, h2, h3, b, strong { font-weight: 600 }
 h1 { font-size: 52px; line-height: 1.05; letter-spacing: -.03em }
 h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.015em }
@@ -76,17 +65,27 @@ button:disabled { cursor: wait; opacity: .65 }
 button:focus-visible, a:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px #03060c;
+  box-shadow: 0 0 0 2px #111211;
 }
-button.primary { background: var(--accent); color: #03060c; font-weight: 600 }
+button.primary { background: var(--accent); color: #111211; font-weight: 600 }
 button.primary:hover { background: var(--link) }
 .icon-button { width: 32px; min-height: 32px; padding: 0; color: var(--muted); background: transparent }
 .icon-button:hover { color: var(--ink) }
 .wrap { max-width: 1288px; width: 100%; padding-inline: 24px; margin-inline: auto }
 .row, nav, .brand, .group, .links { display: flex; align-items: center }
 .row { gap: 12px }
-.brand { gap: 12px }
-.brand img:last-child { margin-top: 3px }
+.brand {
+  gap: 10px;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: -.012em;
+  color: var(--text);
+  font-weight: 360;
+  white-space: nowrap;
+}
+.brand span { padding-top: 2px }
+.brand:hover { text-decoration: none }
+.publisher { font-weight: 600; color: var(--text) }
 .top { border-bottom: 1px solid var(--line) }
 .top .row { height: 71px; justify-content: space-between }
 nav { gap: 28px; font-size: 14px }
@@ -94,7 +93,6 @@ nav { gap: 28px; font-size: 14px }
 .nav-text:hover { background: transparent; color: var(--ink); text-decoration: none }
 .nav-text svg { color: var(--muted); width: 14px }
 nav .primary { font-size: 13px; padding-inline: 16px }
-nav .long { margin-left: -4px }
 .mobile { display: none }
 main { flex-grow: 1 }
 .intro { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; padding: 52px 0 36px }
@@ -163,8 +161,8 @@ kbd { padding: 1px 6px; font: 12px/1.5 var(--mono); border-radius: 5px; box-shad
 .tile:hover span { color: var(--text) }
 .tile[aria-pressed="true"] { color: var(--accent); background: var(--selected) }
 .tile[aria-pressed="true"] span { color: var(--link); font-weight: 500 }
-.tile[data-key="services/keypaste"] { background: transparent }
-.tile[data-key="services/keypaste"][aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 4px }
+.tile:is([data-key^="services/"], [data-key^="tools/"]) { background: transparent }
+.tile:is([data-key^="services/"], [data-key^="tools/"])[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 4px }
 [data-size="16"] { --size: 16px }
 [data-size="18"] { --size: 18px }
 [data-size="32"] { --size: 32px }
@@ -214,7 +212,7 @@ kbd { padding: 1px 6px; font: 12px/1.5 var(--mono); border-radius: 5px; box-shad
   mask-image: radial-gradient(ellipse, #000 50%, transparent 94%);
 }
 .no-guides .canvas::before { display: none }
-.light-sample .canvas { --rule: rgb(3 6 12 / 6%); --substrate: #f6f7f9; --pen: #03060c; --muted: #555f70; --ink: #05080f; --ring: #0001 }
+.light-sample .canvas { --rule: rgb(23 24 23 / 6%); --substrate: #fbfaf7; --pen: #111211; --muted: #555f70; --ink: #171817; --ring: #0001 }
 .tone[aria-pressed="true"] svg:first-child, .tone[aria-pressed="false"] svg:last-child { display: none }
 .canvas .icon-button { position: absolute; cursor: pointer }
 .canvas .tone { top: 6px; left: 6px }
@@ -270,16 +268,16 @@ dialog hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0 }
 #proof > .row { gap: 6px }
 #proof-sizes { grid-template-columns: repeat(7, minmax(0,1fr)); border-bottom: 1px solid var(--line); padding-block: 16px; gap: 6px }
 #proof-sizes button { grid-template-rows: 48px auto; gap: 3px; font-size: 12px }
-#proof-sizes button[aria-pressed="true"] { color: var(--link); background: var(--selected); box-shadow: inset 0 0 0 1px #4b93ff66 }
-#proof-sizes[data-key="services/keypaste"] button { background: transparent; box-shadow: none }
-#proof-sizes[data-key="services/keypaste"] button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px }
+#proof-sizes button[aria-pressed="true"] { color: var(--link); background: var(--selected); box-shadow: inset 0 0 0 1px #58a6ff66 }
+#proof-sizes:is([data-key^="services/"], [data-key^="tools/"]) button { background: transparent; box-shadow: none }
+#proof-sizes:is([data-key^="services/"], [data-key^="tools/"]) button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px }
 .proof-setting { margin-block: 16px 12px; justify-content: space-between; font-size: 13px }
-#proof-pair { display: grid; grid-template-columns: 1fr 1fr; color: var(--ink); padding: 16px 0; background: #060b13; border-radius: 10px }
+#proof-pair { display: grid; grid-template-columns: 1fr 1fr; color: var(--ink); padding: 16px 0; background: #1d1d1c; border-radius: 10px }
 #proof-pair figure { display: grid; margin: 0; gap: 14px; justify-items: center; font-size: 13px }
 #proof-pair figure + figure { border-left: 1px solid #889ab33b }
 #proof-pair svg, #proof-pair canvas { width: min(35vw, 28dvh, 224px); height: auto }
 #proof-pair canvas { image-rendering: pixelated }
-.light-sample #proof-pair, .light-sample #proof-sizes { color: #03060c; background: #f6f7f9 }
+.light-sample #proof-pair, .light-sample #proof-sizes { color: #111211; background: #fbfaf7 }
 .light-sample #proof-sizes { margin-block: 16px 0; border-radius: 10px; padding: 8px }
 .light-sample #proof-sizes button { color: #26334c }
 #proof .links { gap: 12px }
@@ -343,9 +341,8 @@ button.mobile.has-updates::after { right: 1px; top: 3px }
 @media (max-width: 540px) {
   .wrap { padding-inline: 16px }
   .top .row { height: 63px }
-  .brand { gap: 8px }
-  .brand img:first-child { width: 28px; height: 28px }
-  .brand img:last-child { width: 88px; height: 18px }
+  .brand { gap: 8px; font-size: 16px }
+  .brand img:first-child { width: 144px; height: auto }
   nav .primary { padding-inline: 12px }
   nav .long, kbd, #sizes span { display: none }
   .toolbar { gap: 4px; flex-wrap: wrap }
@@ -362,7 +359,11 @@ button.mobile.has-updates::after { right: 1px; top: 3px }
   #downloads .row { gap: 8px }
   #downloads .button { padding-inline: 8px }
 }
+@media (max-width: 392px) {
+  nav .primary .label { display: none }
+}
 @media (max-width: 374px) {
+  .top nav .button { padding-inline: 8px; white-space: nowrap; font-size: 12px }
   nav { gap: 6px }
   nav .primary { padding-inline: 9px }
   .group button { font-size: 12.5px; padding-inline: 6px }
@@ -371,19 +372,18 @@ button.mobile.has-updates::after { right: 1px; top: 3px }
 @media (prefers-contrast: more) {
   :root {
     --ink: #fff;
-    --text: #e6ebf3;
-    --muted: #c3cbd7;
+    --text: #fbfaf7;
+    --muted: #d2d3ce;
     --line: rgb(255 255 255 / 40%);
     --ring: rgb(255 255 255 / 45%);
-    --accent: #8fb8ff;
+    --accent: #91c6ff;
     --link: #a8c8ff;
     --control: rgb(255 255 255 / 10%);
     --hover: rgb(255 255 255 / 8%);
   }
   .search:focus-within { box-shadow: inset 0 -2px 0 var(--accent) }
   button:hover, .button:hover { background: var(--hover) }
-  body::before { display: none }
-  [aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor }
+    [aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor }
 }
 @media (forced-colors: active) {
   [aria-pressed="true"] { border: 2px solid Highlight }

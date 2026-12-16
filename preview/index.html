@@ -3,28 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#05080f">
-  <meta name="description" content="Browse keypaste’s interface icons, websites and developer tools. Find a domain, inspect the drawing and download an SVG or a whole collection.">
-  <title>Icons · keypaste</title>
-  <link rel="icon" type="image/svg+xml" href="/brand/iris.svg">
-  <link rel="icon" type="image/svg+xml" href="/brand/app-icon.svg" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#171817">
+  <meta name="description" content="Browse interface icons, websites and developer tools. Find a domain, inspect the drawing and download an SVG or a whole collection.">
+  <title>Icons · notinferred</title>
+  <link rel="icon" type="image/svg+xml" href="/identity/favicon.svg">
   <link rel="preload" href="gantari-v2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <div class="wrap row">
-      <a href="./" class="brand" aria-label="keypaste icons home">
-        <img src="brand/app-icon.svg" width="32" height="32" alt="">
-        <img src="brand/wordmark.svg" width="104" height="21" alt="keypaste">
+      <a href="/" class="brand" aria-label="notinferred icons home">
+        <img src="/identity/notinferred-reverse.svg" width="165" height="30" alt="notinferred">
+        <span>icons</span>
       </a>
       <nav aria-label="Resources">
         <a class="nav-text" href="/grid/">Drawing grid</a>
         <a class="nav-text" href="/principles/">Design principles</a>
-        <a class="nav-text" href="/brand/">Brand guidelines</a>
+        <a class="nav-text" href="/research/">Size study</a>
         <button class="nav-text" data-open="changes">Changes</button>
-        <a class="nav-text" href="https://github.com/notinferred/keypaste-icons">GitHub <!-- icon external-link --></a>
-        <button class="primary" data-open="packs"><!-- icon download --> Download<span class="long"> packs</span></button>
+        <a class="nav-text" href="https://github.com/notinferred/icons">GitHub <!-- icon external-link --></a>
+        <button class="primary" data-open="packs" aria-label="Download packs"><!-- icon download --> <span class="label">Download<span class="long"> packs</span></span></button>
         <button class="mobile icon-button" data-open="menu" aria-label="Menu"><!-- icon menu --></button>
       </nav>
     </div>
@@ -33,7 +32,7 @@
   <main class="wrap">
     <section class="intro">
       <div>
-        <h1>Icons</h1>
+        <h1>Icon library</h1>
         <p id="intro">Small SVGs for controls and websites.</p>
       </div>
       <label class="search">
@@ -42,7 +41,7 @@
         <kbd>/</kbd>
       </label>
     </section>
-    <noscript>Enable JavaScript to browse, or download the <a href="keypaste-interface.zip">interface</a>, <a href="keypaste-core.zip">core</a>, <a href="keypaste-extra.zip">extra</a> and <a href="keypaste-tools.zip">tool</a> SVG packs.</noscript>
+    <noscript>Enable JavaScript to browse, or download the <a href="icons-interface.zip">interface</a>, <a href="icons-core.zip">core</a>, <a href="icons-extra.zip">extra</a> and <a href="icons-tools.zip">tool</a> SVG packs.</noscript>
 
     <div class="workspace">
       <div class="browser">
@@ -117,10 +116,10 @@
   </main>
   <footer>
     <div class="wrap row">
-      <a href="https://keypaste.com"><img src="brand/wordmark.svg" alt="keypaste" width="88" height="18"></a>
-      <a href="https://github.com/notinferred/keypaste-icons/blob/main/SOURCES.md">Sources and licenses</a>
+      <a href="https://notinferred.com" class="publisher">by notinferred</a>
+      <a href="https://github.com/notinferred/icons/blob/main/SOURCES.md">Sources and licenses</a>
       <button data-open="changes">Changes</button>
-      <a href="/brand/">Brand guidelines</a>
+      <a href="/research/">Size study</a>
       <a href="manifest.json">Manifest</a>
       <button data-open="changes" id="revision" title="Compare catalogs"></button>
     </div>
@@ -154,10 +153,10 @@
     <div class="row"><h2>Resources</h2><button class="icon-button" data-close aria-label="Close"><!-- icon x --></button></div>
     <a href="/grid/">Drawing grid</a>
     <a href="/principles/">Design principles</a>
-    <a href="/brand/">Brand guidelines</a>
+    <a href="/research/">Size study</a>
     <button data-open="changes">Changes</button>
-    <a href="https://github.com/notinferred/keypaste-icons">GitHub</a>
-    <a href="https://github.com/notinferred/keypaste-icons/blob/main/SOURCES.md">Sources and licenses</a>
+    <a href="https://github.com/notinferred/icons">GitHub</a>
+    <a href="https://github.com/notinferred/icons/blob/main/SOURCES.md">Sources and licenses</a>
   </dialog>
   <dialog id="zoom" aria-labelledby="zoom-name">
     <div class="row">
@@ -197,8 +196,7 @@
       <a href="manifest.json" download>Manifest and checksums</a>
       <a href="catalog.json" download>Catalog snapshot</a>
       <a href="taxonomy.json" download>Categories and keywords</a>
-      <a href="/keypaste-brand.zip" download>Brand kit</a>
-      <a href="https://github.com/notinferred/keypaste-icons/blob/main/SOURCES.md">Licenses</a>
+      <a href="https://github.com/notinferred/icons/blob/main/SOURCES.md">Licenses</a>
     </div>
   </dialog>
   <dialog id="changes" aria-labelledby="changes-title">

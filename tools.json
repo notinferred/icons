@@ -9,7 +9,7 @@
     "id": "aframe",
     "name": "A-Frame",
     "source": "https://aframe.io/docs",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Keep the triangular opening in the A and strengthen the crossbar."
   },
   {
@@ -38,7 +38,7 @@
     "id": "ansys",
     "name": "Ansys",
     "source": "https://www.ansys.com/content/dam/ansysincprogram/favicon.ico",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Use the open A from the site icon. Keep the diagonal channel where yellow meets white."
   },
   {
@@ -54,7 +54,7 @@
     "source": "https://airflow.apache.org/favicons/apple-touch-icon-180x180.png",
     "drawing": "Separate the four blades with open seams so the pinwheel reads in one colour.",
     "guidelines": "https://www.apache.org/foundation/marks/",
-    "art": "keypaste"
+    "art": "original"
   },
   {
     "id": "apachekafka",
@@ -62,7 +62,7 @@
     "source": "https://kafka.apache.org/logos/kafka_logo--simple.png",
     "drawing": "Rebuild the five connected rings around common centres. Keep all five openings.",
     "guidelines": "https://www.apache.org/foundation/marks/",
-    "art": "keypaste"
+    "art": "original"
   },
   {
     "id": "apachespark",
@@ -106,7 +106,7 @@
     "id": "bash",
     "name": "Bash",
     "source": "https://www.gnu.org/software/bash/",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "A simple shell prompt in a hexagon."
   },
   {
@@ -130,7 +130,7 @@
     "name": "Better Stack",
     "source": "https://betterstack.com/assets/favicon-64296699.png",
     "drawing": "Keep the three sloping bands from the tab mark, with straight edges where the seams would otherwise close.",
-    "art": "keypaste"
+    "art": "original"
   },
   {
     "id": "biome",
@@ -197,7 +197,7 @@
     "id": "centos",
     "name": "CentOS",
     "source": "https://www.centos.org/assets/icons/favicon.svg",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Use the current eight-point mark with open radial slots and a small centre."
   },
   {
@@ -265,7 +265,7 @@
     "id": "composer",
     "name": "Composer",
     "source": "https://getcomposer.org/favicon.ico",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "The conductor keeps both raised arms, the baton, hair and bow tie. Leave out the wordmark and fine hatching."
   },
   {
@@ -312,7 +312,7 @@
     "id": "cronradar",
     "name": "CronRadar",
     "source": "https://cronradar.com/favicon.ico",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "CronRadar’s seven arms and the detached dot share one ink. Keep the upper-right gap open and the background transparent."
   },
   {
@@ -324,7 +324,7 @@
     "id": "csharp",
     "name": "C#",
     "source": "https://dotnet.microsoft.com/languages/csharp",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "A compact C and hash share the six-sided outline."
   },
   {
@@ -348,7 +348,7 @@
     "id": "datadogoncall",
     "name": "Datadog On-Call",
     "source": "https://docs.datadoghq.com/incident_response/on-call/",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Use the On-Call navigation symbol. A handset completes the lower arc of the clock. The Datadog dog identifies the parent service."
   },
   {
@@ -435,7 +435,7 @@
     "id": "ffmpeg",
     "name": "FFmpeg",
     "source": "https://ffmpeg.org/favicon.ico",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Open the diagonal channels in the interlocking strokes."
   },
   {
@@ -575,14 +575,14 @@
     "name": "gulp",
     "source": "https://github.com/gulpjs/artwork/blob/4e14158817ac88e9a5c02b3b307e6f630fe222fb/gulp-white-text.svg",
     "guidelines": "https://github.com/gulpjs/artwork",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "The standard edition uses the Gulp logotype via Simple Icons. The small drawing uses the project cup."
   },
   {
     "id": "hangfire",
     "name": "Hangfire",
     "source": "https://www.hangfire.io/logo.svg",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Keep the H and rounded square from the project symbol."
   },
   {
@@ -605,7 +605,7 @@
     "id": "haxe",
     "name": "Haxe",
     "source": "https://haxe.org/favicon.ico",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Keep the central diamond clear of the four angular corners."
   },
   {
@@ -696,14 +696,14 @@
     "id": "java",
     "name": "Java",
     "source": "https://www.java.com/",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Keep the two steam trails, cup handle and saucer. Simplify the reflections below the rim."
   },
   {
     "id": "javascript",
     "name": "JavaScript",
     "source": "https://github.com/voodootikigod/logo.js",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "A Gantari JS monogram cut into the corner of a square."
   },
   {
@@ -792,13 +792,13 @@
     "name": "Laravel Horizon",
     "source": "https://github.com/laravel/horizon/blob/79ed572422d0ff789e9673a6dd9579026f14233a/public/img/horizon.svg",
     "drawing": "Draw concentric arcs above the wave from the Horizon logotype. The Laravel framework has its own entry.",
-    "art": "keypaste"
+    "art": "original"
   },
   {
     "id": "lark",
     "name": "Lark",
     "source": "https://www.larksuite.com/",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Use the shared Lark and Feishu bird. Separate the upper feather, rising head and lower wing.",
     "guidelines": "https://www.feishu.cn/"
   },
@@ -816,7 +816,7 @@
     "id": "linode",
     "name": "Linode (classic)",
     "source": "https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/linode.svg",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Five stepped cubes form the earlier Linode mark. The website now uses Akamai."
   },
   {
@@ -830,7 +830,7 @@
     "id": "linuxcontainers",
     "name": "Linux Containers",
     "source": "https://linuxcontainers.org/static/img/logo.svg",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Separate the three top blocks and the lower course with wide isometric joints."
   },
   {
@@ -858,7 +858,7 @@
     "name": "Lua",
     "source": "https://www.lua.org/images/",
     "guidelines": "https://www.lua.org/images/",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "The two satellites and name remain. The dashed orbit drops out at small sizes."
   },
   {
@@ -892,7 +892,7 @@
     "name": "Mercurial",
     "source": "https://www.mercurial-scm.org/hg-logo/",
     "lettermark": true,
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Gantari lettermark “Hg” for Mercurial. A typographic fallback. The project logo is separate."
   },
   {
@@ -909,7 +909,7 @@
     "id": "microsoftteams",
     "name": "Microsoft Teams",
     "source": "https://apps.apple.com/us/app/microsoft-teams/id1113153706",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Use the paired figures from the current app icon. Leave a seam between the bodies where the colour changes.",
     "guidelines": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software"
   },
@@ -1012,7 +1012,7 @@
     "name": "OpenGL",
     "source": "https://www.khronos.org/legal/trademarks",
     "guidelines": "https://www.khronos.org/files/legal/Khronos-Logo-Usage-Guide.pdf",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "The GL initials sit inside a shortened orbital arc."
   },
   {
@@ -1099,7 +1099,7 @@
     "id": "pm2",
     "name": "PM2",
     "source": "https://pm2.keymetrics.io",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Separate the stacked flow lines and the diamond. Omit the hairline bevels."
   },
   {
@@ -1117,14 +1117,14 @@
     "id": "postcss",
     "name": "PostCSS",
     "source": "https://postcss.org",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Align the square and triangle along one base. Keep the inner circle open."
   },
   {
     "id": "powershell",
     "name": "PowerShell",
     "source": "https://github.com/PowerShell/PowerShell",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Pitched console with a short cursor."
   },
   {
@@ -1161,7 +1161,7 @@
     "id": "puppeteer",
     "name": "Puppeteer",
     "source": "https://pptr.dev/img/favicon.ico",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Preserve the crossed control bars, strings and suspended placard without the small lettering."
   },
   {
@@ -1200,7 +1200,7 @@
     "id": "quartznet",
     "name": "Quartz.NET",
     "source": "https://www.quartz-scheduler.net/favicon.svg",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Combine the clock hand with the tail of the Q. The project’s small symbol omits the ticks and inner arrow."
   },
   {
@@ -1208,7 +1208,7 @@
     "name": "Quasar",
     "source": "https://github.com/quasarframework/quasar-art/blob/6300e95687a923cd027dc4b8c356dd4e0cea618f/Brand/Logo/RGB/Icon/Monochrome/Cold%20Black/QUASAR_icon_mono_cold_black_RGB.svg",
     "lettermark": true,
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Gantari lettermark “Qu” for Quasar. A typographic fallback. The project logo is separate."
   },
   {
@@ -1220,7 +1220,7 @@
     "id": "r",
     "name": "R",
     "source": "https://www.r-project.org/logo/",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Share the R Project lettermark with the website.",
     "lettermark": true
   },
@@ -1268,7 +1268,7 @@
     "name": "Ren'Py",
     "source": "https://renpy.org",
     "lettermark": true,
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Gantari lettermark “R’” for Ren'Py. Avoid shrinking the detailed character artwork into a control."
   },
   {
@@ -1302,7 +1302,7 @@
     "id": "safari",
     "name": "Safari",
     "source": "https://apps.apple.com/us/app/safari/id1146562112",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Eight cardinal ticks and a split compass needle replace the fine scale."
   },
   {
@@ -1310,7 +1310,7 @@
     "name": "Sass",
     "source": "https://sass-lang.com/styleguide/brand",
     "lettermark": true,
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Gantari lettermark “Sa” for Sass. A typographic fallback. The project logo is separate."
   },
   {
@@ -1369,7 +1369,7 @@
     "id": "splunkoncall",
     "name": "Splunk On-Call",
     "source": "https://apps.apple.com/us/app/splunk-on-call/id696974262",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "The On-Call app uses the VictorOps feather inside a disc. Keep the central stem and stepped vanes.",
     "guidelines": "https://www.splunk.com/en_us/products/on-call.html"
   },
@@ -1377,7 +1377,7 @@
     "id": "sqlalchemy",
     "name": "SQLAlchemy",
     "source": "https://www.sqlalchemy.org/favicon.ico",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Use the spiral from the website instead of reducing the four-letter wordmark."
   },
   {
@@ -1444,7 +1444,7 @@
     "source": "https://github.com/tauri-apps/tauri-docs/blob/b1cdfa9d7c6d0b17dae60a90266ddced40a7b384/static/img/tauri.svg",
     "guidelines": "https://github.com/tauri-apps/tauri-docs/blob/b1cdfa9d7c6d0b17dae60a90266ddced40a7b384/static/img/Brand_Guidelines.pdf",
     "lettermark": true,
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Gantari lettermark “Ta” for Tauri. A typographic fallback. The project logo is separate."
   },
   {
@@ -1481,7 +1481,7 @@
     "id": "tmux",
     "name": "tmux",
     "source": "https://github.com/tmux/tmux/blob/e26356607e38cbb4676a7c91815ae2d5734443c3/logo/tmux-logo-1-color.svg",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Leave a clear gutter between the panes and the bottom status line."
   },
   {
@@ -1518,7 +1518,7 @@
     "id": "typeorm",
     "name": "TypeORM",
     "source": "https://typeorm.io/img/favicon.ico",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Use the current open crescent and diamond in the documentation favicon."
   },
   {
@@ -1601,7 +1601,7 @@
     "name": "Vulkan",
     "source": "https://www.khronos.org/legal/trademarks",
     "guidelines": "https://www.khronos.org/files/legal/Khronos-Logo-Usage-Guide.pdf",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "A large V keeps the overhanging arc legible when the full word is too small."
   },
   {
@@ -1625,7 +1625,7 @@
     "name": "Weblate",
     "source": "https://github.com/WeblateOrg/graphics/blob/669e4f910abd9ec36fda172d2ea6f2f424a32ace/logo/weblate-black.svg",
     "lettermark": true,
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Gantari lettermark “We” for Weblate. A typographic fallback. The project logo is separate."
   },
   {
@@ -1643,7 +1643,7 @@
     "id": "windows",
     "name": "Windows",
     "source": "https://www.microsoft.com/windows",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Four equal panes with a narrow cross for the monochrome system icon."
   },
   {
@@ -1666,7 +1666,7 @@
     "id": "xml",
     "name": "XML",
     "source": "https://www.w3.org/Icons/XML",
-    "art": "keypaste",
+    "art": "original",
     "drawing": "Three Gantari capitals replace the handwritten word at small sizes."
   },
   {

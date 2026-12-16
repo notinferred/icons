@@ -309,7 +309,7 @@ function choose() {
   // Ordinary paging and search should always show the clean drawing.
   press('#overlay', Boolean(same && relative === current.id))
   relative = undefined
-  document.title = title(current) + ' · Drawing grid · keypaste'
+  document.title = title(current) + ' · Drawing grid · Icons'
   $('#current').textContent = title(current)
   $('#position').textContent = (current.index + 1) + ' of ' + items.length
   $('#prev').href = '#' + items[(current.index + items.length - 1) % items.length].id

@@ -100,28 +100,8 @@ for (const { id, items } of json('taxonomy.json').categories) {
   assert.equal([...archive.keys()].filter(name => name.endsWith('.svg')).length, items.length)
   for (const key of items) assert.deepEqual(archive.get(key + '.svg'), read('icons/' + key + '.svg'))
 }
-const brand = read('brand/index.html').toString()
-const kit = read(manifest.brand.path)
-verify(kit, manifest.brand)
-const assets = unpack(kit)
-for (const name of ['README.md', 'iris.svg', 'iris-dark.svg', 'app-icon.svg', 'wordmark.svg', 'wordmark-dark.svg',
-  'colors.json', 'colors.css', 'LICENSE', 'gantari-v2.woff2', 'jetbrains-mono.woff2', 'licenses/gantari-OFL.txt',
-  'licenses/jetbrains-mono-OFL.txt']) {
-  assert.deepEqual(assets.get(name), read((name === 'LICENSE' || name.includes('/') || name.endsWith('.woff2') ? '' : 'brand/') + name))
-}
-const colors = json('brand/colors.json')
-assert.equal(read('brand/iris-dark.svg').toString(), read('brand/iris.svg').toString().replace('currentColor', colors.dark.window))
-const wordmark = read('brand/wordmark.svg').toString()
-assert.ok(wordmark.includes(colors.dark.ink) && wordmark.includes(colors.dark.accent))
-assert.equal(read('brand/wordmark-dark.svg').toString(), wordmark.replace(colors.dark.ink, colors.dark.window))
-for (const values of Object.values(colors)) {
-  for (const [name, value] of Object.entries(values)) {
-    assert.ok(brand.includes('data-copy="' + value + '"'))
-    assert.ok(read('brand/colors.css').toString().includes('--keypaste-' + name + ': ' + value + ';'))
-  }
-}
-for (const [, file] of brand.matchAll(/(?:src|href)="\/([^"#]+)"/g)) {
-  assert.ok(read(file.endsWith('/') ? file + 'index.html' : file).length > 0)
+for (const file of ['interface.zip', 'core.zip', 'extra.zip', 'tools.zip', 'small.zip', 'alert-channels.zip', 'grid.svg']) {
+  assert.deepEqual(read('icons-' + file), read('keypaste-' + file))
 }
 const runtime = createCatalog(json('core.json'), manifest.files['extra.json'])
 await runtime.installExtras(() => read(manifest.files['extra.json'].path))
@@ -150,7 +130,7 @@ const grid = read('grid/index.html').toString()
 const research = read('research/index.html').toString()
 const construction = read('research/construction/index.html').toString()
 const motion = read('motion/index.html').toString()
-assert.doesNotMatch(html + guide + brand + grid + research + construction + motion, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
+assert.doesNotMatch(html + guide + grid + research + construction + motion, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
 const embedded = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1])
 assert.equal(embedded.gallery.length, keys.size)
 for (const item of embedded.gallery) {
@@ -174,9 +154,9 @@ for (const i of fit.items) {
   assert.equal(i.small, small.icons['interface/' + i.id])
   assert.ok(i.standard.points.length)
 }
-for (const page of [guide, research, construction, motion, grid]) {
+for (const page of [html, guide, research, construction, motion, grid]) {
   for (const [, path] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
-    const { pathname, hash } = new URL(path, 'https://icons.keypaste.com')
+    const { pathname, hash } = new URL(path, 'https://icons.notinferred.com')
     if (pathname === '/grid/' && hash) assert.ok(ui.icons[hash.slice(1)], path)
     if (pathname !== '/') read(pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : ''))
   }

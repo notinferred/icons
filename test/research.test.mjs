@@ -30,16 +30,16 @@ test('each published comparison resolves to a real drawing or the reserved agent
   const { aliases, icons } = packs[0]
   const count = {}
   const drawn = new Set()
-  for (const { name, decision, keypaste } of controls) {
+  for (const { name, decision, canonical } of controls) {
     count[decision] = (count[decision] ?? 0) + 1
     if (decision === 'reserved') {
       assert.equal(name, 'diamond')
       assert.equal(icons[name] ?? aliases[name], undefined)
       continue
     }
-    if (decision === 'alias') assert.equal(aliases[name], keypaste)
-    else assert.equal(name, keypaste)
-    assert.ok(icons[keypaste], name)
+    if (decision === 'alias') assert.equal(aliases[name], canonical)
+    else assert.equal(name, canonical)
+    assert.ok(icons[canonical], name)
     if (decision === 'draw') drawn.add(name)
   }
   assert.deepEqual(count, { existing: 124, alias: 8, draw: 40, reserved: 1 })

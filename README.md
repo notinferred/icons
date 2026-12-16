@@ -1,36 +1,40 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/app-icon.svg">
-  <img alt="keypaste" src="brand/iris.svg" width="56" height="56">
-</picture>
+<p align="center">
+  <a href="https://icons.notinferred.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="identity/notinferred-reverse.svg">
+      <img alt="Icons by notinferred" src="identity/notinferred.svg" width="220" height="40">
+    </picture>
+  </a>
+</p>
 
-# keypaste icons
+# Icons
 
-[Browse the gallery](https://icons.keypaste.com/) · [Download packs](https://icons.keypaste.com/#packs) · [Drawing principles](https://icons.keypaste.com/principles/) · [Brand guidelines](https://icons.keypaste.com/brand/) · [Sources and licenses](SOURCES.md)
+[Gallery](https://icons.notinferred.com/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
 
-Small, single-colour SVGs for a dark interface and the pages it meets. Interface icons describe controls and item types. Website marks identify services. Standalone tool symbols identify software, platforms and languages without a hostname. All use a 24 × 24 view box and inherit `currentColor`. The separate [brand assets](brand/) contain the transparent Iris glyph, its light-ink version for dark surfaces and the outlined wordmark.
+**1,744 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing uses a 24 × 24 view box and inherits `currentColor`. The library includes 43 alternate drawings for small sizes.
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
-| [Interface](https://icons.keypaste.com/#interface) | 512 | 16.7 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
-| [Core websites](https://icons.keypaste.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
-| Extra websites | 833 | 167.4 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
-| [Tools and platforms](https://icons.keypaste.com/#tools) | 299 | 84.8 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-tools.zip) · [JSON](https://icons.keypaste.com/tools.json) |
+| [Interface](https://icons.notinferred.com/#interface) | 512 | 16.7 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
+| [Core websites](https://icons.notinferred.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
+| Extra websites | 833 | 167.4 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
+| [Tools and platforms](https://icons.notinferred.com/#tools) | 299 | 84.8 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
 
-The two website collections cover 1,005 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.keypaste.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
+The two website collections cover 1,005 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
-[Open the drawing grid](https://icons.keypaste.com/grid/#globe) or [download the SVG template](https://icons.keypaste.com/keypaste-grid.svg). Each control has a keyline, family notes, measured spacing and results at eight sizes. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and Iris.
+[Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). Each control has a keyline, family notes, measured spacing and results at eight sizes. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
 
 ## Find related drawings
 
-[Alert channels](https://icons.keypaste.com/#category/alert-channels) groups five on-call services and six chat platforms. Open **Categories → Integrations** to find this set alongside Monitoring and APIs. The [11-mark ZIP](https://icons.keypaste.com/keypaste-alert-channels.zip) includes the source notes and credits. The search spans existing categories.
+[Alert channels](https://icons.notinferred.com/#category/alert-channels) groups five on-call services and six chat platforms. Open **Categories → Integrations** to find this set alongside Monitoring and APIs. The [11-mark ZIP](https://icons.notinferred.com/icons-alert-channels.zip) includes the source notes and credits. The search spans existing categories.
 
-[Browse 85 categories](https://icons.keypaste.com/#categories) across interface, development and everyday sites. Search by subject, action, tool, name or exact hostname. Each drawing links to its categories and related icons. Each category has a direct link and its own ZIP.
+[Browse 85 categories](https://icons.notinferred.com/#categories) across interface, development and everyday sites. Search by subject, action, tool, name or exact hostname. Each drawing links to its categories and related icons. Each category has a direct link and its own ZIP.
 
-For a scheduled job, start with [Calendar clock](https://icons.keypaste.com/#interface/calendar-clock) in [Dates & time](https://icons.keypaste.com/#category/time). Follow [Monitoring & analytics](https://icons.keypaste.com/#category/monitoring) to check a heartbeat, inspect a run or pause a monitor. [CronRadar](https://icons.keypaste.com/#tools/cronradar) links directly to the radar control and the tools that run the jobs.
+For a scheduled job, start with [Calendar clock](https://icons.notinferred.com/#interface/calendar-clock) in [Dates & time](https://icons.notinferred.com/#category/time). Follow [Monitoring & analytics](https://icons.notinferred.com/#category/monitoring) to check a heartbeat, inspect a run or pause a monitor. [CronRadar](https://icons.notinferred.com/#tools/cronradar) links directly to the radar control and the tools that run the jobs.
 
-**Related icons** shows close variants first. A product can link to a different symbol for its parent service, as [Claude Code](https://icons.keypaste.com/#tools/claudecode) does for Claude. Two names for the same shape share a drawing. For instance, [circle-stop](https://icons.keypaste.com/#interface/circle-stop) opens [stop](https://icons.keypaste.com/#interface/stop). Either name works in the gallery, the size comparison and the individual SVG URL.
+**Related icons** shows close variants first. A product can link to a different symbol for its parent service, as [Claude Code](https://icons.notinferred.com/#tools/claudecode) does for Claude. Two names for the same shape share a drawing. For instance, [circle-stop](https://icons.notinferred.com/#interface/circle-stop) opens [stop](https://icons.notinferred.com/#interface/stop). Either name works in the gallery, the size comparison and the individual SVG URL.
 
-[Dev tools](https://icons.keypaste.com/#dev-tools) brings together related entries from all four packs. For example, [Containers & orchestration](https://icons.keypaste.com/#category/containers) links Docker and Kubernetes to containerd and the generic container, cluster and registry controls. A category refers to each drawing by its existing key. The [ZIP](https://icons.keypaste.com/categories/containers.zip) preserves those folders so identical names in different families stay distinct.
+[Dev tools](https://icons.notinferred.com/#dev-tools) brings together related entries from all four packs. For example, [Containers & orchestration](https://icons.notinferred.com/#category/containers) links Docker and Kubernetes to containerd and the generic container, cluster and registry controls. A category refers to each drawing by its existing key. The [ZIP](https://icons.notinferred.com/categories/containers.zip) preserves those folders so identical names in different families stay distinct.
 
 The [category index](taxonomy.json) groups drawings for browsing. The runtime packs stay independent of it. Use [the tool metadata](tools.json) for references and drawing notes. The hosted `tools.json` contains only the compiled path map, version and kind.
 
@@ -39,12 +43,12 @@ The [category index](taxonomy.json) groups drawings for browsing. The runtime pa
 Find a drawing by name, alias or hostname. Open its preview to check it at 12–48 px, enlarge it on a grid, then choose **Copy SVG**. Inline the result and set the surrounding text colour. An SVG loaded through an image element has its own colour context.
 
 - [Interface example](icons/interface/key.svg) uses a 1.6-unit stroke, round caps and joins, and no fill.
-- [Website example](icons/services/keypaste.svg) uses a solid path with an open keyhole and transparent surroundings.
+- [Website example](icons/services/spotify.svg) uses a solid path with transparent openings.
 - Hide decorative repeats with `aria-hidden="true"`. Give a button that only shows an icon an accessible name for its action.
 
 ## Optional motion anchors
 
-[Try a pose](https://icons.keypaste.com/grid/?motion=1#radar) or download a layered SVG from the grid. The [optional helper](lib/parts.mjs) works on the same paths used by the static packs. [Motion anchors](research/motion.md) describes the part names and coordinates.
+[Try a pose](https://icons.notinferred.com/grid/?motion=1#radar) or download a layered SVG from the grid. The [optional helper](lib/parts.mjs) works on the same paths used by the static packs. [Motion anchors](research/motion.md) describes the part names and coordinates.
 
 ```js
 import { interfaceParts, poseAt } from './lib/parts.mjs'
@@ -57,9 +61,9 @@ poseAt(sweep, 0.5) // { transform: 'rotate(6 12 12)' }
 
 ## Inspect small sizes
 
-Select a sample or **Compare sizes** in the gallery. The top row shows actual layout sizes. Pick 1× or 2× to inspect the pixel grid. [Keyboard at 16 px](https://icons.keypaste.com/#size/interface/keyboard/16) compares both drawings. [Iris at 16 px](https://icons.keypaste.com/#size/services/keypaste/16) compares its single vector with its rasterisation. A preview at small sizes is for inspection. Follow the owner's minimum size for placement.
+Select a sample or **Compare sizes** in the gallery. The top row shows actual layout sizes. Pick 1× or 2× to inspect the pixel grid. [Keyboard at 16 px](https://icons.notinferred.com/#size/interface/keyboard/16) compares both drawings. [GitHub at 16 px](https://icons.notinferred.com/#size/services/github/16) compares its single vector with its rasterisation. A preview at small sizes is for inspection. Follow the owner's minimum size for placement.
 
-The four standard packs work on their own. The optional [small drawings](https://icons.keypaste.com/small.json) and [SVG ZIP](https://icons.keypaste.com/keypaste-small.zip) contain only the exceptions. The [notes](small/notes.json) explain each change. Use the same version of the catalog and the small drawings. For a local build, pass the standard path and optional path to the selector.
+The four standard packs work on their own. The optional [small drawings](https://icons.notinferred.com/small.json) and [SVG ZIP](https://icons.notinferred.com/icons-small.zip) contain only the exceptions. The [notes](small/notes.json) explain each change. Use the same version of the catalog and the small drawings. For a local build, pass the standard path and optional path to the selector.
 
 ```js
 import { readFile } from 'node:fs/promises'
@@ -85,7 +89,7 @@ npm run build
 npm run preview
 ```
 
-The first command reads only the interface sources and writes `dist-interface/`. The second builds the full gallery, SVG archives, the [brand kit](https://icons.keypaste.com/keypaste-brand.zip), packs, manifest and comparison snapshot in `dist/`. The preview command builds and serves a live local copy at the loopback address it prints. Set `PORT` to select a port. Stop it with Ctrl+C.
+The first command reads only the interface sources and writes `dist-interface/`. The second builds the full gallery, SVG archives, packs, manifest and comparison snapshot in `dist/`. The preview command builds and serves a live local copy at the loopback address it prints. Set `PORT` to select a port. Stop it with Ctrl+C.
 
 Interface JSON holds an `icons` map from ID to path and a separate `aliases` map from older names to IDs. Website JSON contains a version, a pack kind and rows of `[id, hostnames, path]`. Titles, notes, source links, upstream fingerprints and fonts stay out of these runtime files. [Former website IDs](service-aliases.json) keep gallery links and direct SVG downloads working after a consolidation.
 
@@ -105,7 +109,7 @@ const json = async name => JSON.parse(await local(name))
 const pin = (await json('manifest.json')).files['extra.json']
 const catalog = createCatalog(await json('core.json'), pin)
 
-const mark = catalog.markForSite('keypaste.com')
+const mark = catalog.markForSite('github.com')
 console.log(toSvg('services', mark.d))
 
 // Run when the person chooses the extra collection.
@@ -120,7 +124,7 @@ console.log(catalog.markForSite('pypi.org').id)
 
 ## Detect changes
 
-Open [**Changes**](https://icons.keypaste.com/#changes) and choose **Remember this version**. On a later visit, a dot on Changes or the mobile menu signals a different catalog. Open Changes to see additions, removals, redraws, renames, pack moves and alias edits. The browser shows visible redraws side by side. It skips path cleanups with identical ink at 16, 24 and 144 px. The browser keeps one public catalog and its drawings on this device. It saves no search text or selections. Choose **Forget version** to remove it, or remember the current version to move the comparison forward.
+Open [**Changes**](https://icons.notinferred.com/#changes) and choose **Remember this version**. On a later visit, a dot on Changes or the mobile menu signals a different catalog. Open Changes to see additions, removals, redraws, renames, pack moves and alias edits. The browser shows visible redraws side by side. It skips path cleanups with identical ink at 16, 24 and 144 px. The browser keeps one public catalog and its drawings on this device. It saves no search text or selections. Choose **Forget version** to remove it, or remember the current version to move the comparison forward.
 
 **Check for updates** checks the live manifest from an open tab. **Save catalog** and **Open previous catalog** compare versions across devices. These files contain names, aliases, packs and checksums. File comparisons stay in the browser and use the checksums to flag redraws. The same comparison works from the command line against the current tree or another snapshot.
 
@@ -143,7 +147,7 @@ npm run references -- --online --all
 
 [references.json](references.json) stores SHA-256 baselines and optional public source paths. A missing baseline is distinct from an unchanged image. Byte changes can reflect re-encoding. A changed link can indicate a new filename even while the former image still exists. A blocked request or unreadable response is inconclusive. Review the tab image and the owner’s current artwork before editing a drawing or accepting a new digest. No check replaces an SVG or writes a baseline.
 
-For a site with a recorded set of tab links, `alternates` lists the other expected image paths. An empty list means the primary reference is the only one expected. A newly advertised SVG alongside an existing ICO also triggers review. For [CronRadar](https://icons.keypaste.com/#tools/cronradar), compare the public tab icon and the live header before updating the tool and website drawings together.
+For a site with a recorded set of tab links, `alternates` lists the other expected image paths. An empty list means the primary reference is the only one expected. A newly advertised SVG alongside an existing ICO also triggers review. For [CronRadar](https://icons.notinferred.com/#tools/cronradar), compare the public tab icon and the live header before updating the tool and website drawings together.
 
 Open the local review sheet to compare the supplied file with the current drawing at 62 and 18 px. Omit the hostnames to include every matching local file. Shared references across different drawings are flagged. The sheet embeds the local images and must stay out of the published site and repository. Use a new filename each time.
 
@@ -155,6 +159,6 @@ Open the local review sheet to compare the supplied file with the current drawin
 4. For a new interface control add it to [a drawing family](scripts/families.mjs). When an interface path changes, follow the [measurement instructions](research/README.md#how-to-repeat-it) and refresh both results. Compare the drawings and review the placement flags before committing.
 5. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. The source tree excludes generated output and reference images.
 
-The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.keypaste.com. Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. An authorised maintainer can publish the checked revision with `wrangler deploy`.
+The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.notinferred.com. Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. Deploy the main site first. The [old hostname](redirect/wrangler.jsonc) serves an independent static 308 redirect. Verify the new domain and TLS before deploying that configuration. The old domain preserves paths and query strings. Browsers carry over fragments.
 
 Original code and artwork use [AGPL-3.0-only](LICENSE). Third-party assets and marks have their own [credits and notices](SOURCES.md).
