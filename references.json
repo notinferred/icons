@@ -545,10 +545,12 @@
       "sha256": "f4c6db72e589ea416f31df9a9abe926e3201077c2c9e0393abdfe7fbc9064c43"
     },
     "cronradar.com": {
-      "url": "https://cronradar.com/favicon.ico",
+      "url": "https://cronradar.com/icon.svg",
       "linked": true,
-      "alternates": [],
-      "sha256": "cebf08ed8092171590888e557698bf6b5c7646eff7fd4906a01f563e7a4d684d"
+      "alternates": [
+        "https://cronradar.com/favicon.ico"
+      ],
+      "sha256": "5fb3a041fb3798129bf7982979d91753f08edc9769d910ef5fe0190c7422b413"
     },
     "crontab.guru": {
       "sha256": "d4304af96d4844d7beaf1a36f2efc2cde67e8feebd19476c0381e250de854206"

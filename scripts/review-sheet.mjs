@@ -40,7 +40,7 @@ export function reviewSheet(gallery, records, directory, hosts) {
   const cards = rows.map(({ item, site, image, type, status, digest }) => {
     const picture = type ? '<img alt="Local reference" src="data:image/' + type + ';base64,' +
       image.toString('base64') + '">' : '<span>Missing</span>'
-    const drawing = toSvg('services', item.d)
+    const drawing = toSvg('services', item.d, item.accent)
     const duplicate = shared.get(digest)?.size > 1
     const note = duplicate ? ' · Shared by ' + shared.get(digest).size + ' drawings' : ''
     const link = (href, name) => '<a rel="noreferrer" href="' + esc(href) + '">' + name + '</a>'

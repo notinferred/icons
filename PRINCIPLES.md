@@ -140,6 +140,8 @@ Squint at the row. If one shape pulls attention away from the text, reduce its a
 
 Use `currentColor`. The host chooses muted ink at rest and the accent on selection. The same geometry must work on dark surfaces, in high contrast and on a light page when needed. Keep selection fills, tile corners, focus rings, timers and badges outside the SVG.
 
+A brand can have one fixed accent when the owner supplies it as a separate shape. [CronRadar](https://icons.notinferred.com/#tools/cronradar) uses a blue dot where the eighth arm would go. Keep that gap visible in one ink. The dot stays in place regardless of the monitor’s state.
+
 Keep the name visible. Hide a repeated decorative mark from assistive technology. Give an icon-only control an accessible action name such as “Copy address”. State changes need words or a change of shape as well as colour.
 
 ## 9. Recognise a site locally
@@ -152,7 +154,7 @@ A missing drawing falls back immediately. Looking at a row must never request a 
 
 Use a line for a straight edge, an arc for a circle and the simplest curve that holds its shape. Remove redundant points and empty moves. Preserve intentional dots, closed contours and the direction of holes in filled marks.
 
-Keep the canonical SVG to a single path on the 24-unit grid, with at most three decimal places. Spend precision on a join or curve where rounding would move the ink. Compare the rendering before and after simplifying, and measure the compressed pack. Keep optional small versions separate.
+Keep a single path on the 24-unit grid, with at most three decimal places. For an approved brand accent only, split the final closed contour into a second path in the SVG. Joining both paths must reproduce the one-colour drawing exactly. Spend precision on a join or curve where rounding would move the ink. Compare the rendering before and after simplifying, and measure the compressed pack. Keep optional small versions separate.
 
 The [geometry checks](https://github.com/notinferred/icons/blob/main/test/geometry.test.mjs) flag empty moves, repeated contours, zero-length lines and arcs, and stroke ends that cross a contour by less than a cap radius. In a filled mark, tracing a hole twice can fill it back in. Test a point inside each defining opening and another on the surrounding ink. Check the image too. A curve can be valid while its gap is too small to see.
 

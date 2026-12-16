@@ -101,7 +101,19 @@ test('small drawings are opt-in and never replace the standard pack entry', () =
 test('the live CronRadar mark stays in sync across packs and distinct tools keep their symbols', () => {
   const site = byKey.get('services/cronradar')
   assert.deepEqual(site.sites, ['cronradar.com'])
-  assert.equal(site.d, byKey.get('tools/cronradar').d)
+  const tool = byKey.get('tools/cronradar')
+  assert.equal(site.d, tool.d)
+  for (const item of [site, tool]) {
+    assert.equal(item.accent, '#4B93FF')
+    assert.equal(item.source, 'https://cronradar.com/icon.svg')
+    for (let i = 0; i < 8; i++) {
+      const angle = i * Math.PI / 4
+      const check = radius => filledAt(item.d, 12 + radius * Math.cos(angle), 12 + radius * Math.sin(angle))
+      assert.equal(check(8), true, 'Seven arms and a dot')
+      assert.equal(check(5), i !== 7, 'The dot is separate')
+    }
+    assert.equal(filledAt(item.d, 12, 12), true)
+  }
   for (const [tool, website] of [['codex', 'openai'], ['githubcopilot', 'copilot'], ['curl', 'curlconverter']]) {
     assert.notEqual(byKey.get('tools/' + tool).d, byKey.get('services/' + website).d)
   }

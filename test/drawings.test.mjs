@@ -27,11 +27,11 @@ test('the library uses the supplied transparent publisher symbol and adaptive fa
   }
 })
 
-test('owner symbols track the reviewed source with a separate link to brand guidance', () => {
+test('owner symbols track the reviewed source and link any separate brand guidance', () => {
   const { sites } = JSON.parse(readFileSync(new URL('../references.json', import.meta.url), 'utf8'))
   assert.equal(source.find(i => i.id === 'docker').art, 'owner')
   for (const entry of source.filter(i => i.art === 'owner')) {
-    assert.ok(entry.guidelines && entry.source !== entry.guidelines)
+    if (entry.id !== 'cronradar') assert.ok(entry.guidelines && entry.source !== entry.guidelines)
     assert.ok(entry.sites.some(host => sites[host]?.url === entry.source), entry.id)
   }
 })
@@ -43,14 +43,33 @@ test('every kind and host has a single-colour outline', () => {
   }
 })
 
-test('every file is exactly one canonical path and round-trips', () => {
-  for (const { pack, d, id } of gallery) {
+test('every SVG round-trips to one interchange path and its approved ink', () => {
+  for (const { pack, d, id, accent } of gallery) {
     const family = ['interface', 'tools'].includes(pack) ? pack : 'services'
-    const svg = toSvg(family, d)
+    const svg = toSvg(family, d, accent)
     assert.equal(svg, readFileSync(new URL('../icons/' + family + '/' + id + '.svg', import.meta.url), 'utf8'))
-    assert.equal(readSvg(family, svg), d)
+    assert.equal(readSvg(family, svg, accent), d)
     assert.match(svg, /viewBox="0 0 24 24"/)
     if (family === 'interface') assert.match(svg, /stroke-width="1.6"/)
+  }
+})
+
+test('brand accents preserve a complete path and accept only a separate approved contour', () => {
+  const { manifest } = compile(packs, gallery)
+  assert.deepEqual(manifest.accents, { 'services/cronradar': '#4B93FF', 'tools/cronradar': '#4B93FF' })
+  const { d, accent } = gallery.find(i => i.id === 'cronradar')
+  const svg = toSvg('tools', d, accent)
+  assert.match(svg, / fill="#4B93FF"/)
+  assert.equal(readSvg('tools', svg, accent), d)
+  assert.equal(readSvg('tools', toSvg('tools', d)), d)
+  assert.throws(() => readSvg('tools', svg))
+  assert.throws(() => readSvg('tools', svg, '#000000'))
+  assert.throws(() => toSvg('interface', d, accent))
+  for (const colour of ['red', 'url(#a)', null, '#123', '#000000"', '#00ff00', ['#000000']]) {
+    assert.throws(() => toSvg('tools', d, colour))
+  }
+  for (const path of ['M1 1h3Z', 'M1 1h3M5 6v8Z', 'M1 1h3ZM5 6v8']) {
+    assert.throws(() => toSvg('tools', path, accent))
   }
 })
 

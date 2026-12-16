@@ -35,7 +35,7 @@ export function guide(template, text, gallery, illustrations = examples) {
     const row = cells.map(([key, name, size = 46, weight = 1.6]) => {
       const item = icons.get(key)
       const attrs = 'aria-hidden="true" width="' + size + '" height="' + size + '"'
-      const svg = toSvg(family(item), drawingAtSize(item, size)).replace('<svg ', '<svg ' + attrs + ' ')
+      const svg = toSvg(family(item), drawingAtSize(item, size), item.accent).replace('<svg ', '<svg ' + attrs + ' ')
         .replace('stroke-width="1.6"', 'stroke-width="' + weight + '"')
       return '<a href="/#' + key + '"><span>' + svg + '</span><small>' + name + '</small></a>'
     })
