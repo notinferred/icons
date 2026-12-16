@@ -8,7 +8,7 @@ ol { padding-left: 22px }
 li { padding-left: 6px; margin-top: 8px }
 code { font: 14px/1.6 var(--mono) }
 h1 + p { font-size: 18px; line-height: 1.6; margin-bottom: 32px }
-.contents { display: flex; flex-flow: column; position: sticky; top: 36px; align-self: start; align-items: start; padding: 24px 0 12px; gap: 14px; font-size: 13px }
+.contents { display: flex; flex-flow: column; position: sticky; top: 36px; max-height: calc(100dvh - 60px); overflow: auto; align-self: start; align-items: start; padding: 24px 0 12px; gap: 14px; font-size: 13px }
 .contents a { line-height: 1.5; color: var(--link) }
 .table { border: 1px solid var(--ring); background: rgb(255 255 255 / 2.5%); border-radius: 10px; margin: 18px 0 }
 table { border-collapse: collapse; width: 100%; text-align: left; font-size: 14px; line-height: 1.5 }
@@ -23,7 +23,7 @@ figure a:hover svg { color: var(--accent) }
 figure a span { display: grid; align-items: center; justify-items: center; height: 60px }
 figure small { font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.5 }
 figcaption { grid-column: 1 / -1; text-align: center; margin-top: 12px; font-size: 13px; color: var(--muted) }
-.roles a:last-of-type span { box-sizing: border-box; width: 60px; background: var(--selected); color: var(--accent); border-radius: 12px }
+.roles a:last-of-type span { color: var(--accent) }
 .scale { grid-template-columns: repeat(6,1fr) }
 .ink a:first-child { color: var(--muted) }
 .ink a:nth-child(2) { background: var(--selected); color: var(--accent) }

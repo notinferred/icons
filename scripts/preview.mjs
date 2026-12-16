@@ -51,12 +51,18 @@ server.listen(Number(process.env.PORT || 0), '127.0.0.1', () => {
 })
 
 let timer
-for (const path of ['icons', 'services.json', 'tools.json', 'taxonomy.json', 'service-aliases.json', 'interface-aliases.json', 'preview', 'brand', 'lib', 'licenses',
-  'PRINCIPLES.md', 'SOURCES.md', 'scripts']) {
-  watch(root + path, { recursive: !path.includes('.') }, () => {
-    clearTimeout(timer)
-    timer = setTimeout(() => {
-      try { rebuild() } catch { console.warn('Build failed. Keeping the last working preview.') }
-    }, 180)
-  })
+function schedule() {
+  clearTimeout(timer)
+  timer = setTimeout(() => {
+    try { rebuild() } catch { console.warn('Build failed. Keeping the last working preview.') }
+  }, 180)
+}
+// Editors can replace a file on save. Watching its directory survives a rename.
+const inputs = new Set(['services.json', 'tools.json', 'taxonomy.json', 'service-aliases.json',
+  'interface-aliases.json', 'PRINCIPLES.md', 'SOURCES.md', 'LICENSE'])
+watch(root, (_event, name) => {
+  if (inputs.has(name)) schedule()
+})
+for (const path of ['icons', 'small', 'preview', 'brand', 'lib', 'licenses', 'scripts']) {
+  watch(root + path, { recursive: true }, schedule)
 }

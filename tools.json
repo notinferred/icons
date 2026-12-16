@@ -28,6 +28,12 @@
     "source": "https://commons.wikimedia.org/wiki/File:The_C_Programming_Language_logo.svg"
   },
   {
+    "id": "celery",
+    "name": "Celery",
+    "source": "https://docs.celeryq.dev/en/stable/_static/favicon.ico",
+    "drawing": "Use the C from the documentation tab icon."
+  },
+  {
     "id": "centos",
     "name": "CentOS",
     "source": "https://www.centos.org/assets/icons/favicon.svg",
@@ -40,6 +46,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Clojure_logo.svg"
   },
   {
+    "id": "codex",
+    "name": "OpenAI Codex",
+    "source": "https://openai.com/codex/",
+    "art": "lobe-icons/codex",
+    "drawing": "Keep the terminal prompt cut into the Codex cloud. The OpenAI symbol has a separate entry."
+  },
+  {
     "id": "containerd",
     "name": "containerd",
     "source": "https://cncf-branding.netlify.app/projects/containerd/"
@@ -48,6 +61,13 @@
     "id": "cplusplus",
     "name": "C++",
     "source": "https://github.com/isocpp/logos/tree/64ef037049f87ac74875dbe72695e59118b52186"
+  },
+  {
+    "id": "cronradar",
+    "name": "CronRadar",
+    "source": "https://cronradar.com/favicon.ico",
+    "art": "keypaste",
+    "drawing": "The live segmented radar has five outer windows and four inner ones. Keep its centre open and check the site icon before replacing this drawing."
   },
   {
     "id": "csharp",
@@ -61,6 +81,12 @@
     "name": "CSS",
     "source": "https://github.com/CSS-Next/logo.css/blob/bacc20878227204b283c68a6b935f8279e06b0cd/css.svg",
     "guidelines": "https://github.com/CSS-Next/logo.css"
+  },
+  {
+    "id": "curl",
+    "name": "curl",
+    "source": "https://curl.se/logo/curl-symbol.svg",
+    "guidelines": "https://curl.se/logo/"
   },
   {
     "id": "dotenv",
@@ -114,6 +140,11 @@
     "source": "https://github.com/features/actions"
   },
   {
+    "id": "githubcopilot",
+    "name": "GitHub Copilot",
+    "source": "https://github.com/features/copilot"
+  },
+  {
     "id": "gnome",
     "name": "GNOME",
     "source": "https://wiki.gnome.org/Engagement/BrandGuidelines",
@@ -124,6 +155,13 @@
     "name": "Gradle",
     "source": "https://gradle.com/brand",
     "guidelines": "https://gradle.com/brand"
+  },
+  {
+    "id": "hangfire",
+    "name": "Hangfire",
+    "source": "https://www.hangfire.io/logo.svg",
+    "art": "keypaste",
+    "drawing": "Keep the H and rounded square from the project symbol."
   },
   {
     "id": "haskell",
@@ -229,6 +267,11 @@
     "guidelines": "https://github.com/dcurtis/markdown-mark"
   },
   {
+    "id": "modelcontextprotocol",
+    "name": "Model Context Protocol (MCP)",
+    "source": "https://modelcontextprotocol.io/"
+  },
+  {
     "id": "opengl",
     "name": "OpenGL",
     "source": "https://www.khronos.org/legal/trademarks",
@@ -278,6 +321,13 @@
     "name": "PyCharm",
     "source": "https://www.jetbrains.com/company/brand/logos/",
     "guidelines": "https://www.jetbrains.com/company/brand/"
+  },
+  {
+    "id": "quartznet",
+    "name": "Quartz.NET",
+    "source": "https://www.quartz-scheduler.net/favicon.svg",
+    "art": "keypaste",
+    "drawing": "Combine the clock hand with the tail of the Q. The project’s small symbol omits the ticks and inner arrow."
   },
   {
     "id": "rabbitmq",

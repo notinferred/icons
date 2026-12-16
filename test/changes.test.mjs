@@ -63,7 +63,7 @@ test('browser copies reproduce the downloadable snapshot using only public field
     sha256(JSON.stringify(catalog) + '\n'))
   assert.deepEqual(Object.keys(copy), ['version', 'sha256', 'icons'])
   for (const item of copy.icons) {
-    assert.deepEqual(Object.keys(item), ['key', 'name', 'pack', 'aliases', 'd'])
+    assert.deepEqual(Object.keys(item), ['key', 'name', 'pack', 'aliases', 'd', ...(item.small ? ['small'] : [])])
   }
   const saved = JSON.parse(JSON.stringify(copy))
   assert.deepEqual(await restore(saved), catalog)
@@ -72,6 +72,20 @@ test('browser copies reproduce the downloadable snapshot using only public field
   const previous = remember(old, sha256(JSON.stringify(snapshot(old)) + '\n'))
   const edits = compareCatalogs(await restore(previous), snapshot(gallery.slice(0, 2)))
   assert.deepEqual(edits, [{ key: catalog.icons[0].key, changes: ['redrawn'] }])
+})
+
+test('old snapshots compare with optional small versions and both paths are checked', async () => {
+  const entry = gallery.find(i => i.small)
+  const normal = snapshot([{ ...entry, small: undefined }])
+  const both = snapshot([entry])
+  assert.deepEqual(compareCatalogs(normal, both), [{ key: normal.icons[0].key, changes: ['small version'] }])
+  const copy = remember([entry], sha256(JSON.stringify(both) + '\n'))
+  copy.icons[0].small = entry.d
+  await assert.rejects(restore(copy), /mismatch/)
+  copy.icons[0].small = 'M0 0L1 2<>'
+  await assert.rejects(restore(copy), /Invalid path/)
+  both.icons[0].smallSha256 = 'broken'
+  assert.throws(() => compareCatalogs(normal, both), /Invalid catalog/)
 })
 
 test('stored drawings require valid paths and a matching digest before display', async () => {

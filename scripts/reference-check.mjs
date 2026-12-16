@@ -20,7 +20,10 @@ export function validateReferences(references, sites) {
     if (!sites.has(site) || !ref || typeof ref.sha256 !== 'string' || !digest.test(ref.sha256) ||
         ('url' in ref && !validURL(ref.url)) || ('linked' in ref && (ref.linked !== true || !ref.url)) ||
         ('www' in ref && (ref.www !== true || !ref.linked)) ||
-        Object.keys(ref).some(key => !['url', 'linked', 'www', 'sha256'].includes(key))) {
+        ('alternates' in ref && (!ref.linked || !Array.isArray(ref.alternates) ||
+          ref.alternates.some(url => !validURL(url) || url === ref.url) ||
+          new Set(ref.alternates).size !== ref.alternates.length)) ||
+        Object.keys(ref).some(key => !['url', 'linked', 'www', 'sha256', 'alternates'].includes(key))) {
       throw Error('Invalid reference for ' + site)
     }
   }
@@ -46,8 +49,8 @@ export function compareImage(ref, input) {
 
 // A renamed hashed icon can leave the old file available indefinitely. Compare
 // advertised paths as well as bytes. Never request a URL discovered in HTML.
-export function inspectLinks(html, home, expected) {
-  let found = false
+export function inspectLinks(html, home, expected, alternates) {
+  const found = new Set()
   for (const [tag] of html.matchAll(/<link\b[^>]{1,4096}>/gi)) {
     const attr = name => {
       const expression = new RegExp('\\s' + name + '\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27|([^\\s>]+))', 'i')
@@ -61,10 +64,15 @@ export function inspectLinks(html, home, expected) {
     url.search = ''
     url.hash = ''
     if (!validURL(url.href)) continue
-    found = true
-    if (url.href === expected) return 'same'
+    found.add(url.href)
   }
-  return found ? 'changed' : 'unknown'
+  if (!found.size) return 'unknown'
+  if (!found.has(expected)) return 'changed'
+  // When the whole set is recorded, detect a new SVG alongside an old ICO.
+  if (alternates && (found.size !== alternates.length + 1 || alternates.some(url => !found.has(url)))) {
+    return 'changed'
+  }
+  return 'same'
 }
 
 async function read(url, request, html = false) {
@@ -108,7 +116,7 @@ export async function checkOnline(site, ref, request = fetch) {
     const home = 'https://' + (ref.www ? 'www.' : '') + site + '/'
     try {
       const page = await read(home, request, true)
-      link = inspectLinks(page.bytes.toString('utf8'), page.url, ref.url)
+      link = inspectLinks(page.bytes.toString('utf8'), page.url, ref.url, ref.alternates)
       if (link === 'changed') return { status: 'link-changed' }
     } catch { link = 'unknown' }
   }

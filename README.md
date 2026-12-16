@@ -11,12 +11,12 @@ Small, single-colour SVGs for a dark interface and the pages it meets. Interface
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
-| [Interface](https://icons.keypaste.com/#interface) | 400 | 12.0 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
-| [Core websites](https://icons.keypaste.com/#services) | 100 | 22.9 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
-| Extra websites | 832 | 167.8 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
-| [Tools and platforms](https://icons.keypaste.com/#tools) | 64 | 18.2 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-tools.zip) · [JSON](https://icons.keypaste.com/tools.json) |
+| [Interface](https://icons.keypaste.com/#interface) | 408 | 12.4 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
+| [Core websites](https://icons.keypaste.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
+| Extra websites | 833 | 168.2 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
+| [Tools and platforms](https://icons.keypaste.com/#tools) | 72 | 21.5 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-tools.zip) · [JSON](https://icons.keypaste.com/tools.json) |
 
-The two website collections cover 1,004 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.keypaste.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
+The two website collections cover 1,005 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.keypaste.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
 ## Find related drawings
 
@@ -28,11 +28,31 @@ The [category index](taxonomy.json) groups drawings for browsing. The runtime pa
 
 ## Use an SVG
 
-Find a drawing by name, alias or hostname. Open its preview to check it at 12–32 px, enlarge it on a grid, then choose **Copy SVG**. Inline the result and set the surrounding text colour. An SVG loaded through an image element has its own colour context.
+Find a drawing by name, alias or hostname. Open its preview to check it at 12–48 px, enlarge it on a grid, then choose **Copy SVG**. Inline the result and set the surrounding text colour. An SVG loaded through an image element has its own colour context.
 
 - [Interface example](icons/interface/key.svg) uses a 1.6-unit stroke, round caps and joins, and no fill.
 - [Website example](icons/services/keypaste.svg) uses a solid path with an open keyhole and transparent surroundings.
 - Hide decorative repeats with `aria-hidden="true"`. Give a button that only shows an icon an accessible name for its action.
+
+## Inspect small sizes
+
+Select a sample or **Compare sizes** in the gallery. The top row shows actual layout sizes. Pick 1× or 2× to inspect the pixel grid. [Keyboard at 16 px](https://icons.keypaste.com/#size/interface/keyboard/16) compares both drawings. [Iris at 16 px](https://icons.keypaste.com/#size/services/keypaste/16) compares its single vector with its rasterisation. A preview at small sizes is for inspection. Follow the owner's minimum size for placement.
+
+The four standard packs work on their own. The optional [small drawings](https://icons.keypaste.com/small.json) and [SVG ZIP](https://icons.keypaste.com/keypaste-small.zip) contain only the exceptions. The [notes](small/notes.json) explain each change. Use the same version of the catalog and the small drawings. For a local build, pass the standard path and optional path to the selector.
+
+```js
+import { readFile } from 'node:fs/promises'
+import { drawingAtSize } from './lib/drawing.mjs'
+
+const controls = JSON.parse(await readFile('dist/interface.json'))
+const smallPack = JSON.parse(await readFile('dist/small.json'))
+const path = drawingAtSize({
+  d: controls.icons.keyboard,
+  small: smallPack.icons['interface/keyboard']
+}, 16)
+```
+
+Use the displayed width in CSS pixels, independent of screen density. At 19 px and above, or if there is no small drawing, the selector returns the standard path. The main **Copy SVG** and **Download** actions always give the standard drawing. The size comparison downloads the version in use.
 
 ## Build locally
 
@@ -79,7 +99,7 @@ console.log(catalog.markForSite('pypi.org').id)
 
 ## Detect changes
 
-Open [**Changes**](https://icons.keypaste.com/#changes) and choose **Remember this version**. On a later visit, a dot on Changes or the mobile menu signals a different catalog. Open Changes to see additions, removals, redraws, renames, pack moves and alias edits. Redrawn icons appear side by side. The browser keeps one public catalog and its drawings on this device. It saves no search text or selections. Choose **Forget version** to remove it, or remember the current version to move the comparison forward.
+Open [**Changes**](https://icons.keypaste.com/#changes) and choose **Remember this version**. On a later visit, a dot on Changes or the mobile menu signals a different catalog. Open Changes to see additions, removals, redraws, renames, pack moves and alias edits. The browser shows visible redraws side by side. It skips path cleanups with identical ink at 16, 24 and 144 px. The browser keeps one public catalog and its drawings on this device. It saves no search text or selections. Choose **Forget version** to remove it, or remember the current version to move the comparison forward.
 
 **Check for updates** checks the live manifest from an open tab. **Save catalog** and **Open previous catalog** compare versions across devices. These files contain names, aliases, packs and checksums. File comparisons stay in the browser and use the checksums to flag redraws. The same comparison works from the command line against the current tree or another snapshot.
 
@@ -94,11 +114,13 @@ The upstream image check is a separate maintainer tool. With no arguments it onl
 npm run references
 npm run references -- --local ./tab-images
 npm run review -- ./tab-images ./review.html docker.com github.com
-npm run references -- --online keypaste.com github.com
+npm run references -- --online cronradar.com docker.com
 npm run references -- --online --all
 ```
 
 [references.json](references.json) stores SHA-256 baselines and optional public source paths. A missing baseline is distinct from an unchanged image. Byte changes can reflect re-encoding. A changed link can indicate a new filename even while the former image still exists. A blocked request or unreadable response is inconclusive. Review the tab image and the owner’s current artwork before editing a drawing or accepting a new digest. No check replaces an SVG or writes a baseline.
+
+For a site with a recorded set of tab links, `alternates` lists the other expected image paths. An empty list means the primary reference is the only one expected. A newly advertised SVG alongside an existing ICO also triggers review. For [CronRadar](https://icons.keypaste.com/#tools/cronradar), compare the public tab icon and the live header before updating the tool and website drawings together.
 
 Open the local review sheet to compare the supplied file with the current drawing at 62 and 18 px. Omit the hostnames to include every matching local file. Shared references across different drawings are flagged. The sheet embeds the local images and must stay out of the published site and repository. Use a new filename each time.
 
@@ -106,7 +128,8 @@ Open the local review sheet to compare the supplied file with the current drawin
 
 1. Read [PRINCIPLES.md](PRINCIPLES.md). Use a lowercase, hyphenated ID and one canonical path under `icons/interface/`, `icons/services/` or `icons/tools/`. Add a public reference in [services.json](services.json) or [tools.json](tools.json) for each mark. Keep entries sorted, explain redraws and assign every drawing to a category.
 2. Check the entire family at actual sizes on dark and light grounds. Compare unchanged parts of the base and its variants in place. Add a shared shape to the [family tests](test/families.test.mjs) when introducing a new modifier. Use the larger grid to inspect paths and gaps.
-3. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. The source tree excludes generated output and reference images.
+3. For an optional small version, add the same relative filename under `small/` and a reason in [small/notes.json](small/notes.json). Keep all defining parts of the standard drawing.
+4. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. The source tree excludes generated output and reference images.
 
 The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.keypaste.com. Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. An authorised maintainer can publish the checked revision with `wrangler deploy`.
 

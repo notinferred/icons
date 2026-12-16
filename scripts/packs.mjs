@@ -15,8 +15,8 @@ function checkSource(url) {
   }
 }
 
-function drawings(family, base = root) {
-  const directory = new URL('icons/' + family + '/', base)
+function drawings(family, base = root, folder = 'icons') {
+  const directory = new URL(folder + '/' + family + '/', base)
   const files = readdirSync(directory, { withFileTypes: true })
   const result = new Map()
   for (const entry of files) {
@@ -55,7 +55,7 @@ export function collectTools(entries, base = root) {
     const { id, name, source, guidelines, art, drawing } = entry
     if (!icons.has(id) || id <= previous || Object.keys(entry).some(k => !allowed.has(k)) ||
         typeof name !== 'string' || !name.trim() ||
-        ('art' in entry && !['keypaste', 'simple-icons-8'].includes(art)) ||
+        ('art' in entry && !['keypaste', 'simple-icons-8', 'lobe-icons/codex'].includes(art)) ||
         (('art' in entry || 'drawing' in entry) && (typeof drawing !== 'string' || !drawing.trim()))) {
       throw Error('Invalid tool metadata for ' + id)
     }
@@ -111,7 +111,23 @@ export function collect(entries) {
   const ui = collectInterface()
   const sites = collectWebsites(root, entries)
   const tools = collectTools()
-  return { packs: [...ui.packs, ...sites.packs, tools.pack], gallery: [...ui.gallery, ...sites.gallery, ...tools.gallery] }
+  const gallery = [...ui.gallery, ...sites.gallery, ...tools.gallery]
+  // The gallery can preview optical sizes. Standard packs still have one path per ID.
+  const byKey = new Map(gallery.map(i => [iconKey(i), i]))
+  const notes = JSON.parse(readFileSync(new URL('small/notes.json', root)))
+  for (const family of ['interface', 'services', 'tools']) {
+    for (const [id, path] of drawings(family, root, 'small')) {
+      const key = family + '/' + id
+      const item = byKey.get(key)
+      if (!item || item.d === path || key === 'services/keypaste' ||
+          typeof notes[key] !== 'string' || !notes[key].trim()) throw Error('Check small drawing for ' + key)
+      item.small = path
+      item.smallReason = notes[key]
+      delete notes[key]
+    }
+  }
+  if (Object.keys(notes).length) throw Error('Missing small drawing for ' + Object.keys(notes).join(', '))
+  return { packs: [...ui.packs, ...sites.packs, tools.pack], gallery }
 }
 
 export function sha256(data) {
@@ -123,7 +139,10 @@ export { family, iconKey }
 export function snapshot(gallery) {
   return {
     version: 1,
-    icons: gallery.map(i => ({ ...describe(i), sha256: sha256(toSvg(family(i), i.d)) }))
+    icons: gallery.map(i => ({
+      ...describe(i), sha256: sha256(toSvg(family(i), i.d)),
+      ...(i.small && { smallSha256: sha256(toSvg(family(i), i.small)) })
+    }))
   }
 }
 

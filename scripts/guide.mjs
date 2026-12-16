@@ -2,6 +2,7 @@ import { toSvg } from '../lib/drawing.mjs'
 import { iconKey, family } from './packs.mjs'
 
 const examples = {
+  'how-we-draw-for-keypaste': ['method', [['interface/container', 'Control'], ['services/docker', 'Website'], ['tools/containerd', 'Tool']]],
   'give-each-shape-one-job': ['roles', [['interface/key', 'A kind'], ['interface/copy', 'An action'], ['services/keypaste', 'The product']]],
   'start-at-the-size-people-see': ['scale', [12, 14, 16, 18, 24, 32].map(n => ['interface/lock', n + ' px', n])],
   'use-a-consistent-hand-for-controls': ['outlines', [['interface/lock', 'Lock'], ['interface/lock-open', 'Unlock'], ['interface/vault', 'Vault']]],
@@ -9,6 +10,7 @@ const examples = {
     ['interface/key', 'API key'], ['interface/key-square', 'SSH key'], ['interface/key-plus', 'Add key'],
     ['interface/file-lock-2', 'File'], ['interface/folder-lock', 'Folder'], ['interface/user-lock', 'Person']
   ]],
+  'make-every-join-deliberate': ['joins', [['interface/bug', 'Join'], ['interface/calendar', 'Cross'], ['interface/regex', 'Separate']]],
   'keep-the-part-people-remember': ['shapes', [['services/vercel', 'Point'], ['services/instagram', 'Lens and dot'], ['services/ebay', 'Handle']]],
   'match-apparent-weight': ['weight', [['interface/globe', 'Globe'], ['services/spotify', 'Disc'], ['services/figma', 'Lobes']]],
   'let-the-surface-supply-colour': ['ink', ['At rest', 'Selected', 'Light page'].map(name => ['interface/fingerprint', name])]

@@ -4,6 +4,7 @@ import { crc32, gunzipSync, inflateRawSync } from 'node:zlib'
 import { sha256 } from './packs.mjs'
 import { createCatalog } from '../lib/catalog.mjs'
 import { compareCatalogs } from '../lib/changes.mjs'
+import { toSvg, smallLimit } from '../lib/drawing.mjs'
 
 const read = file => readFileSync(new URL('../dist/' + file, import.meta.url))
 const json = file => JSON.parse(read(file))
@@ -70,6 +71,23 @@ for (const [kind, archive] of Object.entries(manifest.archives)) {
   }
 }
 verify(read('taxonomy.json'), manifest.taxonomy)
+verify(read(manifest.small.path), manifest.small)
+const small = json(manifest.small.path)
+assert.equal(small.maxSize, smallLimit)
+assert.equal(Object.keys(small.icons).length, manifest.small.icons)
+assert.equal(manifest.small.icons, catalog.icons.filter(i => i.smallSha256).length)
+const smallZip = read(manifest.small.archive.path)
+verify(smallZip, manifest.small.archive)
+const smallFiles = unpack(smallZip)
+assert.equal([...smallFiles.keys()].filter(k => k.endsWith('.svg')).length, manifest.small.icons)
+const notes = JSON.parse(smallFiles.get('notes.json'))
+for (const { key, smallSha256 } of catalog.icons.filter(i => i.smallSha256)) {
+  const data = read('small/' + key + '.svg')
+  assert.equal(sha256(data), smallSha256)
+  assert.equal(data.toString(), toSvg(key.split('/')[0], small.icons[key]))
+  assert.deepEqual(smallFiles.get(key + '.svg'), data)
+  assert.ok(notes[key])
+}
 for (const { id, items } of json('taxonomy.json').categories) {
   const descriptor = manifest.categories[id]
   const bytes = read(descriptor.path)
@@ -115,6 +133,10 @@ const guide = read('principles/index.html').toString()
 assert.doesNotMatch(html + guide + brand, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
 const embedded = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1])
 assert.equal(embedded.gallery.length, keys.size)
+for (const item of embedded.gallery) {
+  const family = ['core', 'extra'].includes(item.pack) ? 'services' : item.pack
+  assert.equal(item.small, small.icons[family + '/' + item.id])
+}
 assert.deepEqual(embedded.taxonomy, json('taxonomy.json'))
 for (const [alias, id] of Object.entries(embedded.redirects)) {
   assert.ok(keys.has('services/' + id) && !keys.has('services/' + alias))

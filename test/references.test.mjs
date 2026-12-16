@@ -17,9 +17,25 @@ test('the baseline only names catalog hosts and public image references', () => 
   assert.doesNotThrow(() => fixture({ [site]: linked }))
   assert.throws(() => fixture({ 'other.test': linked }))
   for (const bad of [{ sha256: '' }, { url: 'http://example.test/a.svg' }, { url: linked.url + '?test' },
-    { url: 'https://user@example.test/a.svg' }, { linked: false }, { foo: 1 }]) {
+    { url: 'https://user@example.test/a.svg' }, { linked: false }, { foo: 1 },
+    { alternates: false }, { alternates: [linked.url] }, { alternates: ['/relative'] }]) {
     assert.throws(() => fixture({ [site]: { ...linked, ...bad } }))
   }
+})
+
+test('a new tab icon alongside a retained fallback triggers review for a complete link set', async () => {
+  const home = 'https://example.test/'
+  const head = '<link rel=icon href="/a.svg?v=1"><link rel=icon href="/other.svg">'
+  assert.equal(inspectLinks(head, home, linked.url), 'same')
+  assert.equal(inspectLinks(head, home, linked.url, [home + 'other.svg']), 'same')
+  const result = await checkOnline(site, { ...linked, alternates: [] }, async url => {
+    assert.equal(String(url), home)
+    return new Response(head)
+  })
+  assert.equal(result.status, 'link-changed')
+  const ref = file('references.json').sites['cronradar.com']
+  assert.equal(ref.linked, true)
+  assert.ok(Array.isArray(ref.alternates))
 })
 
 test('unknown, identical, changed and unavailable are distinct results and never rewrite the baseline', () => {

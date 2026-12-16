@@ -28,7 +28,9 @@
       "accuweather.com"
     ],
     "pack": "extra",
-    "source": "https://accuweather.com"
+    "source": "https://corporate.accuweather.com/wp-content/uploads/sites/3/2021/02/awx-logo.svg",
+    "art": "keypaste",
+    "drawing": "Keep twelve rays around the sun. Both edges of the clear ring share the centre of the disc."
   },
   {
     "id": "acmicpc",
@@ -1652,6 +1654,17 @@
     "lettermark": true
   },
   {
+    "id": "cronradar",
+    "name": "CronRadar",
+    "source": "https://cronradar.com/favicon.ico",
+    "art": "keypaste",
+    "drawing": "The live segmented radar has five outer windows and four inner ones. Keep its centre open and check the site icon before replacing this drawing.",
+    "pack": "extra",
+    "sites": [
+      "cronradar.com"
+    ]
+  },
+  {
     "id": "crontab",
     "name": "crontab guru",
     "sites": [
@@ -3254,7 +3267,8 @@
       "scholar.google.com"
     ],
     "pack": "extra",
-    "source": "https://commons.wikimedia.org/wiki/File:Google_Scholar_logo.svg"
+    "source": "https://commons.wikimedia.org/wiki/File:Google_Scholar_logo.svg",
+    "drawing": "Use a circular lower disc and keep the space below the cap open."
   },
   {
     "id": "gosuslugi",
@@ -4888,7 +4902,8 @@
       "mailgun.com"
     ],
     "pack": "core",
-    "source": "https://mailgun.com"
+    "source": "https://mailgun.com",
+    "drawing": "Centre the inner loop and dot on the surrounding spiral."
   },
   {
     "id": "make",
@@ -6062,7 +6077,8 @@
       "owasp.org"
     ],
     "pack": "extra",
-    "source": "https://github.com/OWASP/www-event-2020-07-virtual/blob/eefbef6c1afdd1dee2af11e7f44ad005b25ad48c/assets/images/logo.svg"
+    "source": "https://github.com/OWASP/www-event-2020-07-virtual/blob/eefbef6c1afdd1dee2af11e7f44ad005b25ad48c/assets/images/logo.svg",
+    "drawing": "Keep the insect silhouette. Make the framing ring concentric."
   },
   {
     "id": "ozon",
@@ -7715,7 +7731,8 @@
       "solidjs.com"
     ],
     "pack": "extra",
-    "source": "https://www.solidjs.com/media"
+    "source": "https://www.solidjs.com/media",
+    "drawing": "Widen the three gaps in the folded S so all four bands stay distinct at small sizes."
   },
   {
     "id": "sololearn",
@@ -7814,7 +7831,10 @@
       "spotify.com"
     ],
     "pack": "core",
-    "source": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo"
+    "source": "https://storage.googleapis.com/pr-newsroom-wp/1/2023/05/Spotify_Primary_Logo_RGB_Black.png",
+    "guidelines": "https://developer.spotify.com/personal/documentation/design",
+    "art": "owner",
+    "drawing": "Use the current Spotify disc and the three wave cutouts from the developer artwork. The icon needs at least 21 px of painted width. Use the name or a generic icon below that size."
   },
   {
     "id": "spring",

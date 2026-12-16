@@ -2,6 +2,20 @@
 
 The test is a quick glance at a small icon beside a name. Can you tell what the item is, or which site it belongs to, and still read the name first?
 
+## How we draw for keypaste
+
+Choose what people need to recognise. Draw the fewest shapes that preserve it. Check where the ink lands at the size people use. Keep one drawing across sizes whenever it works.
+
+| Drawing | What must survive | What can change |
+| --- | --- | --- |
+| Interface control | The action, the shared outline and any change of state | Spacing, a curve or a secondary detail. Keep meaningful counts, such as the six dots in a one-time code. |
+| Website mark | The familiar silhouette and defining openings of the tab symbol | Simplify small texture and remove browser decoration. Check the current owner artwork. |
+| Tool mark | The project's own symbol and distinctive proportions | Reduce fine detail within the project's guidance. A named tool can have its own mark without a website. |
+| Lettermark | The letterforms, open spaces inside letters and spacing between letters | Use outlined lettering. Open a cramped counter or adjust spacing. Label a fallback as a lettermark. |
+| keypaste Iris | The approved blades, open centre and lower gap | Change ink for contrast. Keep the master geometry and clear space. |
+
+These rules follow the drawing. A website and a tool may share a symbol. A lettermark is a kind of website drawing. Which pack delivers an icon has no bearing on its shape.
+
 ## 1. Give each shape one job
 
 An **interface icon** describes a kind, place or action. A **service mark** identifies a website. A **tool mark** identifies a technology such as Linux or JavaScript without a site lookup. The keypaste logo identifies the product.
@@ -30,7 +44,13 @@ Draw on a 24 × 24 grid. Put the result in its actual place early. Zoom in to re
 | Interface icon | 16 px in a 30 px row | It sits comfortably beside the name. |
 | Item header | 18 px in a 36 px tile | The identifying opening or edge survives. The host draws the tile. |
 
-These are keypaste's starting sizes. Use the same drawing for different sizes while it reads well. Make a small cut when a defining gap closes, a thin stem fades or a detail turns to noise. Give the small cut a reason alongside the drawing.
+Compare the standard drawing at 12, 14, 16, 18, 24, 32 and 48 px. Start at 16 and 18 px on both 1× and 2× displays. At 12 px prefer a simple shape. Use the name or a simpler control if a detailed mark cannot work that small.
+
+When a defining gap closes, a stem fades or details merge, try fixing the standard drawing first. If that costs useful detail at larger sizes, draw a **small version** for 18 px and below. Preserve the silhouette and meaning. Open the gap, align the stem or remove the least important detail. Compare both drawings at exactly the same size. Record the reason alongside the small version.
+
+Use the displayed width to choose a version. A 16 px icon still occupies 16 px on a 2× screen. The extra pixels help render the same shape. A brand's minimum size still applies.
+
+Inspect [Keyboard](https://icons.keypaste.com/#size/interface/keyboard/16), [AccuWeather](https://icons.keypaste.com/#size/services/accuweather/16) and [Quartz.NET](https://icons.keypaste.com/#size/tools/quartznet/16) at 16 px. Switch to 24 px to see which details return. [Iris](https://icons.keypaste.com/#size/services/keypaste/16) keeps the same outline throughout.
 
 ## 3. Use a consistent hand for controls
 
@@ -48,7 +68,17 @@ Reuse a modifier at the same size and position on related shapes. A file, folder
 
 Switch between the two drawings at 16 px. The shared parts should stand still. If an exact copy crowds a neighbour, closes a gap or obscures the meaning, make the smallest useful adjustment. Compare both sizes and record why. The small key on a file keeps its stepped blade and drops the pinhole so the head stays open.
 
-## 5. Keep the part people remember
+## 5. Make every join deliberate
+
+**Join.** End an attached line on the centreline of the receiving stroke. A round cap adds another 0.8 units of ink. On Bug the antennae and legs meet the shell without leaving bumps inside it. For a smooth transition, align the tangents.
+
+**Cross.** Carry a line through when the crossing is part of the idea. Calendar rings continue on both sides of the top edge. Keep the visible lengths equal across variants.
+
+**Separate.** Measure the gap between painted edges. At the smallest intended size you should still see the dot clear of the bracket in Regex. Avoid a near miss that turns into a join on one display.
+
+Inspect both sides of a contour enlarged, then check at actual size on light and dark. For filled marks, look for stray islands, slivers and pinched openings. Preserve a deliberate point or cut that identifies the mark.
+
+## 6. Keep the part people remember
 
 For a website, begin with the symbol people see in the tab. Check it against the owner's small mark or vector artwork. A supplied ICO can show which details the owner kept at 16 px. Reconstruct the useful geometry with lines, arcs and curves. Leave out pixel stair-steps, baked shadows and browser backgrounds.
 
@@ -58,25 +88,33 @@ Compare the silhouette and the empty spaces. A triangle needs its point. A camer
 
 Prefer an approved single-colour version. If the brand needs colour, a long name or a background to work, use the kind icon in tight spaces until there is a suitable version. Keep the source, relevant brand guidance and any drawing changes with the entry.
 
-Respect size limits when placing a mark. [Docker](https://www.docker.com/company/newsroom/media-resources/) specifies a minimum symbol height of 24 px. Measure the painted shape inside the view box. At 18 px, use the container control and the name instead. The gallery includes small samples for inspection.
+Respect size limits when placing a mark. [Docker](https://www.docker.com/company/newsroom/media-resources/) specifies a minimum symbol height of 24 px. Measure the painted shape inside the view box. At 18 px, use the container control and the name instead. [Spotify](https://developer.spotify.com/personal/documentation/design) calls for a minimum icon width of 21 px. The gallery includes small samples for inspection.
 
-## 6. Match apparent weight
+## 7. Match apparent weight
 
 Compare a new mark with a globe, a folder and two neighbouring service marks. A solid disc usually wants less space than a fine outline. A triangle usually wants to sit a little high because most of its ink is at the base. Keep the aspect ratio.
 
 Squint at the row. If one shape pulls attention away from the text, reduce its area or simplify its densest part. If it disappears, open the gaps or strengthen its main contour. Compare again in the tile. Equal bounding boxes rarely give equal weight.
 
-## 7. Let the surface supply colour
+## 8. Let the surface supply colour
 
 Use `currentColor`. The host chooses muted ink at rest and the accent on selection. The same geometry must work on dark surfaces, in high contrast and on a light page where the extension needs it. Keep selection fills, tile corners, focus rings, timers and badges outside the SVG.
 
 Keep the name visible. Hide a repeated decorative mark from assistive technology. Give an icon-only control an accessible action name such as “Copy address”. State changes need words or a change of shape as well as colour.
 
-## 8. Recognise a site locally
+## 9. Recognise a site locally
 
 A mark is a visual hint. It makes no claim about a site's ownership, permissions or safety. The caller supplies the site it has already identified. Look up the exact catalog entry. Keep the address available wherever someone makes a decision.
 
 A missing drawing falls back immediately. Looking at a row must never request a favicon, submit a domain or trigger a pack download. A person can choose to install one common collection of extra marks. Everyone gets the same file, and each device does its own lookup.
+
+## 10. Simplify without changing the drawing
+
+Use a line for a straight edge, an arc for a circle and the simplest curve that holds its shape. Remove redundant points and empty moves. Preserve intentional dots, closed contours and the direction of holes in filled marks.
+
+Keep the canonical SVG to a single path on the 24-unit grid, with at most three decimal places. Spend precision on a join or curve where rounding would move the ink. Compare the rendering before and after simplifying, and measure the compressed pack. Keep optional small versions separate.
+
+The [geometry checks](https://github.com/notinferred/keypaste-icons/blob/main/test/geometry.test.mjs) flag empty moves, zero-length lines and arcs, and short stroke ends that cross a contour by less than a cap radius. Check the image too. A curve can be valid while its gap is too small to see.
 
 ## Review a drawing
 
@@ -88,4 +126,4 @@ A missing drawing falls back immediately. Looking at a row must never request a 
 
 ## References
 
-[Lucide's design language](https://lucide.dev/contribute/icons/design-principles#icon-design-principles) informs the grid, spacing and small-size checks. Its [position on logos](https://lucide.dev/brand-logo-statement) explains why service marks need different treatment. [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/CONTRIBUTING.md#adding-or-updating-an-icon) informs source tracking and monochrome preparation. [IBM's UI icons](https://www.ibm.com/design/language/iconography/ui-icons/design/) and [Apple's icon guidance](https://developer.apple.com/design/human-interface-guidelines/icons) inform proportional sizing and optical alignment. The sizes, emphasis and roles here follow keypaste.
+[Lucide's design language](https://lucide.dev/contribute/icons/design-principles#icon-design-principles) informs the grid, spacing and small-size checks. See also its [specification](https://lucide.dev/contribute/icons/specification) and [code conventions](https://lucide.dev/contribute/icons/code-conventions). Its [position on logos](https://lucide.dev/brand-logo-statement) explains why service marks need different treatment. [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/CONTRIBUTING.md#adding-or-updating-an-icon) informs source tracking and monochrome preparation. [IBM's UI icons](https://www.ibm.com/design/language/iconography/ui-icons/design/) and [Apple's icon guidance](https://developer.apple.com/design/human-interface-guidelines/icons) inform proportional sizing and optical alignment. The sizes, emphasis and roles here follow keypaste.

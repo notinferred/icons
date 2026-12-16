@@ -93,7 +93,8 @@
         "interface/bookmark-check",
         "interface/pin",
         "interface/pin-off",
-        "interface/funnel-x"
+        "interface/funnel-x",
+        "interface/file-search"
       ]
     },
     {
@@ -128,7 +129,8 @@
         "interface/replace",
         "interface/rotate-ccw",
         "interface/select-all",
-        "interface/list-checks"
+        "interface/list-checks",
+        "interface/check-check"
       ]
     },
     {
@@ -288,7 +290,9 @@
         "interface/paperclip",
         "interface/book",
         "interface/notebook",
-        "interface/file-json"
+        "interface/file-json",
+        "interface/file-search",
+        "interface/archive-restore"
       ]
     },
     {
@@ -341,7 +345,13 @@
         "interface/bell-off",
         "interface/flag",
         "interface/life-buoy",
-        "interface/heart"
+        "interface/heart",
+        "interface/radar",
+        "interface/siren",
+        "interface/bell-ring",
+        "interface/check-check",
+        "interface/circle-off",
+        "interface/circle-pause"
       ]
     },
     {
@@ -634,7 +644,8 @@
         "interface/repository",
         "interface/diff",
         "interface/branch-delete",
-        "interface/folder-git-2"
+        "interface/folder-git-2",
+        "tools/githubcopilot"
       ]
     },
     {
@@ -726,7 +737,9 @@
         "interface/square-terminal",
         "interface/file-terminal",
         "interface/command",
-        "interface/variable"
+        "interface/variable",
+        "tools/curl",
+        "tools/codex"
       ]
     },
     {
@@ -835,7 +848,10 @@
         "services/socketdotio",
         "interface/server",
         "interface/code",
-        "interface/cable"
+        "interface/cable",
+        "tools/hangfire",
+        "tools/quartznet",
+        "tools/celery"
       ]
     },
     {
@@ -1012,7 +1028,19 @@
         "interface/activity",
         "interface/logs",
         "interface/chart-line",
-        "interface/gauge"
+        "interface/gauge",
+        "tools/cronradar",
+        "interface/radar",
+        "interface/siren",
+        "tools/hangfire",
+        "tools/quartznet",
+        "tools/celery",
+        "interface/bell-ring",
+        "interface/check-check",
+        "interface/circle-off",
+        "interface/circle-pause",
+        "interface/file-search",
+        "interface/archive-restore"
       ]
     },
     {
@@ -1046,7 +1074,9 @@
         "interface/cable",
         "interface/plug",
         "interface/workflow",
-        "interface/send"
+        "interface/send",
+        "tools/curl",
+        "tools/modelcontextprotocol"
       ]
     },
     {
@@ -1367,7 +1397,10 @@
         "services/v0",
         "interface/bot",
         "interface/bot-message",
-        "interface/sparkles"
+        "interface/sparkles",
+        "tools/codex",
+        "tools/modelcontextprotocol",
+        "tools/githubcopilot"
       ]
     },
     {
@@ -1879,7 +1912,8 @@
         "services/hp",
         "services/lenovo",
         "services/xiaomi",
-        "services/nvidia"
+        "services/nvidia",
+        "services/cronradar"
       ]
     },
     {
@@ -2308,6 +2342,7 @@
     "interface/app-code": "web development browser",
     "interface/app-window": "win window chrome",
     "interface/archive": "box stored",
+    "interface/archive-restore": "restore archived item unarchive",
     "interface/arrow-down": "down",
     "interface/arrow-down-left": "inbound received diagonal",
     "interface/arrow-down-right": "diagonal",
@@ -2327,6 +2362,7 @@
     "interface/bell": "notifications alert",
     "interface/bell-dot": "notifications new",
     "interface/bell-off": "silent notifications disabled",
+    "interface/bell-ring": "send test alert notify notification",
     "interface/binary": "machine bit number",
     "interface/binary-tree": "structure hierarchy organization",
     "interface/blocks": "component module",
@@ -2358,6 +2394,7 @@
     "interface/chart-line": "metrics graph monitoring",
     "interface/chart-pie": "analytics shares",
     "interface/check": "done confirm",
+    "interface/check-check": "mark all notifications read acknowledge",
     "interface/chevron-down": "down",
     "interface/chevron-left": "left",
     "interface/chevron-right": "right",
@@ -2370,6 +2407,8 @@
     "interface/circle-alert": "warning error",
     "interface/circle-help": "question support",
     "interface/circle-minus": "remove",
+    "interface/circle-off": "no data disabled monitoring",
+    "interface/circle-pause": "paused monitoring suspend",
     "interface/circle-play": "video run",
     "interface/circle-plus": "add new",
     "interface/circle-user": "profile avatar account",
@@ -2422,6 +2461,7 @@
     "interface/file-minus": "remove",
     "interface/file-plus": "new document",
     "interface/file-scan": "ocr document",
+    "interface/file-search": "inspect run log details magnifier",
     "interface/file-spreadsheet": "csv xlsx data table",
     "interface/file-terminal": "script command",
     "interface/file-text": "note document",
@@ -2533,6 +2573,7 @@
     "interface/puzzle-piece": "add on module",
     "interface/qr-code": "totp scan authenticator",
     "interface/quote": "quotation blockquote",
+    "interface/radar": "monitor overview status sweep",
     "interface/radio": "signal live broadcast",
     "interface/radio-group": "options choice",
     "interface/receipt": "billing invoice",
@@ -2580,6 +2621,7 @@
     "interface/sidebar-expand": "show panel left",
     "interface/sigma": "sum formula math",
     "interface/signal": "strength cellular",
+    "interface/siren": "active incident alarm emergency",
     "interface/sliders": "preferences controls",
     "interface/smartphone": "device mobile phone ios android",
     "interface/sort-ascending": "order sort ascending",
@@ -2650,6 +2692,7 @@
     "services/aws": "amazon web services",
     "services/claude": "claude code anthropic",
     "services/cplusplus": "c++ reference",
+    "services/cronradar": "scheduled jobs monitor",
     "services/docker": "moby whale docker desktop docker hub docker compose container containers registry",
     "services/github": "git repository github actions",
     "services/google": "search engine",
@@ -2670,13 +2713,21 @@
     "services/vscode": "vs code visual studio code editor",
     "tools/argo": "argo cd argocd",
     "tools/bash": "gnu shell",
+    "tools/celery": "python task queue",
+    "tools/codex": "codex openai coding agent",
     "tools/cplusplus": "c++ cpp",
+    "tools/cronradar": "cron schedule job monitoring",
     "tools/csharp": "c# c sharp",
+    "tools/curl": "curl command line http client",
     "tools/dotenv": "env environment variables",
     "tools/edge": "edge browser",
+    "tools/githubcopilot": "github copilot coding assistant",
+    "tools/hangfire": "dotnet background jobs",
     "tools/javascript": "js ecmascript",
     "tools/linode": "classic cubes cloud",
     "tools/linux": "tux kernel",
+    "tools/modelcontextprotocol": "mcp model context protocol",
+    "tools/quartznet": "quartz .net scheduler",
     "tools/vault": "hashicorp secrets manager",
     "tools/webassembly": "wasm",
     "tools/windows": "win os"

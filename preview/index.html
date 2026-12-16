@@ -103,7 +103,8 @@
             <button class="icon-button guides" aria-label="Show grid" title="Show grid" aria-pressed="true"><!-- icon grid --></button>
             <button data-open="zoom" class="icon-button expand" aria-label="Open large preview" title="Open large preview"><!-- icon external-link --></button>
           </div>
-          <div id="samples" aria-label="Actual sizes"></div>
+          <div class="sample-head"><span>Actual size</span><button id="compare-size">Compare sizes <!-- icon arrow-right --></button></div>
+          <div id="samples" role="group" aria-label="Actual sizes"></div>
           <div class="row actions">
             <button class="primary" id="copy"><!-- icon copy --> Copy SVG</button>
             <a id="download" class="button" download><!-- icon download --> Download</a>
@@ -124,6 +125,30 @@
     </div>
   </footer>
   <dialog id="mobile-preview" aria-labelledby="name"></dialog>
+  <dialog id="proof" aria-labelledby="proof-title">
+    <div class="row">
+      <h2 id="proof-title" tabindex="-1"></h2>
+      <button class="icon-button tone" aria-label="Preview on white" title="Preview on white" aria-pressed="false">
+        <!-- icon sun --><!-- icon moon -->
+      </button>
+      <button class="icon-button" data-close aria-label="Close size comparison"><!-- icon x --></button>
+    </div>
+    <div id="proof-sizes" role="group" aria-label="Actual sizes in pixels"></div>
+    <div class="row proof-setting">
+      <strong id="proof-zoom"></strong>
+      <div class="group" role="group" aria-label="Screen density">
+        <button data-density="1" aria-pressed="true">1×</button>
+        <button data-density="2" aria-pressed="false">2×</button>
+      </div>
+    </div>
+    <div id="proof-pair"></div>
+    <p id="proof-note" role="status"></p>
+    <div class="links">
+      <a class="button" id="proof-file" download></a>
+      <button id="proof-link"><!-- icon link --> Copy link</button>
+      <a href="/principles/#start-at-the-size-people-see">Drawing rules</a>
+    </div>
+  </dialog>
   <dialog id="menu" aria-label="Resources">
     <div class="row"><h2>Resources</h2><button class="icon-button" data-close aria-label="Close"><!-- icon x --></button></div>
     <a href="/principles/">Design principles</a>
@@ -162,6 +187,7 @@
     </div>
     <p>Choose a ZIP of individual SVGs or compact JSON for an app.</p>
     <div id="downloads"></div>
+    <p id="small-download"></p>
     <p>Tools &amp; platforms holds standalone marks. Browse Dev tools to find related website marks and controls.</p>
     <p>The core pack works offline. Install the entire extra pack on demand to keep website lookups local.</p>
     <div class="links">

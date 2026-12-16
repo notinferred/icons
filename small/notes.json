@@ -1,0 +1,17 @@
+{
+  "interface/banknote": "Keep the central seal and omit the two tiny side marks.",
+  "interface/calculator": "Use two distinct rows of keys below the display.",
+  "interface/calendar-days": "Keep all six dates on the same calendar. Add a little ink and separate the rows.",
+  "interface/ellipsis": "Give each dot the same extra ink so it remains distinct on a 1× screen.",
+  "interface/ellipsis-vertical": "Give each dot the same extra ink so it remains distinct on a 1× screen.",
+  "interface/file-spreadsheet": "Keep the page and fold. Show two open cells side by side.",
+  "interface/grip-dots": "Give each dot the same extra ink so it remains distinct on a 1× screen.",
+  "interface/grip-horizontal": "Give each dot the same extra ink so it remains distinct on a 1× screen.",
+  "interface/grip-vertical": "Give each dot the same extra ink so it remains distinct on a 1× screen.",
+  "interface/keyboard": "Keep one row of keys and a separated space bar.",
+  "interface/radio": "Widen the space between waves and let a single dot stand for the transmitter.",
+  "services/accuweather": "Keep the twelve rays. Widen the transparent ring so it stays distinct from the centre of the sun.",
+  "services/raspberrypi": "Keep all eleven openings and both veins. Smooth the two leaf edges so the fine teeth stay out of the gaps.",
+  "tools/java": "Keep the two trails of steam, the handle and the saucer. Use a single arc for the cup below the rim.",
+  "tools/quartznet": "Use the project’s compact Q and clock hand. Omit the inner arrow and tick marks."
+}

@@ -1,4 +1,5 @@
-import { toSvg } from './lib/drawing.mjs'
+import { drawingAtSize, smallLimit, toSvg } from './lib/drawing.mjs'
+import { sameInk, sizePreview, widths } from './sizes.js'
 import { compareCatalogs, remember, restore, familyOf, keyOf } from './lib/changes.mjs'
 
 const $ = selector => document.querySelector(selector)
@@ -72,6 +73,8 @@ const query = $('#search')
 const results = $('#results')
 const inspector = $('#inspect')
 const mobileDialog = $('#mobile-preview')
+const compareSize = sizePreview({ icon, label, copy })
+$('#compare-size').onclick = () => compareSize(selected, 16)
 
 function icon(i, size = 24) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
@@ -88,7 +91,7 @@ function icon(i, size = 24) {
     svg.setAttribute('stroke-linejoin', 'round')
   }
   const path = document.createElementNS(svg.namespaceURI, 'path')
-  path.setAttribute('d', i.d)
+  path.setAttribute('d', drawingAtSize(i, size))
   svg.append(path)
   return svg
 }
@@ -107,8 +110,15 @@ function enrich(i) {
     links.append(link('Reference', i.source))
     if (i.guidelines) links.append(link('Brand guide', i.guidelines))
     links.append(link('Credits', source + 'SOURCES.md'))
+    const tool = i.pack === 'tools'
+    const peer = (tool ? 'services/' : 'tools/') + i.id
+    if (byKey.has(peer)) links.append(link(tool ? 'Website entry' : 'Tool entry', '#' + peer))
   }
   links.append(link('SVG source', source + 'icons/' + keyOf(i) + '.svg'))
+  if (i.small) {
+    meta.append(make('p', 'Small version through ' + smallLimit + ' px. ' + i.smallReason))
+    links.append(link('Small SVG', 'small/' + keyOf(i) + '.svg', true))
+  }
   if (i.id === 'keypaste') links.prepend(link('Brand guidelines', '/brand/'))
   meta.append(links)
   const topics = make('div', null, 'topics')
@@ -152,8 +162,10 @@ function select(i, updateHash = false, open = false) {
   $('#zoom-name').textContent = label(i)
   $('#magnify').replaceChildren(icon(i, 192))
   $('#enlarged').replaceChildren(icon(i, 480))
-  $('#samples').replaceChildren(...[12, 14, 16, 18, 24, 32].map(size => {
-    const example = make('div')
+  $('#samples').replaceChildren(...widths.slice(0, -1).map(size => {
+    const example = make('button')
+    example.setAttribute('aria-label', 'Inspect ' + size + ' px')
+    example.onclick = () => compareSize(i, size)
     example.append(icon(i, size), make('span', size + ' px'))
     return example
   }))
@@ -202,7 +214,7 @@ function tile(i) {
   b.title = name
   b.setAttribute('aria-pressed', String(selected === i))
   b.setAttribute('aria-label', name)
-  b.append(icon(i), make('span', name.split(' · ')[0]))
+  b.append(icon(i, +results.dataset.size), make('span', name.split(' · ')[0]))
   b.addEventListener('click', () => select(i, true, true))
   return b
 }
@@ -351,6 +363,10 @@ for (const el of $$('button[data-family]')) el.onclick = () => switchFamily(el.d
 for (const el of $$('button[data-pack]')) el.onclick = () => { pack = el.dataset.pack; render() }
 for (const el of $$('button[data-size]')) el.onclick = () => {
   results.dataset.size = el.dataset.size
+  for (const tile of $$('.tile')) {
+    const item = byKey.get(tile.dataset.key)
+    tile.querySelector('svg').replaceWith(icon(item, +el.dataset.size))
+  }
   press('size', el.dataset.size)
 }
 query.oninput = render
@@ -429,6 +445,8 @@ for (const [kind, title] of Object.entries(packs)) {
   row.append(desc, link('SVG ZIP', manifest.archives[kind].path, true), link('JSON', packFile, true))
   $('#downloads').append(row)
 }
+$('#small-download').append(manifest.small.icons + ' optional small versions through ' + smallLimit + ' px. ',
+  link('SVG ZIP', manifest.small.archive.path, true), ' · ', link('JSON', manifest.small.path, true))
 $('#check').onclick = async () => {
   const latest = $('#latest')
   latest.textContent = 'Checking…'
@@ -494,10 +512,15 @@ function clearResults() {
   return comparison
 }
 function showEdits(edits, before) {
-  summary.textContent = edits.length ? format(edits.length) + (edits.length === 1 ? ' changed entry' : ' changed entries') : 'No drawing, name, pack or alias changes.'
   for (const change of edits) {
     const item = byKey.get(change.key)
     const previous = before?.get(change.key)
+    const visible = change.changes.filter(kind => {
+      if (!previous?.d || !item || (kind !== 'redrawn' && kind !== 'small version')) return true
+      const size = kind === 'redrawn' ? 56 : 16
+      return !sameInk(icon(previous, size), icon(item, size))
+    })
+    if (!visible.length) continue
     const row = make('div', null, 'row')
     if (item) {
       const a = link(label(item), '#' + change.key)
@@ -511,18 +534,22 @@ function showEdits(edits, before) {
       if (previous?.d) row.append(icon(previous, 18))
       row.append(make('span', change.key))
     }
-    row.append(make('span', change.changes.join(', ')))
+    row.append(make('span', visible.join(', ')))
     if (previous && item && change.changes.includes('renamed')) {
       row.append(make('small', previous.name + ' → ' + item.name))
     }
     if (previous && item && change.changes.includes('moved')) {
       row.append(make('small', packs[previous.pack] + ' → ' + packs[item.pack]))
     }
-    if (previous?.d && item && change.changes.includes('redrawn')) {
+    if (previous?.d && item && visible.some(c => c === 'redrawn' || c === 'small version')) {
+      const compact = !visible.includes('redrawn')
       const pair = make('div', null, 'pair')
       for (const [entry, title] of [[previous, 'Before'], [item, 'Now']]) {
         const figure = make('figure')
-        figure.append(icon(entry, 56), make('figcaption', title))
+        const art = icon(entry, compact ? 16 : 56)
+        art.setAttribute('width', 56)
+        art.setAttribute('height', 56)
+        figure.append(art, make('figcaption', compact ? title + ' · small' : title))
         pair.append(figure)
       }
       row.append(pair)
@@ -531,6 +558,8 @@ function showEdits(edits, before) {
     if (change.removed?.length) row.append(make('small', 'Removed ' + change.removed.join(', ')))
     list.append(row)
   }
+  const count = list.childElementCount
+  summary.textContent = count ? format(count) + (count === 1 ? ' changed entry' : ' changed entries') : 'No drawing, name, pack or alias changes.'
 }
 async function showRemembered() {
   const request = clearResults()
@@ -600,6 +629,13 @@ function reveal(i) {
 function followLink(initial = false) {
   const hash = location.hash.slice(1)
   for (const dialog of $$('dialog[open]')) dialog.close()
+  const proof = hash.match(/^size\/(.+)\/(\d+)$/)
+  if (proof && byKey.has(proof[1]) && widths.includes(+proof[2])) {
+    const entry = byKey.get(proof[1])
+    select(entry, false, true)
+    compareSize(entry, +proof[2])
+    return
+  }
   const old = hash.startsWith('services/') && hash.slice(9)
   const item = byKey.get(hash) ?? (old && Object.hasOwn(redirects, old) && byKey.get('services/' + redirects[old]))
   if (item) {
