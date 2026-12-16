@@ -45,7 +45,7 @@ Find a drawing by name, alias or hostname. Open its preview to check it at 12–
 - [Interface example](icons/interface/key.svg) uses a 1.6-unit stroke, round caps and joins, and no fill.
 - [Website example](icons/services/spotify.svg) uses a solid path with transparent openings.
 - [CronRadar](icons/tools/cronradar.svg) uses the owner’s blue dot. The tool and website JSON each keep the complete shape in one ink. To restore the accent with [the SVG helper](lib/drawing.mjs), pass `toSvg('tools', d, manifest.accents?.['tools/cronradar'])`.
-- [MassOutage](https://icons.notinferred.com/#services/massoutage) uses two tilted contours and an amber centre. The [site SVG](https://icons.notinferred.com/icons/services/massoutage.svg) includes the accent. The extra website pack also supports the one-colour drawing.
+- [MassOutage](https://icons.notinferred.com/#services/massoutage) keeps two tilted rings and a centre dot in [one ink](https://icons.notinferred.com/icons/services/massoutage.svg). Set the surrounding text colour to change all three together.
 - Hide decorative repeats with `aria-hidden="true"`. Give a button that only shows an icon an accessible name for its action.
 
 ## Optional motion anchors

@@ -140,7 +140,9 @@ Squint at the row. If one shape pulls attention away from the text, reduce its a
 
 Use `currentColor`. The host chooses muted ink at rest and the accent on selection. The same geometry must work on dark surfaces, in high contrast and on a light page when needed. Keep selection fills, tile corners, focus rings, timers and badges outside the SVG.
 
-A brand can have one fixed accent when the owner supplies it as a separate shape. [CronRadar](https://icons.notinferred.com/#tools/cronradar) uses a blue dot where the eighth arm would go. Keep that gap visible in one ink. The dot stays in place regardless of the monitor’s state.
+Use one ink for website marks by default, even if the site uses several colours. [MassOutage](https://icons.notinferred.com/#services/massoutage) keeps its dot distinct with clear space. Both rings and the dot follow the surrounding text colour.
+
+Keep a fixed accent only when it has been explicitly chosen for the catalog. [CronRadar](https://icons.notinferred.com/#tools/cronradar) uses a blue dot where the eighth arm would go. Keep that gap visible in one ink. The dot stays in place regardless of the monitor’s state.
 
 Keep the name visible. Hide a repeated decorative mark from assistive technology. Give an icon-only control an accessible action name such as “Copy address”. State changes need words or a change of shape as well as colour.
 

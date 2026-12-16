@@ -57,7 +57,7 @@ test('every SVG round-trips to one interchange path and its approved ink', () =>
 test('brand accents preserve a complete path and accept only a separate approved contour', () => {
   const { manifest } = compile(packs, gallery)
   assert.deepEqual(manifest.accents, {
-    'services/cronradar': '#4B93FF', 'tools/cronradar': '#4B93FF', 'services/massoutage': '#F5A623'
+    'services/cronradar': '#4B93FF', 'tools/cronradar': '#4B93FF'
   })
   const { d, accent } = gallery.find(i => i.id === 'cronradar')
   const svg = toSvg('tools', d, accent)
@@ -73,6 +73,15 @@ test('brand accents preserve a complete path and accept only a separate approved
   for (const path of ['M1 1h3Z', 'M1 1h3M5 6v8Z', 'M1 1h3ZM5 6v8']) {
     assert.throws(() => toSvg('tools', path, accent))
   }
+})
+
+test('the MassOutage rings and dot always take the surrounding text colour', () => {
+  const mark = gallery.find(i => i.id === 'massoutage')
+  assert.equal(mark.accent, undefined)
+  const svg = toSvg('services', mark.d)
+  assert.match(svg, /fill="currentColor"/)
+  assert.doesNotMatch(svg, /#[0-9a-f]{3,8}|<rect/i)
+  assert.equal((svg.match(/<path /g) ?? []).length, 1)
 })
 
 test('reject non-path markup, missing commands and invalid path operands', () => {

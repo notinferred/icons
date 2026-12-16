@@ -19,7 +19,7 @@ The controls are original drawings. They share a 24-unit grid, round joins and a
 
 Owner artwork includes the [Apache oak leaf](https://www.apache.org/foundation/press/kit/), [Docker’s Moby](https://www.docker.com/company/newsroom/media-resources/), [LangChain](https://www.langchain.com/brand-assets), [n8n](https://blog.n8n.io/n8n-brand-refresh-2026/), [OpenRouter](https://openrouter.ai/blog/announcements/brand-refresh/), [Spotify](https://newsroom.spotify.com/media-kit/logo-and-brand-assets/) and the [Stack Overflow network](https://meta.stackexchange.com/questions/419259/how-we-talk-about-ourselves-and-to-you). The Docker mark belongs to Docker, Inc. Several references use the equivalent tab image to track changes to symbols shown in a brand guide or site header.
 
-The [MassOutage](https://massoutage.com/) website drawing follows its [adaptive tab icon](https://massoutage.com/icon.svg). Both contour strokes are expanded into rings. The amber centre is a separate path in the SVG and remains visible in the one-colour pack.
+The [MassOutage](https://massoutage.com/) website drawing uses the silhouette of its [adaptive tab icon](https://massoutage.com/icon.svg). Both rings and the centre dot share one colour and transparent gaps.
 
 ## Tools and platforms
 

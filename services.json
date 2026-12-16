@@ -4992,8 +4992,7 @@
     "name": "MassOutage",
     "source": "https://massoutage.com/icon.svg",
     "art": "owner",
-    "accent": "#F5A623",
-    "drawing": "Keep both tilted contour rings open around the amber centre. The single-colour path includes the centre dot.",
+    "drawing": "Two tilted rings surround a solid dot. Keep the gaps between all three shapes open in a single colour.",
     "pack": "extra",
     "sites": [
       "massoutage.com"
