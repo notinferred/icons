@@ -6,7 +6,7 @@ The [source repository](https://github.com/notinferred/icons) contains the drawi
 
 The core controls are original drawings. They share a 24-unit grid, round joins and a 1.6-unit stroke. See the [drawing principles](https://github.com/notinferred/icons/blob/main/PRINCIPLES.md) for the design references. Search aliases identify the same geometry.
 
-[UI Awesome 2.0.0](https://github.com/notinferred/icons/tree/main/collections) supplies the additional interface subjects and Material lookup names. The rights holder authorised these UI drawings for distribution under AGPL-3.0-only. [Compare the source and selected paths](https://icons.notinferred.com/ui/). Standard, Regular and Bold share the selected artwork.
+The [additional controls](https://github.com/notinferred/icons/tree/main/collections) incorporate artwork and Material lookup names from UI Awesome 2.0.0, distributed with permission under AGPL-3.0-only.
 
 ## Websites
 

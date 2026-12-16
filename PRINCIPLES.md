@@ -76,9 +76,9 @@ Use **optical sizing** for small controls. Keep the 1.6-unit pen steady through 
 
 ## Draw detailed subjects
 
-A small figure, vehicle or tool can use an occasional solid detail. Keep the main contour at 1.6 units and use a solid shape when another outline would close the opening. The head in [Skiing](https://icons.notinferred.com/ui/?grid=1#skiing) stays clear of the shoulder. The boot meets the ski. Test whether the pose still reads at 16 px without its name.
+A small figure, vehicle or tool can use an occasional solid detail. Keep the main contour at 1.6 units and use a solid shape when another outline would close the opening. The head in [Skiing](https://icons.notinferred.com/#ui/skiing) stays clear of the shoulder. The boot meets the ski. Test whether the pose still reads at 16 px without its name.
 
-Connect parts that carry weight. Run the deck of [Bridge](https://icons.notinferred.com/ui/?grid=1#bridge) through both towers. End the hangers exactly on the cable and deck. Keep the wheels of [Forklift](https://icons.notinferred.com/ui/?grid=1#forklift) against the chassis. Save intentional gaps for separate parts.
+Connect parts that carry weight. Run the deck of [Bridge](https://icons.notinferred.com/#ui/bridge) through both towers. End the hangers exactly on the cable and deck. Keep the wheels of [Forklift](https://icons.notinferred.com/#ui/forklift) against the chassis. Save intentional gaps for separate parts.
 
 For these UI drawings, choose Standard at the same 1.6-unit weight as the core controls. Keep a single centreline drawing for the family. Derive the optional Regular and Bold silhouettes from it with 1.5 and 2 unit pens. Check each filled export against the source strokes and cutouts. A missing corner or a pinhole can survive a check of the overall ink area.
 

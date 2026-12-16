@@ -73,7 +73,7 @@ At 2× the 1.6-unit path passed this count test at every sampled position and si
 
 [Alarm clock off](https://icons.notinferred.com/grid/#alarm-clock-off) keeps the dial, bells and feet in place. Its diagonal runs through the dial, replacing the hands. A full-canvas slash had obscured a bell and a foot. The [server family](https://icons.notinferred.com/grid/#registry) uses the same two trays across states. These controls retained their stroke and opening counts at all four placements from 14 px up. Check their silhouettes separately at 12 px.
 
-The updated [phone family](https://icons.notinferred.com/ui/?q=phones) uses a 16-unit outer radius and a 14-unit inner radius. A wider grip keeps the opening connected on the test grid. The rising slash crosses the narrow grip on Phone off, preserving both ends.
+The updated [phone family](https://icons.notinferred.com/#search/phone) uses a 16-unit outer radius and a 14-unit inner radius. A wider grip keeps the opening connected on the test grid. The rising slash crosses the narrow grip on Phone off, preserving both ends.
 
 ## After the redraw
 
