@@ -30,8 +30,8 @@ const archiveNames = {
   'icons-packages': ['Main packages and tools', (packages.length - 1) + ' tarballs, excluding Lab']
 }
 
-export function packageSite(files, { gallery, packs }) {
-  const { current, url } = addDownloads(files)
+export async function packageSite(files, { gallery, packs }, deploy = false) {
+  const { current, url } = await addDownloads(files, deploy)
   const icons = packs.find(p => p.kind === 'interface').icons
   const icon = id => toSvg('interface', icons[id]).replace('<svg ', '<svg aria-hidden="true" width="16" height="16" ')
   const byId = new Map(packages.map(p => [p.id, p]))

@@ -33,21 +33,38 @@ export function matches(data, item) {
   return data.length === item.bytes && sha256(data) === item.sha256
 }
 
-export function addDownloads(files) {
+// Resolve the pinned bytes before rendering the page. A clean deployment
+// has exactly the same links and checksums as one built with local packages.
+export async function packageBytes(item, load, request = fetch) {
+  const local = load(item.file)
+  if (local && matches(local, item)) return local
+  if (!request) return null
+  const response = await request(origin + '/packages/' + item.file, {
+    redirect: 'error', signal: AbortSignal.timeout(60000)
+  })
+  if (!response.ok) throw Error('Missing ' + item.file + '. Build matching archives before deployment.')
+  const bytes = Buffer.from(await response.arrayBuffer())
+  if (!matches(bytes, item)) throw Error('Unexpected package bytes for ' + item.file)
+  return bytes
+}
+
+export async function addDownloads(files, deploy = false) {
   const { current, all } = releases()
-  const local = new Set()
   files.set('packages/manifest.json', JSON.stringify(current, null, 2) + '\n')
   files.set('packages/SHA256SUMS.txt', records(current).map(i => i.sha256 + '  ' + i.file + '\n').join(''))
-  for (const item of all.values()) {
-    const path = '.artifacts/downloads/' + item.file
-    if (!existsSync(new URL(path, root))) continue
-    const bytes = read(path)
-    if (matches(bytes, item)) {
-      local.add(item.file)
-      files.set('packages/' + item.file, bytes)
-    }
+  const load = file => {
+    const path = '.artifacts/downloads/' + file
+    return existsSync(new URL(path, root)) ? read(path) : null
   }
-  // The gallery remains buildable offline without the package compilers.
-  const url = file => (local.has(file) ? '' : origin) + '/packages/' + file
+  const entries = [...all.values()]
+  for (let i = 0; i < entries.length; i += 4) {
+    await Promise.all(entries.slice(i, i + 4).map(async item => {
+      const bytes = await packageBytes(item, load, deploy ? fetch : null)
+      if (bytes) files.set('packages/' + item.file, bytes)
+    }))
+  }
+  if (deploy) console.log('Verified ' + all.size + ' pinned package downloads')
+  // An offline gallery build without compilers still links to the live files.
+  const url = file => (files.has('packages/' + file) ? '' : origin) + '/packages/' + file
   return { current, url }
 }

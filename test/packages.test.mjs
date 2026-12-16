@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { sha256 } from '../scripts/packs.mjs'
 import { compact, drawings, installCommand, packages, pascal, read, versions } from '../packages/catalog.mjs'
-import { records, releases } from '../packages/archives.mjs'
+import { records, releases, packageBytes } from '../packages/archives.mjs'
 import { emitCollection } from '../packages/emit.mjs'
 import { checkUIContents } from '../packages/package.mjs'
 import { example } from '../packages/examples.mjs'
@@ -118,4 +119,26 @@ test('packages reject non-library files in the UI directory', () => {
   for (const pkg of packages) {
     assert.throws(() => checkUIContents(unexpected, pkg, library), /Unexpected UI package file/)
   }
+})
+
+test('deployments restore the same pinned bytes without networking on a local build', async () => {
+  const expected = Buffer.from('sample')
+  const pin = { file: 'sample.tgz', sha256: sha256(expected), bytes: expected.length }
+  const wrong = () => Buffer.from('stale!')
+  const missing = () => null
+  let count = 0
+  const request = async url => {
+    count++
+    assert.equal(url, 'https://icons.notinferred.com/packages/sample.tgz')
+    return new Response(expected)
+  }
+  assert.equal(await packageBytes(pin, () => expected, request), expected)
+  assert.equal(await packageBytes(pin, missing, null), null)
+  assert.equal(await packageBytes(pin, wrong, null), null)
+  assert.equal(count, 0)
+  assert.deepEqual(await packageBytes(pin, missing, request), expected)
+  assert.deepEqual(await packageBytes(pin, wrong, request), expected)
+  assert.equal(count, 2)
+  await assert.rejects(packageBytes(pin, missing, async () => new Response(wrong())), /Unexpected package bytes/)
+  await assert.rejects(packageBytes(pin, missing, async () => new Response('', { status: 404 })), /Missing/)
 })

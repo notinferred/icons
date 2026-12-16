@@ -7,7 +7,7 @@
   "engines": { "node": ">=22.2" },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "build:site": "npm run build && node scripts/verify-output.mjs && node scripts/retain.mjs && node packages/restore.mjs",
+    "build:site": "node scripts/build.mjs --site && node scripts/verify-output.mjs && node scripts/retain.mjs",
     "build:interface": "node scripts/build.mjs --interface",
     "setup:packages": "npm ci --ignore-scripts --prefix packages/compiler --no-audit --no-fund",
     "build:packages": "node packages/build.mjs",
