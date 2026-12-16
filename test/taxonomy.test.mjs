@@ -11,6 +11,12 @@ test('related drawings link variants and tools without changing their collection
   const together = (...keys) => data.related.some(group => keys.every(key => group.includes(key)))
   assert.ok(together('interface/clock', 'interface/clock-pause', 'interface/clock-check'))
   assert.ok(together('tools/cronradar', 'tools/hangfire', 'tools/quartznet', 'tools/celery', 'services/laravel'))
+  assert.ok(together('tools/cronradar', 'tools/bullmq', 'tools/nodecron'))
+  assert.ok(together('services/nodedotjs', 'tools/bullmq', 'tools/nodecron'))
+  for (const id of ['backend', 'monitoring']) {
+    const { items } = data.categories.find(c => c.id === id)
+    for (const name of ['bullmq', 'nodecron']) assert.ok(items.includes('tools/' + name))
+  }
   assert.ok(together('tools/codex', 'tools/githubcopilot', 'tools/claudecode'))
   for (const invalid of [[], ['interface/clock'], ['tools/curl', 'tools/curl'], ['tools/missing', 'tools/curl']]) {
     assert.throws(() => taxonomy(gallery, { ...data, related: [invalid] }), /related icons/)

@@ -73,6 +73,10 @@ test('filled artwork preserves the openings and ink that identify the mark', () 
   inspect('tools/apachekafka', [[9.2, 4.1], [16, 8], [9.2, 12], [16, 16], [9.2, 19.9]], [[9.2, 7], [9.2, 17]])
   inspect('tools/claudecode', [[7.6, 10], [16.4, 10]], [[12, 10]])
   inspect('tools/opentelemetry', [[13.9, 14.8]], [[15.5, 14.8]])
+  inspect('tools/bullmq', [[4.4, 11.4], [5.6, 16], [11, 16.5], [14.5, 13.9]],
+    [[2, 16], [9.4, 16.5], [14.5, 15.4], [13, 10], [17, 9], [20, 12]])
+  inspect('tools/nodecron', [[8.4, 12], [15.6, 12], [4.6, 12], [19.4, 12], [12, 7], [12, 17]],
+    [[3, 12], [12, 12], [21, 12]])
   inspect('tools/temporal', [[12, 5], [5, 12], [12, 12]], [[12, 2], [12, 8.5]])
 })
 
