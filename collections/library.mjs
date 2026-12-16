@@ -2,38 +2,35 @@ import { collect } from '../scripts/packs.mjs'
 import { taxonomy } from '../scripts/taxonomy.mjs'
 import { collectionItems } from './catalog.mjs'
 import { loadWeights } from './weights.mjs'
-import { reviewData } from './review.mjs'
 
 // Keep the small interface pack independent. UI names that already have
 // a suitable drawing link to it. Only distinct additions carry a new path.
 export function collectLibrary() {
   const { gallery, packs } = collect()
-  const collection = collectionItems()
-  const weights = loadWeights(collection)
-  const review = reviewData(collection)
+  const controls = collectionItems()
+  const weights = loadWeights(controls)
   const ui = { version: 1, kind: 'ui', icons: {}, solid: [], aliases: {} }
   const additions = []
-  for (const i of review.items) {
+  for (const i of controls.items) {
     if (i.base) {
       ui.aliases[i.id] = i.base
       continue
     }
     const solid = weights[i.id].standard
-    const d = solid ?? (i.standard ?? i.stroke).d
+    const d = solid ?? i.drawing.d
     if (!d) throw Error('Missing UI shape ' + i.id)
     ui.icons[i.id] = d
     if (solid) ui.solid.push(i.id)
     additions.push({
       id: i.id, name: i.label, pack: 'ui', theme: i.group,
-      d, ...(solid && { solid: true }),
-      ...(i.note && i.changed && { drawing: i.note })
+      d, ...(solid && { solid: true })
     })
   }
   const categories = taxonomy(gallery)
-  combine(categories, review)
+  combine(categories, controls)
   gallery.push(...additions)
   taxonomy(gallery, categories)
-  return { gallery, packs: [...packs, ui], categories, review, weights }
+  return { gallery, packs: [...packs, ui], categories, controls, weights }
 }
 
 const existing = {

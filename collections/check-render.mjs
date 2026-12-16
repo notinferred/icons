@@ -2,11 +2,12 @@
 import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { collectionItems } from './catalog.mjs'
 import { controlSvg } from './render.mjs'
 
 const playwright = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright')
 const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8')
-const { items } = JSON.parse(read('ui/review.json'))
+const { items } = collectionItems()
 const sizes = [12, 14, 16, 18, 20, 24, 32, 48]
 const weights = { standard: 1.6, regular: 1.5, bold: 2, editable: 1.6 }
 const rows = []

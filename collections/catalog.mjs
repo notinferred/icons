@@ -1,68 +1,43 @@
-import { readFileSync } from 'node:fs'
-import { collectInterface } from '../scripts/packs.mjs'
-import { iconId } from '../lib/catalog.mjs'
-import { validatePath, readSvg } from '../lib/drawing.mjs'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { iconId } from '../lib/catalog.mjs'
+import { validatePath } from '../lib/drawing.mjs'
+import { collectInterface } from '../scripts/packs.mjs'
 
 const read = name => JSON.parse(readFileSync(new URL(name + '.json', import.meta.url)))
-export const source = read('source')
+const { version, count, themes } = read('themes')
+const fields = ['d', 'df', 'b', 'v', 'knock', 'cut']
 
+// Each UI name has exactly one source of geometry. Explicit links to core
+// controls cannot be captured by an unrelated ID on a later build.
 export function collectionItems() {
-  const groups = []
-  const all = new Map()
-  const add = (kind, id, name, rows) => {
-    const group = { kind, id, name, items: [] }
-    for (const item of rows) {
-      const key = kind + '/' + item.id
-      if (all.has(key)) throw Error('Duplicate ' + key)
-      const value = { key, kind, group: id, ...item }
-      group.items.push(value)
-      all.set(key, value)
-    }
-    groups.push(group)
-  }
-  const { packs } = collectInterface()
-  const { icons } = packs[0]
-  const adjustments = read('adjustments')
-  const load = id => {
-    const d = icons[id]
-    if (!d) throw Error('Missing established control ' + id)
-    let small
-    try {
-      small = readSvg('interface', readFileSync(new URL('../small/interface/' + id + '.svg', import.meta.url), 'utf8'))
-    } catch (e) { if (e.code !== 'ENOENT') throw e }
-    return { d, ...(small && { small }) }
-  }
-  for (const [theme, name] of Object.entries(source.themes)) {
-    const rows = read('ui/' + theme)
-    for (const item of rows) {
-      const change = adjustments[item.id]
-      // Reuse is deliberate. A new main-library name must never capture
-      // an existing independent drawing on the next build.
-      assert.match(item.id, iconId)
-      const base = change?.base
-      assert.ok(!base || !change.drawing, 'Ambiguous drawing ' + item.id)
-      if (change?.equivalent) item.equivalent = true
-      if (base) {
-        item.base = base
-        item.standard = load(base)
-      }
-      if (change?.drawing) item.standard = change.drawing
-      if (change?.note) item.note = change.note
-      for (const layer of [item.stroke, item.standard].filter(Boolean)) {
-        assert.ok(layer.d || layer.v || layer.df, 'No visible ink for ' + item.id)
-        if (layer.m) {
-          assert.equal(layer.m.length, 6)
-          assert.ok(layer.m.every(x => Number.isFinite(x) && Math.abs(x) <= 24))
-        }
-        for (const k of ['d', 'df', 'b', 'v', 'knock', 'cut', 'small']) {
-          if (layer[k]) validatePath(layer[k])
+  const { icons } = collectInterface().packs[0]
+  const items = []
+  const names = new Set()
+  for (const group of Object.keys(themes)) {
+    for (const item of read('ui/' + group)) {
+      const { id, label, tags, base } = item
+      assert.match(id, iconId)
+      assert.ok(!names.has(id), 'Duplicate UI drawing ' + id)
+      names.add(id)
+      assert.ok(label.trim() && Array.isArray(tags) && tags.every(t => typeof t === 'string'), id)
+      assert.deepEqual(Object.keys(item).sort(), [base ? 'base' : 'drawing', 'id', 'label', 'tags'], id)
+      const drawing = base ? { d: icons[base] } : item.drawing
+      assert.ok(drawing?.d || drawing?.v || drawing?.df, 'Missing UI drawing ' + id)
+      for (const [key, value] of Object.entries(drawing)) {
+        if (key === 'm') {
+          assert.equal(value.length, 6)
+          assert.ok(value.every(x => Number.isFinite(x) && Math.abs(x) <= 24), id)
+        } else {
+          assert.ok(fields.includes(key), id + ' ' + key)
+          validatePath(value)
         }
       }
+      items.push({ ...item, group, drawing })
     }
-    add('ui', theme, name, rows)
   }
-  assert.equal(all.size, source.count)
-  for (const id of Object.keys(adjustments)) assert.ok(all.has('ui/' + id), id)
-  return { groups, all, material: read('ui/material') }
+  assert.equal(items.length, count)
+  const material = read('ui/material')
+  for (const id of Object.values(material)) assert.ok(names.has(id), id)
+  return { version, themes, items, material }
 }

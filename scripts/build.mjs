@@ -3,8 +3,6 @@ import { smallLimit, toSvg } from '../lib/drawing.mjs'
 import { collectInterface, compile, iconKey, family, sha256 } from './packs.mjs'
 import { drawingKind } from '../lib/changes.mjs'
 import { collectLibrary } from '../collections/library.mjs'
-import { coverageCsv } from '../collections/review.mjs'
-import { study } from '../collections/study.mjs'
 import { uiDownloads } from '../collections/downloads.mjs'
 import { zip } from './zip.mjs'
 import { drawingGuides } from './fit.mjs'
@@ -135,14 +133,6 @@ if (!interfaceOnly) {
       .replace('<svg ', '<svg aria-hidden="true" width="16" height="16" '))
     .replace('<!-- catalog -->', () => json({ gallery, manifest, taxonomy: categories, redirects, uiAliases: packs.find(p => p.kind === 'ui').aliases }))
   files.set('index.html', html)
-  files.set('ui/index.html', read('preview/ui.html').toString()
-    .replace(/<!-- icon ([a-z-]+) -->/g, (_, id) => toSvg('interface', ui[id])
-      .replace('<svg ', '<svg aria-hidden="true" width="16" height="16" ')))
-  files.set('ui/review.json', json(study(library)) + '\n')
-  files.set('ui/coverage.csv', coverageCsv(library.review))
-  files.set('ui/compare.js', read('preview/ui.js'))
-  files.set('ui/compare.css', read('preview/ui.css'))
-  files.set('ui/render.mjs', read('collections/render.mjs'))
   const article = read('preview/principles.html').toString()
   files.set('icons-grid.svg', template())
   const fit = drawingGuides(gallery, JSON.parse(read('research/review.json')), JSON.parse(read('research/weights.json')))

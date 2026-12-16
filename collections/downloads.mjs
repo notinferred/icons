@@ -3,10 +3,9 @@ import { sha256 } from '../scripts/packs.mjs'
 import { zip } from '../scripts/zip.mjs'
 import { controlSvg } from './render.mjs'
 
-export function uiDownloads(files, manifest, { review, weights }, read) {
-  // Every original UI name resolves. Matched SVGs are byte-identical to
-  // their regular library counterpart, including the approved key.
-  for (const i of review.items) {
+export function uiDownloads(files, manifest, { controls, weights }, read) {
+  // Keep all download names working without maintaining duplicate drawings.
+  for (const i of controls.items) {
     if (i.base) files.set('icons/ui/' + i.id + '.svg', files.get('icons/interface/' + i.base + '.svg'))
   }
   const styles = {}
@@ -15,7 +14,7 @@ export function uiDownloads(files, manifest, { review, weights }, read) {
     entries.set('LICENSE', read('LICENSE'))
     entries.set('SOURCES.md', read('collections/README.md'))
     entries.set('material.json', read('collections/ui/material.json'))
-    for (const i of review.items) {
+    for (const i of controls.items) {
       const name = i.id + '.svg'
       const svg = variant === 'standard' ? files.get('icons/ui/' + name)
         : variant === 'editable' ? controlSvg(i)
@@ -27,7 +26,7 @@ export function uiDownloads(files, manifest, { review, weights }, read) {
     const bytes = zip(entries)
     const path = 'icons-ui-' + variant + '.zip'
     files.set(path, bytes)
-    styles[variant] = { path, icons: review.items.length, bytes: bytes.length, sha256: sha256(bytes) }
+    styles[variant] = { path, icons: controls.items.length, bytes: bytes.length, sha256: sha256(bytes) }
   }
-  manifest.ui = { source: review.version, styles }
+  manifest.ui = { source: controls.version, styles }
 }

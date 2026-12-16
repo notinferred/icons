@@ -26,7 +26,10 @@ const label = i => i.pack === 'interface' ? i.name.charAt(0).toUpperCase() + i.n
 const byKey = new Map(gallery.map(i => [keyOf(i), i]))
 const sectionOf = i => i.pack === 'ui' ? 'interface' : familyOf(i)
 const ui = gallery.filter(i => sectionOf(i) === 'interface')
-const fromUI = new Map(Object.entries(uiAliases).map(([id, base]) => [base, id]))
+const additionalNames = new Map()
+for (const [name, target] of Object.entries(uiAliases)) {
+  if (!additionalNames.has(target) || name === target) additionalNames.set(target, name)
+}
 const aliasKeys = new Map([
   ...Object.entries(uiAliases).map(([id, base]) => ['ui/' + id, 'interface/' + base]),
   ...ui.flatMap(i => (i.aliases ?? []).map(name => ['interface/' + name, keyOf(i)])),
@@ -118,11 +121,9 @@ function enrich(i) {
   if (i.pack === 'interface') {
     meta.append(make('p', '24 × 24 grid · 1.6 stroke · Round caps and joins'))
     links.append(link('Drawing guide', '/grid/#' + i.id), link('Design principles', '/principles/'))
-    if (fromUI.has(i.id)) links.append(link('UI comparison', '/ui/#' + fromUI.get(i.id)))
   } else if (i.pack === 'ui') {
-    meta.append(make('p', i.drawing || 'UI Awesome · 24 × 24 grid · ' + (i.solid ? 'Expanded outline' : '1.6 stroke')))
-    links.append(link('UI comparison', '/ui/#' + i.id), link('Drawing rules', '/principles/'),
-      link('Editable SVG', 'ui/editable/' + i.id + '.svg', true))
+    meta.append(make('p', '24 × 24 grid · ' + (i.solid ? 'Expanded outline' : '1.6 stroke · Round caps and joins')))
+    links.append(link('Design principles', '/principles/'))
   } else {
     if (i.drawing) meta.append(make('p', i.drawing))
     links.append(link('Reference', i.source))
@@ -132,7 +133,13 @@ function enrich(i) {
     const peer = (tool ? 'services/' : 'tools/') + i.id
     if (byKey.has(peer)) links.append(link(tool ? 'Website entry' : 'Tool entry', '#' + peer))
   }
-  if (i.pack === 'ui') links.append(link('Drawing source', source + 'collections/'))
+  const name = i.pack === 'ui' ? i.id : i.pack === 'interface' ? additionalNames.get(i.id) : undefined
+  if (name) {
+    for (const variant of ['Regular', 'Bold', 'Editable']) {
+      links.append(link(variant + ' SVG', 'ui/' + variant.toLowerCase() + '/' + name + '.svg', true))
+    }
+  }
+  if (i.pack === 'ui') links.append(link('Drawing source', source + 'collections/ui/' + i.theme + '.json'))
   else links.append(link('SVG source', source + 'icons/' + keyOf(i) + '.svg'))
   if (i.small) {
     meta.append(make('p', 'Small version through ' + smallLimit + ' px. ' + i.smallReason))
@@ -493,6 +500,11 @@ for (const [kind, title] of Object.entries(packs)) {
   desc.append(make('strong', title), make('span', file.icons + ' icons · ' + (file.gzipBytes / 1000).toFixed(1) + ' KB gzip'))
   row.append(desc, link('SVG ZIP', manifest.archives[kind].path, true), link('JSON', packFile, true))
   $('#downloads').append(row)
+}
+$('#ui-downloads').append('Complete UI packs · ' + manifest.ui.styles.standard.icons + ' names · ')
+for (const [style, archive] of Object.entries(manifest.ui.styles)) {
+  if (style !== 'standard') $('#ui-downloads').append(' · ')
+  $('#ui-downloads').append(link(style[0].toUpperCase() + style.slice(1), archive.path, true))
 }
 $('#channel-download').append(categoryLink(channels), ' · ', link('All ' + channels.items.length + ' SVGs', manifest.channels.path, true))
 $('#small-download').append(manifest.small.icons + ' optional small versions through ' + smallLimit + ' px. ',
