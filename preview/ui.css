@@ -1,0 +1,106 @@
+.intro { gap: 20px; flex-wrap: wrap; padding-bottom: 24px }
+.intro p { font-size: 16px }
+.controls { position: sticky; top: 0; z-index: 2; background: var(--page); padding-top: 12px }
+.toolbar { padding-bottom: 12px }
+select {
+  min-width: 0; max-width: 220px; padding: 0 10px; border: 1px solid var(--ring);
+  height: 36px; font: inherit; color: var(--ink); background: var(--surface); border-radius: 7px;
+}
+select:focus-visible, button:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 2px }
+#filters span { font: 11px var(--mono); color: var(--muted) }
+#filters [aria-pressed="true"] span { color: inherit }
+.legend { padding-block: 11px; color: var(--muted); gap: 24px; flex-wrap: wrap }
+.legend label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text) }
+.legend input { accent-color: var(--accent); margin: 0 }
+.key { margin-left: auto; display: inline-flex; gap: 8px }
+.key strong { color: var(--ink) }
+#sheets { padding-top: 4px }
+.sheet { margin: 12px 0 40px }
+.sheet h2 { display: flex; align-items: baseline; gap: 10px; margin-bottom: 13px }
+.sheet h2 span { color: var(--muted); font: 12px var(--mono) }
+.swatches {
+  display: grid; grid-template-columns: repeat(auto-fill,minmax(min(214px,100%),1fr));
+  background: var(--line); border: 1px solid var(--line); gap: 1px;
+  border-radius: 13px; overflow: clip;
+}
+.swatch {
+  display: flex; flex-direction: column; align-items: stretch; padding: 0; gap: 0;
+  border-radius: 0; background: var(--page); content-visibility: auto; contain-intrinsic-size: auto 148px;
+}
+.swatch:hover { background: var(--surface) }
+.swatch:focus-visible { outline-offset: -2px; box-shadow: none }
+.faces { display: flex; align-items: center; justify-content: center; gap: 15px; min-height: 106px }
+.faces i { font: 16px Gantari, sans-serif; color: var(--muted) }
+.faces svg:first-of-type:not(:only-child), .pair > section:first-child { color: #b8bab4 }
+.tagline { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 0 14px 14px; min-height: 38px }
+.tagline b { font-size: 13px; font-weight: 500; text-align: left; overflow-wrap: anywhere }
+.tagline small { color: var(--muted); font-size: 11px; white-space: nowrap }
+.tagline .refined { color: var(--link) }
+.tagline .added { color: #91d4b6 }
+.light .faces, .light #studies { background: #f8f8f6; color: #1c2227 }
+.light .faces svg:first-of-type:not(:only-child), .light .pair > section:first-child { color: #535963 }
+.light .tagline { padding-block: 10px }
+.end { display: flex; gap: 14px 30px; flex-wrap: wrap; justify-content: space-between; margin-block: 36px; color: var(--muted) }
+.end p { max-width: 680px }
+#zoom { width: min(740px, 96%); max-height: 94dvh }
+#zoom .row button:not(.primary) { padding-inline: 10px }
+#zoom .row { gap: 8px }
+#zoom .tools { flex-wrap: wrap }
+#zoom .tools #existing { margin-left: auto }
+.options { margin-block: 10px 15px; flex-wrap: wrap; justify-content: space-between }
+#context { margin: 0 }
+#archives { margin-bottom: 8px; color: var(--muted) }
+#archives summary { cursor: pointer; color: var(--link) }
+#archives .links { margin-block: 14px 8px; gap: 10px 24px; flex-wrap: wrap }
+#archives p { max-width: 720px; font-size: 14px; line-height: 1.6 }
+#studies { padding: 24px 12px; border-radius: 12px; background: var(--page) }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)) }
+#studies section { text-align: center; font-size: 14px }
+#studies section + section { border-left: 1px solid var(--ring) }
+#studies section > svg { margin: 25px auto; width: min(150px, 78%); height: auto }
+.sizes { display: flex; gap: 12px; align-items: end; justify-content: center; flex-wrap: wrap }
+.sizes span { display: grid; gap: 8px; justify-items: center; font: 10px var(--mono) }
+@media(max-width: 820px) {
+  .intro { display: flex; flex-direction: column; align-items: stretch }
+  .search { width: 100% }
+  .swatches { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  .toolbar, .preferences, #filters { width: 100% }
+  #theme { flex: 1; max-width: none }
+  #filters { justify-content: space-between }
+  .faces { gap: 8px }
+  .faces svg { max-width: 39%; height: auto }
+  .tagline { flex-direction: column; justify-content: start; min-height: 55px; gap: 3px; padding: 0 6px 8px }
+  .tagline b { text-align: center }
+  .legend { gap: 10px; justify-content: space-between }
+}
+@media(max-width: 600px) {
+  #filters button { flex-direction: column; gap: 1px; padding: 3px 7px }
+  .preferences { gap: 6px }
+  .key { margin: 0; gap: 4px }
+  .legend { font-size: 12px }
+  .legend label { gap: 4px }
+  .swatches { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .faces { min-height: 94px; gap: 4px }
+  .sizes { gap: 7px; padding-inline: 6px }
+  #studies { padding: 18px 6px }
+  #zoom .tools #existing { margin-left: 0; padding-block: 8px }
+  #zoom .row { gap: 5px }
+  #zoom h2 { font-size: 17px }
+}
+@media(max-height: 580px) { .controls { position: static } }
+@media(max-width: 370px) { #count { width: 100% } }
+
+#zoom h2:focus { outline: none }
+#zoom button:disabled { cursor: default; opacity: .42 }
+
+#show-guides { margin-left: auto }
+#show-guides[aria-pressed="true"] { color: var(--link); background: var(--ring) }
+#dimensions { font-size: 12px; font-variant-numeric: tabular-nums; margin-bottom: 0 }
+.guide { fill: none; stroke-width: .1; stroke: currentColor; stroke-linecap: butt }
+.guide .units { opacity: .1 }
+.guide .fourths { opacity: .22 }
+.guide .margin { stroke: #ffb639; opacity: .8; stroke-dasharray: .5 .5 }
+.guide .centre { stroke: #4b93ff; stroke-width: .15 }
+.light .guide .margin { stroke: #925300 }
+.light .guide .centre { stroke: #194eab }
+@media (max-width: 600px) { #show-guides { margin-left: 0 } }

@@ -4,7 +4,8 @@ import { crc32, gunzipSync, inflateRawSync } from 'node:zlib'
 import { sha256 } from './packs.mjs'
 import { createCatalog } from '../lib/catalog.mjs'
 import { compareCatalogs } from '../lib/changes.mjs'
-import { toSvg, smallLimit } from '../lib/drawing.mjs'
+import { readSvg, toSvg, smallLimit } from '../lib/drawing.mjs'
+import { controlSvg } from '../collections/render.mjs'
 
 const read = file => readFileSync(new URL('../dist/' + file, import.meta.url))
 const json = file => JSON.parse(read(file))
@@ -71,6 +72,65 @@ for (const [kind, archive] of Object.entries(manifest.archives)) {
     assert.deepEqual(entries.get(member.key.split('/')[1] + '.svg'), bytes)
   }
 }
+const controls = json('ui/review.json')
+const names = new Set(controls.items.map(i => i.id))
+for (const [, id] of read('ui/index.html').toString().matchAll(/ id="([^"]+)"/g)) {
+  assert.ok(!names.has(id), 'UI comparison id shadows icon ' + id)
+}
+for (const i of controls.items) {
+  for (const [style, [width, height, margin]] of Object.entries(i.bounds)) {
+    assert.ok(width > 0 && height > 0 && margin >= (style === 'bold' ? .8 : 1), i.id)
+  }
+  assert.ok(controls.advice[i.group])
+}
+const coverage = read('ui/coverage.csv').toString().trim().split('\r\n').slice(1)
+assert.equal(coverage.length, controls.items.length)
+for (const [index, line] of coverage.entries()) {
+  const [id, theme, decision, key, changed, aliases, url] = line.split(',')
+  const i = controls.items[index]
+  assert.equal(i.id, id)
+  assert.equal(i.group, theme)
+  assert.ok(['added', 'cleaned', 'refined', 'kept', 'updated'].includes(decision))
+  assert.equal(key, i.base ? 'interface/' + i.base : 'ui/' + i.id)
+  assert.equal(changed, i.changed ? 'yes' : 'no')
+  for (const name of aliases.split(' ').filter(Boolean)) assert.equal(controls.material[name], id)
+  assert.equal(url, 'https://icons.notinferred.com/ui/#' + id)
+}
+const extension = json('ui.json')
+const coreControls = json('interface.json')
+assert.equal(controls.version, manifest.ui.source)
+assert.deepEqual(Object.keys(manifest.ui.styles), ['standard', 'regular', 'bold', 'editable'])
+const additions = unpack(read(manifest.archives.ui.path))
+assert.deepEqual(JSON.parse(additions.get('aliases.json')), extension.aliases)
+for (const [style, entry] of Object.entries(manifest.ui.styles)) {
+  const bytes = read(entry.path)
+  verify(bytes, entry)
+  const entries = unpack(bytes)
+  assert.equal(entry.icons, controls.items.length)
+  assert.equal(entries.size, entry.icons + 3)
+  assert.deepEqual(entries.get('LICENSE'), additions.get('LICENSE'))
+  assert.deepEqual(entries.get('SOURCES.md'), additions.get('SOURCES.md'))
+  assert.deepEqual(JSON.parse(entries.get('material.json')), controls.material)
+  for (const item of controls.items) {
+    const file = item.id + '.svg'
+    const prefix = style === 'standard' ? 'icons/ui/' : 'ui/' + style + '/'
+    const data = read(prefix + file)
+    assert.deepEqual(entries.get(file), data)
+    if (style === 'editable') {
+      assert.equal(data.toString(), controlSvg(item))
+    } else if (style === 'standard') {
+      if (item.base) {
+        assert.equal(extension.aliases[item.id], item.base)
+        assert.ok(coreControls.icons[item.base])
+        assert.deepEqual(data, read('icons/interface/' + item.base + '.svg'))
+      } else {
+        assert.deepEqual(data, additions.get(file))
+        const mode = extension.solid.includes(item.id) ? 'ui' : 'interface'
+        assert.equal(readSvg(mode, data.toString()), extension.icons[item.id])
+      }
+    } else readSvg('ui', data.toString())
+  }
+}
 verify(read('taxonomy.json'), manifest.taxonomy)
 verify(read(manifest.small.path), manifest.small)
 const small = json(manifest.small.path)
@@ -125,14 +185,16 @@ for (const { key } of selection.items) {
 for (const filename of ['SOURCES.md', 'licenses/tool-notices.txt', 'licenses/Unlicense.txt']) {
   assert.deepEqual(channels.get(filename), read(filename))
 }
+const comparison = read('ui/index.html').toString()
 const guide = read('principles/index.html').toString()
 const grid = read('grid/index.html').toString()
 const research = read('research/index.html').toString()
 const construction = read('research/construction/index.html').toString()
 const motion = read('motion/index.html').toString()
-assert.doesNotMatch(html + guide + grid + research + construction + motion, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
+assert.doesNotMatch(html + guide + grid + research + construction + motion + comparison, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
 const embedded = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1])
 assert.equal(embedded.gallery.length, keys.size)
+assert.deepEqual(embedded.uiAliases, extension.aliases)
 for (const item of embedded.gallery) {
   const family = ['core', 'extra'].includes(item.pack) ? 'services' : item.pack
   assert.equal(item.small, small.icons[family + '/' + item.id])
@@ -154,9 +216,10 @@ for (const i of fit.items) {
   assert.equal(i.small, small.icons['interface/' + i.id])
   assert.ok(i.standard.points.length)
 }
-for (const page of [html, guide, research, construction, motion, grid]) {
+for (const page of [html, guide, research, construction, motion, grid, comparison]) {
   for (const [, path] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const { pathname, hash } = new URL(path, 'https://icons.notinferred.com')
+    if (pathname === '/ui/' && hash) assert.ok(names.has(hash.slice(1)), path)
     if (pathname === '/grid/' && hash) assert.ok(ui.icons[hash.slice(1)], path)
     if (pathname !== '/') read(pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : ''))
   }

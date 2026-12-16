@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "inputDigest": "5ad35e19d96c0bb91eb429c44b4750b1ab94b6b9bdce1d74709a651a21afd287",
+  "count": 963,
+  "themes": {
+    "actions": "Actions & editing",
+    "navigation": "Navigation & arrows",
+    "status": "Status & feedback",
+    "text": "Text & formatting",
+    "layout": "Layout & views",
+    "files": "Files & folders",
+    "data": "Data & analytics",
+    "dev": "Development & AI",
+    "security": "Security & privacy",
+    "people": "People & accounts",
+    "communication": "Communication & mail",
+    "media": "Media & audio/video",
+    "time": "Time & calendar",
+    "devices": "Devices & hardware",
+    "business": "Business & commerce",
+    "maps": "Maps, travel & transport",
+    "nature": "Nature & weather",
+    "science": "Science, health & education",
+    "industry": "Industry & tools",
+    "home": "Home & household",
+    "food": "Food & drink",
+    "sports": "Sports & games",
+    "animals": "Animals",
+    "shapes": "Shapes & symbols",
+    "editor": "Editor & CAD tools"
+  }
+}

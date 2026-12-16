@@ -10,6 +10,10 @@
   ! Cache-Control
   Cache-Control: public, no-transform, max-age=0, must-revalidate
 
+/ui/
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
 /motion/
   ! Cache-Control
   Cache-Control: public, no-transform, max-age=0, must-revalidate
@@ -33,6 +37,9 @@
 /research/construction/
   ! Cache-Control
   Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/ui/*.csv
+  Content-Type: text/csv;charset=utf-8
 
 /research/*.csv
   Content-Type: text/csv;charset=utf-8

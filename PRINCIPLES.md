@@ -74,6 +74,14 @@ Scale the stroke with the drawing. A 16 px icon has a stroke about 1.07 px wide.
 
 Use **optical sizing** for small controls. Keep the 1.6-unit pen steady through the set. Change the drawing locally when an opening needs space. Use a stable layout box with an aligned origin. Avoid half-pixel translations on the final icon when the layout allows. Compare the [nine weights](https://icons.notinferred.com/research/#optical-sizing) before introducing a weight change.
 
+## Draw detailed subjects
+
+A small figure, vehicle or tool can use an occasional solid detail. Keep the main contour at 1.6 units and use a solid shape when another outline would close the opening. The head in [Skiing](https://icons.notinferred.com/ui/?grid=1#skiing) stays clear of the shoulder. The boot meets the ski. Test whether the pose still reads at 16 px without its name.
+
+Connect parts that carry weight. Run the deck of [Bridge](https://icons.notinferred.com/ui/?grid=1#bridge) through both towers. End the hangers exactly on the cable and deck. Keep the wheels of [Forklift](https://icons.notinferred.com/ui/?grid=1#forklift) against the chassis. Save intentional gaps for separate parts.
+
+For these UI drawings, choose Standard at the same 1.6-unit weight as the core controls. Keep a single centreline drawing for the family. Derive the optional Regular and Bold silhouettes from it with 1.5 and 2 unit pens. Check each filled export against the source strokes and cutouts. A missing corner or a pinhole can survive a check of the overall ink area.
+
 ## Choose a keyline
 
 [Open the interactive grid](https://icons.notinferred.com/grid/#contrast) to choose a control, inspect its family, try a two-unit gap and see it at actual size. Use the guides for controls. A logo keeps its own proportions.
@@ -86,7 +94,7 @@ The white lines show where to put the centre of the stroke. Blue marks the axes 
 | Square | From (3, 3) to (21, 21). Start each corner turn 3 units before the corner. | A circle and square of identical width make the square look larger. |
 | Landscape and portrait | Start at (2.5, 4) or (4, 2.5). Turn 2.5 units before the corner. | Keep the long edge on the circle’s outer line. Use the other dimension to show orientation. |
 | Page | From (4.5, 2.5) to (19.5, 21.5). Turn 2 units before the corners. | The 6 × 6 fold starts at x = 13.5 and stops at y = 8.5. Reserve it before placing a symbol. |
-| Diagonal | Use (3, 3) to (21, 21) for a full off slash. On Alarm clock off, use a 45° diameter inside the dial to preserve the bells and feet. Reverse the slope for rising marks. | A constant angle and endpoints keep state changes steady. Cut the obscured strokes back from the slash. |
+| Diagonal | Use (3, 3) to (21, 21) for a full off slash. On Alarm clock off, use a 45° diameter inside the dial to preserve the bells and feet. Reverse the slope for rising marks. On Phone off, a rising slash crosses the grip and leaves both earpieces intact. | A constant angle and endpoints keep state changes steady. Cut the obscured strokes back from the slash. |
 | Inset | From 5.5 to 18.5 on the long axis | A chevron or a grip needs room around it. Keep opposite directions the same distance from centre. |
 | Axes | Begin at (12, 12) and balance the visible weight | For irregular subjects, keep the distinguishing tip or opening and let the body sit off centre when necessary. |
 

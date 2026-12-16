@@ -11,32 +11,41 @@
 
 [Gallery](https://icons.notinferred.com/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
 
-**1,747 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing uses a 24 × 24 view box and inherits `currentColor`. The library includes 45 alternate drawings for small sizes.
+**2,344 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing uses a 24 × 24 view box and inherits `currentColor`. The library includes 45 alternate drawings for small sizes.
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
 | [Interface](https://icons.notinferred.com/#interface) | 512 | 16.7 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
+| [Additional controls](https://icons.notinferred.com/ui/) | 597 | 136.6 KB | [SVG ZIP](https://icons.notinferred.com/icons-ui.zip) · [JSON](https://icons.notinferred.com/ui.json) |
 | [Core websites](https://icons.notinferred.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
 | Extra websites | 834 | 168.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
 | [Tools and platforms](https://icons.notinferred.com/#tools) | 301 | 85.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
 
 The two website collections cover 1,006 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
-[Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). Each control has a keyline, family notes, measured spacing and results at eight sizes. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
+[Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). Each of the 512 core controls has a keyline, family notes, measured spacing and results at eight sizes. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
+
+## Additional UI drawings
+
+[Compare 963 UI Awesome names](https://icons.notinferred.com/ui/) in 25 themes. The optional pack adds 597 drawings to the 512 core controls. The other 366 names reuse core drawings, including [Key](https://icons.notinferred.com/ui/#key). [Updated](https://icons.notinferred.com/ui/?show=updated) shows seven changes to existing controls. [Refined](https://icons.notinferred.com/ui/?show=refined) shows the new drawings with visible edits. Use **Grid** to inspect the edges of [Skiing](https://icons.notinferred.com/ui/?grid=1#skiing) or [Bridge](https://icons.notinferred.com/ui/?grid=1#bridge).
+
+The [coverage CSV](https://icons.notinferred.com/ui/coverage.csv) lists every source ID, theme, decision, destination and Material alias. Of the 453 drawings in Added, 440 keep the supplied geometry and 13 have encoding corrections without visible changes.
+
+For all 963 names in one ZIP, choose [Standard](https://icons.notinferred.com/icons-ui-standard.zip), [Regular](https://icons.notinferred.com/icons-ui-regular.zip), [Bold](https://icons.notinferred.com/icons-ui-bold.zip) or [Editable](https://icons.notinferred.com/icons-ui-editable.zip). Each includes the same 1,128 Material name mappings. See the [format and source notes](collections/README.md) for paths, aliases and stroke settings.
 
 ## Find related drawings
 
 [Alert channels](https://icons.notinferred.com/#category/alert-channels) groups five on-call services and six chat platforms. Open **Categories → Integrations** to find this set alongside Monitoring and APIs. The [11-mark ZIP](https://icons.notinferred.com/icons-alert-channels.zip) includes the source notes and credits. The search spans existing categories.
 
-[Browse 85 categories](https://icons.notinferred.com/#categories) across interface, development and everyday sites. Search by subject, action, tool, name or exact hostname. Each drawing links to its categories and related icons. Each category has a direct link and its own ZIP.
+[Browse 95 categories](https://icons.notinferred.com/#categories) across interface, development and everyday sites. Search by subject, action, tool, name or exact hostname. Each drawing links to its categories and related icons. Each category has a direct link and its own ZIP.
 
 For a scheduled job, start with [Calendar clock](https://icons.notinferred.com/#interface/calendar-clock) in [Dates & time](https://icons.notinferred.com/#category/time). Follow [Monitoring & analytics](https://icons.notinferred.com/#category/monitoring) to check a heartbeat, inspect a run or pause a monitor. [CronRadar](https://icons.notinferred.com/#tools/cronradar) links directly to the radar control and job runners including [BullMQ](https://icons.notinferred.com/#tools/bullmq) and [node-cron](https://icons.notinferred.com/#tools/nodecron).
 
 **Related icons** shows close variants first. A product can link to a different symbol for its parent service, as [Claude Code](https://icons.notinferred.com/#tools/claudecode) does for Claude. Two names for the same shape share a drawing. For instance, [circle-stop](https://icons.notinferred.com/#interface/circle-stop) opens [stop](https://icons.notinferred.com/#interface/stop). Either name works in the gallery, the size comparison and the individual SVG URL.
 
-[Dev tools](https://icons.notinferred.com/#dev-tools) brings together related entries from all four packs. For example, [Containers & orchestration](https://icons.notinferred.com/#category/containers) links Docker and Kubernetes to containerd and the generic container, cluster and registry controls. A category refers to each drawing by its existing key. The [ZIP](https://icons.notinferred.com/categories/containers.zip) preserves those folders so identical names in different families stay distinct.
+[Dev tools](https://icons.notinferred.com/#dev-tools) brings together related entries across the core collections. For example, [Containers & orchestration](https://icons.notinferred.com/#category/containers) links Docker and Kubernetes to containerd and the generic container, cluster and registry controls. A category refers to each drawing by its existing key. The [ZIP](https://icons.notinferred.com/categories/containers.zip) preserves those folders so identical names in different families stay distinct.
 
-The [category index](taxonomy.json) groups drawings for browsing. The runtime packs stay independent of it. Use [the tool metadata](tools.json) for references and drawing notes. The hosted `tools.json` contains only the compiled path map, version and kind.
+The [published category index](https://icons.notinferred.com/taxonomy.json) groups drawings for browsing. The runtime packs stay independent of it. Use [the tool metadata](tools.json) for references and drawing notes. The hosted `tools.json` contains only the compiled path map, version and kind.
 
 ## Use an SVG
 
@@ -65,7 +74,7 @@ poseAt(sweep, 0.5) // { transform: 'rotate(6 12 12)' }
 
 Select a sample or **Compare sizes** in the gallery. The top row shows actual layout sizes. Pick 1× or 2× to inspect the pixel grid. [Keyboard at 16 px](https://icons.notinferred.com/#size/interface/keyboard/16) compares both drawings. [GitHub at 16 px](https://icons.notinferred.com/#size/services/github/16) compares its single vector with its rasterisation. A preview at small sizes is for inspection. Follow the owner's minimum size for placement.
 
-The four standard packs work on their own. The optional [small drawings](https://icons.notinferred.com/small.json) and [SVG ZIP](https://icons.notinferred.com/icons-small.zip) contain only the exceptions. The [notes](small/notes.json) explain each change. Use the same version of the catalog and the small drawings. For a local build, pass the standard path and optional path to the selector.
+The four core packs work on their own. The optional [small drawings](https://icons.notinferred.com/small.json) and [SVG ZIP](https://icons.notinferred.com/icons-small.zip) contain only the exceptions. The [notes](small/notes.json) explain each change. Use the same version of the catalog and the small drawings. For a local build, pass the standard path and optional path to the selector.
 
 ```js
 import { readFile } from 'node:fs/promises'
@@ -158,8 +167,8 @@ Open the local review sheet to compare the supplied file with the current drawin
 1. Read [PRINCIPLES.md](PRINCIPLES.md). Use a lowercase, hyphenated ID and one canonical drawing under `icons/interface/`, `icons/services/` or `icons/tools/`. Add a public reference in [services.json](services.json) or [tools.json](tools.json) for each mark. Keep entries sorted, explain redraws and assign every drawing to a category.
 2. Check the entire family at actual sizes on dark and light grounds. Compare unchanged parts of the base and its variants in place. Add a shared shape to the [family tests](test/families.test.mjs) when introducing a new modifier. Use the larger grid to inspect paths and gaps.
 3. For an optional small version, add the same relative filename under `small/` and a reason in [small/notes.json](small/notes.json). Keep all defining parts of the standard drawing.
-4. For a new interface control add it to [a drawing family](scripts/families.mjs). When an interface path changes, follow the [measurement instructions](research/README.md#how-to-repeat-it) and refresh both results. Compare the drawings and review the placement flags before committing.
-5. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. The source tree excludes generated output and reference images.
+4. For a new core interface control add it to [a drawing family](scripts/families.mjs). When an interface path changes, follow the [measurement instructions](research/README.md#how-to-repeat-it) and refresh both results. Compare the drawings and review the placement flags before committing.
+5. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. For the additional controls, [check the UI outlines in both browser engines](collections/README.md#how-the-selection-is-built).
 
 The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.notinferred.com. Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. Deploy the main site first. The [old hostname](redirect/wrangler.jsonc) serves an independent static 308 redirect. Verify the new domain and TLS before deploying that configuration. The old domain preserves paths and query strings. Browsers carry over fragments.
 
