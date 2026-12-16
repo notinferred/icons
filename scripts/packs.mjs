@@ -53,12 +53,12 @@ export function collectTools(entries, base = root) {
   let previous = ''
   for (const entry of entries) {
     const { id, name, source, guidelines, art, drawing } = entry
-    if ('lettermark' in entry && (art !== 'keypaste' || entry.lettermark !== true)) {
+    if ('lettermark' in entry && (art !== 'original' || entry.lettermark !== true)) {
       throw Error('Check tool lettermark for ' + id)
     }
     if (!icons.has(id) || id <= previous || Object.keys(entry).some(k => !allowed.has(k)) ||
         typeof name !== 'string' || !name.trim() ||
-        ('art' in entry && !['keypaste', 'owner', 'simple-icons-8', 'lobe-icons/codex'].includes(art)) ||
+        ('art' in entry && !['original', 'owner', 'simple-icons-8', 'lobe-icons/codex'].includes(art)) ||
         (('art' in entry || 'drawing' in entry) && (typeof drawing !== 'string' || !drawing.trim()))) {
       throw Error('Invalid tool metadata for ' + id)
     }
@@ -88,8 +88,8 @@ export function collectWebsites(base = root, entries = JSON.parse(readFileSync(n
       throw Error('Missing drawing note for ' + id)
     }
     if ('art' in entry && (!entry.drawing || typeof entry.art !== 'string' ||
-        !/^(keypaste|owner|lobe-icons\/[a-z0-9-]+)$/.test(entry.art))) throw Error('Check art for ' + id)
-    if ('lettermark' in entry && (entry.art !== 'keypaste' || entry.lettermark !== true)) {
+        !/^(original|owner|lobe-icons\/[a-z0-9-]+)$/.test(entry.art))) throw Error('Check art for ' + id)
+    if ('lettermark' in entry && (entry.art !== 'original' || entry.lettermark !== true)) {
       throw Error('Check lettermark for ' + id)
     }
     if (!Array.isArray(sites) || sites.some((s, n) => n && sites[n - 1] >= s)) {

@@ -8,15 +8,15 @@ Start with what a person must recognise. A control has to belong to the other co
 
 | Drawing | Preserve | Adjust first |
 | --- | --- | --- |
-| [Interface control](https://icons.keypaste.com/research/construction/#controls) | Shared body, action, direction and state | Spacing, attachment and placement on the control grid |
-| [Website mark](https://icons.keypaste.com/research/construction/#website-marks) | The tab symbol, outline, aspect ratio and negative spaces | Remove browser decoration and choose the owner’s appropriate variant |
-| [Tool mark](https://icons.keypaste.com/research/construction/#tool-marks) | The product symbol, including differences from the parent brand | Confirm the product and the source before simplifying |
-| [Lettermark](https://icons.keypaste.com/research/construction/#lettermarks) | Letter construction, spacing and counters | Use fewer letters if it is a fallback |
-| [Iris](https://icons.keypaste.com/research/construction/#iris) | Approved master and open centre | Ink and external clear space only |
+| [Interface control](https://icons.notinferred.com/research/construction/#controls) | Shared body, action, direction and state | Spacing, attachment and placement on the control grid |
+| [Website mark](https://icons.notinferred.com/research/construction/#website-marks) | The tab symbol, outline, aspect ratio and negative spaces | Remove browser decoration and choose the owner’s appropriate variant |
+| [Tool mark](https://icons.notinferred.com/research/construction/#tool-marks) | The product symbol, including differences from the parent brand | Confirm the product and the source before simplifying |
+| [Lettermark](https://icons.notinferred.com/research/construction/#lettermarks) | Letter construction, spacing and counters | Use fewer letters if it is a fallback |
+| [Product identities](https://icons.notinferred.com/research/construction/#product-identities) | Approved master and transparent space | Ink and external clear space only |
 
 ## Controls
 
-Use the [24-unit drawing guides](https://icons.keypaste.com/principles/#choose-a-keyline). Choose a base, one identifying feature and, when needed, a state. Repeat a detail only when the count or sequence carries meaning. Three teeth on a key add little. Its step, bow and hole carry the idea. Six dots in a one-time code tell you something specific.
+Use the [24-unit drawing guides](https://icons.notinferred.com/principles/#choose-a-keyline). Choose a base, one identifying feature and, when needed, a state. Repeat a detail only when the count or sequence carries meaning. Three teeth on a key add little. Its step, bow and hole carry the idea. Six dots in a one-time code tell you something specific.
 
 | Role | Keep | At the smallest useful size |
 | --- | --- | --- |
@@ -72,19 +72,19 @@ We put two vertical lines, two 45° lines, opposed round tips and a dot beside a
 
 **Dots need a separate check.** Beside a line at a two-unit gap, increasing painted dot diameter from 2 to 2.4 units improved visibility at 14 px from 21 to 31 of 32 placements. At 12 px the larger dot still faded in ten placements. Leave enough room for that extra ink. Do not thicken the whole icon to rescue one point.
 
-The [test script](https://github.com/notinferred/keypaste-icons/blob/main/scripts/spacing.mjs) draws each part on a separate transparent canvas at quarter-pixel offsets on both axes in Chromium and WebKit. Pixels in the two masks that coincide or touch along an edge or corner count as contact. If either mask has no pixel above the cutoff we record a fade. These are controlled samples of rasterisation. They do not measure recognition or establish a universal visibility threshold.
+The [test script](https://github.com/notinferred/icons/blob/main/scripts/spacing.mjs) draws each part on a separate transparent canvas at quarter-pixel offsets on both axes in Chromium and WebKit. Pixels in the two masks that coincide or touch along an edge or corner count as contact. If either mask has no pixel above the cutoff we record a fade. These are controlled samples of rasterisation. They do not measure recognition or establish a universal visibility threshold.
 
-[Download the results](https://icons.keypaste.com/research/spacing.csv) for all gaps, sizes, browsers, dot diameters and three opacity cutoffs. Run `node scripts/spacing.mjs` with the same [browser setup](https://icons.keypaste.com/research/#how-to-repeat-it). A 16 px icon at 2× uses the 32 physical pixel trial and still selects the small drawing.
+[Download the results](https://icons.notinferred.com/research/spacing.csv) for all gaps, sizes, browsers, dot diameters and three opacity cutoffs. Run `node scripts/spacing.mjs` with the same [browser setup](https://icons.notinferred.com/research/#how-to-repeat-it). A 16 px icon at 2× uses the 32 physical pixel trial and still selects the small drawing.
 
 ## When a gap is too wide
 
-The nearest two edges can be inside the same component. Check the spaces between components separately. In [Registry](https://icons.keypaste.com/grid/#registry), the earlier drawing had a 1.2-unit gap inside a tray and **4.4 units** between trays. The two panels looked unrelated. Increasing the stroke would close the smaller opening first.
+The nearest two edges can be inside the same component. Check the spaces between components separately. In [Registry](https://icons.notinferred.com/grid/#registry), the earlier drawing had a 1.2-unit gap inside a tray and **4.4 units** between trays. The two panels looked unrelated. Increasing the stroke would close the smaller opening first.
 
-Keep the 1.6-unit pen. The revised trays reach from y = 2.25 to 10 and y = 14 to 21.75 on their centrelines. This gives 2.4 units of clear space between them, or 1.6 CSS px at 16 px. The tightest internal gap is now about 2.08 units. The status lights sit on the horizontal midline of each tray. Compare [Server](https://icons.keypaste.com/grid/#server) and [Server cog](https://icons.keypaste.com/grid/#server-cog).
+Keep the 1.6-unit pen. The revised trays reach from y = 2.25 to 10 and y = 14 to 21.75 on their centrelines. This gives 2.4 units of clear space between them, or 1.6 CSS px at 16 px. The tightest internal gap is now about 2.08 units. The status lights sit on the horizontal midline of each tray. Compare [Server](https://icons.notinferred.com/grid/#server) and [Server cog](https://icons.notinferred.com/grid/#server-cog).
 
 | Registry | Pen | Clear strip | Ink on the 24-unit canvas |
 | --- | --- | --- | --- |
-| [Previous drawing](https://github.com/notinferred/keypaste-icons/blob/aeb0241261ae98584a35650e98c0a82c4cd3222f/icons/interface/registry.svg) | 1.6 | 4.4 | 29% |
+| [Previous drawing](https://github.com/notinferred/icons/blob/aeb0241261ae98584a35650e98c0a82c4cd3222f/icons/interface/registry.svg) | 1.6 | 4.4 | 29% |
 | Revised geometry | 1.6 | 2.4 | 32% |
 | Previous drawing with a heavier pen | 3.6 | 2.4 | 67% |
 
@@ -92,7 +92,7 @@ Choose **Measure** to see clear strips and the approximate share of the whole ca
 
 **Review above 3 units.** Project every continuous stroke, including its caps, onto the horizontal and vertical axes. Merge overlapping spans and inspect the spaces between them. A clear strip across the full drawing catches rows or columns that drift apart. It excludes the outer margin and enclosed openings. A diagonal or an overlapping part can hide a strip. Inspect those separately on the grid.
 
-This is a review threshold for interface drawings. Start repeated panels around 2 to 2.5 units. The first pass flagged 51 standard or compact drawings out of 530. The revised set retains 47 intentional cases across 42 controls, including the space for content between [Brackets](https://icons.keypaste.com/grid/#brackets) and the equal intervals on a [Grip](https://icons.keypaste.com/grid/#grip-vertical). Each retained case has [a reason and a limit](https://github.com/notinferred/keypaste-icons/blob/main/scripts/fit.mjs). A change beyond that limit prompts review. For filled marks, compare the counters, silhouette and clear space with the owner’s artwork.
+This is a review threshold for interface drawings. Start repeated panels around 2 to 2.5 units. The first pass flagged 51 standard or compact drawings out of 530. The revised set retains 47 intentional cases across 42 controls, including the space for content between [Brackets](https://icons.notinferred.com/grid/#brackets) and the equal intervals on a [Grip](https://icons.notinferred.com/grid/#grip-vertical). Each retained case has [a reason and a limit](https://github.com/notinferred/icons/blob/main/scripts/fit.mjs). A change beyond that limit prompts review. For filled marks, compare the counters, silhouette and clear space with the owner’s artwork.
 
 ## Corners and junctions
 
@@ -113,21 +113,21 @@ A **turn** here measures how far to step back on the straight edge before drawin
 
 ## How strokes meet
 
-At a shared point, follow both strokes for one pen width. If their centrelines are still less than half a pen apart, inspect the resulting patch. This is a keypaste review trigger. A music note can join its stem smoothly. Longitude needs to leave the rim of a [globe](https://icons.keypaste.com/grid/#globe) quickly so that both sides remain light. The [wrench](https://icons.keypaste.com/grid/#wrench) uses mirrored jaws about the handle axis. A correct intersection alone cannot tell you if the two sides feel balanced.
+At a shared point, follow both strokes for one pen width. If their centrelines are still less than half a pen apart, inspect the resulting patch. This is a review trigger. A music note can join its stem smoothly. Longitude needs to leave the rim of a [globe](https://icons.notinferred.com/grid/#globe) quickly so that both sides remain light. The [wrench](https://icons.notinferred.com/grid/#wrench) uses mirrored jaws about the handle axis. A correct intersection alone cannot tell you if the two sides feel balanced.
 
-The [geometry check](https://github.com/notinferred/keypaste-icons/blob/main/scripts/geometry.mjs) tests separate paths at shared anchors. It also measures the closest gap between disconnected components. It cannot measure every opening in a single outline. Trace those by hand with the two-unit gauge in the [drawing grid](https://icons.keypaste.com/grid/#contrast). Closely spaced details that survive at the target size can earn an exception.
+The [geometry check](https://github.com/notinferred/icons/blob/main/scripts/geometry.mjs) tests separate paths at shared anchors. It also measures the closest gap between disconnected components. It cannot measure every opening in a single outline. Trace those by hand with the two-unit gauge in the [drawing grid](https://icons.notinferred.com/grid/#contrast). Closely spaced details that survive at the target size can earn an exception.
 
 ## Curves and alignment
 
 Use arcs for circles and lines for straight edges. At a smooth join, keep the incoming and outgoing handles on one line. A corner or a key tooth needs a change of direction. A smooth shoulder does not. Fewer points help when each point has a job.
 
-Align long straight runs before control handles. Preserve a centred box and scale the pen with the path. Pixel alignment depends on the scale, the pen width and the device. For example, a vertical stroke at x = 6.75 lands at x = 4.5 at 16 px on a 1× display. The same position at 24 px is fractional. Check both before moving the entire family. The [whole-icon trials](https://icons.keypaste.com/research/) include a half-pixel offset test.
+Align long straight runs before control handles. Preserve a centred box and scale the pen with the path. Pixel alignment depends on the scale, the pen width and the device. For example, a vertical stroke at x = 6.75 lands at x = 4.5 at 16 px on a 1× display. The same position at 24 px is fractional. Check both before moving the entire family. The [whole-icon trials](https://icons.notinferred.com/research/) include a half-pixel offset test.
 
 ## Website marks
 
 Check the owner’s current tab mark against its published symbol. Use the approved single-colour form where available. Keep distinctive proportions, negative spaces, asymmetry and intentional points. A disc belonging to a logo can stay. A browser tile or screenshot background can go. Never stretch the mark to a control keyline, round an owner’s corners by default, or add a 1.6-unit outline.
 
-Check the size of the **painted symbol** and external clear space against the owner’s guidance. [Docker](https://www.docker.com/company/newsroom/media-resources/) specifies a minimum height of 24 px for its symbol. A 24 px canvas can still be too small. Use a label or the container control in that context. The three waves in [Spotify](https://icons.keypaste.com/#services/spotify) and the leaf openings in [Raspberry Pi](https://icons.keypaste.com/#services/raspberrypi) are useful tests for lost negative space. A small preview is a diagnostic, never permission to use the asset below a brand minimum.
+Check the size of the **painted symbol** and external clear space against the owner’s guidance. [Docker](https://www.docker.com/company/newsroom/media-resources/) specifies a minimum height of 24 px for its symbol. A 24 px canvas can still be too small. Use a label or the container control in that context. The three waves in [Spotify](https://icons.notinferred.com/#services/spotify) and the leaf openings in [Raspberry Pi](https://icons.notinferred.com/#services/raspberrypi) are useful tests for lost negative space. A small preview is a diagnostic, never permission to use the asset below a brand minimum.
 
 ## Tool marks
 
@@ -139,6 +139,8 @@ Keep supplied proportions and deliberate overlaps. Use a product’s simplified 
 
 Letters are filled outlines. Preserve the baseline, stem contrast, apertures, spaces inside letters and the rhythm between neighbours. An O may extend slightly above a flat-topped letter. Test an outlined B at a glance. Its two counters must remain open. Keep a fallback visibly distinct from an owner-supplied wordmark and label it as a fallback.
 
-## Iris
+## Product identities
 
-Keep the approved Iris drawing at every size. Preserve the open central keyhole, the lower gap and the arrangement of the blades. Use the transparent symbol wherever the surface allows. A platform-required background belongs to that export. The [brand guide](https://icons.keypaste.com/brand/) covers ink, spacing and the separate wordmark.
+Keep an approved master for each use. Look for an owner-supplied compact version before simplifying a logo. Preserve the defining angles, the relative size of the parts and the spaces between them. Inspect the gaps at the smallest permitted size on a light and a dark ground. A background required by a platform belongs only to that export.
+
+For example, Spotify’s three curves share a direction. Their thickness and clearances change together. Uniform outlines would erase both the taper and the spacing that distinguish the mark.

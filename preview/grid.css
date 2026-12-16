@@ -16,14 +16,14 @@
 .picker { position: relative; width: 290px; min-width: 0 }
 #lookup { height: 38px; padding-inline: 12px; background: var(--surface); border-radius: 8px; width: 100%; box-shadow: inset 0 0 0 1px var(--ring) }
 #lookup::placeholder { color: #a5afbe }
-#suggestions { position: absolute; z-index: 3; top: 44px; width: 100%; max-height: min(370px,49vh); overflow-y: auto; border: 1px solid var(--ring); border-radius: 10px; background: #101723; padding: 4px; box-shadow: var(--shadow) }
+#suggestions { position: absolute; z-index: 3; top: 44px; width: 100%; max-height: min(370px,49vh); overflow-y: auto; border: 1px solid var(--ring); border-radius: 10px; background: #282927; padding: 4px; box-shadow: var(--shadow) }
 #suggestions [role="option"] { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere }
 #suggestions [aria-selected="true"], #suggestions [role="option"]:hover { background: var(--selected); color: var(--link) }
 #suggestions p { margin: 6px }
 #unknown { color: #ffd997; margin-bottom: 18px }
 .board { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(28px,4vw,56px); align-items: start }
-.paper { --grid: #c7daff; --guide: #b2a4fe; --gold: #ffb639; --axis: #4b93ff; --caption: #afbbce; --sheet: #090f19; background: var(--sheet); border-radius: 14px; border: 1px solid var(--ring); padding: 12px 16px }
-.paper.light { --grid: #415273; --guide: #7759be; --gold: #a86102; --axis: #1460cb; --caption: #34435b; --sheet: #f7f9fc; --ink: #111624; --control: #0c186114; --ring: #10172f20; color: var(--ink) }
+.paper { --grid: #c7daff; --guide: #b2a4fe; --gold: #ffb639; --axis: #58a6ff; --caption: #afbbce; --sheet: #20211f; background: var(--sheet); border-radius: 14px; border: 1px solid var(--ring); padding: 12px 16px }
+.paper.light { --grid: #415273; --guide: #7759be; --gold: #a86102; --axis: #1460cb; --caption: #34435b; --sheet: #fbfaf7; --ink: #212220; --control: #0c186114; --ring: #10172f20; color: var(--ink) }
 .paper>.bar { font-size: 13px; color: var(--caption) }
 #diagram { max-width: 468px; margin: 4px auto 10px }
 #plot { width: 100%; height: auto; aspect-ratio: 1 }
@@ -53,7 +53,7 @@
 .toolshelf { margin-block: 14px 10px; flex-wrap: wrap }
 .toolshelf button { flex: 1; min-height: 34px; font-size: 13px; padding: 0 8px }
 .bar button { min-height: 28px; font-size: 13px; padding-inline: 10px }
-.workshop button[aria-pressed=true] { color: var(--link); background: var(--selected); box-shadow: inset 0 0 0 1px #4b93ff47 }
+.workshop button[aria-pressed=true] { color: var(--link); background: var(--selected); box-shadow: inset 0 0 0 1px #58a6ff47 }
 .paper.light #tone { color: #134990 }
 .spec { display: grid; gap: 20px; min-width: 0 }
 .spec>div { min-width: 0 }
@@ -71,8 +71,8 @@ dd { font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 580 }
 #sample-grid button { display: grid; justify-items: stretch; grid-template-columns: minmax(0,1fr); justify-content: stretch; grid-template-rows: 28px 56px 56px; align-items: stretch; gap: 0; text-align: center; border-radius: 0; padding: 0; min-width: 0; background: transparent; position: relative; color: var(--ink); font-size: 12px; font-weight: 480; font-variant-numeric: tabular-nums }
 #sample-grid :is(span,b) { display: grid; place-items: center }
 #sample-grid b { font-weight: 520; background: var(--control); color: var(--text) }
-#sample-grid span { background: #080d15 }
-#sample-grid span:last-child { background: #f5f7fb; color: #111624 }
+#sample-grid span { background: #1b1c1b }
+#sample-grid span:last-child { background: #fbfaf7; color: #212220 }
 #sample-grid canvas { display: block; max-width: none }
 #sample-grid button:is([aria-pressed=true],:hover)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--accent); pointer-events: none }
 #sample-grid button[aria-pressed=true] b { background: var(--selected); color: var(--link) }

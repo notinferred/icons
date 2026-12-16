@@ -1,7 +1,7 @@
 {
-  "name": "keypaste-icons",
+  "name": "@notinferred/icons-workspace",
   "private": true,
-  "description": "Interface icons, tool symbols and local website marks for keypaste",
+  "description": "Interface icons, tool symbols and website marks for the web and native apps",
   "license": "AGPL-3.0-only",
   "type": "module",
   "engines": { "node": ">=22.2" },

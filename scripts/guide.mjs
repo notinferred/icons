@@ -3,8 +3,8 @@ import { drawingAtSize, toSvg } from '../lib/drawing.mjs'
 import { iconKey, family } from './packs.mjs'
 
 const examples = {
-  'how-we-draw-for-keypaste': ['method', [['interface/container', 'Control'], ['services/docker', 'Website'], ['tools/containerd', 'Tool']]],
-  'give-each-shape-one-job': ['roles', [['interface/key', 'A kind'], ['interface/copy', 'An action'], ['services/keypaste', 'The product']]],
+  'what-to-preserve': ['method', [['interface/container', 'Control'], ['services/docker', 'Website'], ['tools/containerd', 'Tool']]],
+  'give-each-shape-one-job': ['roles', [['interface/key', 'A kind'], ['interface/copy', 'An action'], ['services/github', 'The product']]],
   'start-at-the-size-people-see': ['scale', [12, 14, 16, 18, 24, 32].map(n => ['interface/lock', n + ' px', n])],
   'use-a-consistent-hand-for-controls': ['outlines', [['interface/lock', 'Lock'], ['interface/lock-open', 'Unlock'], ['interface/vault', 'Vault']]],
   'reuse-established-shapes': ['reuse', [
@@ -68,31 +68,30 @@ export function guide(template, text, gallery, illustrations = examples) {
   }
   const html = blocks.map(render).join('\n')
   if (!Object.keys(illustrations).every(id => html.includes('id="' + id + '"'))) throw Error('A guide example lacks a section')
-  return template.replace('<!-- principles -->', () => html.replaceAll('href="https://icons.keypaste.com/', 'href="/')
-    .replaceAll('href="https://icons.keypaste.com/research/', 'href="/research/')).replace('<!-- contents -->', () => toc.join('\n'))
+  return template.replace('<!-- principles -->', () => html.replaceAll('href="https://icons.notinferred.com/', 'href="/')
+    .replaceAll('href="https://icons.notinferred.com/research/', 'href="/research/')).replace('<!-- contents -->', () => toc.join('\n'))
 }
 
 export function research(template, text, gallery) {
   const page = template.replaceAll('Design principles', 'How small can an icon go?')
-    .replace('How keypaste draws small interface icons, website marks and the open Iris glyph.',
-      'Compare stroke widths, pixel densities and optical sizes for 512 keypaste interface drawings.')
+    .replace('How to draw small interface icons, product symbols, website marks and letterforms.',
+      'Compare stroke widths, pixel densities and optical sizes for 512 interface drawings.')
     .replace('main/PRINCIPLES.md', 'main/research/README.md')
-    .replace('href="/brand/">Brand guidelines', 'href="/principles/">Design principles')
+    .replace('href="/research/">Size study', 'href="/principles/">Design principles')
     .replace('class="wrap guide"', 'class="wrap guide research"')
   return guide(page, text, gallery, {
     'optical-sizing': ['weights', ['globe', 'wrench', 'contrast', 'one-time-code'].map(id => ['interface/' + id, id.replaceAll('-', ' '), 48])],
     'stroke-experiment': ['weights', [1.4, 1.6, 1.8, 2].map(w => ['interface/lock', w.toFixed(1) + ' units', 32, w])],
     'guidelines-by-size': ['scale', [12, 14, 16, 18, 24, 32].map(n => ['interface/copy', n + ' px', n])],
     'what-we-learned': ['weights', ['circle', 'square', 'file', 'app-window'].map(id => ['interface/' + id, id, 44])]
-  }).replaceAll('href="https://icons.keypaste.com/research/', 'href="/research/')
+  }).replaceAll('href="https://icons.notinferred.com/research/', 'href="/research/')
 }
 
 export function construction(template, text, gallery) {
   const page = template.replaceAll('Design principles', 'The space inside an icon')
-    .replace('How keypaste draws small interface icons, website marks and the open Iris glyph.',
+    .replace('How to draw small interface icons, product symbols, website marks and letterforms.',
       'Measured gaps, corners, detail and separate construction rules for controls, website symbols, tools and lettermarks.')
     .replace('main/PRINCIPLES.md', 'main/research/construction.md')
-    .replace('href="/brand/">Brand guidelines', 'href="/research/">Size study')
     .replace('class="wrap guide"', 'class="wrap guide construction"')
   return guide(page, text, gallery, {
     'choose-the-drawing-first': ['method', [['interface/key', 'Control'], ['services/raspberrypi', 'Website'], ['tools/codex', 'Tool']]],
@@ -100,16 +99,16 @@ export function construction(template, text, gallery) {
     'website-marks': ['method', [['services/docker', 'Docker'], ['services/spotify', 'Spotify'], ['services/raspberrypi', 'Raspberry Pi']]],
     'tool-marks': ['weights', [['tools/githubcopilot', 'GitHub Copilot'], ['services/copilot', 'Microsoft Copilot'], ['tools/codex', 'Codex'], ['services/openai', 'OpenAI']]],
     lettermarks: ['method', [['services/bookingdotcom', 'Booking.com'], ['services/bbc', 'BBC'], ['services/aol', 'AOL']]],
-    iris: ['weights', [16, 24, 32, 48].map(n => ['services/keypaste', n + ' px', n])]
+    'product-identities': ['weights', [16, 24, 32, 48].map(n => ['services/spotify', n + ' px', n])]
   })
 }
 
 export function motion(template, text, gallery) {
   const page = template.replaceAll('Design principles', 'Motion anchors')
-    .replace('How keypaste draws small interface icons, website marks and the open Iris glyph.',
+    .replace('How to draw small interface icons, product symbols, website marks and letterforms.',
       'Named SVG parts, grid pivots and static exports for optional motion.')
     .replace('main/PRINCIPLES.md', 'main/research/motion.md')
-    .replace('href="/brand/">Brand guidelines', 'href="/principles/">Design principles')
+    .replace('href="/research/">Size study', 'href="/principles/">Design principles')
     .replace('class="wrap guide"', 'class="wrap guide research"')
   return guide(page, text, gallery, {
     'choose-a-part': ['weights', ['radar', 'clock', 'toggle-left', 'file-search'].map(id =>

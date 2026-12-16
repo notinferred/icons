@@ -39,7 +39,7 @@ export function template() {
       '" opacity="' + opacity + '"><path d="' + path + '"/></g>\n'
   }
   return '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 24 24" fill="none">\n' +
-    '  <title>keypaste interface grid · 24 units</title>\n' +
+    '  <title>Interface grid · 24 units</title>\n' +
     layer('units', guides.units, '#8492A6', 0.03, 0.42) +
     layer('fourths', guides.fourths, '#8492A6', 0.055, 0.7) +
     layer('margin', guides.margin, '#FFB639', 0.08, 1) +
