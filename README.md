@@ -13,8 +13,8 @@ Small, single-colour SVGs for a dark interface and the pages it meets. Interface
 | --- | ---: | ---: | --- |
 | [Interface](https://icons.keypaste.com/#interface) | 512 | 16.7 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-interface.zip) · [JSON](https://icons.keypaste.com/interface.json) |
 | [Core websites](https://icons.keypaste.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-core.zip) · [JSON](https://icons.keypaste.com/core.json) |
-| Extra websites | 833 | 167.9 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
-| [Tools and platforms](https://icons.keypaste.com/#tools) | 299 | 85.3 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-tools.zip) · [JSON](https://icons.keypaste.com/tools.json) |
+| Extra websites | 833 | 167.4 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-extra.zip) · [JSON](https://icons.keypaste.com/extra.json) |
+| [Tools and platforms](https://icons.keypaste.com/#tools) | 299 | 84.8 KB | [SVG ZIP](https://icons.keypaste.com/keypaste-tools.zip) · [JSON](https://icons.keypaste.com/tools.json) |
 
 The two website collections cover 1,005 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.keypaste.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
