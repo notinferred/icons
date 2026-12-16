@@ -1,0 +1,135 @@
+.workshop { max-width: 1136px; padding-block: 36px 68px; font-size: 14px; line-height: 1.5 }
+.workshop :is(p,h1,h2,h3,dl,dd) { margin: 0 }
+.workshop h1 { font-size: 36px; margin-top: 6px }
+.workshop h2 { font-size: 18px }
+.workshop p { color: var(--text) }
+.workshop .note { font-size: 13px; line-height: 1.45; color: #a9b4c5 }
+.workshop :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; box-shadow: none }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.chooser, .lookup, .bar, .legend, .toolshelf, .switch, #relatives, #row-trial>div { display: flex; align-items: center; gap: 8px }
+.chooser, .bar { justify-content: space-between }
+.chooser { margin-bottom: 26px; flex-wrap: wrap; gap: 18px }
+.eyebrow { color: var(--link); font-weight: 550; font-size: 14px }
+#position { color: var(--muted); font-size: 12px; font-weight: 450; margin-left: 6px }
+.lookup { position: relative; max-width: 100%; min-width: 0 }
+.lookup a { padding: 0; width: 38px; flex-shrink: 0; font-size: 18px }
+.picker { position: relative; width: 290px; min-width: 0 }
+#lookup { height: 38px; padding-inline: 12px; background: var(--surface); border-radius: 8px; width: 100%; box-shadow: inset 0 0 0 1px var(--ring) }
+#lookup::placeholder { color: #a5afbe }
+#suggestions { position: absolute; z-index: 3; top: 44px; width: 100%; max-height: min(370px,49vh); overflow-y: auto; border: 1px solid var(--ring); border-radius: 10px; background: #101723; padding: 4px; box-shadow: var(--shadow) }
+#suggestions [role="option"] { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere }
+#suggestions [aria-selected="true"], #suggestions [role="option"]:hover { background: var(--selected); color: var(--link) }
+#suggestions p { margin: 6px }
+#unknown { color: #ffd997; margin-bottom: 18px }
+.board { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(28px,4vw,56px); align-items: start }
+.paper { --grid: #c7daff; --guide: #b2a4fe; --gold: #ffb639; --axis: #4b93ff; --caption: #afbbce; --sheet: #090f19; background: var(--sheet); border-radius: 14px; border: 1px solid var(--ring); padding: 12px 16px }
+.paper.light { --grid: #415273; --guide: #7759be; --gold: #a86102; --axis: #1460cb; --caption: #34435b; --sheet: #f7f9fc; --ink: #111624; --control: #0c186114; --ring: #10172f20; color: var(--ink) }
+.paper>.bar { font-size: 13px; color: var(--caption) }
+#diagram { max-width: 468px; margin: 4px auto 10px }
+#plot { width: 100%; height: auto; aspect-ratio: 1 }
+#plot[data-measure] { cursor: crosshair; touch-action: pan-y }
+#labels { fill: var(--caption); font: .56px var(--mono) }
+#units, #fourths { stroke: var(--grid); stroke-width: .04; opacity: .13 }
+#fourths { opacity: .25; stroke-width: .05 }
+#centre { stroke: var(--axis); stroke-width: .08; opacity: .9 }
+#margin { stroke: var(--gold); stroke-width: .07; stroke-dasharray: .4 .5; opacity: .9 }
+#keyline { stroke: var(--guide); stroke-width: .14; stroke-dasharray: .44 .26; stroke-linejoin: round }
+#ink, #art { stroke: currentColor }
+#comparison { stroke: var(--axis); opacity: .58 }
+#nodes { stroke: var(--axis); stroke-width: .13; fill: var(--sheet) }
+#nodes path { stroke: var(--axis); opacity: .84; fill: none; stroke-width: .08 }
+#measurements { stroke: var(--gold); stroke-width: .13; pointer-events: none }
+#probe circle { fill: var(--gold); fill-opacity: .16 }
+#clearance { stroke-linecap: round; stroke-width: .23 }
+.legend { flex-wrap: wrap; color: var(--caption); font-size: 12px; gap: 7px 16px }
+.legend span { display: inline-flex; align-items: center; gap: 6px }
+.legend i { width: 12px; border-top: 2px solid var(--axis) }
+.legend span:nth-child(2) i { border-top: 2px dashed var(--guide) }
+.legend span:nth-child(3) i { border-top: 2px dashed var(--gold) }
+#edition { margin-left: auto }
+.toolshelf { margin-block: 14px 10px; flex-wrap: wrap }
+.toolshelf button { flex: 1; min-height: 34px; font-size: 13px; padding: 0 8px }
+.bar button { min-height: 28px; font-size: 13px; padding-inline: 10px }
+.workshop button[aria-pressed=true] { color: var(--link); background: var(--selected); box-shadow: inset 0 0 0 1px #4b93ff47 }
+.paper.light #tone { color: #134990 }
+.spec { display: grid; gap: 20px; min-width: 0 }
+.spec>div { min-width: 0 }
+.spec .guidance p { margin-top: 9px }
+.spec #exception { color: #ffd997; font-size: 13px }
+.spec #exception:empty { display: none }
+#role-label { font-size: 13px }
+dl { display: flex; gap: 12px; padding-top: 16px; flex-wrap: wrap }
+dl div { flex: 1; min-width: max-content }
+dt { font-size: 12px; color: #9ba9bd; margin-bottom: 3px }
+dd { font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 580 }
+.proof, .weight, #family-area, .further { border-top: 1px solid var(--line); padding-top: 16px }
+.switch { gap: 4px }
+#sample-grid { border-radius: 9px; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)) 1.1fr 1.38fr; margin: 11px auto; border: 1px solid var(--ring) }
+#sample-grid button { display: grid; justify-items: stretch; grid-template-columns: minmax(0,1fr); justify-content: stretch; grid-template-rows: 28px 56px 56px; align-items: stretch; gap: 0; text-align: center; border-radius: 0; padding: 0; min-width: 0; background: transparent; position: relative; color: var(--ink); font-size: 12px; font-weight: 480; font-variant-numeric: tabular-nums }
+#sample-grid :is(span,b) { display: grid; place-items: center }
+#sample-grid b { font-weight: 520; background: var(--control); color: var(--text) }
+#sample-grid span { background: #080d15 }
+#sample-grid span:last-child { background: #f5f7fb; color: #111624 }
+#sample-grid canvas { display: block; max-width: none }
+#sample-grid button:is([aria-pressed=true],:hover)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--accent); pointer-events: none }
+#sample-grid button[aria-pressed=true] b { background: var(--selected); color: var(--link) }
+#sample-grid button:first-child { border-radius: 9px 0 0 9px; overflow: hidden }
+#sample-grid button:last-child { border-radius: 0 9px 9px 0; overflow: hidden }
+#sample-grid button:focus-visible { z-index: 1 }
+.sample-info, .weight output { font-size: 13px }
+#axes { margin-top: 8px }
+#axes button { flex: 1; padding-inline: 5px }
+#result { margin-top: 5px }
+#weight { color: var(--text); margin-left: auto; font-variant-numeric: tabular-nums }
+#stroke { margin: 12px 0; height: 14px; width: 100%; accent-color: var(--accent); cursor: pointer }
+#row-trial { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px }
+#row-trial>div { padding: 0 9px; min-height: 30px; color: var(--ink); border-radius: 7px; background: var(--hover); font-size: 13px; min-width: 0 }
+#row-trial span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#row-trial small { margin-left: auto; color: #acb9cd; font-variant-numeric: tabular-nums; font-size: 12px }
+#drawing-download { color: var(--link); background: var(--selected) }
+#family-area, .further { margin-top: 32px; padding-top: 24px }
+#relatives { margin: 14px 0; flex-wrap: wrap; gap: 8px }
+#relatives a { padding: 12px 6px 9px; display: grid; gap: 7px; min-width: 92px; justify-items: center; color: var(--text); border-radius: 9px; font-size: 13px }
+#relatives a:is(:hover,[aria-current=true]) { color: var(--link); text-decoration: none; background: var(--selected) }
+#relatives a[data-reference] { box-shadow: inset 0 0 0 1px var(--accent) }
+.further { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px }
+.further p { margin-top: 6px; font-size: 13px }
+@media(max-width:950px) {
+  .board { grid-template-columns: minmax(0,1fr) minmax(382px,1fr); gap: 24px }
+  .workshop { padding-inline: 18px }
+  .legend { gap: 7px 10px }
+  .legend #edition { display: none }
+}
+@media(max-width:800px) {
+  .workshop { max-width: 590px; padding-block: 24px }
+  .board, .further { grid-template-columns: minmax(0,1fr) }
+  .lookup, .picker { width: 100% }
+  .chooser { margin-bottom: 18px }
+  .workshop h1 { font-size: 30px }
+  .paper { padding: 10px 12px }
+  .toolshelf { margin-top: 10px; margin-bottom: 0 }
+  .further { gap: 16px }
+  #probe-note { margin-top: 8px }
+}
+@media(max-width:480px) {
+  .workshop { padding-inline: 14px }
+  #sample-grid { grid-template-columns: repeat(5,minmax(0,1fr)) 38px 44px 55px }
+  .legend { font-size: 11px }
+  #row-trial { grid-template-columns: minmax(0,1fr) }
+}
+@media(max-width:365px) {
+  #sample-grid { grid-template-columns: repeat(4,minmax(0,1fr)) }
+  #sample-grid button { grid-template-rows: 24px 54px 54px }
+  .legend { gap: 6px }
+  .bar { flex-wrap: wrap }
+  .toolshelf { gap: 4px }
+}
+
+#motion { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; margin-top: 12px }
+#motion h3::first-letter { text-transform: uppercase }
+#motion .bar { margin-bottom: 9px; flex-wrap: wrap }
+#motion output { margin-left: auto; color: #ffd997; font-variant-numeric: tabular-nums }
+#pose { width: 100%; margin: 3px 0 8px; accent-color: var(--accent); cursor: ew-resize }
+#motion p { margin-bottom: 5px }
+#pivot { fill: var(--sheet); stroke-width: .1; stroke: var(--gold) }
+@media(max-width:425px) { .toolshelf button { padding: 0 6px; min-width: 0 } }

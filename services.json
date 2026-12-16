@@ -6680,7 +6680,8 @@
       "python.org"
     ],
     "pack": "extra",
-    "source": "https://www.python.org/community/logos/"
+    "source": "https://www.python.org/community/logos/",
+    "drawing": "Fit the two interlocking profiles without the shadow. Preserve the two circular eyes and the gaps between the heads and tails."
   },
   {
     "id": "pythonanywhere",

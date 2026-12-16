@@ -12,7 +12,7 @@ The controls are separate keypaste drawings. They share a 24-unit grid, round jo
 
 | Entry in `services.json` | Drawing reference |
 | --- | --- |
-| No `art` field | [Simple Icons 16.36.0](https://github.com/simple-icons/simple-icons/tree/27a47e6540abf45107f0bfe50fd0d1f8e6395263/icons), using the entry ID as the slug. Includes size, alignment, precision and small-size redraws. See the [CC0 text](licenses/simple-icons.md), [disclaimer](licenses/simple-icons-disclaimer.md) and individual source and brand links. |
+| No `art` field | [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/708f8d0e4e09029cd553a6158a8d5620b3696fad/icons), using the entry ID as the slug. Includes size, alignment, precision and small-size redraws. See the [CC0 text](licenses/simple-icons.md), [disclaimer](licenses/simple-icons-disclaimer.md) and individual source and brand links. |
 | `lobe-icons/<slug>` | [LobeHub icons](https://github.com/lobehub/lobe-icons/tree/979a584b5e04a0354532c3ec296092ce57d9a9c9), from `@lobehub/icons-static-svg` 1.107.0. The monochrome contours are combined, optically sized and simplified. See the [MIT notice](licenses/lobe-icons.txt). |
 | `keypaste` | A keypaste drawing or lettermark based on the linked reference. Includes the open Iris product mark. Interpretations may differ from the current owner’s artwork. |
 | `owner` | A monochrome reduction of the owner's artwork, fitted to this grid. The reference is the corresponding symbol or tab image. The drawing note records the identifying detail. |
@@ -21,7 +21,7 @@ Owner artwork includes the [Apache oak leaf](https://www.apache.org/foundation/p
 
 ## Tools and platforms
 
-[Tool entries](https://github.com/notinferred/keypaste-icons/blob/main/tools.json) follow the same source and drawing conventions. Entries without an `art` field use Simple Icons 16.36.0 as above. Microsoft Edge uses [Simple Icons 8.15.0](https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/microsoftedge.svg) under the [CC0 dedication](licenses/simple-icons.md). Entries marked `keypaste` are small-size interpretations. A category archive carries its member records in `category.json`.
+[Tool entries](https://github.com/notinferred/keypaste-icons/blob/main/tools.json) follow the same source and drawing conventions. Entries without an `art` field use Simple Icons 16.41.0 as above. Microsoft Edge uses [Simple Icons 8.15.0](https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/microsoftedge.svg) under the [CC0 dedication](licenses/simple-icons.md). Entries marked `keypaste` are small-size interpretations. A category archive carries its member records in `category.json`.
 
 [OpenAI Codex](https://openai.com/codex/) uses the LobeHub Codex drawing under the MIT notice above. The [CronRadar](https://cronradar.com/) tool and website share one interpretation of its tab icon. [Hangfire](https://www.hangfire.io/logo.svg) and [Quartz.NET](https://www.quartz-scheduler.net/favicon.svg) use the projects’ own symbols as references. The optional [small drawings](https://github.com/notinferred/keypaste-icons/blob/main/small/notes.json) follow their standard entries’ credits.
 
@@ -43,3 +43,38 @@ The catalog is a recognition aid. Check the current brand guidelines with the ow
 - The gallery uses the [keypaste backdrop](https://github.com/notinferred/keypaste/blob/d87d39a9ad573e57d0a0fb85666418612e447796/src/Keypaste.Desktop/Assets/backdrop.jpg).
 
 Only vector path data, names and lookup keys appear in the compact icon packs.
+
+## Additional tool credits
+
+The tool comparison uses public project slugs as a research index. Artwork for entries without an `art` field comes from the pinned Simple Icons edition listed above. Each project’s source and available guidance appear in `tools.json`. Normalisation includes uniform scaling, optical placement, curve simplification, precision changes and, where noted, a compact alternative. These changes do not transfer ownership. Project-specific notices apply to the individual SVGs.
+
+The Jira, Jira Service Management, Opsgenie and Confluence product glyphs come from [@atlaskit/logo 23.4.1](https://www.npmjs.com/package/@atlaskit/logo/v/23.4.1), copyright 2019 Atlassian Pty Ltd, under the [Apache License 2.0](licenses/apache-2.0.txt). The standalone glyphs omit the launcher plates and have been rescaled and rounded. The Google Chat drawing uses the [Google Workspace](https://workspace.google.com/products/chat/) 2026 speech bubble, with an open smile and a separate upper band.
+
+Keypaste’s Gantari initials for Mercurial, Quasar, Ren’Py, Sass, Tauri and Weblate are typographic fallbacks. They include no project artwork. The R tool reuses the existing R Project lettermark. The standard Gulp logotype comes via Simple Icons. Its compact cup is a separate keypaste drawing.
+
+| Project and source | Credit | Terms for this drawing |
+| --- | --- | --- |
+| [Apache Spark](https://apache.org/logos) | Apache Software Foundation | [Apache 2.0](licenses/apache-2.0.txt) |
+| [Forgejo](https://codeberg.org/forgejo/meta/raw/branch/readme/branding/logo/forgejo-monochrome.svg) | Forgejo contributors | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Gentoo](https://wiki.gentoo.org/wiki/Project:Artwork/Artwork#Variations_of_the_.22g.22_logo) | Gentoo Foundation | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
+| [GIMP](https://gitlab.gnome.org/GNOME/gimp-data/-/blob/e62f1905dcef7ec831ea6c052bb035eb37eaa69e/images/logo/gimp-logo-unicolor.svg) | GIMP contributors | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Gleam](https://gleam.run) | Gleam project | [Apache 2.0](licenses/apache-2.0.txt) |
+| [Harbor](https://github.com/cncf/artwork/blob/ff2b2b5216e22f001ddd444ca580c484dd10302e/projects/harbor/icon/black/harbor-icon-black.svg) | Harbor project, CNCF | [Linux Foundation trademark guidance](https://www.linuxfoundation.org/legal/trademark-usage) |
+| [Inkscape](https://inkscape.org/gallery/=inkscape-branding/inkscape-brand-assets/) | Inkscape project | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Jekyll](https://github.com/jekyll/brand/blob/8302ad3ecf045054a095020729a8d2cc7005faf8/jekyll-logo-black.svg) | Jekyll project | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [JHipster](https://github.com/jhipster/jhipster-artwork/blob/1085d85ab6d819b9ef7f6cc710ec8a4977b95e90/logos/JHipster%20bowtie.svg) | JHipster project | [Apache 2.0](licenses/apache-2.0.txt) |
+| [NgRx](https://ngrx.io) | NgRx contributors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [NixOS](https://brand.nixos.org/logos/nixos-logomark-black-flat-minimal.svg) | NixOS contributors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [OCaml](https://ocaml.org/logo) | OCaml project | [Unlicense](licenses/Unlicense.txt) |
+| [PureScript](https://github.com/purescript/logo/tree/1e7a57affdaeaf88ff594c08bd2b5a78fe2ed13c) | PureScript contributors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [RocksDB](https://github.com/facebook/rocksdb/blob/9ed96703d11a1cf4af0e1c1db0e4a6057a8e5d42/docs/static/logo.svg) | RocksDB contributors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Rocky Linux](https://github.com/rocky-linux/branding/blob/94e97dd30b87d909cc4f6a6838a2926f77f9ac47/logo/src/icon-black.svg) | Rocky Enterprise Software Foundation | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Solidity](https://docs.soliditylang.org/en/v0.8.6/brand-guide.html) | Solidity contributors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Storybook](https://github.com/storybookjs/brand/tree/6f4d67f65f8275c53c310a73a8da6c6e96c8488c) | Storybooks | [MIT](licenses/tool-notices.txt) |
+| [TypeORM](https://github.com/typeorm/typeorm/blob/e7649d2746f907ff36b1efb600402dedd5f5a499/resources/logo_big.png) | TypeORM | [MIT](licenses/tool-notices.txt) |
+| [Vala](https://commons.wikimedia.org/wiki/File:Vala_Logo.svg) | Daniel Foré and Samuel Hewitt | [X11](licenses/tool-notices.txt) |
+| [Vuetify](https://vuetifyjs.com/resources/brand-kit) | Vuetify, LLC | [MIT](licenses/tool-notices.txt) |
+| [WebGPU](https://www.w3.org/2023/02/webgpu-logos.html) | W3C WebGPU community | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Zig](https://github.com/ziglang/logo/blob/6446ba8e37a0651da720d8869e1ce9264fa0c0b9/zig-mark.svg) | Zig project | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+Each adapted share-alike drawing retains its listed license, including its compact alternative. The copyright notices and permission texts for the MIT and X11 drawings accompany the downloadable files. Check the owner’s guidance for the intended use and minimum size.

@@ -27,14 +27,15 @@ test('adding a detail preserves the whole base shape', () => {
   const families = {
     bookmark: 'check',
     calendar: 'check days minus plus range x',
-    circle: 'alert check dot help minus pause play plus user x',
+    circle: 'arrow-left arrow-right arrow-down arrow-up alert check dot help minus pause play plus user x',
     bell: 'ring',
     clipboard: 'check list x',
-    copy: 'plus',
+    copy: 'plus check x',
     file: 'archive chart check code diff down image json minus plus spreadsheet terminal text up warning x',
     folder: 'check git-2 heart minus plus',
-    key: 'plus',
-    shield: 'alert check minus plus x',
+    key: 'plus minus check',
+    phone: 'call incoming outgoing',
+    shield: 'alert check lock minus plus x',
     square: 'check minus plus terminal x'
   }
   for (const [base, variants] of Object.entries(families)) {
@@ -49,7 +50,7 @@ test('adding a detail preserves the whole base shape', () => {
 test('run and notification states preserve the shared body and the attachment point', () => {
   startsWith(ui['clock-alert'].slice(0, 5), 'clock-check', 'clock-pause', 'clock-plus', 'clock-x')
   startsWith(ui['bell-dot'].slice(0, 7), 'bell-check', 'bell-minus', 'bell-plus', 'bell-z')
-  startsWith(ui['server-cog'].slice(0, 20), 'server-check', 'server-alert', 'server-x')
+  startsWith(ui['server-cog'].slice(0, 22), 'server-check', 'server-alert', 'server-x')
   startsWith(ui['calendar-clock'].slice(0, 15), 'calendar-search')
   startsWith(ui['file-search'].slice(0, 11), 'file-clock')
   startsWith(ui['list-clock'].slice(0, 15), 'list-search', 'list-restart')
@@ -59,7 +60,7 @@ test('run and notification states preserve the shared body and the attachment po
   endsWith(ui['file-clock'].slice(-7), 'calendar-clock', 'list-clock')
   endsWith(ui['file-search'].slice(-6), 'calendar-search', 'list-search')
   endsWith(ui['database-backup'].slice(11), 'list-restart')
-  startsWith(ui.cloud, 'cloud-check', 'cloud-x')
+  startsWith(ui.cloud, 'cloud-check', 'cloud-x', 'cloud-alert')
   startsWith(ui.heart, 'heart-pulse')
   startsWith(ui.circle, 'stop')
   startsWith(ui['circle-dashed'], 'circle-dashed-check')
@@ -68,26 +69,31 @@ test('run and notification states preserve the shared body and the attachment po
 
 test('the keys share a stepped blade, a hole and one small modifier', () => {
   const blade = ui.key.slice(0, 8)
-  const hole = ui.key.slice(-2)
+  const hole = ui.key.slice(-3)
   startsWith(blade, 'key-square')
   endsWith(hole, 'key-square')
   // The slash interrupts the shaft but the hole and tip stay in place.
-  assert.deepEqual(ui['key-off'].slice(4, 6), hole)
-  assert.deepEqual(ui['key-off'].slice(7, 12), blade.slice(1, 6))
+  assert.deepEqual(ui['key-off'].slice(4, 7), hole)
+  assert.deepEqual(ui['key-off'].slice(8, 13), blade.slice(1, 6))
   const small = ui['file-key'].slice(-10)
-  endsWith(small, 'passkey', 'private-key')
+  endsWith(small, 'passkey', 'private-key', 'folder-key')
   assert.deepEqual(ui['private-key'].slice(6, 10), ui.lock.slice(10, 14))
 })
 
 test('related controls use the same hosts and lower-right modifiers', () => {
+  startsWith(ui['file-input'].slice(0, 13), 'file-output')
+  startsWith(ui['folder-input'].slice(0, 11), 'folder-output')
+  startsWith(ui['folder-lock'].slice(0, 9), 'folder-user', 'folder-search')
+  startsWith(ui.circle, 'target', 'aperture', 'contrast')
+  startsWith(ui['key-minus'], 'key-plus')
   startsWith(ui.lock.slice(0, 10), 'lock-open')
   startsWith(ui.lock.slice(0, 14), 'lock-check', 'lock-keyhole')
   startsWith(ui['user-plus'].slice(0, 9), 'user-check', 'user-minus', 'user-x')
   startsWith(ui['user-lock'].slice(0, 8), 'passkey', 'user-round-cog')
   startsWith(ui['database-lock'].slice(0, 11), 'database-backup', 'database-plus', 'database-zap')
-  startsWith(ui.server.slice(0, 12), 'server-cog')
+  startsWith(ui.server.slice(0, 13), 'server-cog')
   startsWith(ui.server.slice(0, 10), 'registry')
-  assert.deepEqual(ui.registry.slice(10, 20), ui.server.slice(12, 22))
+  assert.deepEqual(ui.registry.slice(10, 20), ui.server.slice(13, 23))
   startsWith(ui.cloud.slice(0, -1), 'cloud-download', 'cloud-upload')
   startsWith(ui.archive.slice(0, -2), 'archive-restore')
   startsWith(ui['file-lock-2'].slice(0, 10), 'file-search')

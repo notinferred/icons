@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { compareMarks } from './mark-references.mjs'
 import { checkOnline, compareImage, validateReferences } from './reference-check.mjs'
 
 const data = file => JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'))
@@ -18,6 +19,11 @@ if (!mode) {
     marksWithReference: services.filter(i => i.sites.some(s => records[s])).length,
     missing
   }, null, 2))
+} else if (mode === '--marks') {
+  if (args.length !== 2) throw Error('Use --marks baseline-directory candidate-directory')
+  const entries = ['services', 'tools'].flatMap(pack => data(pack + '.json')
+    .map(i => ({ id: i.id, art: i.art, key: pack + '/' + i.id })))
+  console.log(JSON.stringify(compareMarks(...args, entries), null, 2))
 } else {
   let select
   let inspect

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="Inspect the keypaste interface family on a 24-unit grid. Compare spacing, shapes, stroke weight and actual pixels.">
+  <title>Drawing grid · keypaste icons</title>
+  <link rel="icon" type="image/svg+xml" href="/brand/iris.svg">
+  <link rel="icon" type="image/svg+xml" href="/brand/app-icon.svg" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/grid.css">
+  <script type="module" src="/grid.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <a href="/" class="brand" aria-label="keypaste icons home">
+        <img src="/brand/app-icon.svg" width="32" height="32" alt="">
+        <img src="/brand/wordmark.svg" width="104" height="21" alt="keypaste">
+      </a>
+      <nav aria-label="Resources">
+        <a href="/principles/" class="nav-text">Design principles</a>
+        <a href="/research/" class="nav-text">Size study</a>
+        <a href="/" class="button">Browse icons</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap workshop">
+    <section class="chooser" aria-label="Choose a control">
+      <div class="title">
+        <span class="eyebrow">Drawing grid <span id="position"></span></span>
+        <h1 id="current" aria-live="polite"></h1>
+      </div>
+      <div class="lookup">
+        <div class="picker">
+          <label for="lookup" class="sr">Find an interface icon</label>
+          <input id="lookup" type="search" role="combobox" autocomplete="off" placeholder="Find an interface icon" aria-expanded="false" aria-autocomplete="list" aria-controls="suggestions">
+          <div id="suggestions" role="listbox" aria-label="Interface icons" hidden></div>
+        </div>
+        <a id="prev" class="button" title="Previous icon" aria-label="Previous icon">←</a>
+        <a id="next" class="button" title="Next icon" aria-label="Next icon">→</a>
+      </div>
+    </section>
+    <p id="unknown" role="status" hidden></p>
+    <noscript>Enable JavaScript to inspect paths or <a href="/keypaste-grid.svg" download>download the grid</a>.</noscript>
+    <section class="board" aria-label="Drawing details">
+      <div class="left">
+        <div class="paper" id="paper">
+          <div class="bar">
+            <span id="frame-label"></span>
+            <button id="tone" aria-pressed="false">Light</button>
+          </div>
+          <div id="diagram">
+            <svg viewBox="-1 -1 26 26" id="plot" fill="none" aria-label="Magnified control" role="img">
+              <g id="lattice">
+                <path id="units"/><path id="fourths"/><path id="centre"/><path id="margin"/>
+                <g id="labels" stroke="none" text-anchor="middle"></g>
+              </g>
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <path id="comparison"/>
+                <g id="art"><path id="ink"/><g id="parts" hidden></g>
+              </g>
+              <path id="keyline"/>
+              <g id="nodes"></g>
+              <g id="pivot" hidden><circle r=".38"/><path d="M-.65 0h1.3M0-.65v1.3"/></g>
+              <g id="measurements">
+                <path id="clearance"/>
+                <g id="probe"><circle r="1"/><path d="M-.15 0h.3M0-.15v.3"/></g>
+              </g>
+            </svg>
+          </div>
+          <div class="legend">
+            <span><i></i>Axes</span>
+            <span><i></i>Keyline</span>
+            <span><i></i>1 unit margin</span>
+            <span id="edition"></span>
+          </div>
+        </div>
+        <div class="toolshelf" aria-label="Drawing layers">
+          <button id="grid-layer" aria-pressed="true">Grid</button>
+          <button id="frame-layer" aria-pressed="true">Keyline</button>
+          <button id="point-layer" aria-pressed="false">Points</button>
+          <button id="grid-ruler" aria-pressed="false">Measure</button>
+          <button id="anchors" aria-pressed="false" aria-expanded="false" aria-controls="motion">Motion</button>
+        </div>
+        <p id="probe-note" class="note" hidden>Move the 2-unit circle over a gap with your pointer, or focus the drawing and use the arrow keys. Gold marks the nearest separate edges when present. Measurements follow the trial pen.</p>
+        <section id="motion" hidden aria-label="Motion anchors">
+          <div class="bar">
+            <h3 id="part-name">Motion anchors</h3>
+            <a id="parts-link" download>Layered SVG</a>
+          </div>
+          <div class="bar">
+            <label for="pose" id="pose-label">Preview pose</label>
+            <output for="pose" id="pose-value"></output>
+            <button id="at-rest">At rest</button>
+          </div>
+          <input id="pose" min="0" max="100" step="1" value="0" type="range">
+          <p class="note" id="part-note"></p>
+          <a href="/motion/">Using the layers</a>
+        </section>
+      </div>
+      <div class="spec">
+        <div class="guidance">
+          <div class="bar">
+            <h2 id="group-label"></h2>
+            <a id="role-label" href="/research/construction/#controls"></a>
+          </div>
+          <p id="advice"></p>
+          <p id="exception"></p>
+          <dl>
+            <div><dt>Painted size</dt><dd id="bounds"></dd></div>
+            <div><dt>Outer margin</dt><dd id="edge"></dd></div>
+            <div><dt>Closest gap</dt><dd id="gap"></dd></div>
+          </dl>
+          <p class="note" id="gap-note"></p>
+        </div>
+        <div class="proof">
+          <div class="bar">
+            <h2>Actual sizes</h2>
+            <div class="switch" aria-label="Pixel density">
+              <button id="d1" aria-pressed="true">1×</button>
+              <button id="d2" aria-pressed="false">2×</button>
+            </div>
+          </div>
+          <div id="sample-grid" aria-label="Select a display size"></div>
+          <div class="bar sample-info">
+            <strong id="selection"></strong>
+            <button id="offset" aria-pressed="false" aria-expanded="false" aria-controls="axes">Half-pixel offset</button>
+          </div>
+          <div class="bar" id="axes" role="group" aria-label="Half-pixel offset direction" hidden>
+            <button id="shift-x" aria-pressed="false">Horizontal</button>
+            <button id="shift-y" aria-pressed="false">Vertical</button>
+            <button id="shift-xy" aria-pressed="true">Both</button>
+          </div>
+          <p id="result" class="note" role="status"></p>
+        </div>
+        <div class="weight">
+          <div class="bar">
+            <h3><label for="stroke">Stroke trial</label></h3>
+            <output for="stroke" id="weight"></output>
+            <button id="reset">Reset</button>
+          </div>
+          <input id="stroke" type="range" min="1.4" max="2" step="0.05" value="1.6">
+          <div id="row-trial"></div>
+          <p id="optics" class="note"></p>
+        </div>
+        <div class="links">
+          <a class="button" download id="drawing-download">Download SVG</a>
+          <a id="gallery">Gallery</a>
+          <a href="/keypaste-grid.svg" download>SVG grid</a>
+        </div>
+      </div>
+    </section>
+    <section id="family-area">
+      <div class="bar"><h2>In this family</h2><button id="overlay" aria-pressed="false">Overlay</button></div>
+      <div id="relatives"></div>
+      <p class="note" id="related-note"></p>
+    </section>
+    <section class="further">
+      <div><h3><a href="/research/construction/">Drawing rules by type</a></h3><p>Website, product and letter marks preserve their own silhouettes. This grid is for interface controls.</p></div>
+      <div><h3><a href="/research/construction/#measuring-a-gap">Spacing and corners</a></h3><p>Start with 2 units of air. Try 2.5 across diagonals at 16 px. Inspect the actual gap and any shared junction.</p></div>
+      <div><h3><a href="/research/#optical-sizing">Read the size study</a></h3><p>The browser checks count strokes and openings. Judge the shape beside the text before you use it.</p></div>
+    </section>
+  </main>
+  <script type="application/json" id="data"><!-- drawing-guides --></script>
+</body>
+</html>
