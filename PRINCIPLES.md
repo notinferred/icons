@@ -22,6 +22,8 @@ An **interface icon** describes a kind, place or action. A **service mark** iden
 
 Keep one drawing for each identity and link it wherever it belongs. In [Containers & orchestration](https://icons.keypaste.com/#category/containers), the outlined box means a container, Docker’s symbol identifies Docker and containerd has its own tool mark. The category connects all three. Use a descriptive control for an action, even when one brand is closely associated with it.
 
+Before adding a variant, name the choice someone needs to make. A paused monitor can resume. A disabled one must be enabled. A pending run has yet to start. Use [pause](https://icons.keypaste.com/#interface/circle-pause), [off](https://icons.keypaste.com/#interface/circle-off) and a [dashed circle](https://icons.keypaste.com/#interface/circle-dashed) so those states are distinct without colour. When two names mean the same thing, add a search term or an alias.
+
 | Place | What belongs there |
 | --- | --- |
 | Item list and search results | The kind icon and the name. A login keeps its globe even when the website is known. |
@@ -114,7 +116,7 @@ Use a line for a straight edge, an arc for a circle and the simplest curve that 
 
 Keep the canonical SVG to a single path on the 24-unit grid, with at most three decimal places. Spend precision on a join or curve where rounding would move the ink. Compare the rendering before and after simplifying, and measure the compressed pack. Keep optional small versions separate.
 
-The [geometry checks](https://github.com/notinferred/keypaste-icons/blob/main/test/geometry.test.mjs) flag empty moves, zero-length lines and arcs, and short stroke ends that cross a contour by less than a cap radius. Check the image too. A curve can be valid while its gap is too small to see.
+The [geometry checks](https://github.com/notinferred/keypaste-icons/blob/main/test/geometry.test.mjs) flag empty moves, repeated contours, zero-length lines and arcs, and stroke ends that cross a contour by less than a cap radius. In a filled mark, tracing a hole twice can fill it back in. Test a point inside each defining opening and another on the surrounding ink. Check the image too. A curve can be valid while its gap is too small to see.
 
 ## Review a drawing
 
@@ -125,5 +127,7 @@ The [geometry checks](https://github.com/notinferred/keypaste-icons/blob/main/te
 5. Compare the previous drawing and the candidate at the same scale and ink. Review every member of a changed family together, including unchanged drawings. A passing file check or an unchanged reference image cannot tell you whether the result reads well.
 
 ## References
+
+Compare the tasks other libraries cover before drawing a family. [Lucide](https://lucide.dev/icons/calendar-clock) pairs a calendar with a time. [Tabler](https://tabler.io/icons/icon/clock-check) puts a result on a clock. [Phosphor](https://github.com/phosphor-icons/core/tree/main/assets/regular) distinguishes snoozing from silencing a bell. [Octicons](https://primer.style/octicons/) distinguishes draft and closed pull requests. Choose the states that matter here and draw each from the same keypaste base. For technologies, check the project name against [Devicon](https://github.com/devicons/devicon) and [Simple Icons](https://github.com/simple-icons/simple-icons), then verify the symbol with its owner.
 
 [Lucide's design language](https://lucide.dev/contribute/icons/design-principles#icon-design-principles) informs the grid, spacing and small-size checks. See also its [specification](https://lucide.dev/contribute/icons/specification) and [code conventions](https://lucide.dev/contribute/icons/code-conventions). Its [position on logos](https://lucide.dev/brand-logo-statement) explains why service marks need different treatment. [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/CONTRIBUTING.md#adding-or-updating-an-icon) informs source tracking and monochrome preparation. [IBM's UI icons](https://www.ibm.com/design/language/iconography/ui-icons/design/) and [Apple's icon guidance](https://developer.apple.com/design/human-interface-guidelines/icons) inform proportional sizing and optical alignment. The sizes, emphasis and roles here follow keypaste.

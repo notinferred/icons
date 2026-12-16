@@ -26,12 +26,12 @@ test('distinct controls have distinct drawings even after expanding shorthand', 
 test('adding a detail preserves the whole base shape', () => {
   const families = {
     bookmark: 'check',
-    calendar: 'check days plus range',
+    calendar: 'check days minus plus range x',
     circle: 'alert check dot help minus pause play plus user x',
     bell: 'ring',
     clipboard: 'check list x',
     copy: 'plus',
-    file: 'archive chart check code down image json minus plus spreadsheet terminal text up x',
+    file: 'archive chart check code diff down image json minus plus spreadsheet terminal text up warning x',
     folder: 'check git-2 heart minus plus',
     key: 'plus',
     shield: 'alert check minus plus x',
@@ -41,9 +41,29 @@ test('adding a detail preserves the whole base shape', () => {
     startsWith(ui[base], ...variants.split(' ').map(suffix => base + '-' + suffix))
   }
   startsWith(ui.search, 'search-x', 'zoom-in', 'zoom-out')
-  for (const base of ['circle', 'file', 'folder', 'shield', 'square', 'user']) {
+  for (const base of ['bell', 'calendar', 'circle', 'file', 'folder', 'shield', 'square', 'user']) {
     startsWith(ui[base + '-minus'], base + '-plus')
   }
+})
+
+test('run and notification states preserve the shared body and the attachment point', () => {
+  startsWith(ui['clock-alert'].slice(0, 5), 'clock-check', 'clock-pause', 'clock-plus', 'clock-x')
+  startsWith(ui['bell-dot'].slice(0, 7), 'bell-check', 'bell-minus', 'bell-plus', 'bell-z')
+  startsWith(ui['server-cog'].slice(0, 20), 'server-check', 'server-alert', 'server-x')
+  startsWith(ui['calendar-clock'].slice(0, 15), 'calendar-search')
+  startsWith(ui['file-search'].slice(0, 11), 'file-clock')
+  startsWith(ui['list-clock'].slice(0, 15), 'list-search', 'list-restart')
+  startsWith(ui['git-pull-request'].slice(0, 14), 'git-pull-request-closed', 'git-pull-request-draft')
+  startsWith(ui['alarm-clock'].slice(0, 4), 'alarm-clock-check')
+  endsWith(ui['alarm-clock'].slice(-8), 'alarm-clock-check')
+  endsWith(ui['file-clock'].slice(-7), 'calendar-clock', 'list-clock')
+  endsWith(ui['file-search'].slice(-6), 'calendar-search', 'list-search')
+  endsWith(ui['database-backup'].slice(11), 'list-restart')
+  startsWith(ui.cloud, 'cloud-check', 'cloud-x')
+  startsWith(ui.heart, 'heart-pulse')
+  startsWith(ui.circle, 'stop')
+  startsWith(ui['circle-dashed'], 'circle-dashed-check')
+  endsWith(ui['circle-check'].slice(-3), 'circle-dashed-check')
 })
 
 test('the keys share a stepped blade, a hole and one small modifier', () => {

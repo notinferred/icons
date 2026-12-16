@@ -31,6 +31,11 @@ export function taxonomy(gallery, data = JSON.parse(readFileSync(new URL('../tax
     }
   }
   if (remaining.size) throw Error('Uncategorized icons ' + [...remaining].join(', '))
+  if (!Array.isArray(data.related)) throw Error('Expected related icon groups')
+  for (const group of data.related) {
+    if (!Array.isArray(group) || group.length < 2 || new Set(group).size !== group.length ||
+        group.some(key => !keys.has(key))) throw Error('Invalid related icons')
+  }
   for (const [key, words] of Object.entries(data.keywords)) {
     if (!keys.has(key) || !validLabel(words)) throw Error('Invalid search terms for ' + key)
   }

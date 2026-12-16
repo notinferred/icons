@@ -1,6 +1,13 @@
 {
+  "bell-ringing": "bell-ring",
+  "bell-snooze": "bell-z",
+  "calendar-time": "calendar-clock",
+  "checks": "check-check",
+  "circle-stop": "stop",
+  "file-lock": "file-lock-2",
   "key-round": "key",
   "more-horizontal": "ellipsis",
   "trash-2": "trash",
+  "triangle-alert": "alert-triangle",
   "unlock": "lock-open"
 }

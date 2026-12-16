@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { drawingAtSize, smallLimit } from '../lib/drawing.mjs'
 import { collect, iconKey } from '../scripts/packs.mjs'
-import { overhangs, segments } from '../scripts/geometry.mjs'
+import { filledAt, overhangs, segments } from '../scripts/geometry.mjs'
 
 const { gallery, packs } = collect()
 const byKey = new Map(gallery.map(item => [iconKey(item), item]))
@@ -23,16 +23,24 @@ test('check every interface outline for a cap protruding past a crossing', () =>
   }
 })
 
-test('keep path data free of empty moves, straight segments and arcs', () => {
+test('reject empty moves, repeated contours and zero-length lines and arcs', () => {
   for (const item of gallery) {
     for (const d of [item.d, item.small].filter(Boolean)) {
       const parts = segments(d)
-      let cursor, start
+      let cursor, start, first
+      const contours = new Set()
       for (const [i, [op, ...args]] of parts.entries()) {
         const point = op === 'Z' ? start : args.slice(-2)
         if (op === 'M') {
+          first = i
           start = point
           assert.ok(parts[i + 1] && !['M', 'Z'].includes(parts[i + 1][0]), item.id)
+        }
+        if (op === 'Z') assert.notEqual(parts[i - 1][0], 'Z', item.id)
+        if (!parts[i + 1] || parts[i + 1][0] === 'M') {
+          const shape = JSON.stringify(parts.slice(first, i + 1))
+          assert.ok(!contours.has(shape), item.id + ' repeats a contour')
+          contours.add(shape)
         }
         if (op === 'L' || op === 'A') assert.notDeepEqual(point, cursor, item.id)
         if (op === 'A') assert.ok(args[0] > 0 && args[1] > 0, item.id)
@@ -40,6 +48,32 @@ test('keep path data free of empty moves, straight segments and arcs', () => {
       }
     }
   }
+})
+
+test('filled artwork preserves the openings and ink that identify the mark', () => {
+  // Repeating an inner path fills a hole again under SVG's nonzero rule.
+  const box = 'M2 2H22V22H2Z'
+  const hole = 'M7 7V17H17V7Z'
+  assert.equal(filledAt(box + hole, 12, 12), false)
+  assert.equal(filledAt(box + hole + hole, 12, 12), true)
+  function inspect(key, gaps, ink) {
+    const item = byKey.get(key)
+    for (const d of [item.d, item.small].filter(Boolean)) {
+      for (const [x, y] of gaps) assert.equal(filledAt(d, x, y), false, key + ' gap at ' + [x, y])
+      for (const [x, y] of ink) assert.equal(filledAt(d, x, y), true, key + ' ink at ' + [x, y])
+    }
+  }
+  inspect('services/keypaste', [[12, 12], [12, 17], [12, 20]], [[12, 6]])
+  inspect('services/spotify', [[12, 9], [12, 12], [12, 14.4]], [[12, 6], [12, 10.5], [12, 13.3], [12, 16]])
+  inspect('services/accuweather', [[12, 6], [12, 18], [6, 12], [18, 12]], [[12, 12], [12, 4]])
+  inspect('services/raspberrypi', [
+    [7.5, 4], [16.5, 4], [7.5, 9], [12, 8.5], [16.5, 9], [5, 13.5], [9, 12.5],
+    [15, 12.5], [19, 13.5], [7.5, 18], [12, 17], [16.5, 18], [12, 21]
+  ], [[12, 6], [12, 12], [9.5, 18]])
+  inspect('tools/apachekafka', [[9.2, 4.1], [16, 8], [9.2, 12], [16, 16], [9.2, 19.9]], [[9.2, 7], [9.2, 17]])
+  inspect('tools/claudecode', [[7.6, 10], [16.4, 10]], [[12, 10]])
+  inspect('tools/opentelemetry', [[13.9, 14.8]], [[15.5, 14.8]])
+  inspect('tools/temporal', [[12, 5], [5, 12], [12, 12]], [[12, 2], [12, 8.5]])
 })
 
 test('small drawings are opt-in and never replace the standard pack entry', () => {

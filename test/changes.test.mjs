@@ -10,7 +10,12 @@ test('the independent interface build matches the gallery and carries only inter
   const { packs: separate } = collectInterface()
   assert.deepEqual(separate, [packs[0]])
   const { icons, aliases } = separate[0]
-  assert.deepEqual(aliases, { 'key-round': 'key', 'more-horizontal': 'ellipsis', 'trash-2': 'trash', unlock: 'lock-open' })
+  assert.deepEqual(aliases, {
+    'bell-ringing': 'bell-ring', 'bell-snooze': 'bell-z', 'calendar-time': 'calendar-clock',
+    checks: 'check-check', 'circle-stop': 'stop', 'file-lock': 'file-lock-2',
+    'key-round': 'key', 'more-horizontal': 'ellipsis', 'trash-2': 'trash',
+    'triangle-alert': 'alert-triangle', unlock: 'lock-open'
+  })
   for (const [id, target] of Object.entries(aliases)) {
     assert.ok(icons[target])
     assert.equal(icons[id], undefined)

@@ -59,6 +59,7 @@ for (const [kind, archive] of Object.entries(manifest.archives)) {
   verify(zip, archive)
   const entries = unpack(zip)
   assert.ok(entries.has('LICENSE'))
+  if (kind === 'tools') assert.deepEqual(entries.get('licenses/apache-2.0.txt'), read('licenses/apache-2.0.txt'))
   assert.equal(entries.has('services.json'), kind === 'core' || kind === 'extra')
   assert.equal(entries.has('tools.json'), kind === 'tools')
   const members = catalog.icons.filter(i => i.pack === kind)
@@ -138,6 +139,10 @@ for (const item of embedded.gallery) {
   assert.equal(item.small, small.icons[family + '/' + item.id])
 }
 assert.deepEqual(embedded.taxonomy, json('taxonomy.json'))
+for (const [alias, id] of Object.entries(json('interface.json').aliases)) {
+  assert.ok(!keys.has('interface/' + alias))
+  assert.deepEqual(read('icons/interface/' + alias + '.svg'), read('icons/interface/' + id + '.svg'))
+}
 for (const [alias, id] of Object.entries(embedded.redirects)) {
   assert.ok(keys.has('services/' + id) && !keys.has('services/' + alias))
   assert.deepEqual(read('icons/services/' + alias + '.svg'), read('icons/services/' + id + '.svg'))
