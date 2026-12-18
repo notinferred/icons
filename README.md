@@ -11,7 +11,7 @@
 
 [Gallery](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
 
-**2,344 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 45 compact drawings.
+**2,344 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 47 compact drawings.
 
 ## Get started
 
@@ -59,8 +59,8 @@ Choose `size` in pixels or use `opticalSize` when sizing with CSS. At 18 px and 
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
-| [Interface](https://icons.notinferred.com/#interface) | 512 | 16.7 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
-| [Additional controls](https://icons.notinferred.com/#interface) | 597 | 136.6 KB | [SVG ZIP](https://icons.notinferred.com/icons-ui.zip) · [JSON](https://icons.notinferred.com/ui.json) |
+| [Interface](https://icons.notinferred.com/#interface) | 512 | 16.8 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
+| [Additional controls](https://icons.notinferred.com/#interface) | 597 | 135.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-ui.zip) · [JSON](https://icons.notinferred.com/ui.json) |
 | [Core websites](https://icons.notinferred.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
 | Extra websites | 834 | 168.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
 | [Tools and platforms](https://icons.notinferred.com/#tools) | 301 | 85.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
@@ -130,7 +130,7 @@ const path = drawingAtSize({
 }, 16)
 ```
 
-Use the displayed width in CSS pixels, independent of screen density. At 19 px and above, or if there is no small drawing, the selector returns the standard path. The main **Copy SVG** and **Download** actions always give the standard drawing. The size comparison downloads the version in use.
+Compare 18 and 20 px in the inspector to see the transition. Use the displayed width in CSS pixels, independent of screen density. At 19 px and above, or if there is no small drawing, the selector returns the standard path. The main **Copy SVG** and **Download** actions always give the standard drawing. The size comparison downloads the version in use.
 
 ## Build locally
 

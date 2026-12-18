@@ -9,6 +9,16 @@ export function collectLibrary() {
   const { gallery, packs } = collect()
   const controls = collectionItems()
   const weights = loadWeights(controls)
+  const { ui, additions } = buildUi(controls, weights)
+  const categories = taxonomy(gallery)
+  combine(categories, controls)
+  gallery.push(...additions)
+  taxonomy(gallery, categories)
+  return { gallery, packs: [...packs, ui], categories, controls, weights }
+}
+
+// Pinned UI packs use the same serialization with the earlier revision’s data.
+export function buildUi(controls, weights) {
   const ui = { version: 1, kind: 'ui', icons: {}, solid: [], aliases: {} }
   const additions = []
   for (const i of controls.items) {
@@ -26,11 +36,7 @@ export function collectLibrary() {
       d, ...(solid && { solid: true })
     })
   }
-  const categories = taxonomy(gallery)
-  combine(categories, controls)
-  gallery.push(...additions)
-  taxonomy(gallery, categories)
-  return { gallery, packs: [...packs, ui], categories, controls, weights }
+  return { ui, additions }
 }
 
 const existing = {

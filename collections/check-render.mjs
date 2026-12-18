@@ -2,12 +2,15 @@
 import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { collectionItems } from './catalog.mjs'
+import { collectLibrary } from './library.mjs'
+import { dotRows } from '../scripts/repetitions.mjs'
+import { drawingAtSize } from '../lib/drawing.mjs'
+import { drawingKind, keyOf } from '../lib/changes.mjs'
 import { controlSvg } from './render.mjs'
 
 const playwright = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright')
 const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8')
-const { items } = collectionItems()
+const { controls: { items }, gallery } = collectLibrary()
 const sizes = [12, 14, 16, 18, 20, 24, 32, 48]
 const weights = { standard: 1.6, regular: 1.5, bold: 2, editable: 1.6 }
 const rows = []
@@ -19,6 +22,53 @@ for (const item of items) {
       ? controlSvg(item, { weight }) : undefined
     rows.push({ path, svg, expected })
   }
+}
+
+const repeated = gallery.flatMap(item => {
+  if (drawingKind(item) !== 'interface') return []
+  const d = drawingAtSize(item, 16)
+  const groups = dotRows(d)
+  return groups.length ? [{ key: keyOf(item), d, groups }] : []
+})
+
+// Same stroke model as the size inspector. A dot split over four pixels can
+// remain a separate component even after it becomes much lighter than its row.
+function compareDots(drawings) {
+  const failures = []
+  for (const { key, d, groups } of drawings) {
+    const path = new Path2D(d)
+    for (const size of key === 'interface/keyboard' ? [14, 16, 18] : [16]) {
+      for (const density of [1, 2]) {
+        const canvas = document.createElement('canvas')
+        const n = canvas.width = canvas.height = size * density
+        const scale = n / 24
+        const ctx = canvas.getContext('2d')
+        ctx.scale(scale, scale)
+        ctx.lineWidth = 1.6
+        ctx.lineJoin = ctx.lineCap = 'round'
+        ctx.stroke(path)
+        const { data } = ctx.getImageData(0, 0, n, n)
+        for (const row of groups) {
+          const peaks = row.map(([x, y]) => {
+            // At a pixel boundary compare both neighbours, allowing either
+            // rasterizer to round coverage to the nearer side.
+            let peak = 0
+            for (const i of [Math.floor(x * scale), Math.ceil(x * scale) - 1]) {
+              for (const j of [Math.floor(y * scale), Math.ceil(y * scale) - 1]) {
+                peak = Math.max(peak, data[(j * n + i) * 4 + 3])
+              }
+            }
+            return peak
+          })
+          const low = Math.min(...peaks)
+          if (low < 102 || Math.max(...peaks) - low > (size === 16 ? 32 : 51)) {
+            failures.push({ key, size, density, peaks })
+          }
+        }
+      }
+    }
+  }
+  return failures
 }
 
 // Browser code. Use actual image decoding, including SVG masks and transforms.
@@ -82,6 +132,8 @@ for (const engine of ['chromium', 'webkit']) {
   let comparisons = 0
   try {
     const page = await browser.newPage()
+    errors.push(...await page.evaluate(compareDots, repeated))
+    console.log(engine, repeated.length, 'controls with repeated dots at 1× and 2×')
     // The SVG exports scale continuously. Shared physical sizes only need one
     // decode at a given pixel count (16 px at 2× equals 32 px at 1× here).
     const pixels = [...new Set([...sizes, ...sizes.map(n => 2 * n)])]

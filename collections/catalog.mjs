@@ -4,17 +4,18 @@ import { iconId } from '../lib/catalog.mjs'
 import { validatePath } from '../lib/drawing.mjs'
 import { collectInterface } from '../scripts/packs.mjs'
 
-const read = name => JSON.parse(readFileSync(new URL(name + '.json', import.meta.url)))
-const { version, count, themes } = read('themes')
 const fields = ['d', 'df', 'b', 'v', 'knock', 'cut']
 
 // Each UI name has exactly one source of geometry. Explicit links to core
 // controls cannot be captured by an unrelated ID on a later build.
-export function collectionItems() {
-  const paths = readdirSync(new URL('ui/', import.meta.url)).filter(name => !name.startsWith('.'))
+export function collectionItems(root = new URL('../', import.meta.url)) {
+  const dir = new URL('collections/', root)
+  const read = name => JSON.parse(readFileSync(new URL(name + '.json', dir)))
+  const { version, count, themes } = read('themes')
+  const paths = readdirSync(new URL('ui/', dir)).filter(name => !name.startsWith('.'))
   assert.deepEqual(paths.sort(), [...Object.keys(themes), 'material'].map(id => id + '.json').sort(),
     'Expected one file per UI theme and the name mapping')
-  const { icons } = collectInterface().packs[0]
+  const { icons } = collectInterface(root).packs[0]
   const items = []
   const names = new Set()
   for (const group of Object.keys(themes)) {

@@ -906,7 +906,8 @@
   {
     "id": "metabase",
     "name": "Metabase",
-    "source": "https://www.metabase.com"
+    "source": "https://www.metabase.com",
+    "guidelines": "https://www.metabase.com/brand"
   },
   {
     "id": "meteor",

@@ -197,7 +197,7 @@ function select(i, updateHash = false, open = false) {
   $('#zoom-name').textContent = label(i)
   $('#magnify').replaceChildren(icon(i, 192))
   $('#enlarged').replaceChildren(icon(i, 480))
-  $('#samples').replaceChildren(...widths.slice(0, -1).map(size => {
+  $('#samples').replaceChildren(...widths.filter(size => size !== 20 && size !== 48).map(size => {
     const example = make('button')
     example.setAttribute('aria-label', 'Inspect ' + size + ' px')
     example.onclick = () => compareSize(i, size)

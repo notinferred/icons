@@ -50,24 +50,24 @@ A fixed-width pen at 16 px almost doubled the flags, from 44 to 86. In a native 
 
 ## Optical sizing
 
-The current set uses a **1.6-unit stroke**. It scales with the icon. Eighteen controls also have a compact drawing through 18 px. For example, the [six-dot timer](https://icons.notinferred.com/grid/#one-time-code) gains a little space between the marks. The [key attachment](https://icons.notinferred.com/grid/#file-key) keeps its steps and gives the host more room.
+The current set uses a **1.6-unit stroke**. It scales with the icon. Twenty controls also have a compact drawing through 18 px. For example, the [six-dot timer](https://icons.notinferred.com/grid/#one-time-code) gains a little space between the marks. The [key attachment](https://icons.notinferred.com/grid/#file-key) keeps its steps and gives the host more room.
 
 We tested nine weights between 1.4 and 2.0 on all 512 controls. Each cell below shows the count at a pixel-aligned origin followed by the count across four positions. The latter includes the aligned origin and a half device pixel shift horizontally, vertically and in both directions. Each icon counts once per cell even if several positions fail. Results are for 1×.
 
 | Size | 1.55 | 1.6 | 1.65 | 1.7 | 1.8 | 2 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 12 px | 151 / 267 | 134 / 251 | 143 / 262 | 146 / 267 | 133 / 252 | 136 / 254 |
-| 14 px | 4 / 99 | 0 / 92 | 9 / 99 | 14 / 97 | 34 / 118 | 25 / 119 |
-| 16 px | 5 / 23 | 0 / 27 | 3 / 23 | 1 / 22 | 8 / 31 | 11 / 40 |
-| 18 px | 0 / 5 | 0 / 5 | 0 / 5 | 0 / 5 | 0 / 6 | 1 / 15 |
-| 20 px | 1 / 4 | 0 / 3 | 2 / 3 | 1 / 2 | 1 / 4 | 4 / 11 |
-| 24 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 4 / 4 | 8 / 10 |
+| 12 px | 150 / 267 | 133 / 251 | 142 / 263 | 145 / 268 | 133 / 253 | 135 / 255 |
+| 14 px | 4 / 100 | 0 / 92 | 9 / 98 | 15 / 98 | 32 / 118 | 24 / 119 |
+| 16 px | 4 / 21 | 0 / 25 | 2 / 22 | 1 / 22 | 8 / 30 | 10 / 40 |
+| 18 px | 0 / 4 | 0 / 5 | 0 / 5 | 0 / 4 | 0 / 5 | 1 / 16 |
+| 20 px | 0 / 4 | 0 / 3 | 1 / 2 | 1 / 2 | 1 / 4 | 4 / 13 |
+| 24 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 4 / 5 | 8 / 11 |
 | 32 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 2 |
 | 48 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
-At 16 px, a 1.55-unit pen helps four cases across positions while introducing five aligned failures. At 12 px the 1.8 pen saves one aligned case and adds one across positions. This gives little reason for a universal size curve. A constant 1.6 **screen-pixel** stroke flagged 58 at 16 px. Apply the scale to the pen exactly once.
+At 16 px, a 1.55-unit pen helps four cases across positions while introducing four aligned failures. At 12 px the 1.8 pen ties the default at the aligned origin and adds two cases across positions. This gives little reason for a universal size curve. A constant 1.6 **screen-pixel** stroke flagged 59 at 16 px. Apply the scale to the pen exactly once.
 
-Try [Globe at 16 px](https://icons.notinferred.com/grid/#globe). Choose **Half-pixel offset** at 1×. The horizontal and vertical placements each passed alone. Moving both axes together changed the count. At this size 9 controls flagged on the horizontal shift, 13 on the vertical shift and 9 on both axes together. Some appear more than once, leaving 27 distinct controls to check. Align the origin of the icon box first.
+Try [Globe at 16 px](https://icons.notinferred.com/grid/#globe). Choose **Half-pixel offset** at 1×. The horizontal and vertical placements each passed alone. Moving both axes together changed the count. At this size 8 controls flagged on the horizontal shift, 12 on the vertical shift and 8 on both axes together. Some appear more than once, leaving 25 distinct controls to check. Align the origin of the icon box first.
 
 At 2× the 1.6-unit path passed this count test at every sampled position and size. For 1×, centre 16 px artwork in a 30 px row with seven whole pixels on either side. Prefer 16 or 18 px when a detail matters. At 12 px even well-aligned artwork can lose lines. The control’s label and hit area need their own space.
 
@@ -75,22 +75,28 @@ At 2× the 1.6-unit path passed this count test at every sampled position and si
 
 The updated [phone family](https://icons.notinferred.com/#search/phone) uses a 16-unit outer radius and a 14-unit inner radius. A wider grip keeps the opening connected on the test grid. The rising slash crosses the narrow grip on Phone off, preserving both ends.
 
+## Repeated details
+
+Three dots can all survive and still look uneven. At 16 px and 1×, [Keyboard](https://icons.notinferred.com/#size/interface/keyboard/16) places the centres of its compact keys three screen pixels apart. Moving the same shape by a whole pixel preserves how its ink falls across the pixel grid. At 14 and 18 px those positions change, so compare the neighbouring sizes too.
+
+For a row of three or more equal round details, estimate the coverage of the darkest pixel of each dot at 16 px. Review a dot below 40% coverage or a difference over 12.5 percentage points within the row. These are library review thresholds for an aligned origin. They do not measure human perception. Compare the actual raster in both browsers and inspect the space around the row. Different-sized dots that encode different values need a separate check.
+
 ## After the redraw
 
 The first two columns use the same 439 IDs on a 1× display with aligned origins. The third shows the 73 additions. The last compares all 512 using the standard drawing alone. A flag means that one or both browsers could not reproduce the number of pieces and openings at any of nine thresholds.
 
 | Size | Before | Revised | Added | Standard alone |
 | --- | --- | --- | --- | --- |
-| 12 px | 141 | 114 | 20 | 141 |
-| 14 px | 75 | 0 | 0 | 15 |
-| 16 px | 44 | 0 | 0 | 5 |
+| 12 px | 141 | 114 | 19 | 140 |
+| 14 px | 75 | 0 | 0 | 16 |
+| 16 px | 44 | 0 | 0 | 6 |
 | 18 px | 17 | 0 | 0 | 2 |
 | 20 px | 8 | 0 | 0 | 0 |
 | 24 px | 4 | 0 | 0 | 0 |
 | 32 px | 3 | 0 | 0 | 0 |
 | 48 px | 3 | 0 | 0 | 0 |
 
-These are the sizes we used during design. The aligned results are sensitive to that choice. At 16 px, 27 icons still flag at some half-pixel placement. A single 50% cutoff is stricter. See the [nine-weight results](https://icons.notinferred.com/research/weights.json) for that count, the [current review](https://icons.notinferred.com/research/review.json) for the aligned cases and the [original study](https://icons.notinferred.com/research/baseline.json) for the initial paths’ results. A passing count can still hide an uneven junction or an unclear metaphor.
+These are the sizes we used during design. The aligned results are sensitive to that choice. At 16 px, 25 icons still flag at some half-pixel placement. A single 50% cutoff is stricter. See the [nine-weight results](https://icons.notinferred.com/research/weights.json) for that count, the [current review](https://icons.notinferred.com/research/review.json) for the aligned cases and the [original study](https://icons.notinferred.com/research/baseline.json) for the initial paths’ results. A passing count can still hide an uneven junction or an unclear metaphor.
 
 ## Guidelines by size
 
@@ -149,6 +155,7 @@ For an updated set, save the standard run to `node scripts/measure.mjs > researc
 1. Render each centred path with round caps and joins using Canvas Path2D. Compare it with the same path at 144 px, 1.6 stroke and 50% opacity threshold.
 2. Count separate pieces of ink and enclosed openings. Treat diagonally touching ink pixels as connected. Empty pixels must share an edge to connect. Ignore exterior space.
 3. Repeat at nine opacity thresholds from 30% through 70% in five-point steps. Flag the icon if either engine cannot reproduce both counts at any threshold. Count it only once per trial.
-4. Inspect flagged icons and their relatives at actual size. A tiny antialiasing artefact can trigger a flag. A misplaced arrow can pass. Matching counts cannot establish recognition, physical contrast or a comfortable button size.
+4. Run `node collections/check-render.mjs` after a full build to check repeated dots in the browser alongside the exported UI files. The ordinary test suite also samples the same rows without a browser.
+5. Inspect flagged icons and their relatives at actual size. A tiny antialiasing artefact can trigger a flag. A misplaced arrow can pass. Matching counts cannot establish recognition, physical contrast or a comfortable button size.
 
 The baseline used Chromium 149.0.7827.55 and WebKit 26.5 on macOS. Browser versions, rasterisers, pixel alignment and zoom can affect results. The 1× and 2× trials set the number of pixels explicitly. They do not measure individual screens.

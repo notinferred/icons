@@ -41,5 +41,9 @@
   "4335d0ba7f67be5a01c4413e03a23078bb81b013": {
     "interface.json": "ee6918001d2014289bed75ca33664e8e32e3b2dfd5b1d8b58cef1a91c4fbb29c",
     "extra.json": "047b5d56c2b6dbcca38d561ce63dacc1d61179a06ac92e7c9bbe7320ff046900"
+  },
+  "2f160d9c6c8d059d266ed4e3b96cf93963a43020": {
+    "interface.json": "feb1f8ba684e92089443d2f866045a58ef056bbe9b2cfd7fdb1eab6089d0779c",
+    "ui.json": "45c0e1bc4409e4b93125043f58d66cc1ebe6379005d8fa3e9fa9341ddae962e4"
   }
 }

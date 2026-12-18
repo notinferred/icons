@@ -70,6 +70,8 @@ Keep a turn where a smooth outside corner belongs. Preserve points on folds, arr
 
 These distances guide the eye. A sharp tooth, a narrow join or an off-grid curve earns its place when it improves recognition at the intended size.
 
+**Equal details should look equal.** A row of identical dots can look like alternating heavy and light dots when it lands between pixels. Compare the [peak coverage of each dot](https://icons.notinferred.com/research/#repeated-details) at 16 px. Try a common pitch that places every centre at the same fraction of a pixel. Keep the same dot shape and check the air around it at 14, 18 and 20 px. Preserve intentional differences in braille and data symbols.
+
 Scale the stroke with the drawing. A 16 px icon has a stroke about 1.07 px wide. A 24 px icon has a stroke 1.6 px wide. Apply the scale once. Holding a 1.6 px pen at every size closes small gaps. See the [size and stroke trials](https://icons.notinferred.com/research/).
 
 Use **optical sizing** for small controls. Keep the 1.6-unit pen steady through the set. Change the drawing locally when an opening needs space. Use a stable layout box with an aligned origin. Avoid half-pixel translations on the final icon when the layout allows. Compare the [nine weights](https://icons.notinferred.com/research/#optical-sizing) before introducing a weight change.
