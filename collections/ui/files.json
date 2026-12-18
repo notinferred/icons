@@ -32,7 +32,7 @@
   {"id":"clipboard-check","label":"Clipboard check","tags":[],"base":"clipboard-check"},
   {"id":"clipboard-list","label":"Clipboard list","tags":[],"base":"clipboard-list"},
   {"id":"sticky-note","label":"Sticky note","tags":[],"base":"sticky-note"},
-  {"id":"file-pdf","label":"File PDF","tags":["PictureAsPdf"],"drawing":{"d":"M13.5 2.5h-7q-2 0-2 2v15q0 2 2 2h11q2 0 2-2V8.5ZM13.5 2.5v5q0 1 1 1h5M8 17.5q3-2 3.5-6.5 1.5 5 4.5 5.5-4.5-1-8 1"}},
+  {"id":"file-pdf","label":"File PDF","tags":["PictureAsPdf"],"drawing":{"d":"M13.5 2.5h-7q-2 0-2 2v15q0 2 2 2h11q2 0 2-2V8.5ZM13.5 2.5v5q0 1 1 1h5M7.75 18.25Q11 17 11.75 10.75Q13 18 16.25 17.5Q12 17.25 7.75 18.25Z"}},
   {"id":"file-doc","label":"File doc","tags":[],"base":"file-text"},
   {"id":"file-slides","label":"File slides","tags":[],"drawing":{"d":"M13.5 2.5h-7q-2 0-2 2v15q0 2 2 2h11q2 0 2-2V8.5ZM13.5 2.5v5q0 1 1 1h5M8.5 12h7v6h-7Z"}},
   {"id":"file-zip","label":"File zip","tags":[],"base":"file-archive"},

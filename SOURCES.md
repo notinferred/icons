@@ -1,6 +1,6 @@
 # Sources and credits
 
-The [source repository](https://github.com/notinferred/icons) contains the drawings, review notes, pack format and gallery code. The license for the library’s original work is [AGPL-3.0-only](LICENSE). The third-party notices below travel with archives that include marks. Names and marks belong to their respective owners. Identifying a website does not imply affiliation, endorsement or permission to use its brand in another context.
+The [source repository](https://github.com/notinferred/icons) contains the drawings, design principles, pack format and gallery code. The license for the library’s original work is [AGPL-3.0-only](LICENSE). The third-party notices below travel with archives that include marks. Names and marks belong to their respective owners. Identifying a website does not imply affiliation, endorsement or permission to use its brand in another context.
 
 ## Interface
 
@@ -28,6 +28,8 @@ The [MassOutage](https://massoutage.com/) website drawing uses the silhouette of
 [Tool entries](https://github.com/notinferred/icons/blob/main/tools.json) follow the same source and drawing conventions. Entries without an `art` field use Simple Icons 16.41.0 as above. Microsoft Edge uses [Simple Icons 8.15.0](https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/microsoftedge.svg) under the [CC0 dedication](licenses/simple-icons.md). Entries marked `original` are small-size interpretations. A category archive carries its member records in `category.json`.
 
 [OpenAI Codex](https://openai.com/codex/) uses the LobeHub Codex drawing under the MIT notice above. The [CronRadar](https://cronradar.com/) tool and website share the owner’s [asterisk and blue dot](https://cronradar.com/icon.svg), fitted together on the 24-unit grid. [Hangfire](https://www.hangfire.io/logo.svg) and [Quartz.NET](https://www.quartz-scheduler.net/favicon.svg) use the projects’ own symbols as references. For Node.js jobs, [BullMQ](https://bullmq.io/images/bullmq-logo.png) uses the charging bull from the project header. [node-cron](https://nodecron.com/node-cron.png) uses the loop and hexagon from the project site. Both have a separate compact drawing. The optional [small drawings](https://github.com/notinferred/icons/blob/main/small/notes.json) follow their standard entries’ credits.
+
+Grunt uses the same Simple Icons outline at every size. Keep a label beside this detailed symbol at small sizes. For brand use, follow the [Grunt brand guide](https://gruntjs.com/grunt-brand-guide) and use the [original artwork](https://github.com/gruntjs/gruntjs.com/tree/main/src/media) with its colours, proportions and clear space intact.
 
 [Google Antigravity](https://antigravity.google/), [OpenCode](https://opencode.ai/brand) and [Temporal](https://temporal.io/brand) use monochrome reductions of the owners’ artwork. Additional credits for the tools follow.
 

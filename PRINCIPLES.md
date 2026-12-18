@@ -72,6 +72,8 @@ These distances guide the eye. A sharp tooth, a narrow join or an off-grid curve
 
 **Equal details should look equal.** A row of identical dots can look like alternating heavy and light dots when it lands between pixels. Compare the [peak coverage of each dot](https://icons.notinferred.com/research/#repeated-details) at 16 px. Try a common pitch that places every centre at the same fraction of a pixel. Keep the same dot shape and check the air around it at 14, 18 and 20 px. Preserve intentional differences in braille and data symbols.
 
+**Keep solid dots solid.** For a small stroked dot, use a short line with round caps. If two arcs return to the start and their diameter is less than the pen width, leave the caps in place. Closing that stroke with `Z` joins the ends and can leave a pinhole at high magnification. Check the centre at 144 px and the apparent weight at 16 px. Close the contours of filled shapes and keep intentional rings open in the middle.
+
 Scale the stroke with the drawing. A 16 px icon has a stroke about 1.07 px wide. A 24 px icon has a stroke 1.6 px wide. Apply the scale once. Holding a 1.6 px pen at every size closes small gaps. See the [size and stroke trials](https://icons.notinferred.com/research/).
 
 Use **optical sizing** for small controls. Keep the 1.6-unit pen steady through the set. Change the drawing locally when an opening needs space. Use a stable layout box with an aligned origin. Avoid half-pixel translations on the final icon when the layout allows. Compare the [nine weights](https://icons.notinferred.com/research/#optical-sizing) before introducing a weight change.
@@ -169,6 +171,8 @@ Use a line for a straight edge, an arc for a circle and the simplest curve that 
 Keep a single path on the 24-unit grid, with at most three decimal places. For an approved brand accent only, split the final closed contour into a second path in the SVG. Joining both paths must reproduce the one-colour drawing exactly. Spend precision on a join or curve where rounding would move the ink. Compare the rendering before and after simplifying, and measure the compressed pack. Keep optional small versions separate.
 
 The [geometry checks](https://github.com/notinferred/icons/blob/main/test/geometry.test.mjs) flag empty moves, repeated contours, zero-length lines and arcs, and stroke ends that cross a contour by less than a cap radius. In a filled mark, tracing a hole twice can fill it back in. Test a point inside each defining opening and another on the surrounding ink. Check the image too. A curve can be valid while its gap is too small to see.
+
+After adding a modifier, check the full outline in every exported weight. A cutout that hides the shoulder in a standard drawing may leave a chip at the edge in bold. If the entire stroke is hidden, end the shared body at the last visible point and reuse that shortened body for related modifiers. See [People plus](https://icons.notinferred.com/#ui/people-plus) and [Team settings](https://icons.notinferred.com/#ui/team-settings).
 
 ## Optional motion
 

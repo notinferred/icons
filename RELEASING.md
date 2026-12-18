@@ -22,6 +22,8 @@ The archive builder verifies every package’s member list, version and SHA-512 
 ```sh
 node packages/pin.mjs
 npm run verify
+node collections/check-render.mjs
+npm run check:catalog
 npm run build:site
 ```
 
