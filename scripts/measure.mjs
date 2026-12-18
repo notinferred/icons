@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { collectInterface, sha256 } from './packs.mjs'
+import { countShapes } from './raster.mjs'
 import { readSvg, smallLimit } from '../lib/drawing.mjs'
 
 const [arg, extra] = process.argv.slice(2)
@@ -36,39 +37,7 @@ function input() {
   }
 }
 
-// Count connected ink and counters. Diagonal pixels touch for ink. Background
-// pixels must share an edge so a diagonal stroke can close a counter.
 function study({ drawings, sizes, strokes, limits, smallLimit, weights }) {
-  function count(data, width, limit) {
-    const seen = new Uint8Array(width * width)
-    const queue = new Int32Array(seen.length)
-    let parts = 0, holes = 0
-    for (let i = 0; i < seen.length; i++) {
-      if (seen[i]) continue
-      const ink = data[4 * i + 3] >= limit
-      let head = 0, end = 1, edge = false
-      seen[i] = 1
-      queue[0] = i
-      while (head < end) {
-        const p = queue[head++], x = p % width
-        if (!x || x === width - 1 || p < width || p >= seen.length - width) edge = true
-        for (let y = -1; y <= 1; y++) {
-          for (let dx = -1; dx <= 1; dx++) {
-            if ((!dx && !y) || (!ink && dx && y) || x + dx < 0 || x + dx >= width) continue
-            const next = p + y * width + dx
-            if (next < 0 || next >= seen.length || seen[next]) continue
-            if ((data[4 * next + 3] >= limit) !== ink) continue
-            queue[end++] = next
-            seen[next] = 1
-          }
-        }
-      }
-      if (ink) parts++
-      else if (!edge) holes++
-    }
-    return parts + '/' + holes
-  }
-
   const canvases = new Map()
   function paint(path, n, stroke, offset, y = offset) {
     // One blank pixel around the artboard for the half-pixel placement trial.
@@ -92,7 +61,7 @@ function study({ drawings, sizes, strokes, limits, smallLimit, weights }) {
   for (const { id, d, small } of drawings) {
     function drawing(data) {
       const path = new Path2D(data)
-      return { path, ref: count(paint(path, 144, 1.6, 0), 146, 128) }
+      return { path, ref: countShapes(paint(path, 144, 1.6, 0), 146, 128) }
     }
     const standard = drawing(d)
     const compact = small ? drawing(small) : standard
@@ -109,9 +78,9 @@ function study({ drawings, sizes, strokes, limits, smallLimit, weights }) {
             let mismatch = false, shifted = false
             for (const [x, y] of [[0, 0], [0.5, 0], [0, 0.5], [0.5, 0.5]]) {
               const data = paint(selected.path, n, stroke, x, y)
-              if (count(data, n + 2, limits[0]) === selected.ref) continue
+              if (countShapes(data, n + 2, limits[0]) === selected.ref) continue
               mismatch = true
-              if (limits.slice(1).some(t => count(data, n + 2, t) === selected.ref)) continue
+              if (limits.slice(1).some(t => countShapes(data, n + 2, t) === selected.ref)) continue
               shifted = true
               if (!x && !y) cell.aligned.push(id)
               else if (stroke === 1.6) cell[x && y ? 'xy' : x ? 'x' : 'y'].push(id)
@@ -127,7 +96,7 @@ function study({ drawings, sizes, strokes, limits, smallLimit, weights }) {
         const flagged = trials[key] ??= []
         const n = size * scale
         const data = paint(shape.path, n, stroke, offset)
-        if (!limits.some(cut => count(data, n + 2, cut) === shape.ref)) flagged.push(id)
+        if (!limits.some(cut => countShapes(data, n + 2, cut) === shape.ref)) flagged.push(id)
       }
       for (const scale of [1, 2]) {
         for (const stroke of strokes) check(stroke, selected, scale, stroke)
@@ -150,6 +119,7 @@ for (const name of ['chromium', 'webkit']) {
   const browser = await playwright[name].launch({ executablePath })
   try {
     const page = await browser.newPage({ offline: true })
+    await page.addScriptTag({ content: countShapes.toString() })
     engines[name] = browser.version()
     results.push(await page.evaluate(study, { drawings, sizes, strokes, limits, smallLimit, weights }))
   } finally {

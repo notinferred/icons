@@ -57,15 +57,15 @@ We tested nine weights between 1.4 and 2.0 on all 512 controls. Each cell below 
 | Size | 1.55 | 1.6 | 1.65 | 1.7 | 1.8 | 2 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 12 px | 150 / 267 | 133 / 251 | 142 / 263 | 145 / 268 | 133 / 253 | 135 / 255 |
-| 14 px | 4 / 100 | 0 / 92 | 9 / 98 | 15 / 98 | 32 / 118 | 24 / 119 |
-| 16 px | 4 / 21 | 0 / 25 | 2 / 22 | 1 / 22 | 8 / 30 | 10 / 40 |
+| 14 px | 4 / 99 | 0 / 91 | 10 / 98 | 15 / 97 | 33 / 118 | 25 / 119 |
+| 16 px | 4 / 21 | 0 / 25 | 2 / 22 | 1 / 21 | 8 / 29 | 10 / 39 |
 | 18 px | 0 / 4 | 0 / 5 | 0 / 5 | 0 / 4 | 0 / 5 | 1 / 16 |
 | 20 px | 0 / 4 | 0 / 3 | 1 / 2 | 1 / 2 | 1 / 4 | 4 / 13 |
 | 24 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 4 / 5 | 8 / 11 |
 | 32 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 2 |
 | 48 px | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
-At 16 px, a 1.55-unit pen helps four cases across positions while introducing four aligned failures. At 12 px the 1.8 pen ties the default at the aligned origin and adds two cases across positions. This gives little reason for a universal size curve. A constant 1.6 **screen-pixel** stroke flagged 59 at 16 px. Apply the scale to the pen exactly once.
+At 16 px, a 1.55-unit pen helps four cases across positions while introducing four aligned failures. At 12 px the 1.8 pen ties the default at the aligned origin and adds two cases across positions. This gives little reason for a universal size curve. A constant 1.6 **screen-pixel** stroke flagged 58 at 16 px. Apply the scale to the pen exactly once.
 
 Try [Globe at 16 px](https://icons.notinferred.com/grid/#globe). Choose **Half-pixel offset** at 1×. The horizontal and vertical placements each passed alone. Moving both axes together changed the count. At this size 8 controls flagged on the horizontal shift, 12 on the vertical shift and 8 on both axes together. Some appear more than once, leaving 25 distinct controls to check. Align the origin of the icon box first.
 
@@ -159,3 +159,18 @@ For an updated set, save the standard run to `node scripts/measure.mjs > researc
 5. Inspect flagged icons and their relatives at actual size. A tiny antialiasing artefact can trigger a flag. A misplaced arrow can pass. Matching counts cannot establish recognition, physical contrast or a comfortable button size.
 
 The baseline used Chromium 149.0.7827.55 and WebKit 26.5 on macOS. Browser versions, rasterisers, pixel alignment and zoom can affect results. The 1× and 2× trials set the number of pixels explicitly. They do not measure individual screens.
+
+## Checking the whole catalog
+
+Run `npm run check:catalog` with Playwright and its Chromium and WebKit browsers available. The check works offline. It draws each distinct control, website and tool symbol at 12, 14, 16, 18, 20, 24, 32 and 48 CSS px. Each width gets a 1× and a 2× raster, first at the pixel origin and then displaced by half a device pixel horizontally, vertically and on both axes. Each compact path has its own 144 px reference. A separate accent paints as a second layer.
+
+| Result | How to read it |
+| --- | --- |
+| Missing ink or clipped drawing | Check the path and the view box. Every drawing must have a visible raster and fit its artboard. |
+| Changed shape in a control | At an aligned origin, a core control must retain its pieces and openings from 14 device pixels. The additional UI collection has the same check from 20 device pixels. One of nine thresholds must match both counts. |
+| Lost detail | Inspect the expected ink or clear space at a specific point. For example, Rocket needs a clear window even if a faint ring already passes the count. At the tested widths the strongest local sample must reach 60% coverage or transparency. Small stroked dots also need solid centres at 144 px. |
+| Review suggestion | Look at offset placements, smaller rasters and detailed logos beside a label. A flag can be antialiasing, an intentional overlap or a detail that needs more space. Confirm it visually. |
+
+For an item list, run `node scripts/check-catalog.mjs --json`. The `geometry` section flags overlapping strokes, gaps below 0.8 units, short joins and open bands wider than three units. Those spacing checks apply to controls drawn with a pen. Filled outlines and marks get bounds and raster checks. Under each browser, `review` groups differences by CSS width, density and placement. For example, `16/1/x` means 16 CSS px at 1× with a half-pixel horizontal shift. The `peaks` values are alpha or transparency on a 0 to 255 scale.
+
+The aligned thresholds are regression checks. Choose the display size by the task. At 16 px, prefer a simpler control or a visible label if small details carry meaning. A logo follows its owner's size guidance.

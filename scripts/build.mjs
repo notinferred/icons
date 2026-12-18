@@ -133,6 +133,9 @@ if (!interfaceOnly) {
     if (!/^[a-z][a-z0-9-]*$/.test(old) || files.has(name) || !target) throw Error('Invalid website alias ' + old)
     files.set(name, target)
   }
+  // Existing direct links still resolve after retiring the alternate face.
+  // Keep it out of the compact catalog so renderers use one outline at any size.
+  files.set('small/tools/grunt.svg', files.get('icons/tools/grunt.svg'))
   const html = read('preview/index.html').toString()
     .replace(/<!-- icon ([a-z-]+) -->/g, (_, id) => toSvg('interface', ui[id])
       .replace('<svg ', '<svg aria-hidden="true" width="16" height="16" '))

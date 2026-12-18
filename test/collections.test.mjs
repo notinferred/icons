@@ -68,6 +68,42 @@ test('reuse the actual key, phone and truck geometry and keep different meanings
   }
 })
 
+test('attachments preserve the common body and use the same control geometry', () => {
+  const cog = core['user-round-cog']
+  const cut = cog.indexOf('M14.75 18')
+  assert.ok(cut > 0)
+  const secondHead = core.users.slice(core.users.indexOf('M15.5 3.5'), core.users.indexOf('M16.5 14.5'))
+  assert.ok(secondHead)
+  const people = cog.slice(0, cut) + secondHead
+  assert.ok(chosen('people-plus').d.startsWith(people))
+  assert.equal(chosen('team-settings').d, people + cog.slice(cut))
+  assert.ok(chosen('file-pdf').d.startsWith(core.file))
+  // The exposed parts of Globe end before the clock or magnifier. Both
+  // meridians follow the same cubic up to the edge of the clear space.
+  const globe = chosen('timezone').d.split('M12.25 17a')[0]
+  assert.match(globe, /A9\.5 9\.5/)
+  assert.ok(chosen('travel-explore').d.startsWith(globe))
+  for (const name of ['chess-bishop', 'chess-king', 'hippo', 'satellite-dish', 'skating', 'handyman']) {
+    assert.deepEqual(shortJoins(chosen(name).d), [], name)
+  }
+})
+
+test('expanded weights keep important openings and leave no fragments behind modifiers', () => {
+  const contours = {
+    wheat: 6, theater: 8, gears: 5, 'piggy-bank': 4, tags: 5, hippo: 7,
+    'people-plus': 5, 'team-settings': 6, 'delete-sweep': 6, highlighter: 4, 'file-pdf': 5
+  }
+  for (const [id, count] of Object.entries(contours)) {
+    for (const [style, path] of Object.entries(weights[id])) {
+      assert.equal(path.split('M').length - 1, count, id + ' ' + style)
+    }
+  }
+  for (const path of Object.values(weights['piggy-bank'])) assert.ok(filledAt(path, 15.75, 10.8))
+  for (const id of ['people-plus', 'team-settings']) {
+    for (const path of Object.values(weights[id])) assert.ok(!filledAt(path, 22.23, 20.87), id)
+  }
+})
+
 test('check edges and joins on each painted layer, then check the expanded weights', () => {
   function check(d, pen, margin, name, transform) {
     const [x, y, right, bottom] = inkBounds(d, pen, transform)

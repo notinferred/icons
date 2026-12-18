@@ -17,5 +17,5 @@
   {"id":"timer","label":"Timer","tags":[],"base":"timer"},
   {"id":"stopwatch","label":"Stopwatch","tags":[],"drawing":{"d":"M4.5 13.5a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0ZM10 2.5h4M12 2.5V6M19 5l1.5-1.5M12 13.5V9.5"}},
   {"id":"schedule","label":"Schedule","tags":[],"base":"list-clock"},
-  {"id":"timezone","label":"Timezone","tags":[],"drawing":{"d":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0ZM12 3a14.5 14.5 0 0 0 0 18a14.5 14.5 0 0 0 0-18","b":"M13 17.5a4 4 0 1 0 8 0a4 4 0 1 0-8 0ZM17 15.9v1.8l1.4 .9","knock":"M10.8 17.5a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0-12.4 0Z"}}
+  {"id":"timezone","label":"Timezone","tags":[],"drawing":{"d":"M9.5 21.165A9.5 9.5 0 1 1 21.165 9.5M2.5 12h8.5M12 2.5C8.912 5.75 7.832 10.69 8.758 15.123M12 2.5C13.663 4.25 14.743 6.49 15.242 8.877M12.25 17a4.75 4.75 0 1 0 9.5 0 4.75 4.75 0 1 0-9.5 0ZM17 15.5v1.5l1 1"}}
 ]

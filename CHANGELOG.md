@@ -2,11 +2,30 @@
 
 [Browse Icons](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [SHA-256 checksums](https://icons.notinferred.com/packages/SHA256SUMS.txt)
 
-## Unreleased
+## 0.1.0-next.1 · 2026-12-18
+
+This preview includes 512 core controls, 597 additional UI drawings, 934 website symbols and 301 tool marks. All existing IDs, UI aliases, import paths and icon font codepoints still work.
+
+### Drawings
 
 - Evened out repeated keys, dots and indicators at 16 px. Keyboard off and Message square now have compact drawings.
 - Opened the gaps in detailed controls including Copy link, Drafts and Wheat. Updated the SVG weight variants alongside the standard drawings.
 - Added 20 px to the size inspector and kept the magnified pixels on an integer grid.
+- Refined the small Rocket window, Wheat’s five grains and the expressions in Theater. Cleaned up joins and spacing in controls including Piggy bank, Tags, Handshake and Plane. People plus and Team settings now share a cropped shoulder with no loose fragments in bold.
+- Kept one Grunt outline across sizes. The old small SVG URL serves the standard artwork. There are 46 dedicated compact drawings. Keep a visible label beside a detailed mark at small sizes.
+
+### Verification and distribution
+
+- Added `npm run check:catalog` to compare all 2,344 drawings at eight sizes, two densities and four pixel placements in Chromium and WebKit. The [drawing study](https://icons.notinferred.com/research/#checking-the-whole-catalog) explains which measurements need visual inspection.
+- Updated the responsive package chooser and retained previous downloads by checksum. Use the [versioned install commands](https://icons.notinferred.com/packages/).
+
+[Control SVGs](https://icons.notinferred.com/packages/icons-0.1.0-next.1.zip) · [Font](https://icons.notinferred.com/packages/icons-font-0.1.0-next.1.zip) · [Main packages and tools](https://icons.notinferred.com/packages/icons-packages-0.1.0-next.1.zip)
+
+Contributed by notinferred[bot] in [#19](https://github.com/notinferred/icons/pull/19), [#20](https://github.com/notinferred/icons/pull/20), [#21](https://github.com/notinferred/icons/pull/21) and [#22](https://github.com/notinferred/icons/pull/22). [Compare with the first downloadable preview](https://github.com/notinferred/icons/compare/5915e3620d39f61ac37b7e4427c243ce2e293659...v0.1.0-next.1).
+
+## Lab 0.1.0-alpha.2 · 2026-12-18
+
+Updated the [Lab install command](https://icons.notinferred.com/packages/#lab) to pair these four experimental drawings with `0.1.0-next.1`. Their geometry and names are unchanged. Contributed by notinferred[bot] in [#22](https://github.com/notinferred/icons/pull/22).
 
 ## 0.1.0-next.0 · 2026-12-16
 

@@ -11,14 +11,14 @@
 
 [Gallery](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
 
-**2,344 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 47 compact drawings.
+**2,344 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 46 compact drawings.
 
 ## Get started
 
 Choose an icon in the [gallery](https://icons.notinferred.com/) and select **Use in code**. Or try [Skiing in React](https://icons.notinferred.com/packages/?icon=ui/skiing#react).
 
 ```sh
-npm install https://icons.notinferred.com/packages/notinferred-icons-react-0.1.0-next.0.tgz
+npm install https://icons.notinferred.com/packages/notinferred-icons-react-0.1.0-next.1.tgz
 ```
 
 ```tsx
@@ -210,7 +210,7 @@ Open the local review sheet to compare the supplied file with the current drawin
 2. Check the entire family at actual sizes on dark and light grounds. Compare unchanged parts of the base and its variants in place. Add a shared shape to the [family tests](test/families.test.mjs) when introducing a new modifier. Use the larger grid to inspect paths and gaps.
 3. For an optional small version, add the same relative filename under `small/` and a reason in [small/notes.json](small/notes.json). Keep all defining parts of the standard drawing.
 4. For a new core interface control add it to [a drawing family](scripts/families.mjs). When an interface path changes, follow the [measurement instructions](research/README.md#how-to-repeat-it) and refresh both results. Compare the drawings and review the placement flags before committing.
-5. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. For the additional controls, [check the UI outlines in both browser engines](collections/README.md#verification).
+5. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. With Playwright installed, run `npm run check:catalog` for the [full size and placement check](research/README.md#checking-the-whole-catalog). For the additional controls, [check the UI outlines in both browser engines](collections/README.md#verification).
 
 See [Contributing](CONTRIBUTING.md) for the review checklist and [Releasing](RELEASING.md) for package archive retention.
 

@@ -3,10 +3,24 @@ import test from 'node:test'
 import { collectLibrary } from '../collections/library.mjs'
 import { drawingKind, keyOf } from '../lib/changes.mjs'
 import { drawingAtSize } from '../lib/drawing.mjs'
-import { dotRows, peakCoverage } from '../scripts/repetitions.mjs'
+import { dotDetails, dotRows, peakCoverage } from '../scripts/repetitions.mjs'
 
 const { gallery } = collectLibrary()
 const get = id => gallery.find(i => keyOf(i) === id)
+
+test('a dot narrower than the pen uses round caps at the seam', () => {
+  // Z turns the two caps into a join. That can leave a hollow eye when enlarged.
+  const eye = 'M15.77 11a.23 .23 0 1 0 .46 0 .23 .23 0 1 0-.46 0'
+  assert.equal(dotDetails(eye + 'Z')[0].closed, true)
+  assert.equal(dotDetails(eye)[0].closed, false)
+  assert.deepEqual(dotDetails('M5 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z'), [])
+  for (const item of gallery) {
+    if (drawingKind(item) !== 'interface') continue
+    for (const d of [item.d, item.small].filter(Boolean)) {
+      assert.deepEqual(dotDetails(d).filter(dot => dot.closed), [], keyOf(item))
+    }
+  }
+})
 
 test('separate dots can still have unequal visual weight', () => {
   const dots = dotRows('M6.4 9a.35 .35 0 1 0 .7 0 .35 .35 0 1 0-.7 0' +

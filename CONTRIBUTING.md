@@ -32,6 +32,8 @@ npm run verify
 4. For a mark, verify its reference, attribution, compact version and category links. Use the [reference checks](README.md#detect-changes) to flag changes for inspection. An upstream change requires a visual decision.
 5. For package behavior or public exports, run the [archive tests](packages/README.md#build-and-test). Include a small consumer example for a new API.
 
+With Playwright, Chromium and WebKit installed, run `npm run check:catalog`. It checks all control and mark paths offline. Run `node scripts/check-catalog.mjs --json` to get the affected drawing IDs, pixel placements and individual detail measurements. See [how to interpret the results](research/README.md#checking-the-whole-catalog). Keep temporary reports out of the pull request.
+
 ## Send a pull request
 
 Describe the action or product, the reason for changing it and the checks you ran. Mention compatible aliases and any changes an existing user must make. Link the public reference for new marks. Keep one family or closely related change together.

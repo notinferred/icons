@@ -129,6 +129,8 @@ verify(smallZip, manifest.small.archive)
 const smallFiles = unpack(smallZip)
 assert.equal([...smallFiles.keys()].filter(k => k.endsWith('.svg')).length, manifest.small.icons)
 const notes = JSON.parse(smallFiles.get('notes.json'))
+assert.ok(!Object.hasOwn(small.icons, 'tools/grunt'))
+assert.deepEqual(read('small/tools/grunt.svg'), read('icons/tools/grunt.svg'))
 for (const { key, smallSha256 } of catalog.icons.filter(i => i.smallSha256)) {
   const data = read('small/' + key + '.svg')
   assert.equal(sha256(data), smallSha256)
