@@ -2,6 +2,12 @@
 
 [Browse Icons](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [SHA-256 checksums](https://icons.notinferred.com/packages/SHA256SUMS.txt)
 
+## Unreleased
+
+- Evened out repeated keys, dots and indicators at 16 px. Keyboard off and Message square now have compact drawings.
+- Opened the gaps in detailed controls including Copy link, Drafts and Wheat. Updated the SVG weight variants alongside the standard drawings.
+- Added 20 px to the size inspector and kept the magnified pixels on an integer grid.
+
 ## 0.1.0-next.0 · 2026-12-16
 
 The first downloadable package preview is distributed through the project site. Install with the versioned URLs in the [package guide](https://icons.notinferred.com/packages/).

@@ -20,6 +20,6 @@ Rebuild the expanded paths with `node collections/prepare.mjs`. This contributor
 
 ## Verification
 
-Run `npm run verify`. With Playwright and its Chromium and WebKit binaries installed, follow it with `node collections/check-render.mjs`. It decodes all four SVG styles across the physical sizes used by 12, 14, 16, 18, 20, 24, 32 and 48 px layouts at 1× and 2×. The 96 px comparison detects both large differences and concentrated errors such as pinholes. Check recognition at actual size on both light and dark surfaces.
+Run `npm run verify`. With Playwright and its Chromium and WebKit binaries installed, follow it with `node collections/check-render.mjs`. It decodes all four SVG styles across the physical sizes used by 12, 14, 16, 18, 20, 24, 32 and 48 px layouts at 1× and 2×. The same check compares the peak opacity of repeated dots in both control collections at 16 px and both densities. The 96 px comparison detects both large differences and concentrated errors such as pinholes. Check recognition at actual size on both light and dark surfaces.
 
 [Source and license](https://github.com/notinferred/icons)

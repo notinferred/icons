@@ -1,7 +1,7 @@
 import { drawingAtSize, smallLimit } from './lib/drawing.mjs'
 import { keyOf } from './lib/changes.mjs'
 
-export const widths = [12, 14, 16, 18, 24, 32, 48]
+export const widths = [12, 14, 16, 18, 20, 24, 32, 48]
 
 // Paint the same SVG at an explicit pixel density. Browser zoom or the host
 // display's devicePixelRatio must not change the number of pixels in this view.
@@ -60,6 +60,8 @@ export function sizePreview({ icon, label, copy }) {
     dialog.querySelector('#proof-zoom').textContent = width + ' px magnified · ' + n + ' × ' + n + ' pixels'
     for (const b of density) b.setAttribute('aria-pressed', String(+b.dataset.density === scale))
     for (const b of sizes.children) b.setAttribute('aria-pressed', String(+b.value === width))
+    // An integer zoom gives each source pixel the same area, even in a narrow dialog.
+    pair.style.setProperty('--raster-size', n + 'px')
     pair.replaceChildren()
     function sample(d, title, vector = false) {
       const panel = document.createElement('figure')
