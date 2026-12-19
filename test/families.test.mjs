@@ -27,7 +27,7 @@ test('adding a detail preserves the whole base shape', () => {
   const families = {
     bookmark: 'check',
     calendar: 'check days minus plus range x',
-    circle: 'arrow-left arrow-right arrow-down arrow-up alert check dot help minus pause play plus user x',
+    circle: 'arrow-left arrow-right arrow-down arrow-up alert check dot help keyhole minus pause play plus user x',
     bell: 'ring',
     clipboard: 'check list x',
     copy: 'plus check x',
@@ -35,7 +35,7 @@ test('adding a detail preserves the whole base shape', () => {
     folder: 'check git-2 heart minus plus',
     key: 'plus minus check',
     phone: 'call incoming outgoing',
-    shield: 'alert check lock minus plus x',
+    shield: 'alert check lock minus plus wall x',
     square: 'check minus plus terminal x'
   }
   for (const [base, variants] of Object.entries(families)) {
@@ -45,6 +45,14 @@ test('adding a detail preserves the whole base shape', () => {
   for (const base of ['bell', 'calendar', 'circle', 'file', 'folder', 'shield', 'square', 'user']) {
     startsWith(ui[base + '-minus'], base + '-plus')
   }
+})
+
+test('Vault backup retains the hinges, wheel radius and top spoke of Vault', () => {
+  const door = ui.vault
+  const backup = ui['vault-backup']
+  assert.deepEqual(backup.slice(8, 12), door.slice(10, 14))
+  assert.deepEqual(backup[13].slice(0, 3), door[15].slice(0, 3))
+  assert.deepEqual(backup[14], door[18])
 })
 
 test('run and notification states preserve the shared body and the attachment point', () => {

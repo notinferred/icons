@@ -605,5 +605,8 @@
   "voltage-source": "e25b",
   "wire-crossing": "e25c",
   "wire-junction": "e25d",
-  "globe-shield": "e25e"
+  "globe-shield": "e25e",
+  "bricks": "e25f",
+  "circle-keyhole": "e260",
+  "shield-wall": "e261"
 }

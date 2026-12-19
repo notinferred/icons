@@ -1,6 +1,6 @@
 {
-  "sha256": "e484d9ab689de2eaf172757f1c040503d0aa4a1998a9d86f916dd7f9c6920093",
-  "icons": 607,
+  "sha256": "237066342591f364a202648136c70a75a0ca8d05e7f27ef009e8f2b1e79dcae8",
+  "icons": 610,
   "engines": {
     "chromium": "149.0.7827.55",
     "webkit": "26.5"
@@ -42,47 +42,47 @@
     "12/1/1.4": {
       "aligned": 175,
       "anyPhase": 311,
-      "midpoint": 591
+      "midpoint": 594
     },
     "12/1/1.5": {
       "aligned": 181,
       "anyPhase": 323,
-      "midpoint": 590
+      "midpoint": 593
     },
     "12/1/1.55": {
       "aligned": 183,
       "anyPhase": 321,
-      "midpoint": 589
+      "midpoint": 592
     },
     "12/1/1.6": {
       "aligned": 161,
       "anyPhase": 302,
-      "midpoint": 585
+      "midpoint": 588
     },
     "12/1/1.65": {
       "aligned": 173,
       "anyPhase": 317,
-      "midpoint": 578
+      "midpoint": 581
     },
     "12/1/1.7": {
       "aligned": 177,
       "anyPhase": 321,
-      "midpoint": 577
+      "midpoint": 580
     },
     "12/1/1.75": {
       "aligned": 183,
       "anyPhase": 322,
-      "midpoint": 576
+      "midpoint": 579
     },
     "12/1/1.8": {
       "aligned": 161,
       "anyPhase": 304,
-      "midpoint": 575
+      "midpoint": 578
     },
     "12/1/2": {
       "aligned": 166,
       "anyPhase": 307,
-      "midpoint": 498
+      "midpoint": 499
     },
     "12/2/1.4": {
       "aligned": 0,
@@ -117,7 +117,7 @@
     "12/2/1.75": {
       "aligned": 0,
       "anyPhase": 1,
-      "midpoint": 28
+      "midpoint": 27
     },
     "12/2/1.8": {
       "aligned": 1,
@@ -127,52 +127,52 @@
     "12/2/2": {
       "aligned": 5,
       "anyPhase": 7,
-      "midpoint": 48
+      "midpoint": 47
     },
     "14/1/1.4": {
       "aligned": 10,
-      "anyPhase": 123,
-      "midpoint": 583
+      "anyPhase": 124,
+      "midpoint": 586
     },
     "14/1/1.5": {
       "aligned": 14,
-      "anyPhase": 116,
-      "midpoint": 555
+      "anyPhase": 117,
+      "midpoint": 558
     },
     "14/1/1.55": {
       "aligned": 6,
-      "anyPhase": 118,
-      "midpoint": 546
+      "anyPhase": 119,
+      "midpoint": 549
     },
     "14/1/1.6": {
       "aligned": 0,
       "anyPhase": 109,
-      "midpoint": 540
+      "midpoint": 543
     },
     "14/1/1.65": {
       "aligned": 13,
       "anyPhase": 119,
-      "midpoint": 522
+      "midpoint": 525
     },
     "14/1/1.7": {
       "aligned": 18,
       "anyPhase": 116,
-      "midpoint": 506
+      "midpoint": 509
     },
     "14/1/1.75": {
       "aligned": 30,
       "anyPhase": 123,
-      "midpoint": 217
+      "midpoint": 216
     },
     "14/1/1.8": {
       "aligned": 35,
-      "anyPhase": 132,
-      "midpoint": 221
+      "anyPhase": 131,
+      "midpoint": 220
     },
     "14/1/2": {
       "aligned": 32,
-      "anyPhase": 138,
-      "midpoint": 266
+      "anyPhase": 137,
+      "midpoint": 264
     },
     "14/2/1.4": {
       "aligned": 0,
@@ -222,12 +222,12 @@
     "16/1/1.4": {
       "aligned": 11,
       "anyPhase": 45,
-      "midpoint": 557
+      "midpoint": 560
     },
     "16/1/1.5": {
       "aligned": 11,
       "anyPhase": 42,
-      "midpoint": 405
+      "midpoint": 409
     },
     "16/1/1.55": {
       "aligned": 5,
@@ -236,33 +236,33 @@
     },
     "16/1/1.6": {
       "aligned": 0,
-      "anyPhase": 27,
-      "midpoint": 128
+      "anyPhase": 26,
+      "midpoint": 129
     },
     "16/1/1.65": {
       "aligned": 2,
-      "anyPhase": 25,
-      "midpoint": 128
+      "anyPhase": 24,
+      "midpoint": 129
     },
     "16/1/1.7": {
       "aligned": 1,
-      "anyPhase": 26,
-      "midpoint": 102
+      "anyPhase": 25,
+      "midpoint": 103
     },
     "16/1/1.75": {
       "aligned": 1,
-      "anyPhase": 24,
-      "midpoint": 106
+      "anyPhase": 23,
+      "midpoint": 108
     },
     "16/1/1.8": {
       "aligned": 8,
-      "anyPhase": 33,
+      "anyPhase": 32,
       "midpoint": 115
     },
     "16/1/2": {
       "aligned": 11,
-      "anyPhase": 44,
-      "midpoint": 176
+      "anyPhase": 43,
+      "midpoint": 173
     },
     "16/2/1.4": {
       "aligned": 0,
@@ -292,22 +292,22 @@
     "16/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 14
+      "midpoint": 13
     },
     "16/2/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 15
+      "midpoint": 14
     },
     "16/2/1.8": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 16
+      "midpoint": 15
     },
     "16/2/2": {
       "aligned": 0,
       "anyPhase": 1,
-      "midpoint": 26
+      "midpoint": 24
     },
     "18/1/1.4": {
       "aligned": 4,
@@ -317,37 +317,37 @@
     "18/1/1.5": {
       "aligned": 0,
       "anyPhase": 5,
-      "midpoint": 60
+      "midpoint": 59
     },
     "18/1/1.55": {
       "aligned": 0,
       "anyPhase": 5,
-      "midpoint": 61
+      "midpoint": 60
     },
     "18/1/1.6": {
       "aligned": 0,
       "anyPhase": 5,
-      "midpoint": 66
+      "midpoint": 65
     },
     "18/1/1.65": {
       "aligned": 0,
       "anyPhase": 5,
-      "midpoint": 66
+      "midpoint": 64
     },
     "18/1/1.7": {
       "aligned": 0,
       "anyPhase": 4,
-      "midpoint": 81
+      "midpoint": 79
     },
     "18/1/1.75": {
       "aligned": 0,
       "anyPhase": 3,
-      "midpoint": 87
+      "midpoint": 86
     },
     "18/1/1.8": {
       "aligned": 0,
       "anyPhase": 5,
-      "midpoint": 105
+      "midpoint": 104
     },
     "18/1/2": {
       "aligned": 1,
@@ -377,7 +377,7 @@
     "18/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 10
+      "midpoint": 9
     },
     "18/2/1.7": {
       "aligned": 0,
@@ -407,32 +407,32 @@
     "20/1/1.5": {
       "aligned": 0,
       "anyPhase": 3,
-      "midpoint": 36
+      "midpoint": 35
     },
     "20/1/1.55": {
       "aligned": 0,
       "anyPhase": 4,
-      "midpoint": 30
+      "midpoint": 29
     },
     "20/1/1.6": {
       "aligned": 0,
       "anyPhase": 3,
-      "midpoint": 32
+      "midpoint": 31
     },
     "20/1/1.65": {
       "aligned": 1,
       "anyPhase": 2,
-      "midpoint": 41
+      "midpoint": 40
     },
     "20/1/1.7": {
       "aligned": 1,
       "anyPhase": 2,
-      "midpoint": 56
+      "midpoint": 55
     },
     "20/1/1.75": {
       "aligned": 1,
       "anyPhase": 3,
-      "midpoint": 67
+      "midpoint": 66
     },
     "20/1/1.8": {
       "aligned": 1,
@@ -472,7 +472,7 @@
     "20/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 11
+      "midpoint": 10
     },
     "20/2/1.75": {
       "aligned": 0,
@@ -522,7 +522,7 @@
     "24/1/1.75": {
       "aligned": 1,
       "anyPhase": 3,
-      "midpoint": 33
+      "midpoint": 32
     },
     "24/1/1.8": {
       "aligned": 4,
@@ -532,7 +532,7 @@
     "24/1/2": {
       "aligned": 8,
       "anyPhase": 11,
-      "midpoint": 52
+      "midpoint": 51
     },
     "24/2/1.4": {
       "aligned": 0,
@@ -607,22 +607,22 @@
     "32/1/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 15
+      "midpoint": 14
     },
     "32/1/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 17
+      "midpoint": 16
     },
     "32/1/1.8": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 18
+      "midpoint": 17
     },
     "32/1/2": {
       "aligned": 0,
       "anyPhase": 2,
-      "midpoint": 30
+      "midpoint": 28
     },
     "32/2/1.4": {
       "aligned": 0,
@@ -816,6 +816,7 @@
       "circle-dashed-check",
       "circle-dot",
       "circle-help",
+      "circle-keyhole",
       "circle-play",
       "circle-user",
       "clipboard-lock",
@@ -872,6 +873,7 @@
       "file-x",
       "files",
       "fingerprint",
+      "firewall",
       "fish",
       "folder-git-2",
       "folder-heart",
@@ -914,7 +916,6 @@
       "key-square",
       "keyboard",
       "keyboard-off",
-      "keyhole",
       "landmark",
       "laptop",
       "layers",
@@ -1043,7 +1044,6 @@
       "user-round-cog",
       "user-x",
       "users",
-      "vault",
       "vault-backup",
       "volume",
       "wallet",
@@ -1084,6 +1084,7 @@
       "check-check",
       "circle-check",
       "circle-help",
+      "circle-keyhole",
       "clock-check",
       "clock-x",
       "cloud-alert",
@@ -1120,7 +1121,6 @@
       "id-card",
       "key-off",
       "keyboard-off",
-      "keyhole",
       "languages",
       "list-clock",
       "list-search",
@@ -1203,7 +1203,6 @@
       "siren",
       "tag",
       "user",
-      "vault-backup",
       "webhook",
       "webhook-off"
     ],
@@ -1386,8 +1385,6 @@
         "user",
         "user-lock",
         "user-round-cog",
-        "vault",
-        "vault-backup",
         "volume",
         "wallet",
         "wand-2",
@@ -1439,6 +1436,7 @@
         "circle-alert",
         "circle-check",
         "circle-help",
+        "circle-keyhole",
         "circle-user",
         "clock-check",
         "cloud-alert",
@@ -1492,7 +1490,6 @@
         "key-square",
         "keyboard",
         "keyboard-off",
-        "keyhole",
         "layers",
         "layout-dashboard",
         "list-clock",
@@ -1613,6 +1610,7 @@
         "car",
         "certificate",
         "circle-help",
+        "circle-keyhole",
         "circle-user",
         "clipboard-lock",
         "clock-x",
@@ -1655,6 +1653,7 @@
         "file-x",
         "files",
         "fingerprint",
+        "firewall",
         "folder-git-2",
         "folder-heart",
         "folder-lock",
@@ -1678,7 +1677,6 @@
         "key-minus",
         "key-plus",
         "key-square",
-        "keyhole",
         "landmark",
         "layers",
         "layout-dashboard",
@@ -1820,6 +1818,7 @@
         "camera-off",
         "car",
         "circle-help",
+        "circle-keyhole",
         "clock-check",
         "clock-x",
         "contrast",
@@ -1838,7 +1837,6 @@
         "id-card",
         "key-off",
         "keyboard-off",
-        "keyhole",
         "languages",
         "list-clock",
         "lock-keyhole",
@@ -1973,7 +1971,6 @@
         "mic",
         "send",
         "tag",
-        "vault-backup",
         "webhook"
       ]
     },

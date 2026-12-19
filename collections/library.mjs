@@ -113,6 +113,18 @@ function combine(index, { themes, items, material }) {
     microscope: ['thermometer'],
     'sine-wave': ['square-wave']
   })
+  groups.get('ui-industry').items.push('interface/bricks')
+  // Bird and Fish keep their Nature entries and share their existing downloads.
+  const animals = groups.get('ui-animals')
+  animals.sections = [
+    ['Pets & farm animals', 'cat dog rabbit horse cow pig sheep'],
+    ['Wildlife', 'fox bear deer elephant lion monkey hippo'],
+    ['Birds', 'bird chicken duck owl penguin'],
+    ['Water & wetlands', 'fish whale octopus otter turtle frog'],
+    ['Small creatures', 'butterfly bee spider snail worm']
+  ].map(([name, ids]) => ({ name, items: ids.split(' ').map(id => keys.get(id)) }))
+  animals.items = animals.sections.flatMap(section => section.items)
+  index.related.push(...animals.sections.map(section => section.items))
   for (const family of [
     'phone call phone-incoming phone-outgoing phone-missed phone-off',
     'hand hand-pointer pan fist touchscreen',

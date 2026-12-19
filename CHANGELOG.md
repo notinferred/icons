@@ -4,12 +4,16 @@
 
 ## Unreleased
 
+- Added [Bricks](https://icons.notinferred.com/#interface/bricks) with `wall` and `brick-wall` as compatible names. Shield wall keeps the shield outline. Firewall shows a flame above two staggered rows.
+- Redrew Vault and Vault backup with a shared hinged door and wheel. `keyhole` now shows the bare opening. Use `circle-keyhole` to keep the former circular drawing. Existing font assignments are unchanged.
+- Expanded [Animals](https://icons.notinferred.com/#category/ui-animals) to 30 drawings in five groups. The UI pack adds 17 animals. Bird and Fish still appear in Nature.
+
 - Added 56 electronics controls and an Electronics category covering components, circuits, digital logic, embedded systems, PCB layout and bench instruments. Compatible names include `and-gate`, `npn-transistor` and `operational-amplifier`.
 - Ranked complete phrases for compatible names and whole words at the start of displayed control titles ahead of partial matches. Search for `OR` or `OR gate` to see OR before NOR and XOR, or `logic gates` to see all eight gates.
 - Added 39 networking controls for wireless and mobile settings, wired links, routing, topology, diagnostics and security. Shield key has a compact drawing through 18 px.
 - Grouped these drawings with existing controls in Networking & sync. The category includes Network switch, SIM card and Cell tower from the additional UI collection.
 - Added compatible names including `mobile-data` and `traceroute`. Use `vpn` for Globe shield and `shield-key` for credentials.
-- Cellular reception uses solid and dashed bars. Firewall now shows a flame above two rows of bricks. The released Signal drawing keeps its original proportions in versioned downloads. Existing font codepoints are unchanged.
+- Cellular reception uses solid and dashed bars. The released Signal drawing keeps its original proportions in versioned downloads. Existing font codepoints are unchanged.
 
 ## 0.1.0-next.1 · 2026-12-18
 

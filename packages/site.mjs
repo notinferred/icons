@@ -33,11 +33,13 @@ const archiveNames = {
 export async function packageSite(files, { gallery, packs }, deploy = false) {
   const { current, url } = await addDownloads(files, deploy)
   const icons = packs.find(p => p.kind === 'interface').icons
-  // The 0.1.0-next.1 archives end at U+E1FF. Later assignments exist only in the working catalog.
+  // The preview ends at U+E1FF. Additional UI drawings have no font assignments.
   const points = JSON.parse(read('packages/font/codepoints.json'))
-  const sourceOnly = current.versions.core === '0.1.0-next.1'
-    ? Object.keys(icons).filter(id => parseInt(points[id], 16) > 0xe1ff).map(id => 'interface/' + id)
-    : []
+  const previewAnimals = new Set('cat butterfly turtle hippo worm dog horse spider cow frog otter'.split(' '))
+  const sourceOnly = current.versions.core === '0.1.0-next.1' ? gallery.filter(i => {
+    if (i.pack === 'interface') return parseInt(points[i.id], 16) > 0xe1ff
+    return i.pack === 'ui' && i.theme === 'animals' && !previewAnimals.has(i.id)
+  }).map(keyOf) : []
   const icon = id => toSvg('interface', icons[id]).replace('<svg ', '<svg aria-hidden="true" width="16" height="16" ')
   const byId = new Map(packages.map(p => [p.id, p]))
   const controls = collections.map(([label, ids]) => {

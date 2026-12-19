@@ -14,14 +14,14 @@ const ui = packs.find(p => p.kind === 'ui')
 const rows = new Map(controls.items.map(item => [item.id, item]))
 const chosen = id => rows.get(id).drawing
 
-test('every UI Awesome name resolves once, with all Material aliases and no other collections', () => {
+test('each UI name resolves once and all Material aliases still resolve', () => {
   assert.equal(controls.version, '2.0.0')
   assert.equal(Object.keys(controls.themes).length, 25)
-  assert.equal(rows.size, 963)
+  assert.equal(rows.size, 980)
   assert.equal(rows.size, controls.items.length)
   assert.equal(Object.keys(controls.material).length, 1128)
   assert.deepEqual(packs.map(p => p.kind), ['interface', 'core', 'extra', 'tools', 'ui'])
-  assert.equal(Object.keys(ui.icons).length, 597)
+  assert.equal(Object.keys(ui.icons).length, 614)
   assert.equal(Object.keys(ui.aliases).length, 366)
   assert.deepEqual(new Set(Object.keys(weights)), new Set(rows.keys()))
   assert.equal(new Set(ui.solid).size, ui.solid.length)
@@ -43,6 +43,21 @@ test('every UI Awesome name resolves once, with all Material aliases and no othe
       assert.equal(ui.icons[i.id], weights[i.id].standard ?? i.drawing.d)
       assert.equal(ui.solid.includes(i.id), !!weights[i.id].standard)
     }
+  }
+})
+
+test('Animals lists every animal once and shares Bird and Fish with Nature', () => {
+  const category = id => categories.categories.find(c => c.id === id)
+  const animals = category('ui-animals')
+  const nature = category('ui-nature')
+  const shared = ['ui/bird', 'interface/fish']
+  const own = controls.items.filter(i => i.group === 'animals').map(i => 'ui/' + i.id)
+  assert.equal(animals.items.length, 30)
+  assert.deepEqual(new Set(animals.items), new Set([...own, ...shared]))
+  assert.deepEqual(animals.sections.flatMap(s => s.items), animals.items)
+  for (const key of shared) assert.ok(nature.items.includes(key))
+  for (const [id, term] of Object.entries({ rabbit: 'bunny', chicken: 'hen', deer: 'stag', bee: 'pollinator' })) {
+    assert.ok(categories.keywords['ui/' + id].split(' ').includes(term), term)
   }
 })
 
@@ -199,6 +214,17 @@ test('networking joins the core and UI collections under searchable tasks', () =
   assert.ok(!searchTerms('interface/shield-key').includes('vpn'))
   const globe = chosen('travel-explore').d.split('M13.25 16.5a')[0]
   assert.ok(core['globe-lock'].startsWith(globe))
+})
+
+test('search distinguishes masonry, network firewalls and the two keyhole drawings', () => {
+  for (const [phrase, id] of [['wall', 'bricks'], ['brick wall', 'bricks'], ['key hole', 'keyhole'],
+    ['shield wall', 'shield-wall'], ['circle keyhole', 'circle-keyhole']]) {
+    const hits = gallery.filter(i => i.pack === 'interface')
+      .map(i => ({ ...i, search: searchTerms('interface/' + i.id) }))
+      .filter(i => i.search.includes(phrase))
+      .sort((a, b) => searchRank(a, phrase) - searchRank(b, phrase))
+    assert.equal(hits[0].id, id, phrase)
+  }
 })
 
 test('network controls match complete phrases for connection states and management', () => {

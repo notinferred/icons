@@ -232,6 +232,7 @@
         "interface/key-plus",
         "interface/key-off",
         "interface/keyhole",
+        "interface/circle-keyhole",
         "interface/security-key",
         "interface/shield-alert",
         "interface/shield-x",
@@ -258,7 +259,8 @@
         "interface/globe-shield",
         "interface/shield-key",
         "interface/globe-lock",
-        "interface/firewall"
+        "interface/firewall",
+        "interface/shield-wall"
       ]
     },
     {
@@ -576,6 +578,7 @@
         "interface/globe-shield",
         "interface/shield-key",
         "interface/firewall",
+        "interface/shield-wall",
         "interface/shield-lock",
         "interface/shield-check",
         "interface/shield-alert",
@@ -707,6 +710,7 @@
             "interface/globe-shield",
             "interface/shield-key",
             "interface/firewall",
+            "interface/shield-wall",
             "interface/shield-lock",
             "interface/shield-check",
             "interface/shield-alert",
@@ -1089,6 +1093,7 @@
         "interface/rocket",
         "interface/pipeline",
         "interface/construction",
+        "interface/bricks",
         "interface/test-tube",
         "interface/flask",
         "interface/bolt",
@@ -3476,7 +3481,7 @@
     "interface/key-plus": "new credential generate",
     "interface/key-square": "ssh key secure shell square bow",
     "interface/keyboard": "shortcuts type hotkeys",
-    "interface/keyhole": "private encrypted",
+    "interface/keyhole": "private encrypted lock opening",
     "interface/landmark": "bank government university",
     "interface/languages": "translate language locale international",
     "interface/layout-dashboard": "overview widgets tiles",
@@ -3869,7 +3874,7 @@
     "interface/globe-off": "no internet offline internet off network unavailable internet disconnected wan",
     "interface/globe-shield": "vpn virtual private network secure tunnel encrypted remote access vpn connection vpn tunnel world shield globe protection secure connection network security",
     "interface/shield-key": "shield key secure credentials key protection access key",
-    "interface/firewall": "network security access control rules filter allow block ports firewall rules network firewall packet filter brick wall flame",
+    "interface/firewall": "network security access control rules filter allow block ports firewall rules network firewall packet filter flame",
     "interface/server": "dns server host nameserver",
     "interface/resistor": "resistance ohm fixed resistor passive component",
     "interface/potentiometer": "variable resistor adjustable resistor trimmer pot wiper",
@@ -3929,7 +3934,10 @@
     "interface/soldering-iron": "solder rework soldering station heated tip",
     "interface/bug": "debug firmware firmware debugging",
     "interface/usb": "usb connector usb plug",
-    "interface/layers": "pcb layers copper layers layer stack board layers"
+    "interface/layers": "pcb layers copper layers layer stack board layers",
+    "interface/circle-keyhole": "round keyhole circled keyhole circle key hole privacy",
+    "interface/shield-wall": "shield wall perimeter defense barrier network protection",
+    "interface/bricks": "brick wall bricks brickwork masonry construction building block partition"
   },
   "related": [
     [
@@ -4511,6 +4519,20 @@
       "interface/test-point",
       "interface/bench-supply",
       "interface/soldering-iron"
+    ],
+    [
+      "interface/keyhole",
+      "interface/circle-keyhole",
+      "interface/lock-keyhole"
+    ],
+    [
+      "interface/bricks",
+      "interface/firewall",
+      "interface/shield-wall"
+    ],
+    [
+      "interface/vault",
+      "interface/vault-backup"
     ]
   ]
 }
