@@ -173,6 +173,11 @@ test('catalog comparison adds only distinct UI drawings and round trips both ink
   await assert.rejects(restore(copy), /ink mode/)
 })
 
+function searchTerms(key) {
+  const drawing = gallery.find(i => i.pack + '/' + i.id === key)
+  return [drawing.id, drawing.name, ...drawing.aliases ?? [], categories.keywords[key]].join(' ').toLowerCase()
+}
+
 test('networking joins the core and UI collections under searchable tasks', () => {
   const { items, sections } = categories.categories.find(c => c.id === 'network')
   assert.deepEqual(sections.flatMap(s => s.items), items)
@@ -188,10 +193,37 @@ test('networking joins the core and UI collections under searchable tasks', () =
   for (const [id, term] of Object.entries(terms)) {
     const key = id.includes('/') ? id : 'interface/' + id
     assert.ok(items.includes(key), key)
-    const drawing = gallery.find(i => i.pack + '/' + i.id === key)
-    const words = [drawing.name, ...drawing.aliases ?? [], categories.keywords[key]].join(' ')
-    assert.ok(words.toLowerCase().includes(term), term)
+    assert.ok(searchTerms(key).includes(term), term)
   }
   const globe = chosen('travel-explore').d.split('M13.25 16.5a')[0]
   assert.ok(core['globe-lock'].startsWith(globe))
+})
+
+test('network controls match complete phrases for connection states and management', () => {
+  const phrases = {
+    wifi: ['Wi-Fi wireless network', 'Wi-Fi full'],
+    'wifi-off': ['Wi-Fi off', 'Wi-Fi disabled'],
+    'wifi-lock': ['Wi-Fi lock', 'secure Wi-Fi'],
+    'wifi-check': ['Wi-Fi connected', 'wifi connected'],
+    'wifi-alert': ['Wi-Fi alert', 'Wi-Fi limited'],
+    'wifi-x': ['Wi-Fi unavailable', 'Wi-Fi disconnected'],
+    'wifi-low': ['Wi-Fi low', 'weak Wi-Fi'],
+    'wifi-medium': ['Wi-Fi medium'],
+    'hotspot-off': ['mobile hotspot off', 'personal hotspot off'],
+    'signal-high': ['cellular signal high', 'cellular high'],
+    'signal-medium': ['cellular signal medium', 'cellular medium'],
+    'signal-low': ['cellular signal low', 'weak cellular signal'],
+    'signal-off': ['cellular signal off', 'cellular off'],
+    'signal-x': ['no cellular signal', 'no service'],
+    'arrow-up-down': ['cellular data on', 'mobile data on'],
+    'mobile-data-off': ['cellular data off', 'mobile data off'],
+    'ethernet-port-off': ['Ethernet off', 'Ethernet port disabled'],
+    'network-link-x': ['network link down'],
+    'network-search': ['network scan', 'network discovery'],
+    'network-cog': ['network management', 'network settings']
+  }
+  for (const [id, terms] of Object.entries(phrases)) {
+    const words = searchTerms('interface/' + id)
+    for (const term of terms) assert.ok(words.includes(term.toLowerCase()), term + ' → ' + id)
+  }
 })
