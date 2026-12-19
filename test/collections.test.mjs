@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { clean, controlTitles, searchRank, searchText } from '../preview/names.js'
+import { clean, controlTitles, searchRank, searchSections, searchText } from '../preview/names.js'
 import { collectLibrary } from '../collections/library.mjs'
 import { controlSvg } from '../collections/render.mjs'
 import { compareCatalogs, drawingKind, remember, restore } from '../lib/changes.mjs'
@@ -259,11 +259,21 @@ test('electronics collects components, embedded systems, PCB layout and bench in
 
 test('gate phrases and transistor types outrank partial matches', () => {
   const indexed = gallery.map(i => ({ ...i, search: searchText(i, categories.keywords[i.pack + '/' + i.id]) }))
-  for (const gate of ['and', 'nand', 'nor', 'or', 'xor', 'xnor', 'not', 'buffer']) {
-    const q = clean(gate + '  GATE')
-    const matches = indexed.filter(i => i.search.includes(q)).sort((a, b) => searchRank(a, q) - searchRank(b, q))
-    assert.equal(matches[0].id, 'logic-' + gate)
-    assert.ok(matches.slice(1).every(i => searchRank(i, q) > searchRank(matches[0], q)))
+  const gates = ['and', 'nand', 'nor', 'or', 'xor', 'xnor', 'not', 'buffer']
+  const expected = gates.map(gate => 'logic-' + gate).sort()
+  const { sections } = categories.categories.find(c => c.id === 'electronics')
+  for (const phrase of ['logic gate', 'logic gates']) {
+    assert.deepEqual(indexed.filter(i => i.search.includes(phrase)).map(i => i.id).sort(), expected)
+  }
+  for (const gate of gates) {
+    for (const q of [gate, clean(gate + '  GATE')]) {
+      const matches = indexed.filter(i => i.search.includes(q)).sort((a, b) => searchRank(a, q) - searchRank(b, q))
+      assert.equal(matches[0].id, 'logic-' + gate, q)
+      const key = 'interface/' + matches[0].id
+      const order = searchSections(sections, key, searchRank(matches[0], q))
+      assert.ok(order[0].items.includes(key), q)
+      assert.ok(matches.slice(1).every(i => searchRank(i, q) > searchRank(matches[0], q)), q)
+    }
   }
   for (const type of ['npn', 'pnp']) {
     const matches = indexed.filter(i => i.search.includes(type)).sort((a, b) => searchRank(a, type) - searchRank(b, type))
@@ -271,6 +281,12 @@ test('gate phrases and transistor types outrank partial matches', () => {
   }
   const or = indexed.find(i => i.id === 'logic-or')
   assert.ok(searchRank(or, 'or-gate') < searchRank(or, 'or gate'))
+  assert.ok(searchRank(or, 'or gate') < searchRank(or, 'or'))
+  assert.equal(searchSections(sections, 'interface/logic-or', searchRank(or, 'log')), sections)
+  assert.equal(sections[0].name, 'Components')
+  for (const [q, id] of [['or', 'oracle'], ['and', 'android'], ['not', 'not-equal']]) {
+    assert.ok(indexed.some(i => i.id === id && i.search.includes(q)), id)
+  }
   const github = indexed.find(i => i.sites?.includes('github.com'))
   assert.equal(searchRank(github, 'github.com'), searchRank(or, 'logic-or'))
 })

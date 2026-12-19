@@ -13,17 +13,29 @@ export const controlTitles = {
 
 export const clean = s => s.toLowerCase().trim().replace(/\s+/g, ' ')
 
+const controlTitle = i => i.pack === 'interface' ? controlTitles[i.id]?.toLowerCase() : undefined
 const words = alias => alias.replaceAll('-', ' ')
 
 export function searchText(i, terms = '') {
   const aliases = i.sites ?? i.aliases ?? []
-  return clean([i.id, i.name, ...aliases, terms, ...(i.aliases ?? []).map(words)].join(' '))
+  return clean([i.id, i.name, ...aliases, terms, ...(i.aliases ?? []).map(words), controlTitle(i)].join(' '))
 }
+
+const titleMatch = -2
 
 export function searchRank(i, q) {
   const name = i.name.toLowerCase()
-  if (i.id === q || name === q || (i.sites ?? i.aliases ?? []).includes(q)) return -3
+  if (i.id === q || name === q || (i.sites ?? i.aliases ?? []).includes(q)) return -4
   // An exact phrase such as “or gate” also occurs inside “nor gate”.
-  if (i.aliases?.some(alias => words(alias) === q)) return -2
+  if (i.aliases?.some(alias => words(alias) === q)) return -3
+  const title = controlTitle(i)
+  if (title === q || title?.startsWith(q + ' ')) return titleMatch
   return name.startsWith(q) || i.id.startsWith(q) ? -1 : i.search.includes(q) ? 0 : 1
+}
+
+// Keep the best named result visible even when an earlier section has a partial match.
+export function searchSections(sections, key, rank) {
+  if (!sections || rank > titleMatch) return sections
+  const first = sections.find(section => section.items.includes(key))
+  return first ? [first, ...sections.filter(section => section !== first)] : sections
 }

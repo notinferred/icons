@@ -1,4 +1,4 @@
-import { clean, controlTitles, searchRank, searchText } from './names.js'
+import { clean, controlTitles, searchRank, searchSections, searchText } from './names.js'
 import { drawingAtSize, smallLimit, splitInk, toSvg } from './lib/drawing.mjs'
 import { sameInk, sizePreview, widths } from './sizes.js'
 import { compareCatalogs, remember, restore, drawingKind, familyOf, keyOf } from './lib/changes.mjs'
@@ -366,8 +366,12 @@ function render() {
   const columns = Math.max(3, Math.floor((results.clientWidth + 6) / (innerWidth <= 540 ? 81 : innerWidth <= 1040 ? 90 : 97)))
   results.replaceChildren()
   if (family === 'dev-tools') group('Dev tools', 'dev-tools', filtered, pageSize)
-  else if (category) group(category.name, 'category', filtered, pageSize, category.sections)
-  else {
+  else if (category) {
+    const sections = q && filtered.length
+      ? searchSections(category.sections, keyOf(filtered[0]), rank(filtered[0], q))
+      : category.sections
+    group(category.name, 'category', filtered, pageSize, sections)
+  } else {
     const rows = [
       ['Interface', 'interface', 2],
       ['Websites', 'services', 4],
