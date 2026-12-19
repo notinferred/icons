@@ -230,7 +230,12 @@ if (downloads.current.versions.core === '0.1.0-next.1') {
   assert.ok(embedded.sourceOnly.includes('interface/resistor'))
   assert.ok(!embedded.sourceOnly.includes('interface/cpu'))
   assert.ok(!embedded.sourceOnly.includes('interface/wifi'))
-  assert.equal(Object.keys(ui.icons).length - embedded.sourceOnly.length, 512)
+  assert.ok(embedded.sourceOnly.includes('ui/rabbit'))
+  assert.ok(!embedded.sourceOnly.includes('ui/cat'))
+  assert.ok(!embedded.sourceOnly.includes('ui/bird'))
+  const pending = pack => embedded.sourceOnly.filter(key => key.startsWith(pack + '/')).length
+  assert.equal(Object.keys(ui.icons).length - pending('interface'), 512)
+  assert.equal(Object.keys(extension.icons).length - pending('ui'), 597)
 }
 assert.equal(Object.keys(packageSamples.examples).length, json('packages/manifest.json').packages.length)
 assert.match(read('lib/parts.mjs').toString(), /function interfaceParts/)

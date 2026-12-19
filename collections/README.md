@@ -2,6 +2,8 @@
 
 These [additional controls](https://icons.notinferred.com/#interface) use the same 24-unit grid as the core library. The UI drawings incorporate artwork and Material lookup names from UI Awesome 2.0.0, distributed with permission under AGPL-3.0-only.
 
+The Animals category also includes original drawings. Bird and Fish appear in both Animals and Nature with the same IDs.
+
 ## Using the files
 
 - **Standard** uses 1.6-unit rounded strokes. A drawing with solid details or transparent cutouts uses one expanded path. Each SVG inherits `currentColor`.

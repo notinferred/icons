@@ -11,6 +11,7 @@ test('the independent interface build matches the gallery and carries only inter
   assert.deepEqual(separate, [packs[0]])
   const { icons, aliases } = separate[0]
   assert.deepEqual(aliases, {
+    'brick-wall': 'bricks', 'key-hole': 'keyhole', 'wall': 'bricks',
     'and-gate': 'logic-and', 'bench-power-supply': 'bench-supply',
     'buffer-gate': 'logic-buffer', 'ic': 'integrated-circuit',
     'light-emitting-diode': 'led', 'logic-inverter': 'logic-not',

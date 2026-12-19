@@ -126,12 +126,15 @@ group('Key attachment', 'diagonal', 'Use the same lower-right key on each host. 
   state: 'passkey file-key private-key folder-key shield-key'
 })
 group('Lock', 'tall', 'Keep the case corners and shackle feet in place. Open one side for Unlock. Keep the keyhole stem centred in the case.', {
-  object: 'lock keyhole', state: 'lock-open lock-keyhole lock-check lock-off'
+  object: 'lock', state: 'lock-open lock-keyhole lock-check lock-off'
+})
+group('Keyhole', 'tall', 'Centre the round opening over the flared stem. Leave space below the stem when fitting it inside a circle.', {
+  object: 'keyhole', state: 'circle-keyhole'
 })
 group('Shield', 'tall', 'Keep the shoulder and lower point on the same axis. Centre the state above the taper. A slash may hide part of the border.', {
-  object: 'shield', state: 'shield-check shield-alert shield-x shield-minus shield-plus shield-off shield-lock'
+  object: 'shield', state: 'shield-check shield-alert shield-x shield-minus shield-plus shield-off shield-lock shield-wall'
 })
-group('Vault', 'square', 'Preserve the door and the wheel centre. Clear the door behind a backup arrow and check the hinge ends at actual size.', {
+group('Vault', 'square', 'Keep the hinges, door corners and wheel centre fixed. Space the spokes evenly. Clear the lower spokes where the backup arrow replaces them.', {
   detail: 'vault', state: 'vault-backup'
 })
 group('Codes', 'square', 'Treat gaps and marks as a pattern. Keep the finder squares, bar widths or grouped characters distinct from ordinary text.', {
@@ -277,8 +280,11 @@ group('Topology', 'square', 'Keep the corner nodes fixed. The mesh connects ever
 group('Network traffic', 'wide', 'Keep the bus and the shaft fixed when reversing the arrow. Mobile data off uses a rising slash to clear both opposing arrowheads.', {
   action: 'network-receive network-transmit ping', state: 'mobile-data-off packet-loss'
 })
-group('Traffic control', 'wide', 'Follow each branch from its source to the tip. Keep the forwarding path open through the barrier. Reduce the wall to two rows of bricks to fit the flame and join its base to the centre seam.', {
-  action: 'routing port-forwarding', detail: 'load-balancer firewall'
+group('Traffic control', 'wide', 'Follow each branch from its source to the tip. Keep the forwarding path open through the barrier.', {
+  action: 'routing port-forwarding', detail: 'load-balancer'
+})
+group('Brickwork', 'wide', 'Stagger the vertical joints one row at a time. Keep three bricks along the bottom. In Firewall, remove the top row to give the flame room above the wall.', {
+  object: 'bricks', detail: 'firewall'
 })
 group('Cloud', 'wide', 'Preserve the three lobes. Use the same baseline for enclosed signs. Open it when an arrow crosses the boundary.', {
   object: 'cloud', state: 'cloud-check cloud-x cloud-alert cloud-off cloud-download cloud-upload cloud-sync'
