@@ -40,7 +40,7 @@ const icon = toSvg(Bridge, { size: 16, title: 'Bridge' })
 const sport = toSvg(Skiing, { size: 24, color: 'navy' })
 ```
 
-The `0.1.0-next.1` core index has 512 controls. Local builds include the networking additions listed in the [changelog](../CHANGELOG.md). The separate `/ui` entry has 963 compatible names for 597 additional controls and 366 links to core modules. Importing `/ui/key` returns the same object or component as `/icons/key`. Material lookup names are in `/ui/material.json`. A standard UI drawing can be a stroked path or an expanded silhouette with transparent cutouts. Use the rendering helpers to preserve that distinction.
+The `0.1.0-next.1` core index has 512 controls. Local builds include the networking and electronics additions listed in the [changelog](../CHANGELOG.md). The separate `/ui` entry has 963 compatible names for 597 additional controls and 366 links to core modules. Importing `/ui/key` returns the same object or component as `/icons/key`. Material lookup names are in `/ui/material.json`. A standard UI drawing can be a stroked path or an expanded silhouette with transparent cutouts. Use the rendering helpers to preserve that distinction.
 
 ```js
 import { isIconName, loadIcon } from '@notinferred/icons-react/ui/dynamic'

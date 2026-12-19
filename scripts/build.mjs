@@ -154,7 +154,7 @@ if (!interfaceOnly) {
     files.set('research/' + file, read('research/' + file))
   }
   files.set('guide.css', read('preview/guide.css'))
-  for (const file of ['style.css', 'grid.css', 'grid.js', 'viewer.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2',
+  for (const file of ['style.css', 'grid.css', 'grid.js', 'viewer.js', 'names.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2',
     '_headers', '404.html']) files.set(file, read('preview/' + file))
   for (const file of ['lib/drawing.mjs', 'lib/parts.mjs', 'lib/changes.mjs', 'SOURCES.md', 'LICENSE', 'PRINCIPLES.md',
     'services.json', 'identity/notinferred.svg', 'identity/notinferred-reverse.svg',

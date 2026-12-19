@@ -1,3 +1,4 @@
+import { clean, controlTitles, searchRank, searchText } from './names.js'
 import { drawingAtSize, smallLimit, splitInk, toSvg } from './lib/drawing.mjs'
 import { sameInk, sizePreview, widths } from './sizes.js'
 import { compareCatalogs, remember, restore, drawingKind, familyOf, keyOf } from './lib/changes.mjs'
@@ -22,7 +23,7 @@ function link(text, href, download) {
   }
   return a
 }
-const label = i => i.pack === 'interface' ? i.name.charAt(0).toUpperCase() + i.name.slice(1) : i.name
+const label = i => i.pack === 'interface' ? controlTitles[i.id] ?? i.name.charAt(0).toUpperCase() + i.name.slice(1) : i.name
 const byKey = new Map(gallery.map(i => [keyOf(i), i]))
 const sectionOf = i => i.pack === 'ui' ? 'interface' : familyOf(i)
 const ui = gallery.filter(i => sectionOf(i) === 'interface')
@@ -51,16 +52,14 @@ const integrationTopics = ['alert-channels', 'monitoring', 'apis']
 const channels = categories.get('alert-channels')
 const featured = {
   all: [...integrationTopics, 'access', 'containers'],
-  interface: ['access', 'forms', 'documents', 'navigation', 'devices', 'network', 'editing'],
+  interface: ['access', 'forms', 'documents', 'navigation', 'devices', 'network', 'electronics', 'editing'],
   services: ['assistants', 'social', 'shopping', 'banking', 'productivity'],
   'dev-tools': [...integrationTopics, 'containers', 'source', 'languages']
 }
 const toolsFirst = 'linux windows firefox edge javascript bash powershell cplusplus java html5 css csharp safari kotlin'.split(' ')
 const developersFirst = 'services/docker interface/container services/kubernetes services/github services/claude tools/linux services/vscode tools/javascript services/podman services/gitlab tools/bash services/postgresql services/redis services/vercel services/cloudflare services/azure'.split(' ')
-const clean = s => s.toLowerCase().trim().replace(/\s+/g, ' ')
 for (const i of gallery) {
-  const terms = taxonomy.keywords[keyOf(i)] ?? ''
-  i.search = clean([i.id, i.name, ...i.sites ?? i.aliases ?? [], terms].join(' '))
+  i.search = searchText(i, taxonomy.keywords[keyOf(i)])
   i.categories = []
 }
 for (const c of categories.values()) {
@@ -231,10 +230,7 @@ function matches(i, q) {
 }
 
 function rank(i, q) {
-  if (q) {
-    if (i.id === q || i.name.toLowerCase() === q || (i.sites ?? i.aliases ?? []).includes(q)) return -2
-    return i.name.toLowerCase().startsWith(q) || i.id.startsWith(q) ? -1 : i.search.includes(q) ? 0 : 1
-  }
+  if (q) return searchRank(i, q)
   if (category) return category.items.indexOf(keyOf(i))
   if (family === 'dev-tools') {
     const pos = developersFirst.indexOf(keyOf(i))

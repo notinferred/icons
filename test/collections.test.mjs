@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { clean, controlTitles, searchRank, searchText } from '../preview/names.js'
 import { collectLibrary } from '../collections/library.mjs'
 import { controlSvg } from '../collections/render.mjs'
 import { compareCatalogs, drawingKind, remember, restore } from '../lib/changes.mjs'
@@ -175,7 +176,7 @@ test('catalog comparison adds only distinct UI drawings and round trips both ink
 
 function searchTerms(key) {
   const drawing = gallery.find(i => i.pack + '/' + i.id === key)
-  return [drawing.id, drawing.name, ...drawing.aliases ?? [], categories.keywords[key]].join(' ').toLowerCase()
+  return searchText(drawing, categories.keywords[key])
 }
 
 test('networking joins the core and UI collections under searchable tasks', () => {
@@ -226,4 +227,50 @@ test('network controls match complete phrases for connection states and manageme
     const words = searchTerms('interface/' + id)
     for (const term of terms) assert.ok(words.includes(term.toLowerCase()), term + ' → ' + id)
   }
+})
+
+test('electronics collects components, embedded systems, PCB layout and bench instruments', () => {
+  const { items, sections } = categories.categories.find(c => c.id === 'electronics')
+  assert.deepEqual(sections.flatMap(s => s.items), items)
+  for (const [id, title] of Object.entries(controlTitles)) {
+    assert.ok(searchTerms('interface/' + id).includes(clean(title)), title)
+  }
+  const phrases = {
+    potentiometer: 'variable resistor', 'capacitor-polarized': 'electrolytic capacitor',
+    led: 'light emitting diode', 'op-amp': 'operational amplifier', 'ui/breaker': 'circuit breaker',
+    'transistor-npn': 'npn transistor', 'transistor-pnp': 'pnp transistor',
+    'mosfet-n': 'n-channel mosfet', 'mosfet-p': 'p-channel mosfet',
+    'wire-junction': 'connected wires', 'wire-crossing': 'crossing wires',
+    cpu: 'microcontroller', 'chip-write': 'flash firmware', 'chip-read': 'read firmware',
+    'integrated-circuit': 'ic chip', 'pin-header': 'gpio pins', 'data-bus': 'data bus',
+    pcb: 'printed circuit board', 'pcb-pad': 'smd pad', 'pcb-via': 'place via',
+    'pcb-trace': 'route tracks', 'pcb-airwire': 'ratsnest', 'pcb-footprint': 'place footprint',
+    'copper-pour': 'copper pour', layers: 'pcb layers', 'ui/snap-grid': 'snap to grid',
+    'ui/square-wave': 'square wave', oscilloscope: 'scope', multimeter: 'dmm',
+    'logic-analyzer': 'logic analyser', 'bench-supply': 'dc supply',
+    'test-probe': 'test probe', 'soldering-iron': 'soldering iron'
+  }
+  for (const [id, phrase] of Object.entries(phrases)) {
+    const key = id.includes('/') ? id : 'interface/' + id
+    assert.ok(items.includes(key), key)
+    assert.ok(searchTerms(key).includes(phrase), phrase)
+  }
+})
+
+test('gate phrases and transistor types outrank partial matches', () => {
+  const indexed = gallery.map(i => ({ ...i, search: searchText(i, categories.keywords[i.pack + '/' + i.id]) }))
+  for (const gate of ['and', 'nand', 'nor', 'or', 'xor', 'xnor', 'not', 'buffer']) {
+    const q = clean(gate + '  GATE')
+    const matches = indexed.filter(i => i.search.includes(q)).sort((a, b) => searchRank(a, q) - searchRank(b, q))
+    assert.equal(matches[0].id, 'logic-' + gate)
+    assert.ok(matches.slice(1).every(i => searchRank(i, q) > searchRank(matches[0], q)))
+  }
+  for (const type of ['npn', 'pnp']) {
+    const matches = indexed.filter(i => i.search.includes(type)).sort((a, b) => searchRank(a, type) - searchRank(b, type))
+    assert.equal(matches[0].id, 'transistor-' + type)
+  }
+  const or = indexed.find(i => i.id === 'logic-or')
+  assert.ok(searchRank(or, 'or-gate') < searchRank(or, 'or gate'))
+  const github = indexed.find(i => i.sites?.includes('github.com'))
+  assert.equal(searchRank(github, 'github.com'), searchRank(or, 'logic-or'))
 })

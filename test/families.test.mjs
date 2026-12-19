@@ -189,3 +189,38 @@ test('links, topology and management controls keep their nodes and modifiers', (
   const head = id => ui[id].slice(-3).map(([, x, y]) => [x, y])
   assert.deepEqual(head('network-receive'), head('network-transmit').map(([x, y]) => [x, 16.5 - y]))
 })
+
+test('each inverted gate replaces only the output lead and every exclusive gate adds one input arc', () => {
+  const inversion = segments('M15 12h1.25M16.25 12a2.375 2.375 0 1 0 4.75 0 2.375 2.375 0 1 0-4.75 0ZM21 12h1')
+  for (const [plain, inverted] of [['buffer', 'not'], ['and', 'nand'], ['or', 'nor'], ['xor', 'xnor']]) {
+    const body = ui['logic-' + plain].slice(0, -2)
+    endsWith(segments('M15 12h7'), 'logic-' + plain)
+    assert.deepEqual(ui['logic-' + inverted], [...body, ...inversion])
+  }
+  const or = ui['logic-or'].slice(0, -2)
+  startsWith([...or, ...segments('M3 5.5q4 6.5 0 13')], 'logic-xor', 'logic-xnor')
+})
+
+test('the emitter arrow reverses on its lead and only the P-channel gate has a bubble', () => {
+  const base = ui['transistor-npn'].slice(0, -3)
+  startsWith(base, 'transistor-pnp')
+  const [[, x, y], [, endX, endY]] = base.slice(-3)
+  for (const type of ['npn', 'pnp']) {
+    const [[, left], [, px, py], [, right]] = ui['transistor-' + type].slice(-3)
+    assert.equal((px - x) * (endY - y), (py - y) * (endX - x))
+    assert.ok(type === 'npn' ? px > Math.max(left, right) : px < Math.min(left, right))
+  }
+  endsWith(ui['mosfet-n'].slice(2), 'mosfet-p')
+  assert.equal(ui['mosfet-n'].filter(([op]) => op === 'A').length, 0)
+  assert.equal(ui['mosfet-p'].filter(([op]) => op === 'A').length, 2)
+})
+
+test('circuit states keep their contacts, packages, terminals and enclosures', () => {
+  startsWith(ui['switch-closed'].slice(0, -2), 'switch-open')
+  startsWith(ui['chip-read'].slice(0, -5), 'chip-write')
+  startsWith(ui['voltage-source'].slice(0, 8), 'current-source', 'ac-source')
+  startsWith(ui.oscilloscope.slice(0, -3), 'logic-analyzer')
+  startsWith(ui['copper-pour'].slice(0, -6), 'pcb-keepout')
+  startsWith(ui['pcb-trace'].slice(0, 4), 'pcb-airwire')
+  endsWith(ui['pcb-trace'].slice(-4), 'pcb-airwire')
+})

@@ -376,3 +376,48 @@ group('Gauge', 'circle', 'Keep the needle clear of the ticks and the flat base. 
 group('Calculation', 'tall', 'Keep repeated keys evenly spaced. Align the division dots on the same axis and preserve the direction of the sigma corners.', {
   action: 'sigma divide', detail: 'calculator'
 })
+group('Passive components', 'axis', 'Keep the leads on one axis. Space parallel plates and windings evenly. Put the polarity mark beside the straight plate and the wiper on the resistor.', {
+  object: 'resistor capacitor inductor crystal fuse', detail: 'potentiometer capacitor-polarized transformer'
+})
+group('Diodes', 'wide', 'Point the triangle at the cathode bar. Keep the light arrows clear of the diode and pointing away from it.', {
+  object: 'diode', detail: 'led'
+})
+group('Bipolar transistors', 'tall', 'Keep the base and both branches fixed. Centre the arrow on the emitter. Point away from the base for NPN and towards it for PNP.', {
+  detail: 'transistor-npn transistor-pnp'
+})
+group('MOS transistors', 'tall', 'Keep the gate separate from the channel. In the simplified CMOS convention only the P-channel device has an input bubble.', {
+  detail: 'mosfet-n mosfet-p'
+})
+group('Circuit sources', 'circle', 'Keep the two vertical leads and circle fixed. Separate the polarity marks and keep the arrow or waveform clear of the rim.', {
+  object: 'voltage-source current-source ac-source'
+})
+group('Circuit connections', 'axis', 'Keep both switch contacts open in the centre and move only the blade. Use a solid dot for a junction and leave air above and below a crossing.', {
+  object: 'ground wire-junction wire-crossing', state: 'switch-open switch-closed'
+})
+group('Logic gates', 'wide', 'Keep the body and leads in place when adding an output bubble. Give the exclusive inputs a second parallel curve and keep the space between the curves open.', {
+  object: 'logic-buffer logic-and logic-or logic-xor', detail: 'logic-not logic-nand logic-nor logic-xnor'
+})
+group('Signal blocks', 'wide', 'Align the input and output leads. Keep the amplifier polarity marks separate, the selector below the multiplexer and the clock wedge open.', {
+  detail: 'op-amp multiplexer flip-flop'
+})
+group('Chip packages', 'tall', 'Match the opposite rows of pins. Keep each arrow within the package and reverse only the arrow when switching between reading and writing.', {
+  object: 'integrated-circuit', action: 'chip-read chip-write'
+})
+group('Pins and buses', 'wide', 'Use equal pitch for the contacts. Keep the bus straight and meet it with parallel diagonal branches.', {
+  object: 'pin-header data-bus'
+})
+group('Board layout', 'square', 'Keep surface pads free of holes. A via has an open drill inside a copper ring. Preserve the outline when marking a zone to avoid.', {
+  object: 'pcb-pad pcb-via pcb-footprint test-point', detail: 'pcb copper-pour pcb-keepout'
+})
+group('Board routing', 'diagonal', 'Keep both endpoints fixed when routing an airwire. Use 45° bends and keep paired traces parallel.', {
+  object: 'pcb-airwire differential-pair', action: 'pcb-trace'
+})
+group('Bench instruments', 'wide', 'Keep controls apart from the display. Compare the curved and stepped traces at 16 px inside the same enclosure.', {
+  detail: 'oscilloscope logic-analyzer multimeter bench-supply'
+})
+group('Bench tools', 'diagonal', 'Align the grip and tip. Distinguish the heated barrel and taper from the thin probe needle.', {
+  object: 'test-probe soldering-iron'
+})
+group('Waveforms', 'wide', 'Keep the centre crossing level with both ends. Leave a point on each turn of the triangle wave and a smooth crest on the sine wave.', {
+  object: 'sine-wave triangle-wave'
+})

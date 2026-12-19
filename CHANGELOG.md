@@ -4,6 +4,9 @@
 
 ## Unreleased
 
+- Added 56 electronics controls and an Electronics category covering components, circuits, digital logic, embedded systems, PCB layout and bench instruments. Compatible names include `and-gate`, `npn-transistor` and `operational-amplifier`.
+- Ranked complete phrases for compatible names ahead of partial matches in gallery search. For example, `or gate` now puts OR before NOR and XOR.
+
 - Added 38 networking controls for wireless and mobile settings, wired links, routing, topology, diagnostics and security. Shield key has a compact drawing through 18 px.
 - Grouped these drawings with existing controls in Networking & sync. The category includes Network switch, SIM card and Cell tower from the additional UI collection.
 - Added compatible names including `vpn`, `mobile-data` and `traceroute`. Existing names, font codepoints and versioned downloads are unchanged.
