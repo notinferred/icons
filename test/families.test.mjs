@@ -164,9 +164,14 @@ test('reception levels keep the active bands and bars in place', () => {
   endsWith(ui.wifi.slice(4), 'wifi-low')
   endsWith(ui.wifi.slice(2), 'wifi-medium')
   for (const [i, level] of ['low', 'medium', 'high'].entries()) {
-    startsWith(ui.signal.slice(0, 2 * (i + 1)), 'signal-' + level)
+    const active = ui.signal.slice(0, 2 * (i + 1))
+    const inactive = [9, 14, 19].slice(i).flatMap((x, j) =>
+      Array.from({ length: i + j + 2 }, (_, k) =>
+        [['M', x, 20 - 5 * k], ['L', x, 18.5 - 5 * k]]).flat())
+    assert.deepEqual(ui['signal-' + level], [...active, ...inactive])
   }
   startsWith(ui.signal, 'signal-x')
+  assert.deepEqual(ui['signal-off'].slice(2, 4), ui.signal.slice(0, 2))
   startsWith(ui.wifi.slice(0, 2), 'wifi-lock')
   startsWith(ui['wifi-lock'].slice(0, 9), 'wifi-alert', 'wifi-check', 'wifi-x')
   endsWith(ui['user-lock'].slice(8), 'wifi-lock', 'globe-lock')
@@ -176,7 +181,8 @@ test('reception levels keep the active bands and bars in place', () => {
 })
 
 test('links, topology and management controls keep their nodes and modifiers', () => {
-  startsWith(ui['network-link'].slice(0, 8), 'gateway', 'network-link-x')
+  startsWith(ui['network-link'].slice(0, 8), 'gateway', 'network-link-x', 'network-lock')
+  assert.deepEqual(ui['network-lock'].slice(8, 12), segments('M6.4 12h1.35M16.25 12h1.35'))
   assert.deepEqual(ui['network-link-off'].slice(2, 10), ui['network-link'].slice(0, 8))
   startsWith(ui['network-ring'], 'network-mesh')
   startsWith(ui['network-ring'].slice(0, 20), 'vlan')

@@ -44,7 +44,7 @@ test('the independent interface build matches the gallery and carries only inter
     'thumb-up': 'thumbs-up', 'traceroute': 'waypoints',
     'trash-2': 'trash', 'trash-can': 'trash', 'triangle-alert': 'alert-triangle',
     'unlock': 'lock-open', 'user-circle': 'circle-user', 'video-camera-slash': 'video-off',
-    'vpn': 'shield-key', 'wifi-secure': 'wifi-lock', 'x-circle': 'circle-x'
+    'vpn': 'network-lock', 'wifi-secure': 'wifi-lock', 'x-circle': 'circle-x'
   })
   for (const [id, target] of Object.entries(aliases)) {
     assert.ok(icons[target])

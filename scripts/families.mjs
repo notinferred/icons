@@ -265,11 +265,11 @@ group('Wireless signal', 'wide', 'Keep an even progression from the source to th
 group('Wi-Fi', 'wide', 'A continuous band shows a level of reception. Leave the ends of weaker bands in place. For a badge, interrupt the lower waves and move the dot left to clear the padlock.', {
   object: 'wifi', state: 'wifi-low wifi-medium wifi-check wifi-lock wifi-alert wifi-x wifi-off'
 })
-group('Cellular signal', 'square', 'Keep active bars on the baseline. Mark the ends of inactive bars with dots at a 4.5-unit pitch so adjacent dots have the same weight at 16 px.', {
+group('Cellular signal', 'square', 'Keep all four columns on one baseline. Use a solid stroke for each active bar. Stack equal dashes at a five-unit pitch so the rising shape stays visible at low reception.', {
   object: 'signal', state: 'signal-low signal-medium signal-high signal-x signal-off'
 })
-group('Network links', 'wide', 'Keep the two endpoints open and on the centre axis. The gateway joins both sides. A failed link leaves room for a cross between them.', {
-  object: 'network-link gateway', state: 'network-link-x network-link-off'
+group('Network links', 'wide', 'Keep both endpoints open on the centre axis. Interrupt the link for a cross or a lock. Narrow the lock to fit the terminals and meet both sides of its case.', {
+  object: 'network-link gateway', state: 'network-link-x network-link-off network-lock'
 })
 group('Topology', 'square', 'Keep the corner nodes fixed. The mesh connects every pair. Separate the two segments of the virtual LAN with a dashed boundary.', {
   detail: 'network-ring network-mesh vlan'
@@ -277,7 +277,7 @@ group('Topology', 'square', 'Keep the corner nodes fixed. The mesh connects ever
 group('Network traffic', 'wide', 'Keep the bus and the shaft fixed when reversing the arrow. Mobile data off uses a rising slash to clear both opposing arrowheads.', {
   action: 'network-receive network-transmit ping', state: 'mobile-data-off packet-loss'
 })
-group('Traffic control', 'wide', 'Follow each branch from its source to the tip. Keep the arrowheads clear of each other and leave the forwarding path open through the barrier.', {
+group('Traffic control', 'wide', 'Follow each branch from its source to the tip. Keep the forwarding path open through the barrier. Reduce the wall to two rows of bricks to fit the flame and join its base to the centre seam.', {
   action: 'routing port-forwarding', detail: 'load-balancer firewall'
 })
 group('Cloud', 'wide', 'Preserve the three lobes. Use the same baseline for enclosed signs. Open it when an arrow crosses the boundary.', {

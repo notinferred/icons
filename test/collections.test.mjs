@@ -184,7 +184,7 @@ test('networking joins the core and UI collections under searchable tasks', () =
   assert.deepEqual(sections.flatMap(s => s.items), items)
   const terms = {
     'wifi-lock': 'wi-fi', 'signal-low': 'cellular', 'arrow-up-down': 'mobile data',
-    'mobile-data-off': 'mobile data off', hotspot: 'tethering', 'shield-key': 'vpn',
+    'mobile-data-off': 'mobile data off', hotspot: 'tethering', 'network-lock': 'vpn', 'shield-key': 'credentials',
     router: 'access point', 'ui/network-switch': 'switching', 'ui/sim-card': 'mobile data',
     'ui/cell-tower': 'cellular', 'ui/plane': 'airplane mode', 'ui/hub': 'star topology',
     'ethernet-port': 'rj45', 'ui/travel-explore': 'dns lookup', waypoints: 'traceroute',
@@ -196,6 +196,7 @@ test('networking joins the core and UI collections under searchable tasks', () =
     assert.ok(items.includes(key), key)
     assert.ok(searchTerms(key).includes(term), term)
   }
+  assert.ok(!searchTerms('interface/shield-key').includes('vpn'))
   const globe = chosen('travel-explore').d.split('M13.25 16.5a')[0]
   assert.ok(core['globe-lock'].startsWith(globe))
 })
@@ -219,6 +220,8 @@ test('network controls match complete phrases for connection states and manageme
     'arrow-up-down': ['cellular data on', 'mobile data on'],
     'mobile-data-off': ['cellular data off', 'mobile data off'],
     'ethernet-port-off': ['Ethernet off', 'Ethernet port disabled'],
+    'network-lock': ['VPN connection', 'virtual private network', 'secure tunnel'],
+    firewall: ['firewall rules', 'network firewall'],
     'network-link-x': ['network link down'],
     'network-search': ['network scan', 'network discovery'],
     'network-cog': ['network management', 'network settings']

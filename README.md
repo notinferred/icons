@@ -11,7 +11,7 @@
 
 [Gallery](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
 
-**2,438 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 47 compact drawings.
+**2,439 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 47 compact drawings.
 
 ## Get started
 
@@ -61,7 +61,7 @@ The counts describe this source tree. For unreleased controls, run `npm run prev
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
-| [Interface](https://icons.notinferred.com/#interface) | 606 | 19.9 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
+| [Interface](https://icons.notinferred.com/#interface) | 607 | 20.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
 | [Additional controls](https://icons.notinferred.com/#interface) | 597 | 135.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-ui.zip) · [JSON](https://icons.notinferred.com/ui.json) |
 | [Core websites](https://icons.notinferred.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
 | Extra websites | 834 | 168.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
@@ -69,17 +69,17 @@ The counts describe this source tree. For unreleased controls, run `npm run prev
 
 The two website collections cover 1,006 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
-[Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). Each of the 606 core controls has a keyline, family notes, measured spacing and results at eight sizes. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
+[Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). Each of the 607 core controls has a keyline, family notes, measured spacing and results at eight sizes. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
 
 ## Additional UI drawings
 
-The optional UI pack adds 597 drawings to the 606 core controls. Browse [Skiing](https://icons.notinferred.com/#ui/skiing), [Bridge](https://icons.notinferred.com/#ui/bridge) and [Hand pointer](https://icons.notinferred.com/#ui/hand-pointer) alongside their related controls. The full downloads also accept 366 names linked to core drawings, including [Key](https://icons.notinferred.com/#interface/key).
+The optional UI pack adds 597 drawings to the 607 core controls. Browse [Skiing](https://icons.notinferred.com/#ui/skiing), [Bridge](https://icons.notinferred.com/#ui/bridge) and [Hand pointer](https://icons.notinferred.com/#ui/hand-pointer) alongside their related controls. The full downloads also accept 366 names linked to core drawings, including [Key](https://icons.notinferred.com/#interface/key).
 
 For all 963 names in one ZIP, choose [Standard](https://icons.notinferred.com/icons-ui-standard.zip), [Regular](https://icons.notinferred.com/icons-ui-regular.zip), [Bold](https://icons.notinferred.com/icons-ui-bold.zip) or [Editable](https://icons.notinferred.com/icons-ui-editable.zip). Each includes the same 1,128 Material name mappings. See the [format and source notes](collections/README.md) for paths, aliases and stroke settings.
 
 ## Find related drawings
 
-[Networking & sync](https://icons.notinferred.com/#category/network) groups Wi-Fi and mobile settings, hardware, topology, routing, diagnostics and security. Search for the task or protocol. For example, `VPN` finds Shield key, `traceroute` finds Waypoints and `DNS lookup` finds Travel explore. The category ZIP keeps the core and additional UI drawings in their own folders.
+[Networking & sync](https://icons.notinferred.com/#category/network) groups Wi-Fi and mobile settings, hardware, topology, routing, diagnostics and security. Search for the task or protocol. For example, `VPN` finds Network lock, `traceroute` finds Waypoints and `DNS lookup` finds Travel explore. The category ZIP keeps the core and additional UI drawings in their own folders.
 
 **Electronics** groups components, circuits, digital logic, embedded systems, PCB layout and bench instruments. In the local gallery, search for `NPN transistor`, `XOR gate`, `flash firmware`, `SMD pad` or `logic analyzer`. These controls help people choose parts and tools. Use a schematic library for electrical symbols with pin assignments.
 

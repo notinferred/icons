@@ -604,5 +604,6 @@
   "triangle-wave": "e25a",
   "voltage-source": "e25b",
   "wire-crossing": "e25c",
-  "wire-junction": "e25d"
+  "wire-junction": "e25d",
+  "network-lock": "e25e"
 }

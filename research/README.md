@@ -4,7 +4,7 @@ Keep 16 px for ordinary controls and 18 px for an item header. Use 14 px for sim
 
 Read [The space inside an icon](https://icons.notinferred.com/research/construction/) for the construction study, measured gaps, corners and separate rules for website and tool marks.
 
-The first study measured 439 drawings. We used those findings to redraw families and fill coverage gaps. The [follow-up](https://icons.notinferred.com/research/#optical-sizing) measures all 606 current controls. [Inspect any control on the grid](https://icons.notinferred.com/grid/#passkey).
+The first study measured 439 drawings. We used those findings to redraw families and fill coverage gaps. The [follow-up](https://icons.notinferred.com/research/#optical-sizing) measures all 607 current controls. [Inspect any control on the grid](https://icons.notinferred.com/grid/#passkey).
 
 ## What we tested
 
@@ -52,12 +52,12 @@ A fixed-width pen at 16 px almost doubled the flags, from 44 to 86. In a native 
 
 The current set uses a **1.6-unit stroke**. It scales with the icon. Twenty-one controls also have a compact drawing through 18 px. For example, the [six-dot timer](https://icons.notinferred.com/grid/#one-time-code) gains a little space between the marks. The [key attachment](https://icons.notinferred.com/grid/#file-key) keeps its steps and gives the host more room.
 
-We tested nine weights between 1.4 and 2.0 on all 606 controls. Each cell below shows the count at a pixel-aligned origin followed by the count across four positions. The latter includes the aligned origin and a half device pixel shift horizontally, vertically and in both directions. Each icon counts once per cell even if several positions fail. Results are for 1×.
+We tested nine weights between 1.4 and 2.0 on all 607 controls. Each cell below shows the count at a pixel-aligned origin followed by the count across four positions. The latter includes the aligned origin and a half device pixel shift horizontally, vertically and in both directions. Each icon counts once per cell even if several positions fail. Results are for 1×.
 
 | Size | 1.55 | 1.6 | 1.65 | 1.7 | 1.8 | 2 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 12 px | 183 / 322 | 161 / 303 | 173 / 318 | 177 / 322 | 161 / 305 | 166 / 308 |
-| 14 px | 6 / 114 | 0 / 105 | 13 / 115 | 18 / 112 | 35 / 131 | 32 / 137 |
+| 12 px | 183 / 321 | 161 / 302 | 173 / 317 | 177 / 321 | 161 / 304 | 166 / 307 |
+| 14 px | 6 / 118 | 0 / 109 | 13 / 119 | 18 / 116 | 35 / 132 | 32 / 138 |
 | 16 px | 5 / 25 | 0 / 27 | 2 / 25 | 1 / 25 | 8 / 33 | 11 / 44 |
 | 18 px | 0 / 5 | 0 / 5 | 0 / 5 | 0 / 4 | 0 / 5 | 1 / 18 |
 | 20 px | 0 / 4 | 0 / 3 | 1 / 2 | 1 / 2 | 1 / 4 | 4 / 14 |
@@ -83,7 +83,7 @@ For a row of three or more equal round details, estimate the coverage of the dar
 
 ## After the redraw
 
-The first two columns use the same 439 IDs on a 1× display with aligned origins. The third shows the 167 additions, including 38 networking and 56 electronics controls. The last compares all 606 using the standard drawing alone. A flag means that one or both browsers could not reproduce the number of pieces and openings at any of nine thresholds.
+The first two columns use the same 439 IDs on a 1× display with aligned origins. The third shows the 168 additions, including 39 networking and 56 electronics controls. The last compares all 607 using the standard drawing alone. A flag means that one or both browsers could not reproduce the number of pieces and openings at any of nine thresholds.
 
 | Size | Before | Revised | Added | Standard alone |
 | --- | --- | --- | --- | --- |

@@ -47,6 +47,12 @@ export function inspectGeometry({ stroke, paths }) {
 // are defining features in the aligned raster at the listed CSS widths.
 // "clear" probes measure transparency, "ink" probes measure opacity.
 export const details = {
+  'interface/network-lock': {
+    sizes: [14, 16, 18], shape: '2/4', clear: [[12, 7], [4.25, 12], [19.75, 12]]
+  },
+  'interface/firewall': {
+    sizes: [14, 16, 18], shape: '1/6', clear: [[12, 10], [4.75, 19], [12, 19], [19.25, 19]]
+  },
   'interface/logic-not': { sizes: [14, 16, 18], shape: '1/2', clear: [[18.625, 12]] },
   'interface/logic-nand': { sizes: [14, 16, 18], shape: '1/2', clear: [[18.625, 12]] },
   'interface/logic-nor': { sizes: [14, 16, 18], shape: '1/2', clear: [[18.625, 12]] },

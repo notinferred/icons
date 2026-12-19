@@ -7,9 +7,10 @@
 - Added 56 electronics controls and an Electronics category covering components, circuits, digital logic, embedded systems, PCB layout and bench instruments. Compatible names include `and-gate`, `npn-transistor` and `operational-amplifier`.
 - Ranked complete phrases for compatible names and whole words at the start of displayed control titles ahead of partial matches. Search for `OR` or `OR gate` to see OR before NOR and XOR, or `logic gates` to see all eight gates.
 
-- Added 38 networking controls for wireless and mobile settings, wired links, routing, topology, diagnostics and security. Shield key has a compact drawing through 18 px.
+- Added 39 networking controls for wireless and mobile settings, wired links, routing, topology, diagnostics and security. Shield key has a compact drawing through 18 px.
 - Grouped these drawings with existing controls in Networking & sync. The category includes Network switch, SIM card and Cell tower from the additional UI collection.
-- Added compatible names including `vpn`, `mobile-data` and `traceroute`. Existing names, font codepoints and versioned downloads are unchanged.
+- Added compatible names including `mobile-data` and `traceroute`. The `vpn` alias now opens Network lock. Use `shield-key` to keep the previous drawing.
+- Cellular reception uses solid and dashed bars. Firewall now shows a flame above two rows of bricks. The released Signal drawing keeps its original proportions in versioned downloads. Existing font codepoints are unchanged.
 
 ## 0.1.0-next.1 · 2026-12-18
 
