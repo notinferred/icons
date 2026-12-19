@@ -2,11 +2,12 @@ import { example } from './lib/examples.mjs'
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => Array.from(document.querySelectorAll(selector))
-const { names, examples } = JSON.parse($('#examples').textContent)
+const { names, examples, sourceOnly } = JSON.parse($('#examples').textContent)
 $('#examples').remove()
 const query = new URLSearchParams(location.search)
 const requested = query.get('icon')
-const key = Object.hasOwn(names, requested) ? requested : 'interface/key'
+const pending = sourceOnly.includes(requested)
+const key = !pending && Object.hasOwn(names, requested) ? requested : 'interface/key'
 const [family, id] = key.split('/')
 const item = { family, id, name: names[key] }
 const mark = family === 'services' || family === 'tools'
@@ -73,8 +74,9 @@ function show() {
     panel.querySelector('.mark-note').hidden = !withData
   }
   message.classList.remove('quiet')
-  message.textContent = requested && requested !== key
-    ? 'That drawing is unavailable. The examples below use Key.' : ''
+  message.textContent = pending
+    ? 'This drawing is available as an SVG. The current packages lack it, so these examples use Key.'
+    : requested && requested !== key ? 'That drawing is unavailable. The examples below use Key.' : ''
   if (fragment === 'archives') $('#archives').scrollIntoView()
 }
 

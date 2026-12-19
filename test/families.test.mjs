@@ -76,7 +76,7 @@ test('the keys share a stepped blade, a hole and one small modifier', () => {
   assert.deepEqual(ui['key-off'].slice(4, 7), hole)
   assert.deepEqual(ui['key-off'].slice(8, 13), blade.slice(1, 6))
   const small = ui['file-key'].slice(-10)
-  endsWith(small, 'passkey', 'private-key', 'folder-key')
+  endsWith(small, 'passkey', 'private-key', 'folder-key', 'shield-key')
   assert.deepEqual(ui['private-key'].slice(6, 10), ui.lock.slice(10, 14))
 })
 
@@ -113,6 +113,13 @@ test('off strokes cross the subject on a fixed diagonal or the exact diameter of
       startsWith([['M', 3, 21], ['L', 21, 3]], id)
       assert.deepEqual(path.slice(5, 10), ui.phone.slice(1, 6))
       assert.deepEqual(path.slice(-7, -1), ui.phone.slice(-9, -3))
+    } else if (id === 'mobile-data-off') {
+      // A descending slash cuts through both tips of the data arrows.
+      startsWith([['M', 3, 21], ['L', 21, 3]], id)
+      const base = ui['arrow-up-down']
+      assert.deepEqual(path.slice(3, 7), base.slice(1, 5))
+      assert.deepEqual(path.slice(8), base.slice(6))
+      assert.deepEqual([path[2], path[7]], [['M', 16.5, 12], ['M', 7.5, 12]])
     } else if (id === 'alarm-clock-off') {
       // The clock has an interior state slot. Covering the whole canvas
       // would run through one bell and almost parallel with a foot.
@@ -151,4 +158,34 @@ test('one-time code keeps the timer body and six separate dots', () => {
   assert.equal(centres.size, 6)
   assert.equal(columns.size, 3)
   assert.equal(rows.size, 2)
+})
+
+test('reception levels keep the active bands and bars in place', () => {
+  endsWith(ui.wifi.slice(4), 'wifi-low')
+  endsWith(ui.wifi.slice(2), 'wifi-medium')
+  for (const [i, level] of ['low', 'medium', 'high'].entries()) {
+    startsWith(ui.signal.slice(0, 2 * (i + 1)), 'signal-' + level)
+  }
+  startsWith(ui.signal, 'signal-x')
+  startsWith(ui.wifi.slice(0, 2), 'wifi-lock')
+  startsWith(ui['wifi-lock'].slice(0, 9), 'wifi-alert', 'wifi-check', 'wifi-x')
+  endsWith(ui['user-lock'].slice(8), 'wifi-lock', 'globe-lock')
+  endsWith(ui['server-alert'].slice(22), 'wifi-alert')
+  endsWith(ui['server-check'].slice(22), 'wifi-check')
+  endsWith(ui['server-x'].slice(22), 'wifi-x')
+})
+
+test('links, topology and management controls keep their nodes and modifiers', () => {
+  startsWith(ui['network-link'].slice(0, 8), 'gateway', 'network-link-x')
+  assert.deepEqual(ui['network-link-off'].slice(2, 10), ui['network-link'].slice(0, 8))
+  startsWith(ui['network-ring'], 'network-mesh')
+  startsWith(ui['network-ring'].slice(0, 20), 'vlan')
+  startsWith(ui.network.slice(0, 20), 'network-cog')
+  startsWith(ui['network-cog'].slice(0, 23), 'network-search')
+  endsWith(ui['user-round-cog'].slice(8), 'network-cog')
+  endsWith(ui['file-search'].slice(-6), 'network-search')
+  startsWith(ui.monitor, 'network-monitor')
+  startsWith(ui['network-receive'].slice(0, 10), 'network-transmit')
+  const head = id => ui[id].slice(-3).map(([, x, y]) => [x, y])
+  assert.deepEqual(head('network-receive'), head('network-transmit').map(([x, y]) => [x, 16.5 - y]))
 })

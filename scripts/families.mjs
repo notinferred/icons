@@ -122,8 +122,8 @@ group('Visibility', 'wide', 'Keep the eye line horizontal. Preserve the lens ope
 group('Key', 'diagonal', 'Preserve the swept bow, hole and stepped blade. Use the same upper-left sign position for add, remove and confirm. Mask only the part behind an off slash.', {
   object: 'key', state: 'key-square key-plus key-minus key-check key-off'
 })
-group('Key attachment', 'diagonal', 'Use the same lower-right key on all four hosts. In the compact drawing the blade shortens by 0.25 units. Open the host around the bow.', {
-  state: 'passkey file-key private-key folder-key'
+group('Key attachment', 'diagonal', 'Use the same lower-right key on each host. In the compact drawing the blade shortens by 0.25 units. Open the host around the bow.', {
+  state: 'passkey file-key private-key folder-key shield-key'
 })
 group('Lock', 'tall', 'Keep the case corners and shackle feet in place. Open one side for Unlock. Keep the keyhole stem centred in the case.', {
   object: 'lock keyhole', state: 'lock-open lock-keyhole lock-check lock-off'
@@ -217,7 +217,7 @@ group('Calendar', 'square', 'Keep both binding rings, header line and outer turn
   object: 'calendar', state: 'calendar-check calendar-plus calendar-minus calendar-x calendar-clock calendar-search', detail: 'calendar-days calendar-range'
 })
 group('Clock', 'circle', 'Keep the hands meeting on the pivot. Use one shortened rim for every lower-right modifier. Keep both ends of the rim clear.', {
-  object: 'clock history', state: 'clock-alert clock-check clock-x clock-plus clock-pause'
+  object: 'clock history latency', state: 'clock-alert clock-check clock-x clock-plus clock-pause'
 })
 group('Timer', 'timer', 'Keep the crown, side button and circle together. Allow the six dots room to separate in the compact drawing by enlarging both timer faces alike.', {
   object: 'timer', detail: 'one-time-code'
@@ -230,13 +230,13 @@ group('Duration', 'axis', 'Match the two halves. Show a deliberate crossing or a
 })
 
 group('Displays', 'wide', 'Keep the display corners even and the stand centred. Keep a narrow second device separate from the wide screen behind it.', {
-  object: 'monitor laptop', state: 'monitor-off', detail: 'devices'
+  object: 'monitor laptop', state: 'monitor-off network-monitor', detail: 'devices'
 })
 group('Handheld devices', 'tall', 'Use the height and width of the frame to distinguish devices. Keep the inset detail centred and separate from the edge.', {
   object: 'smartphone tablet watch mouse'
 })
 group('Connections', 'diagonal', 'Keep paired pins parallel. Align the wire to each connector and leave room for a slash or charge indicator.', {
-  object: 'plug usb cable ethernet-port', state: 'plug-off plug-zap'
+  object: 'plug usb cable ethernet-port ethernet-plug', state: 'plug-off plug-zap ethernet-port-off'
 })
 group('Keyboard', 'wide', 'Keep key rows straight and leave space for the long space bar. Drop a row in the compact drawing before reducing the gaps.', {
   detail: 'keyboard', state: 'keyboard-off'
@@ -257,16 +257,34 @@ group('Equipment', 'square', 'Check symmetry around the main support. Separate t
   detail: 'drone microscope solar-panel'
 })
 group('Globe', 'circle', 'Use the same ring as Circle. The longitude lines leave the poles at a clear angle. Near-parallel starts create a heavy patch. Keep the equator straight.', {
-  object: 'globe'
+  object: 'globe', state: 'globe-lock globe-off'
 })
 group('Wireless signal', 'wide', 'Keep an even progression from the source to the largest wave. Preserve air between successive bands and give the final dot enough ink.', {
-  object: 'wifi radio signal rss', state: 'wifi-off'
+  object: 'radio rss hotspot', state: 'hotspot-off'
+})
+group('Wi-Fi', 'wide', 'A continuous band shows a level of reception. Leave the ends of weaker bands in place. For a badge, interrupt the lower waves and move the dot left to clear the padlock.', {
+  object: 'wifi', state: 'wifi-low wifi-medium wifi-check wifi-lock wifi-alert wifi-x wifi-off'
+})
+group('Cellular signal', 'square', 'Keep active bars on the baseline. Mark the ends of inactive bars with dots at a 4.5-unit pitch so adjacent dots have the same weight at 16 px.', {
+  object: 'signal', state: 'signal-low signal-medium signal-high signal-x signal-off'
+})
+group('Network links', 'wide', 'Keep the two endpoints open and on the centre axis. The gateway joins both sides. A failed link leaves room for a cross between them.', {
+  object: 'network-link gateway', state: 'network-link-x network-link-off'
+})
+group('Topology', 'square', 'Keep the corner nodes fixed. The mesh connects every pair. Separate the two segments of the virtual LAN with a dashed boundary.', {
+  detail: 'network-ring network-mesh vlan'
+})
+group('Network traffic', 'wide', 'Keep the bus and the shaft fixed when reversing the arrow. Mobile data off uses a rising slash to clear both opposing arrowheads.', {
+  action: 'network-receive network-transmit ping', state: 'mobile-data-off packet-loss'
+})
+group('Traffic control', 'wide', 'Follow each branch from its source to the tip. Keep the arrowheads clear of each other and leave the forwarding path open through the barrier.', {
+  action: 'routing port-forwarding', detail: 'load-balancer firewall'
 })
 group('Cloud', 'wide', 'Preserve the three lobes. Use the same baseline for enclosed signs. Open it when an arrow crosses the boundary.', {
   object: 'cloud', state: 'cloud-check cloud-x cloud-alert cloud-off cloud-download cloud-upload cloud-sync'
 })
 group('Linked nodes', 'square', 'Place node centres first. End connecting lines on the rim of each node and leave its centre clear. Keep the arrow or off slash distinct.', {
-  detail: 'network waypoints webhook workflow binary-tree', state: 'webhook-off'
+  detail: 'network waypoints webhook workflow binary-tree', state: 'webhook-off network-cog network-search'
 })
 group('Anchor', 'tall', 'Preserve the eye and centre stem. Balance the flukes and stop the arms at equal heights.', {
   object: 'anchor'

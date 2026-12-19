@@ -98,7 +98,7 @@ The white lines show where to put the centre of the stroke. Blue marks the axes 
 | Square | From (3, 3) to (21, 21). Start each corner turn 3 units before the corner. | A circle and square of identical width make the square look larger. |
 | Landscape and portrait | Start at (2.5, 4) or (4, 2.5). Turn 2.5 units before the corner. | Keep the long edge on the circle’s outer line. Use the other dimension to show orientation. |
 | Page | From (4.5, 2.5) to (19.5, 21.5). Turn 2 units before the corners. | The 6 × 6 fold starts at x = 13.5 and stops at y = 8.5. Reserve it before placing a symbol. |
-| Diagonal | Use (3, 3) to (21, 21) for a full off slash. On Alarm clock off, use a 45° diameter inside the dial to preserve the bells and feet. Reverse the slope for rising marks. On Phone off, a rising slash crosses the grip and leaves both earpieces intact. | A constant angle and endpoints keep state changes steady. Cut the obscured strokes back from the slash. |
+| Diagonal | Use (3, 3) to (21, 21) for a full off slash. On Alarm clock off, use a 45° diameter inside the dial to preserve the bells and feet. Reverse the slope for rising marks. On Phone off, a rising slash crosses the grip and leaves both earpieces intact. On Mobile data off, it clears the two opposing arrowheads. | A constant angle and endpoints keep state changes steady. Cut the obscured strokes back from the slash. |
 | Inset | From 5.5 to 18.5 on the long axis | A chevron or a grip needs room around it. Keep opposite directions the same distance from centre. |
 | Axes | Begin at (12, 12) and balance the visible weight | For irregular subjects, keep the distinguishing tip or opening and let the body sit off centre when necessary. |
 

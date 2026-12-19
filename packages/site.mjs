@@ -33,6 +33,11 @@ const archiveNames = {
 export async function packageSite(files, { gallery, packs }, deploy = false) {
   const { current, url } = await addDownloads(files, deploy)
   const icons = packs.find(p => p.kind === 'interface').icons
+  // The 0.1.0-next.1 archives end at U+E1FF. Later assignments exist only in the working catalog.
+  const points = JSON.parse(read('packages/font/codepoints.json'))
+  const sourceOnly = current.versions.core === '0.1.0-next.1'
+    ? Object.keys(icons).filter(id => parseInt(points[id], 16) > 0xe1ff).map(id => 'interface/' + id)
+    : []
   const icon = id => toSvg('interface', icons[id]).replace('<svg ', '<svg aria-hidden="true" width="16" height="16" ')
   const byId = new Map(packages.map(p => [p.id, p]))
   const controls = collections.map(([label, ids]) => {
@@ -75,10 +80,11 @@ export async function packageSite(files, { gallery, packs }, deploy = false) {
   const names = Object.fromEntries(gallery.map(i => [keyOf(i), i.pack === 'interface'
     ? i.name[0].toUpperCase() + i.name.slice(1) : i.name]))
   const template = read('preview/packages.html').toString()
-  const data = JSON.stringify({ names, examples }).replaceAll('<', '\\u003c')
+  const data = JSON.stringify({ names, examples, sourceOnly }).replaceAll('<', '\\u003c')
   const values = { choices: controls, arrow: icon('chevron-down'), packages: panels, archives, examples: data }
   files.set('packages/index.html', template.replace(/<!-- (\w+) -->/g, (_, key) => values[key]))
   files.set('packages.css', read('preview/packages.css'))
   files.set('packages.js', read('preview/packages.js'))
   files.set('lib/examples.mjs', read('packages/examples.mjs'))
+  return sourceOnly
 }

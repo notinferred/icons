@@ -221,6 +221,13 @@ for (const name of readdirSync(new URL('../dist/packages/', import.meta.url))) {
 }
 const packageSamples = JSON.parse(packages.match(/id="examples" type="application\/json">(.+?)<\/script>/)[1])
 assert.deepEqual(Object.keys(packageSamples.names).sort(), [...keys].sort())
+assert.deepEqual(packageSamples.sourceOnly, embedded.sourceOnly)
+for (const key of embedded.sourceOnly) assert.ok(keys.has(key), key)
+if (downloads.current.versions.core === '0.1.0-next.1') {
+  assert.ok(embedded.sourceOnly.includes('interface/wifi-lock'))
+  assert.ok(!embedded.sourceOnly.includes('interface/wifi'))
+  assert.equal(Object.keys(ui.icons).length - embedded.sourceOnly.length, 512)
+}
 assert.equal(Object.keys(packageSamples.examples).length, json('packages/manifest.json').packages.length)
 assert.match(read('lib/parts.mjs').toString(), /function interfaceParts/)
 assert.ok(!grid.includes('<!-- drawing-guides -->'))

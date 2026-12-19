@@ -4,7 +4,7 @@ Open [Radar on the grid](https://icons.notinferred.com/grid/?motion=1#radar). Mo
 
 ## Choose a part
 
-The standard download is a static path. The optional export groups the same commands in the same order. Each of the 512 interface icons has a pivot. For 51 controls an independently movable part separates from a steady body. A simple shape can move as a unit. Website marks, tool symbols and lettermarks keep their own artwork.
+The standard download is a static path. The optional export groups the same commands in the same order. Each of the 550 interface icons has a pivot. For 51 controls an independently movable part separates from a steady body. A simple shape can move as a unit. Website marks, tool symbols and lettermarks keep their own artwork.
 
 | Example | Part | Anchor in the 24-unit grid |
 | --- | --- | --- |

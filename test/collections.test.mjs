@@ -172,3 +172,26 @@ test('catalog comparison adds only distinct UI drawings and round trips both ink
   copy.icons.find(i => i.pack === 'ui' && i.solid).solid = false
   await assert.rejects(restore(copy), /ink mode/)
 })
+
+test('networking joins the core and UI collections under searchable tasks', () => {
+  const { items, sections } = categories.categories.find(c => c.id === 'network')
+  assert.deepEqual(sections.flatMap(s => s.items), items)
+  const terms = {
+    'wifi-lock': 'wi-fi', 'signal-low': 'cellular', 'arrow-up-down': 'mobile data',
+    'mobile-data-off': 'mobile data off', hotspot: 'tethering', 'shield-key': 'vpn',
+    router: 'access point', 'ui/network-switch': 'switching', 'ui/sim-card': 'mobile data',
+    'ui/cell-tower': 'cellular', 'ui/plane': 'airplane mode', 'ui/hub': 'star topology',
+    'ethernet-port': 'rj45', 'ui/travel-explore': 'dns lookup', waypoints: 'traceroute',
+    gateway: 'gateway', vlan: 'virtual lan', 'port-forwarding': 'port forwarding',
+    latency: 'round trip', 'packet-loss': 'packet loss', gauge: 'bandwidth'
+  }
+  for (const [id, term] of Object.entries(terms)) {
+    const key = id.includes('/') ? id : 'interface/' + id
+    assert.ok(items.includes(key), key)
+    const drawing = gallery.find(i => i.pack + '/' + i.id === key)
+    const words = [drawing.name, ...drawing.aliases ?? [], categories.keywords[key]].join(' ')
+    assert.ok(words.toLowerCase().includes(term), term)
+  }
+  const globe = chosen('travel-explore').d.split('M13.25 16.5a')[0]
+  assert.ok(core['globe-lock'].startsWith(globe))
+})

@@ -18,6 +18,7 @@
   "interface/private-key": "Shorten the shared key blade by a quarter unit and keep the bow clear of the host. Lift the case to clear the first tooth.",
   "interface/radio": "Widen the space between waves and let a single dot stand for the transmitter.",
   "interface/rocket": "Open the fins, use one exhaust stroke and widen the hull around the enlarged window.",
+  "interface/shield-key": "Shorten the shared key blade by a quarter unit to keep its steps distinct at 14 px.",
   "interface/timer": "Give the timer an extra 0.625 units of radius to match the six-dot version.",
   "services/accuweather": "Keep the twelve rays. Widen the transparent ring so it stays distinct from the centre of the sun.",
   "services/raspberrypi": "Keep all eleven openings and both veins. Smooth the two leaf edges so the fine teeth stay out of the gaps.",

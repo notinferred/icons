@@ -2,6 +2,12 @@
 
 [Browse Icons](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [SHA-256 checksums](https://icons.notinferred.com/packages/SHA256SUMS.txt)
 
+## Unreleased
+
+- Added 38 networking controls for wireless and mobile settings, wired links, routing, topology, diagnostics and security. Shield key has a compact drawing through 18 px.
+- Grouped these drawings with existing controls in Networking & sync. The category includes Network switch, SIM card and Cell tower from the additional UI collection.
+- Added compatible names including `vpn`, `mobile-data` and `traceroute`. Existing names, font codepoints and versioned downloads are unchanged.
+
 ## 0.1.0-next.1 · 2026-12-18
 
 This preview includes 512 core controls, 597 additional UI drawings, 934 website symbols and 301 tool marks. All existing IDs, UI aliases, import paths and icon font codepoints still work.

@@ -121,7 +121,7 @@ manifest.archives = archives
 files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n')
 
 if (!interfaceOnly) {
-  await packageSite(files, library, deploy)
+  const sourceOnly = await packageSite(files, library, deploy)
   const ui = packs[0].icons
   for (const [alias, id] of Object.entries(packs[0].aliases)) {
     files.set('icons/interface/' + alias + '.svg', files.get('icons/interface/' + id + '.svg'))
@@ -139,7 +139,7 @@ if (!interfaceOnly) {
   const html = read('preview/index.html').toString()
     .replace(/<!-- icon ([a-z-]+) -->/g, (_, id) => toSvg('interface', ui[id])
       .replace('<svg ', '<svg aria-hidden="true" width="16" height="16" '))
-    .replace('<!-- catalog -->', () => json({ gallery, manifest, taxonomy: categories, redirects, uiAliases: packs.find(p => p.kind === 'ui').aliases }))
+    .replace('<!-- catalog -->', () => json({ gallery, manifest, taxonomy: categories, redirects, sourceOnly, uiAliases: packs.find(p => p.kind === 'ui').aliases }))
   files.set('index.html', html)
   const article = read('preview/principles.html').toString()
   files.set('icons-grid.svg', template())

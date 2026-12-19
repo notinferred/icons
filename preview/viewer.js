@@ -4,7 +4,7 @@ import { compareCatalogs, remember, restore, drawingKind, familyOf, keyOf } from
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => Array.from(document.querySelectorAll(selector))
-const { gallery, manifest, taxonomy, redirects, uiAliases } = JSON.parse($('#catalog').textContent)
+const { gallery, manifest, taxonomy, redirects, sourceOnly, uiAliases } = JSON.parse($('#catalog').textContent)
 $('#catalog').remove()
 const format = n => n.toLocaleString('en-US')
 const make = (tag, text, className) => {
@@ -51,7 +51,7 @@ const integrationTopics = ['alert-channels', 'monitoring', 'apis']
 const channels = categories.get('alert-channels')
 const featured = {
   all: [...integrationTopics, 'access', 'containers'],
-  interface: ['access', 'forms', 'documents', 'navigation', 'devices', 'editing'],
+  interface: ['access', 'forms', 'documents', 'navigation', 'devices', 'network', 'editing'],
   services: ['assistants', 'social', 'shopping', 'banking', 'productivity'],
   'dev-tools': [...integrationTopics, 'containers', 'source', 'languages']
 }
@@ -118,7 +118,9 @@ function enrich(i) {
   for (const alias of i.sites ?? [i.id, ...i.aliases ?? []]) names.append(make('code', alias))
   meta.replaceChildren(names)
   const links = make('div', null, 'links')
-  links.append(link('Use in code', '/packages/?icon=' + keyOf(i)))
+  const pending = sourceOnly.includes(keyOf(i))
+  if (pending) meta.append(make('p', 'Available as an SVG. The current package downloads do not include this drawing yet.'))
+  else links.append(link('Use in code', '/packages/?icon=' + keyOf(i)))
   if (i.pack === 'interface') {
     meta.append(make('p', '24 × 24 grid · 1.6 stroke · Round caps and joins'))
     links.append(link('Drawing guide', '/grid/#' + i.id), link('Design principles', '/principles/'))
@@ -141,7 +143,7 @@ function enrich(i) {
     }
   }
   if (i.pack === 'ui') links.append(link('Drawing source', source + 'collections/ui/' + i.theme + '.json'))
-  else links.append(link('SVG source', source + 'icons/' + keyOf(i) + '.svg'))
+  else if (!pending) links.append(link('SVG source', source + 'icons/' + keyOf(i) + '.svg'))
   if (i.small) {
     meta.append(make('p', 'Small version through ' + smallLimit + ' px. ' + i.smallReason))
     links.append(link('Small SVG', 'small/' + keyOf(i) + '.svg', true))
