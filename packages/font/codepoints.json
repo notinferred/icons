@@ -605,5 +605,5 @@
   "voltage-source": "e25b",
   "wire-crossing": "e25c",
   "wire-junction": "e25d",
-  "network-lock": "e25e"
+  "globe-shield": "e25e"
 }

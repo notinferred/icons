@@ -184,7 +184,7 @@ test('networking joins the core and UI collections under searchable tasks', () =
   assert.deepEqual(sections.flatMap(s => s.items), items)
   const terms = {
     'wifi-lock': 'wi-fi', 'signal-low': 'cellular', 'arrow-up-down': 'mobile data',
-    'mobile-data-off': 'mobile data off', hotspot: 'tethering', 'network-lock': 'vpn', 'shield-key': 'credentials',
+    'mobile-data-off': 'mobile data off', hotspot: 'tethering', 'globe-shield': 'vpn', 'shield-key': 'credentials',
     router: 'access point', 'ui/network-switch': 'switching', 'ui/sim-card': 'mobile data',
     'ui/cell-tower': 'cellular', 'ui/plane': 'airplane mode', 'ui/hub': 'star topology',
     'ethernet-port': 'rj45', 'ui/travel-explore': 'dns lookup', waypoints: 'traceroute',
@@ -221,7 +221,7 @@ test('network controls match complete phrases for connection states and manageme
     'arrow-up-down': ['cellular data on', 'mobile data on'],
     'mobile-data-off': ['cellular data off', 'mobile data off'],
     'ethernet-port-off': ['Ethernet off', 'Ethernet port disabled'],
-    'network-lock': ['VPN connection', 'virtual private network', 'secure tunnel'],
+    'globe-shield': ['VPN connection', 'virtual private network', 'secure tunnel', 'world shield'],
     firewall: ['firewall rules', 'network firewall'],
     'network-link-x': ['network link down'],
     'network-search': ['network scan', 'network discovery'],

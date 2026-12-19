@@ -180,9 +180,23 @@ test('reception levels keep the active bands and bars in place', () => {
   endsWith(ui['server-x'].slice(22), 'wifi-x')
 })
 
+test('Globe shield keeps the globe curves and scales the existing shield around its tip', () => {
+  const globe = ui['globe-shield']
+  const lock = ui['globe-lock']
+  assert.deepEqual(globe.slice(0, 3), lock.slice(0, 3))
+  assert.deepEqual(globe[3], ['L', 8.438, 12])
+  assert.deepEqual(globe.slice(4, 8), lock.slice(4, 8))
+  const badge = ui.shield.map(([command, ...points]) => [
+    command,
+    ...points.map((value, i) => Number((i % 2
+      ? 11.5 + (value - 2.5) * .55
+      : 17.25 + (value - 12) * .55).toFixed(3)))
+  ])
+  assert.deepEqual(globe.slice(8), badge)
+})
+
 test('links, topology and management controls keep their nodes and modifiers', () => {
-  startsWith(ui['network-link'].slice(0, 8), 'gateway', 'network-link-x', 'network-lock')
-  assert.deepEqual(ui['network-lock'].slice(8, 12), segments('M6.4 12h1.35M16.25 12h1.35'))
+  startsWith(ui['network-link'].slice(0, 8), 'gateway', 'network-link-x')
   assert.deepEqual(ui['network-link-off'].slice(2, 10), ui['network-link'].slice(0, 8))
   startsWith(ui['network-ring'], 'network-mesh')
   startsWith(ui['network-ring'].slice(0, 20), 'vlan')

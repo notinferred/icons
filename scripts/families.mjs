@@ -256,8 +256,8 @@ group('Wireless connection', 'tall', 'Keep the central stroke continuous through
 group('Equipment', 'square', 'Check symmetry around the main support. Separate the microscope stage, drone arms or panel divisions from the outer frame.', {
   detail: 'drone microscope solar-panel'
 })
-group('Globe', 'circle', 'Use the same ring as Circle. The longitude lines leave the poles at a clear angle. Near-parallel starts create a heavy patch. Keep the equator straight.', {
-  object: 'globe', state: 'globe-lock globe-off'
+group('Globe', 'circle', 'Use the same ring as Circle. The longitude lines leave the poles at a clear angle. Near-parallel starts create a heavy patch. Keep the equator straight. On Globe shield, stop it at the first meridian to clear the shield shoulder.', {
+  object: 'globe', state: 'globe-lock globe-shield globe-off'
 })
 group('Wireless signal', 'wide', 'Keep an even progression from the source to the largest wave. Preserve air between successive bands and give the final dot enough ink.', {
   object: 'radio rss hotspot', state: 'hotspot-off'
@@ -268,8 +268,8 @@ group('Wi-Fi', 'wide', 'A continuous band shows a level of reception. Leave the 
 group('Cellular signal', 'square', 'Keep all four columns on one baseline. Use a solid stroke for each active bar. Stack equal dashes at a five-unit pitch so the rising shape stays visible at low reception.', {
   object: 'signal', state: 'signal-low signal-medium signal-high signal-x signal-off'
 })
-group('Network links', 'wide', 'Keep both endpoints open on the centre axis. Interrupt the link for a cross or a lock. Narrow the lock to fit the terminals and meet both sides of its case.', {
-  object: 'network-link gateway', state: 'network-link-x network-link-off network-lock'
+group('Network links', 'wide', 'Keep both endpoints open on the centre axis. Interrupt the link to leave room for the cross or slash.', {
+  object: 'network-link gateway', state: 'network-link-x network-link-off'
 })
 group('Topology', 'square', 'Keep the corner nodes fixed. The mesh connects every pair. Separate the two segments of the virtual LAN with a dashed boundary.', {
   detail: 'network-ring network-mesh vlan'

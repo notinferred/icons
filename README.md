@@ -57,7 +57,7 @@ Choose `size` in pixels or use `opticalSize` when sizing with CSS. At 18 px and 
 
 ## Collections
 
-The counts describe this source tree. For unreleased controls, run `npm run preview` and open **Interface → Networking & sync** or **Interface → Electronics**. The versioned package downloads still contain the [released set](CHANGELOG.md).
+The gallery and SVG downloads include the [networking](https://icons.notinferred.com/categories/network.zip) and [electronics](https://icons.notinferred.com/categories/electronics.zip) controls. Versioned packages still contain the [released set](CHANGELOG.md).
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
@@ -79,9 +79,9 @@ For all 963 names in one ZIP, choose [Standard](https://icons.notinferred.com/ic
 
 ## Find related drawings
 
-[Networking & sync](https://icons.notinferred.com/#category/network) groups Wi-Fi and mobile settings, hardware, topology, routing, diagnostics and security. Search for the task or protocol. For example, `VPN` finds Network lock, `traceroute` finds Waypoints and `DNS lookup` finds Travel explore. The category ZIP keeps the core and additional UI drawings in their own folders.
+[Networking & sync](https://icons.notinferred.com/#category/network) groups Wi-Fi and mobile settings, hardware, topology, routing, diagnostics and security. Search for the task or protocol. For example, `VPN` finds Globe shield, `traceroute` finds Waypoints and `DNS lookup` finds Travel explore. The category ZIP keeps the core and additional UI drawings in their own folders.
 
-**Electronics** groups components, circuits, digital logic, embedded systems, PCB layout and bench instruments. In the local gallery, search for `NPN transistor`, `XOR gate`, `flash firmware`, `SMD pad` or `logic analyzer`. These controls help people choose parts and tools. Use a schematic library for electrical symbols with pin assignments.
+[Electronics](https://icons.notinferred.com/#category/electronics) groups components, circuits, digital logic, embedded systems, PCB layout and bench instruments. Search for `NPN transistor`, `XOR gate`, `flash firmware`, `SMD pad` or `logic analyzer`. These controls help people choose parts and tools. Use a schematic library for electrical symbols with pin assignments.
 
 [Alert channels](https://icons.notinferred.com/#category/alert-channels) groups five on-call services and six chat platforms. Open **Categories → Integrations** to find this set alongside Monitoring and APIs. The [11-mark ZIP](https://icons.notinferred.com/icons-alert-channels.zip) includes the source notes and credits. The search spans existing categories.
 

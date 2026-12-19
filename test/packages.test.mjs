@@ -49,7 +49,7 @@ test('package exports keep the 24-unit UI family opt-in and reuse base modules',
     assert.ok(files.get('icons/index.js').includes('default as KeyIcon'))
     assert.ok(files.get('icons/index.js').includes('default as VpnIcon'))
     assert.ok(files.get('dynamic.js').includes("'mobile-data': () => import('./icons/arrow-up-down."))
-    assert.ok(exports['./icons/vpn'].default.startsWith('./icons/network-lock.'))
+    assert.ok(exports['./icons/vpn'].default.startsWith('./icons/globe-shield.'))
     assert.ok(files.get('dynamic.js').includes("'shield-key': () => import('./icons/shield-key."))
     assert.ok(!files.get('icons/index.js').includes('../ui/'))
     assert.ok(!files.get('dynamic.js').includes('./ui/'))

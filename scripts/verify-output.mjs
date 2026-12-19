@@ -225,7 +225,7 @@ assert.deepEqual(packageSamples.sourceOnly, embedded.sourceOnly)
 for (const key of embedded.sourceOnly) assert.ok(keys.has(key), key)
 if (downloads.current.versions.core === '0.1.0-next.1') {
   assert.ok(embedded.sourceOnly.includes('interface/wifi-lock'))
-  assert.ok(embedded.sourceOnly.includes('interface/network-lock'))
+  assert.ok(embedded.sourceOnly.includes('interface/globe-shield'))
   assert.ok(!embedded.sourceOnly.includes('interface/signal'))
   assert.ok(embedded.sourceOnly.includes('interface/resistor'))
   assert.ok(!embedded.sourceOnly.includes('interface/cpu'))
