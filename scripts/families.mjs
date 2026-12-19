@@ -376,10 +376,10 @@ group('Gauge', 'circle', 'Keep the needle clear of the ticks and the flat base. 
 group('Calculation', 'tall', 'Keep repeated keys evenly spaced. Align the division dots on the same axis and preserve the direction of the sigma corners.', {
   action: 'sigma divide', detail: 'calculator'
 })
-group('Passive components', 'axis', 'Keep the leads on one axis. Space parallel plates and windings evenly. Put the polarity mark beside the straight plate and the wiper on the resistor.', {
+group('Passive components', 'axis', 'Keep the leads on one axis. Space parallel plates and windings evenly. Place the polarity mark by the straight plate. For the potentiometer, lower the resistor 3.5 units to fit the wiper. Meet its tip at the middle peak.', {
   object: 'resistor capacitor inductor crystal fuse', detail: 'potentiometer capacitor-polarized transformer'
 })
-group('Diodes', 'wide', 'Point the triangle at the cathode bar. Keep the light arrows clear of the diode and pointing away from it.', {
+group('Diodes', 'wide', 'Point the triangle at the cathode bar. For the LED, lower the diode 3.5 units and trim half a unit from the top and bottom to clear the outward rays while keeping the leads centred.', {
   object: 'diode', detail: 'led'
 })
 group('Bipolar transistors', 'tall', 'Keep the base and both branches fixed. Centre the arrow on the emitter. Point away from the base for NPN and towards it for PNP.', {
@@ -400,7 +400,7 @@ group('Logic gates', 'wide', 'Keep the body and leads in place when adding an ou
 group('Signal blocks', 'wide', 'Align the input and output leads. Keep the amplifier polarity marks separate, the selector below the multiplexer and the clock wedge open.', {
   detail: 'op-amp multiplexer flip-flop'
 })
-group('Chip packages', 'tall', 'Match the opposite rows of pins. Keep each arrow within the package and reverse only the arrow when switching between reading and writing.', {
+group('Chip packages', 'tall', 'Keep the case and matching pin rows fixed. Omit the notch on Read and Write because it leaves only 0.65 units above the arrow. Reverse only the arrow.', {
   object: 'integrated-circuit', action: 'chip-read chip-write'
 })
 group('Pins and buses', 'wide', 'Use equal pitch for the contacts. Keep the bus straight and meet it with parallel diagonal branches.', {

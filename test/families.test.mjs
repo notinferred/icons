@@ -215,9 +215,50 @@ test('the emitter arrow reverses on its lead and only the P-channel gate has a b
   assert.equal(ui['mosfet-p'].filter(([op]) => op === 'A').length, 2)
 })
 
-test('circuit states keep their contacts, packages, terminals and enclosures', () => {
+test('the wiper tip and shaft meet the middle peak of the translated resistor', () => {
+  const body = ui.resistor.map(([op, x, y]) => [op, x, y + 3.5])
+  startsWith(body, 'potentiometer')
+  const peak = body[Math.floor(body.length / 2)]
+  const [, shaft, , tip] = ui.potentiometer.slice(body.length)
+  assert.deepEqual(shaft, peak)
+  assert.deepEqual(tip, peak)
+})
+
+test('the LED preserves the diode leads and joins while clearing the light rays', () => {
+  const body = ui.diode.map(([op, x, y]) =>
+    op === 'Z' ? [op] : [op, x, y + 3.5 - Math.sign(y - 12) * .5])
+  startsWith(body, 'led')
+  for (const id of ['diode', 'led']) {
+    const [, lead, top, tip, bottom, , cathodeTop, cathodeBottom, output] = ui[id]
+    assert.deepEqual(lead.slice(1), [top[1], (top[2] + bottom[2]) / 2])
+    assert.deepEqual(tip.slice(1), [cathodeTop[1], (cathodeTop[2] + cathodeBottom[2]) / 2])
+    assert.deepEqual(output.slice(1), tip.slice(1))
+  }
+  const rays = ui.led.slice(body.length)
+  for (const start of [0, 5]) {
+    const [tail, shaft, , tip] = rays.slice(start)
+    assert.deepEqual(shaft, tip)
+    assert.ok(tip[1] > tail[1] && tip[2] < tail[2])
+  }
+})
+
+test('read and write keep the case and all six pins, removing only the top notch', () => {
+  const chip = ui['integrated-circuit']
+  const plain = [chip[0], ...chip.slice(3)]
+  startsWith(plain, 'chip-read', 'chip-write')
+  const pins = plain.slice(plain.findIndex(([op]) => op === 'Z') + 1)
+  const rows = [7.5, 12, 16.5]
+  assert.deepEqual(pins, [
+    ...rows.flatMap(y => [['M', 2, y], ['L', 6, y]]),
+    ...rows.flatMap(y => [['M', 18, y], ['L', 22, y]])
+  ])
+  const read = ui['chip-read'].slice(plain.length)
+  assert.deepEqual(read[1], read[3])
+  assert.deepEqual(ui['chip-write'].slice(plain.length), read.map(([op, x, y]) => [op, x, 24 - y]))
+})
+
+test('circuit states keep their contacts, terminals and enclosures', () => {
   startsWith(ui['switch-closed'].slice(0, -2), 'switch-open')
-  startsWith(ui['chip-read'].slice(0, -5), 'chip-write')
   startsWith(ui['voltage-source'].slice(0, 8), 'current-source', 'ac-source')
   startsWith(ui.oscilloscope.slice(0, -3), 'logic-analyzer')
   startsWith(ui['copper-pour'].slice(0, -6), 'pcb-keepout')
