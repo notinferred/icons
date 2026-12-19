@@ -11,12 +11,24 @@ test('the independent interface build matches the gallery and carries only inter
   assert.deepEqual(separate, [packs[0]])
   const { icons, aliases } = separate[0]
   assert.deepEqual(aliases, {
+    'and-gate': 'logic-and', 'bench-power-supply': 'bench-supply',
+    'buffer-gate': 'logic-buffer', 'ic': 'integrated-circuit',
+    'light-emitting-diode': 'led', 'logic-inverter': 'logic-not',
+    'mux': 'multiplexer', 'nand-gate': 'logic-nand',
+    'npn': 'transistor-npn', 'pnp': 'transistor-pnp',
+    'nmos': 'mosfet-n', 'nor-gate': 'logic-nor',
+    'not-gate': 'logic-not', 'npn-transistor': 'transistor-npn',
+    'operational-amplifier': 'op-amp', 'or-gate': 'logic-or',
+    'pmos': 'mosfet-p', 'pnp-transistor': 'transistor-pnp',
+    'polarized-capacitor': 'capacitor-polarized', 'printed-circuit-board': 'pcb',
+    'xnor-gate': 'logic-xnor', 'xor-gate': 'logic-xor',
     'arrow-circle-down': 'circle-arrow-down', 'arrow-circle-left': 'circle-arrow-left',
     'arrow-circle-right': 'circle-arrow-right', 'arrow-circle-up': 'circle-arrow-up',
     'arrow-down-circle': 'circle-arrow-down', 'arrow-left-circle': 'circle-arrow-left',
     'arrow-right-circle': 'circle-arrow-right', 'arrow-up-circle': 'circle-arrow-up',
     'bell-ringing': 'bell-ring', 'bell-slash': 'bell-off', 'bell-snooze': 'bell-z',
-    'calendar-time': 'calendar-clock', 'chart-scatter': 'scatter-chart', 'check-circle': 'circle-check',
+    'calendar-time': 'calendar-clock', 'cellular': 'signal', 'cellular-off': 'signal-off',
+    'chart-scatter': 'scatter-chart', 'check-circle': 'circle-check',
     'checks': 'check-check', 'circle-stop': 'stop', 'cube': 'box', 'dashboard': 'layout-dashboard',
     'device-mobile': 'smartphone', 'device-tablet': 'tablet', 'ellipsis-horizontal': 'ellipsis',
     'eye-slash': 'eye-off', 'file-lock': 'file-lock-2', 'file-zip': 'file-archive',
@@ -24,13 +36,15 @@ test('the independent interface build matches the gallery and carries only inter
     'key-round': 'key', 'layout-grid': 'grid', 'life-ring': 'life-buoy', 'lifebuoy': 'life-buoy',
     'lock-closed': 'lock', 'maximize': 'window-maximize', 'microphone': 'mic',
     'microphone-off': 'mic-off', 'microphone-slash': 'mic-off', 'minimize': 'window-minimize',
-    'minus-circle': 'circle-minus', 'more-horizontal': 'ellipsis', 'person': 'user',
+    'minus-circle': 'circle-minus', 'mobile-data': 'arrow-up-down', 'more-horizontal': 'ellipsis',
+    'person': 'user', 'personal-hotspot': 'hotspot', 'rj45': 'ethernet-port', 'speedometer': 'gauge',
     'plus-circle': 'circle-plus', 'refresh': 'refresh-cw', 'sparkle': 'sparkles', 'sync': 'refresh-cw',
     'text-align-center': 'align-center', 'text-align-justify': 'align-justify',
     'text-align-left': 'align-left', 'text-align-right': 'align-right', 'thumb-down': 'thumbs-down',
-    'thumb-up': 'thumbs-up', 'trash-2': 'trash', 'trash-can': 'trash', 'triangle-alert': 'alert-triangle',
+    'thumb-up': 'thumbs-up', 'traceroute': 'waypoints',
+    'trash-2': 'trash', 'trash-can': 'trash', 'triangle-alert': 'alert-triangle',
     'unlock': 'lock-open', 'user-circle': 'circle-user', 'video-camera-slash': 'video-off',
-    'x-circle': 'circle-x'
+    'vpn': 'globe-shield', 'wifi-secure': 'wifi-lock', 'x-circle': 'circle-x'
   })
   for (const [id, target] of Object.entries(aliases)) {
     assert.ok(icons[target])

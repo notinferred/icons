@@ -82,6 +82,37 @@ function combine(index, { themes, items, material }) {
       index.related.push(['interface/' + i.id, key])
     }
   }
+  // Add the optional UI drawings beside their core counterparts in the gallery and ZIP.
+  function extend(category, additions) {
+    const group = groups.get(category)
+    for (const [id, names] of Object.entries(additions)) {
+      const base = 'interface/' + id
+      const section = group.sections.find(s => s.items.includes(base))
+      const related = names.map(name => keys.get(name))
+      section.items.splice(section.items.indexOf(base) + 1, 0, ...related)
+      index.related.push([base, ...related])
+    }
+    group.items = group.sections.flatMap(s => s.items)
+  }
+  extend('network', {
+    smartphone: ['sim-card', 'cell-tower', 'plane'],
+    router: ['network-switch'],
+    radio: ['satellite', 'satellite-dish'],
+    network: ['hub', 'graph', 'add-node', 'add-port'],
+    routing: ['route', 'shuffle'],
+    globe: ['travel-explore']
+  })
+  extend('electronics', {
+    led: ['lightbulb'],
+    fuse: ['breaker'],
+    plug: ['power-socket'],
+    usb: ['usb-cable'],
+    'pin-header': ['speaker', 'fan'],
+    ruler: ['fit-width', 'snap-grid'],
+    'rotate-cw': ['flip-horizontal'],
+    microscope: ['thermometer'],
+    'sine-wave': ['square-wave']
+  })
   for (const family of [
     'phone call phone-incoming phone-outgoing phone-missed phone-off',
     'hand hand-pointer pan fist touchscreen',

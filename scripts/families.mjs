@@ -122,8 +122,8 @@ group('Visibility', 'wide', 'Keep the eye line horizontal. Preserve the lens ope
 group('Key', 'diagonal', 'Preserve the swept bow, hole and stepped blade. Use the same upper-left sign position for add, remove and confirm. Mask only the part behind an off slash.', {
   object: 'key', state: 'key-square key-plus key-minus key-check key-off'
 })
-group('Key attachment', 'diagonal', 'Use the same lower-right key on all four hosts. In the compact drawing the blade shortens by 0.25 units. Open the host around the bow.', {
-  state: 'passkey file-key private-key folder-key'
+group('Key attachment', 'diagonal', 'Use the same lower-right key on each host. In the compact drawing the blade shortens by 0.25 units. Open the host around the bow.', {
+  state: 'passkey file-key private-key folder-key shield-key'
 })
 group('Lock', 'tall', 'Keep the case corners and shackle feet in place. Open one side for Unlock. Keep the keyhole stem centred in the case.', {
   object: 'lock keyhole', state: 'lock-open lock-keyhole lock-check lock-off'
@@ -217,7 +217,7 @@ group('Calendar', 'square', 'Keep both binding rings, header line and outer turn
   object: 'calendar', state: 'calendar-check calendar-plus calendar-minus calendar-x calendar-clock calendar-search', detail: 'calendar-days calendar-range'
 })
 group('Clock', 'circle', 'Keep the hands meeting on the pivot. Use one shortened rim for every lower-right modifier. Keep both ends of the rim clear.', {
-  object: 'clock history', state: 'clock-alert clock-check clock-x clock-plus clock-pause'
+  object: 'clock history latency', state: 'clock-alert clock-check clock-x clock-plus clock-pause'
 })
 group('Timer', 'timer', 'Keep the crown, side button and circle together. Allow the six dots room to separate in the compact drawing by enlarging both timer faces alike.', {
   object: 'timer', detail: 'one-time-code'
@@ -230,13 +230,13 @@ group('Duration', 'axis', 'Match the two halves. Show a deliberate crossing or a
 })
 
 group('Displays', 'wide', 'Keep the display corners even and the stand centred. Keep a narrow second device separate from the wide screen behind it.', {
-  object: 'monitor laptop', state: 'monitor-off', detail: 'devices'
+  object: 'monitor laptop', state: 'monitor-off network-monitor', detail: 'devices'
 })
 group('Handheld devices', 'tall', 'Use the height and width of the frame to distinguish devices. Keep the inset detail centred and separate from the edge.', {
   object: 'smartphone tablet watch mouse'
 })
 group('Connections', 'diagonal', 'Keep paired pins parallel. Align the wire to each connector and leave room for a slash or charge indicator.', {
-  object: 'plug usb cable ethernet-port', state: 'plug-off plug-zap'
+  object: 'plug usb cable ethernet-port ethernet-plug', state: 'plug-off plug-zap ethernet-port-off'
 })
 group('Keyboard', 'wide', 'Keep key rows straight and leave space for the long space bar. Drop a row in the compact drawing before reducing the gaps.', {
   detail: 'keyboard', state: 'keyboard-off'
@@ -256,17 +256,35 @@ group('Wireless connection', 'tall', 'Keep the central stroke continuous through
 group('Equipment', 'square', 'Check symmetry around the main support. Separate the microscope stage, drone arms or panel divisions from the outer frame.', {
   detail: 'drone microscope solar-panel'
 })
-group('Globe', 'circle', 'Use the same ring as Circle. The longitude lines leave the poles at a clear angle. Near-parallel starts create a heavy patch. Keep the equator straight.', {
-  object: 'globe'
+group('Globe', 'circle', 'Use the same ring as Circle. The longitude lines leave the poles at a clear angle. Near-parallel starts create a heavy patch. Keep the equator straight. On Globe shield, stop it at the first meridian to clear the shield shoulder.', {
+  object: 'globe', state: 'globe-lock globe-shield globe-off'
 })
 group('Wireless signal', 'wide', 'Keep an even progression from the source to the largest wave. Preserve air between successive bands and give the final dot enough ink.', {
-  object: 'wifi radio signal rss', state: 'wifi-off'
+  object: 'radio rss hotspot', state: 'hotspot-off'
+})
+group('Wi-Fi', 'wide', 'A continuous band shows a level of reception. Leave the ends of weaker bands in place. For a badge, interrupt the lower waves and move the dot left to clear the padlock.', {
+  object: 'wifi', state: 'wifi-low wifi-medium wifi-check wifi-lock wifi-alert wifi-x wifi-off'
+})
+group('Cellular signal', 'square', 'Keep all four columns on one baseline. Use a solid stroke for each active bar. Stack equal dashes at a five-unit pitch so the rising shape stays visible at low reception.', {
+  object: 'signal', state: 'signal-low signal-medium signal-high signal-x signal-off'
+})
+group('Network links', 'wide', 'Keep both endpoints open on the centre axis. Interrupt the link to leave room for the cross or slash.', {
+  object: 'network-link gateway', state: 'network-link-x network-link-off'
+})
+group('Topology', 'square', 'Keep the corner nodes fixed. The mesh connects every pair. Separate the two segments of the virtual LAN with a dashed boundary.', {
+  detail: 'network-ring network-mesh vlan'
+})
+group('Network traffic', 'wide', 'Keep the bus and the shaft fixed when reversing the arrow. Mobile data off uses a rising slash to clear both opposing arrowheads.', {
+  action: 'network-receive network-transmit ping', state: 'mobile-data-off packet-loss'
+})
+group('Traffic control', 'wide', 'Follow each branch from its source to the tip. Keep the forwarding path open through the barrier. Reduce the wall to two rows of bricks to fit the flame and join its base to the centre seam.', {
+  action: 'routing port-forwarding', detail: 'load-balancer firewall'
 })
 group('Cloud', 'wide', 'Preserve the three lobes. Use the same baseline for enclosed signs. Open it when an arrow crosses the boundary.', {
   object: 'cloud', state: 'cloud-check cloud-x cloud-alert cloud-off cloud-download cloud-upload cloud-sync'
 })
 group('Linked nodes', 'square', 'Place node centres first. End connecting lines on the rim of each node and leave its centre clear. Keep the arrow or off slash distinct.', {
-  detail: 'network waypoints webhook workflow binary-tree', state: 'webhook-off'
+  detail: 'network waypoints webhook workflow binary-tree', state: 'webhook-off network-cog network-search'
 })
 group('Anchor', 'tall', 'Preserve the eye and centre stem. Balance the flukes and stop the arms at equal heights.', {
   object: 'anchor'
@@ -357,4 +375,49 @@ group('Gauge', 'circle', 'Keep the needle clear of the ticks and the flat base. 
 })
 group('Calculation', 'tall', 'Keep repeated keys evenly spaced. Align the division dots on the same axis and preserve the direction of the sigma corners.', {
   action: 'sigma divide', detail: 'calculator'
+})
+group('Passive components', 'axis', 'Keep the leads on one axis. Space parallel plates and windings evenly. Place the polarity mark by the straight plate. For the potentiometer, lower the resistor 3.5 units to fit the wiper. Meet its tip at the middle peak.', {
+  object: 'resistor capacitor inductor crystal fuse', detail: 'potentiometer capacitor-polarized transformer'
+})
+group('Diodes', 'wide', 'Point the triangle at the cathode bar. For the LED, lower the diode 3.5 units and trim half a unit from the top and bottom to clear the outward rays while keeping the leads centred.', {
+  object: 'diode', detail: 'led'
+})
+group('Bipolar transistors', 'tall', 'Keep the base and both branches fixed. Centre the arrow on the emitter. Point away from the base for NPN and towards it for PNP.', {
+  detail: 'transistor-npn transistor-pnp'
+})
+group('MOS transistors', 'tall', 'Keep the gate separate from the channel. In the simplified CMOS convention only the P-channel device has an input bubble.', {
+  detail: 'mosfet-n mosfet-p'
+})
+group('Circuit sources', 'circle', 'Keep the two vertical leads and circle fixed. Separate the polarity marks and keep the arrow or waveform clear of the rim.', {
+  object: 'voltage-source current-source ac-source'
+})
+group('Circuit connections', 'axis', 'Keep both switch contacts open in the centre and move only the blade. Use a solid dot for a junction and leave air above and below a crossing.', {
+  object: 'ground wire-junction wire-crossing', state: 'switch-open switch-closed'
+})
+group('Logic gates', 'wide', 'Keep the body and leads in place when adding an output bubble. Give the exclusive inputs a second parallel curve and keep the space between the curves open.', {
+  object: 'logic-buffer logic-and logic-or logic-xor', detail: 'logic-not logic-nand logic-nor logic-xnor'
+})
+group('Signal blocks', 'wide', 'Align the input and output leads. Keep the amplifier polarity marks separate, the selector below the multiplexer and the clock wedge open.', {
+  detail: 'op-amp multiplexer flip-flop'
+})
+group('Chip packages', 'tall', 'Keep the case and matching pin rows fixed. Omit the notch on Read and Write because it leaves only 0.65 units above the arrow. Reverse only the arrow.', {
+  object: 'integrated-circuit', action: 'chip-read chip-write'
+})
+group('Pins and buses', 'wide', 'Use equal pitch for the contacts. Keep the bus straight and meet it with parallel diagonal branches.', {
+  object: 'pin-header data-bus'
+})
+group('Board layout', 'square', 'Keep surface pads free of holes. A via has an open drill inside a copper ring. Preserve the outline when marking a zone to avoid.', {
+  object: 'pcb-pad pcb-via pcb-footprint test-point', detail: 'pcb copper-pour pcb-keepout'
+})
+group('Board routing', 'diagonal', 'Keep both endpoints fixed when routing an airwire. Use 45° bends and keep paired traces parallel.', {
+  object: 'pcb-airwire differential-pair', action: 'pcb-trace'
+})
+group('Bench instruments', 'wide', 'Keep controls apart from the display. Compare the curved and stepped traces at 16 px inside the same enclosure.', {
+  detail: 'oscilloscope logic-analyzer multimeter bench-supply'
+})
+group('Bench tools', 'diagonal', 'Align the grip and tip. Distinguish the heated barrel and taper from the thin probe needle.', {
+  object: 'test-probe soldering-iron'
+})
+group('Waveforms', 'wide', 'Keep the centre crossing level with both ends. Leave a point on each turn of the triangle wave and a smooth crest on the sine wave.', {
+  object: 'sine-wave triangle-wave'
 })

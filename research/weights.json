@@ -1,6 +1,6 @@
 {
-  "sha256": "4e5bc2315d42ba8a7b2b5814305be8d3402c232761dcd8f385f3117dfdb9da87",
-  "icons": 512,
+  "sha256": "e484d9ab689de2eaf172757f1c040503d0aa4a1998a9d86f916dd7f9c6920093",
+  "icons": 607,
   "engines": {
     "chromium": "149.0.7827.55",
     "webkit": "26.5"
@@ -40,319 +40,319 @@
   "smallLimit": 18,
   "counts": {
     "12/1/1.4": {
-      "aligned": 145,
-      "anyPhase": 256,
-      "midpoint": 498
+      "aligned": 175,
+      "anyPhase": 311,
+      "midpoint": 591
     },
     "12/1/1.5": {
-      "aligned": 148,
-      "anyPhase": 268,
-      "midpoint": 498
+      "aligned": 181,
+      "anyPhase": 323,
+      "midpoint": 590
     },
     "12/1/1.55": {
-      "aligned": 150,
-      "anyPhase": 267,
-      "midpoint": 496
+      "aligned": 183,
+      "anyPhase": 321,
+      "midpoint": 589
     },
     "12/1/1.6": {
-      "aligned": 133,
-      "anyPhase": 251,
-      "midpoint": 493
+      "aligned": 161,
+      "anyPhase": 302,
+      "midpoint": 585
     },
     "12/1/1.65": {
-      "aligned": 142,
-      "anyPhase": 263,
-      "midpoint": 486
+      "aligned": 173,
+      "anyPhase": 317,
+      "midpoint": 578
     },
     "12/1/1.7": {
-      "aligned": 145,
-      "anyPhase": 268,
-      "midpoint": 486
+      "aligned": 177,
+      "anyPhase": 321,
+      "midpoint": 577
     },
     "12/1/1.75": {
-      "aligned": 146,
-      "anyPhase": 267,
-      "midpoint": 485
+      "aligned": 183,
+      "anyPhase": 322,
+      "midpoint": 576
     },
     "12/1/1.8": {
-      "aligned": 133,
-      "anyPhase": 253,
-      "midpoint": 484
+      "aligned": 161,
+      "anyPhase": 304,
+      "midpoint": 575
     },
     "12/1/2": {
-      "aligned": 135,
-      "anyPhase": 255,
-      "midpoint": 422
+      "aligned": 166,
+      "anyPhase": 307,
+      "midpoint": 498
     },
     "12/2/1.4": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 19
+      "midpoint": 22
     },
     "12/2/1.5": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 13
+      "midpoint": 16
     },
     "12/2/1.55": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 9
+      "midpoint": 12
     },
     "12/2/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 10
+      "midpoint": 17
     },
     "12/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 15
+      "midpoint": 22
     },
     "12/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 13
+      "midpoint": 20
     },
     "12/2/1.75": {
       "aligned": 0,
       "anyPhase": 1,
-      "midpoint": 20
+      "midpoint": 28
     },
     "12/2/1.8": {
       "aligned": 1,
       "anyPhase": 1,
-      "midpoint": 26
+      "midpoint": 34
     },
     "12/2/2": {
       "aligned": 5,
       "anyPhase": 7,
-      "midpoint": 36
+      "midpoint": 48
     },
     "14/1/1.4": {
-      "aligned": 4,
-      "anyPhase": 102,
-      "midpoint": 491
+      "aligned": 10,
+      "anyPhase": 123,
+      "midpoint": 583
     },
     "14/1/1.5": {
-      "aligned": 12,
-      "anyPhase": 96,
-      "midpoint": 469
+      "aligned": 14,
+      "anyPhase": 116,
+      "midpoint": 555
     },
     "14/1/1.55": {
-      "aligned": 4,
-      "anyPhase": 99,
-      "midpoint": 462
+      "aligned": 6,
+      "anyPhase": 118,
+      "midpoint": 546
     },
     "14/1/1.6": {
       "aligned": 0,
-      "anyPhase": 91,
-      "midpoint": 462
+      "anyPhase": 109,
+      "midpoint": 540
     },
     "14/1/1.65": {
-      "aligned": 10,
-      "anyPhase": 98,
-      "midpoint": 449
+      "aligned": 13,
+      "anyPhase": 119,
+      "midpoint": 522
     },
     "14/1/1.7": {
-      "aligned": 15,
-      "anyPhase": 97,
-      "midpoint": 437
+      "aligned": 18,
+      "anyPhase": 116,
+      "midpoint": 506
     },
     "14/1/1.75": {
-      "aligned": 27,
-      "anyPhase": 108,
-      "midpoint": 179
+      "aligned": 30,
+      "anyPhase": 123,
+      "midpoint": 217
     },
     "14/1/1.8": {
-      "aligned": 33,
-      "anyPhase": 118,
-      "midpoint": 186
+      "aligned": 35,
+      "anyPhase": 132,
+      "midpoint": 221
     },
     "14/1/2": {
-      "aligned": 25,
-      "anyPhase": 119,
-      "midpoint": 224
+      "aligned": 32,
+      "anyPhase": 138,
+      "midpoint": 266
     },
     "14/2/1.4": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 7
     },
     "14/2/1.5": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 5
+      "midpoint": 9
     },
     "14/2/1.55": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 5
+      "midpoint": 9
     },
     "14/2/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 4
+      "midpoint": 8
     },
     "14/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 15
     },
     "14/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 9
+      "midpoint": 16
     },
     "14/2/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 11
+      "midpoint": 18
     },
     "14/2/1.8": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 10
+      "midpoint": 16
     },
     "14/2/2": {
       "aligned": 1,
       "anyPhase": 2,
-      "midpoint": 21
+      "midpoint": 28
     },
     "16/1/1.4": {
-      "aligned": 9,
-      "anyPhase": 40,
-      "midpoint": 471
+      "aligned": 11,
+      "anyPhase": 45,
+      "midpoint": 557
     },
     "16/1/1.5": {
-      "aligned": 10,
-      "anyPhase": 38,
-      "midpoint": 343
+      "aligned": 11,
+      "anyPhase": 42,
+      "midpoint": 405
     },
     "16/1/1.55": {
-      "aligned": 4,
-      "anyPhase": 21,
-      "midpoint": 118
+      "aligned": 5,
+      "anyPhase": 25,
+      "midpoint": 141
     },
     "16/1/1.6": {
       "aligned": 0,
-      "anyPhase": 25,
-      "midpoint": 112
+      "anyPhase": 27,
+      "midpoint": 128
     },
     "16/1/1.65": {
       "aligned": 2,
-      "anyPhase": 22,
-      "midpoint": 116
+      "anyPhase": 25,
+      "midpoint": 128
     },
     "16/1/1.7": {
       "aligned": 1,
-      "anyPhase": 21,
-      "midpoint": 91
+      "anyPhase": 26,
+      "midpoint": 102
     },
     "16/1/1.75": {
       "aligned": 1,
-      "anyPhase": 20,
-      "midpoint": 94
+      "anyPhase": 24,
+      "midpoint": 106
     },
     "16/1/1.8": {
       "aligned": 8,
-      "anyPhase": 29,
-      "midpoint": 103
+      "anyPhase": 33,
+      "midpoint": 115
     },
     "16/1/2": {
-      "aligned": 10,
-      "anyPhase": 39,
-      "midpoint": 158
+      "aligned": 11,
+      "anyPhase": 44,
+      "midpoint": 176
     },
     "16/2/1.4": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 10
     },
     "16/2/1.5": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 10
     },
     "16/2/1.55": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 9
+      "midpoint": 12
     },
     "16/2/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 11
+      "midpoint": 14
     },
     "16/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 9
+      "midpoint": 12
     },
     "16/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 8
+      "midpoint": 14
     },
     "16/2/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 8
+      "midpoint": 15
     },
     "16/2/1.8": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 11
+      "midpoint": 16
     },
     "16/2/2": {
       "aligned": 0,
       "anyPhase": 1,
-      "midpoint": 18
+      "midpoint": 26
     },
     "18/1/1.4": {
       "aligned": 4,
       "anyPhase": 12,
-      "midpoint": 61
+      "midpoint": 73
     },
     "18/1/1.5": {
       "aligned": 0,
-      "anyPhase": 4,
-      "midpoint": 49
+      "anyPhase": 5,
+      "midpoint": 60
     },
     "18/1/1.55": {
       "aligned": 0,
-      "anyPhase": 4,
-      "midpoint": 52
+      "anyPhase": 5,
+      "midpoint": 61
     },
     "18/1/1.6": {
       "aligned": 0,
       "anyPhase": 5,
-      "midpoint": 57
+      "midpoint": 66
     },
     "18/1/1.65": {
       "aligned": 0,
       "anyPhase": 5,
-      "midpoint": 57
+      "midpoint": 66
     },
     "18/1/1.7": {
       "aligned": 0,
       "anyPhase": 4,
-      "midpoint": 72
+      "midpoint": 81
     },
     "18/1/1.75": {
       "aligned": 0,
       "anyPhase": 3,
-      "midpoint": 74
+      "midpoint": 87
     },
     "18/1/1.8": {
       "aligned": 0,
       "anyPhase": 5,
-      "midpoint": 91
+      "midpoint": 105
     },
     "18/1/2": {
       "aligned": 1,
-      "anyPhase": 16,
-      "midpoint": 135
+      "anyPhase": 18,
+      "midpoint": 158
     },
     "18/2/1.4": {
       "aligned": 0,
@@ -367,362 +367,362 @@
     "18/2/1.55": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 4
+      "midpoint": 6
     },
     "18/2/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 12
     },
     "18/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 10
     },
     "18/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 5
+      "midpoint": 8
     },
     "18/2/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 9
     },
     "18/2/1.8": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 9
     },
     "18/2/2": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 23
+      "midpoint": 28
     },
     "20/1/1.4": {
       "aligned": 1,
       "anyPhase": 4,
-      "midpoint": 41
+      "midpoint": 45
     },
     "20/1/1.5": {
       "aligned": 0,
       "anyPhase": 3,
-      "midpoint": 32
+      "midpoint": 36
     },
     "20/1/1.55": {
       "aligned": 0,
       "anyPhase": 4,
-      "midpoint": 26
+      "midpoint": 30
     },
     "20/1/1.6": {
       "aligned": 0,
       "anyPhase": 3,
-      "midpoint": 26
+      "midpoint": 32
     },
     "20/1/1.65": {
       "aligned": 1,
       "anyPhase": 2,
-      "midpoint": 29
+      "midpoint": 41
     },
     "20/1/1.7": {
       "aligned": 1,
       "anyPhase": 2,
-      "midpoint": 40
+      "midpoint": 56
     },
     "20/1/1.75": {
       "aligned": 1,
       "anyPhase": 3,
-      "midpoint": 47
+      "midpoint": 67
     },
     "20/1/1.8": {
       "aligned": 1,
       "anyPhase": 4,
-      "midpoint": 50
+      "midpoint": 70
     },
     "20/1/2": {
       "aligned": 4,
-      "anyPhase": 13,
-      "midpoint": 90
+      "anyPhase": 14,
+      "midpoint": 105
     },
     "20/2/1.4": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 9
     },
     "20/2/1.5": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 3
+      "midpoint": 6
     },
     "20/2/1.55": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 5
+      "midpoint": 8
     },
     "20/2/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 5
+      "midpoint": 14
     },
     "20/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 13
     },
     "20/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 11
     },
     "20/2/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 10
+      "midpoint": 13
     },
     "20/2/1.8": {
       "aligned": 1,
       "anyPhase": 1,
-      "midpoint": 21
+      "midpoint": 27
     },
     "20/2/2": {
       "aligned": 1,
       "anyPhase": 1,
-      "midpoint": 17
+      "midpoint": 26
     },
     "24/1/1.4": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 20
+      "midpoint": 23
     },
     "24/1/1.5": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 17
+      "midpoint": 20
     },
     "24/1/1.55": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 13
+      "midpoint": 16
     },
     "24/1/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 14
+      "midpoint": 21
     },
     "24/1/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 19
+      "midpoint": 26
     },
     "24/1/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 18
+      "midpoint": 25
     },
     "24/1/1.75": {
       "aligned": 1,
       "anyPhase": 3,
-      "midpoint": 25
+      "midpoint": 33
     },
     "24/1/1.8": {
       "aligned": 4,
       "anyPhase": 5,
-      "midpoint": 28
+      "midpoint": 35
     },
     "24/1/2": {
       "aligned": 8,
       "anyPhase": 11,
-      "midpoint": 40
+      "midpoint": 52
     },
     "24/2/1.4": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 12
     },
     "24/2/1.5": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 31
+      "midpoint": 42
     },
     "24/2/1.55": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 12
     },
     "24/2/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 4
+      "midpoint": 10
     },
     "24/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 5
+      "midpoint": 11
     },
     "24/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 11
     },
     "24/2/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 10
     },
     "24/2/1.8": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 9
+      "midpoint": 14
     },
     "24/2/2": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 14
+      "midpoint": 17
     },
     "32/1/1.4": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 9
     },
     "32/1/1.5": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 10
     },
     "32/1/1.55": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 10
+      "midpoint": 13
     },
     "32/1/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 12
+      "midpoint": 15
     },
     "32/1/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 11
+      "midpoint": 14
     },
     "32/1/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 9
+      "midpoint": 15
     },
     "32/1/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 10
+      "midpoint": 17
     },
     "32/1/1.8": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 13
+      "midpoint": 18
     },
     "32/1/2": {
       "aligned": 0,
       "anyPhase": 2,
-      "midpoint": 22
+      "midpoint": 30
     },
     "32/2/1.4": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 4
+      "midpoint": 10
     },
     "32/2/1.5": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 4
+      "midpoint": 9
     },
     "32/2/1.55": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 6
+      "midpoint": 10
     },
     "32/2/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 4
+      "midpoint": 8
     },
     "32/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 5
+      "midpoint": 6
     },
     "32/2/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 5
+      "midpoint": 8
     },
     "32/2/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 11
     },
     "32/2/1.8": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 10
+      "midpoint": 16
     },
     "32/2/2": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 12
+      "midpoint": 13
     },
     "48/1/1.4": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 12
     },
     "48/1/1.5": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 31
+      "midpoint": 42
     },
     "48/1/1.55": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 12
     },
     "48/1/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 4
+      "midpoint": 10
     },
     "48/1/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 5
+      "midpoint": 11
     },
     "48/1/1.7": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 11
     },
     "48/1/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 10
     },
     "48/1/1.8": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 9
+      "midpoint": 14
     },
     "48/1/2": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 14
+      "midpoint": 17
     },
     "48/2/1.4": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 5
+      "midpoint": 12
     },
     "48/2/1.5": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 12
+      "midpoint": 19
     },
     "48/2/1.55": {
       "aligned": 0,
@@ -732,12 +732,12 @@
     "48/2/1.6": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 7
+      "midpoint": 10
     },
     "48/2/1.65": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 8
+      "midpoint": 10
     },
     "48/2/1.7": {
       "aligned": 0,
@@ -747,17 +747,17 @@
     "48/2/1.75": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 11
+      "midpoint": 14
     },
     "48/2/1.8": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 8
+      "midpoint": 16
     },
     "48/2/2": {
       "aligned": 0,
       "anyPhase": 0,
-      "midpoint": 33
+      "midpoint": 46
     }
   },
   "review": {
@@ -783,6 +783,7 @@
       "bell-plus",
       "bell-ring",
       "bell-z",
+      "bench-supply",
       "binary",
       "blocks",
       "book",
@@ -808,6 +809,8 @@
       "certificate",
       "chart-area",
       "chart-pie",
+      "chip-read",
+      "chip-write",
       "circle-alert",
       "circle-check",
       "circle-dashed-check",
@@ -828,16 +831,20 @@
       "containers",
       "contrast",
       "cookie",
+      "copper-pour",
       "copy-check",
       "copy-plus",
       "copy-x",
       "credit-card",
+      "crystal",
+      "current-source",
       "database-backup",
       "database-lock",
       "devices",
       "diff",
       "drone",
       "ethernet-port",
+      "ethernet-port-off",
       "eye",
       "eye-off",
       "file",
@@ -876,12 +883,16 @@
       "folder-user",
       "folders",
       "forward",
+      "gateway",
       "gauge",
       "gift",
       "git-compare",
       "git-pull-request",
       "git-pull-request-draft",
       "globe",
+      "globe-lock",
+      "globe-off",
+      "globe-shield",
       "grid",
       "hammer",
       "hard-drive",
@@ -889,6 +900,8 @@
       "heart-pulse",
       "history",
       "hospital",
+      "hotspot",
+      "hotspot-off",
       "id-card",
       "image",
       "inbox",
@@ -906,6 +919,7 @@
       "laptop",
       "layers",
       "layout-dashboard",
+      "led",
       "list-clock",
       "list-ordered",
       "list-restart",
@@ -915,22 +929,43 @@
       "lock-check",
       "lock-keyhole",
       "lock-off",
+      "logic-analyzer",
+      "logic-nand",
+      "logic-nor",
+      "logic-not",
+      "logic-xnor",
+      "logic-xor",
       "megaphone",
       "memory-stick",
       "message-square",
       "mic",
       "mic-off",
       "microscope",
+      "mobile-data-off",
+      "mosfet-p",
+      "multimeter",
       "music",
+      "network-cog",
+      "network-link",
+      "network-link-off",
+      "network-link-x",
+      "network-search",
       "octagon-alert",
       "one-time-code",
+      "op-amp",
+      "oscilloscope",
       "package",
       "package-open",
+      "packet-loss",
       "paintbrush",
       "palette",
       "paperclip",
       "passkey",
       "paste",
+      "pcb",
+      "pcb-airwire",
+      "pcb-trace",
+      "pcb-via",
       "phone-call",
       "phone-off",
       "picture-in-picture",
@@ -965,14 +1000,19 @@
       "server-x",
       "settings",
       "shield-alert",
+      "shield-key",
       "shield-lock",
       "shield-off",
       "shopping-bag",
       "shopping-cart",
-      "signal",
+      "signal-high",
+      "signal-low",
+      "signal-medium",
+      "signal-off",
       "siren",
       "smartphone",
       "snowflake",
+      "soldering-iron",
       "square-pen",
       "star",
       "stethoscope",
@@ -980,13 +1020,17 @@
       "strikethrough",
       "sun",
       "sun-moon",
+      "switch-closed",
+      "switch-open",
       "table-properties",
       "tablet",
       "tag",
       "target",
+      "test-probe",
       "ticket",
       "toggle-left",
       "toggle-right",
+      "transformer",
       "trash",
       "trophy",
       "truck",
@@ -1010,8 +1054,15 @@
       "webhook",
       "webhook-off",
       "wifi",
+      "wifi-alert",
+      "wifi-check",
+      "wifi-lock",
+      "wifi-low",
+      "wifi-medium",
       "wifi-off",
+      "wifi-x",
       "window-restore",
+      "wire-crossing",
       "wrench"
     ],
     "12/2/1.6": [],
@@ -1040,6 +1091,7 @@
       "cloud-sync",
       "contrast",
       "copy-check",
+      "ethernet-port-off",
       "eye",
       "eye-off",
       "file-archive",
@@ -1055,11 +1107,16 @@
       "folder-plus",
       "folder-user",
       "forward",
+      "gateway",
       "gauge",
       "git-pull-request-draft",
       "globe",
+      "globe-lock",
+      "globe-off",
+      "globe-shield",
       "hammer",
       "history",
+      "hotspot-off",
       "id-card",
       "key-off",
       "keyboard-off",
@@ -1071,7 +1128,11 @@
       "lock-off",
       "mic",
       "mic-off",
+      "mobile-data-off",
       "monitor-off",
+      "network-link",
+      "network-link-off",
+      "network-link-x",
       "one-time-code",
       "palette",
       "passkey",
@@ -1087,8 +1148,13 @@
       "scooter",
       "send",
       "settings",
+      "shield-key",
       "shield-lock",
       "shopping-cart",
+      "signal-high",
+      "signal-low",
+      "signal-medium",
+      "signal-off",
       "siren",
       "smartphone",
       "strikethrough",
@@ -1105,7 +1171,10 @@
       "watch",
       "webhook",
       "webhook-off",
+      "wifi-check",
+      "wifi-lock",
       "wifi-off",
+      "wifi-x",
       "wrench"
     ],
     "14/2/1.6": [],
@@ -1121,6 +1190,8 @@
       "file-key",
       "folder-key",
       "globe",
+      "globe-lock",
+      "globe-off",
       "image",
       "key-off",
       "list-clock",
@@ -1194,6 +1265,7 @@
         "cookie",
         "copy-check",
         "copy-plus",
+        "current-source",
         "database-lock",
         "devices",
         "ethernet-port",
@@ -1214,12 +1286,18 @@
         "folder-plus",
         "folder-search",
         "folder-user",
+        "gateway",
         "git-pull-request-draft",
+        "globe-lock",
+        "globe-off",
+        "globe-shield",
         "grid",
         "hammer",
         "hard-drive",
         "headset",
         "history",
+        "hotspot",
+        "hotspot-off",
         "id-card",
         "image",
         "inbox",
@@ -1232,21 +1310,36 @@
         "laptop",
         "layers",
         "layout-dashboard",
+        "led",
         "list-clock",
         "list-restart",
         "list-search",
         "loader-lines",
         "lock-check",
         "lock-keyhole",
+        "logic-nand",
+        "logic-nor",
+        "logic-not",
+        "logic-xnor",
         "memory-stick",
         "message-square",
         "mic",
         "mic-off",
+        "mobile-data-off",
+        "multimeter",
         "music",
+        "network-cog",
+        "network-link",
+        "network-link-off",
+        "network-link-x",
+        "network-search",
         "one-time-code",
+        "oscilloscope",
         "package",
         "package-open",
         "palette",
+        "pcb",
+        "pcb-via",
         "phone-call",
         "phone-off",
         "picture-in-picture",
@@ -1274,10 +1367,16 @@
         "server-off",
         "server-x",
         "shopping-cart",
+        "signal-high",
+        "signal-low",
+        "signal-medium",
+        "signal-off",
         "siren",
         "smartphone",
         "sun",
         "sun-moon",
+        "switch-closed",
+        "switch-open",
         "tablet",
         "tag",
         "ticket",
@@ -1298,7 +1397,14 @@
         "webhook",
         "webhook-off",
         "wifi",
+        "wifi-alert",
+        "wifi-check",
+        "wifi-lock",
+        "wifi-low",
+        "wifi-medium",
+        "wifi-x",
         "window-restore",
+        "wire-crossing",
         "wrench"
       ],
       "y": [
@@ -1328,6 +1434,8 @@
         "camera-off",
         "car",
         "certificate",
+        "chip-read",
+        "chip-write",
         "circle-alert",
         "circle-check",
         "circle-help",
@@ -1342,10 +1450,12 @@
         "cookie",
         "copy-plus",
         "credit-card",
+        "crystal",
         "database-backup",
         "database-lock",
         "devices",
         "ethernet-port",
+        "ethernet-port-off",
         "eye-off",
         "file-archive",
         "file-chart",
@@ -1363,11 +1473,14 @@
         "git-compare",
         "git-pull-request",
         "git-pull-request-draft",
+        "globe-off",
+        "globe-shield",
         "grid",
         "hammer",
         "hard-drive",
         "headset",
         "heart-pulse",
+        "hotspot",
         "id-card",
         "image",
         "info",
@@ -1393,14 +1506,21 @@
         "mic",
         "mic-off",
         "microscope",
+        "mobile-data-off",
         "music",
+        "network-search",
         "octagon-alert",
         "one-time-code",
+        "op-amp",
+        "oscilloscope",
         "package",
         "palette",
         "paperclip",
         "passkey",
         "paste",
+        "pcb-airwire",
+        "pcb-trace",
+        "pcb-via",
         "phone-call",
         "phone-off",
         "picture-in-picture",
@@ -1422,11 +1542,14 @@
         "server-off",
         "settings",
         "shield-alert",
+        "shield-key",
         "shield-lock",
         "shield-off",
         "shopping-bag",
         "shopping-cart",
-        "signal",
+        "signal-low",
+        "signal-medium",
+        "signal-off",
         "siren",
         "snowflake",
         "stethoscope",
@@ -1449,8 +1572,11 @@
         "webhook",
         "webhook-off",
         "wifi",
+        "wifi-low",
+        "wifi-medium",
         "wifi-off",
         "window-restore",
+        "wire-crossing",
         "wrench"
       ],
       "xy": [
@@ -1468,6 +1594,7 @@
         "bell-minus",
         "bell-plus",
         "bell-z",
+        "bench-supply",
         "blocks",
         "bot",
         "bot-message",
@@ -1494,6 +1621,7 @@
         "contact",
         "contrast",
         "cookie",
+        "copper-pour",
         "copy-check",
         "copy-plus",
         "copy-x",
@@ -1501,6 +1629,7 @@
         "diff",
         "drone",
         "ethernet-port",
+        "ethernet-port-off",
         "eye",
         "eye-off",
         "file",
@@ -1534,9 +1663,14 @@
         "gauge",
         "git-pull-request-draft",
         "globe",
+        "globe-lock",
+        "globe-off",
+        "globe-shield",
         "hammer",
         "heart-pulse",
         "hospital",
+        "hotspot",
+        "hotspot-off",
         "id-card",
         "image",
         "key",
@@ -1548,19 +1682,29 @@
         "landmark",
         "layers",
         "layout-dashboard",
+        "led",
         "list-clock",
         "list-search",
         "lock-check",
         "lock-keyhole",
+        "logic-xnor",
+        "logic-xor",
         "memory-stick",
         "mic-off",
+        "multimeter",
+        "network-link-off",
+        "network-search",
         "one-time-code",
+        "op-amp",
         "package",
         "package-open",
+        "packet-loss",
         "paintbrush",
         "palette",
         "paperclip",
         "passkey",
+        "pcb",
+        "pcb-via",
         "phone-call",
         "pin-off",
         "radar",
@@ -1583,7 +1727,11 @@
         "shield-off",
         "shopping-bag",
         "shopping-cart",
+        "signal-high",
+        "signal-low",
+        "signal-medium",
         "siren",
+        "soldering-iron",
         "square-pen",
         "star",
         "sun-moon",
@@ -1607,6 +1755,9 @@
         "wand-2",
         "web-app",
         "webhook-off",
+        "wifi-lock",
+        "wifi-low",
+        "wifi-medium",
         "wifi-off"
       ]
     },
@@ -1626,6 +1777,7 @@
         "certificate",
         "check-check",
         "contrast",
+        "ethernet-port-off",
         "eye-off",
         "file-archive",
         "file-clock",
@@ -1633,8 +1785,11 @@
         "file-key",
         "file-search",
         "fish",
+        "gateway",
         "gauge",
         "git-pull-request-draft",
+        "globe-off",
+        "globe-shield",
         "history",
         "id-card",
         "key-off",
@@ -1642,6 +1797,9 @@
         "list-search",
         "mic",
         "monitor-off",
+        "network-link",
+        "network-link-off",
+        "network-link-x",
         "one-time-code",
         "pin-off",
         "scooter",
@@ -1650,6 +1808,7 @@
         "user",
         "webhook",
         "webhook-off",
+        "wifi-lock",
         "wrench"
       ],
       "y": [
@@ -1665,6 +1824,7 @@
         "clock-x",
         "contrast",
         "copy-check",
+        "ethernet-port-off",
         "eye-off",
         "file-clock",
         "fingerprint",
@@ -1672,7 +1832,9 @@
         "folder-user",
         "forward",
         "git-pull-request-draft",
+        "globe-off",
         "hammer",
+        "hotspot-off",
         "id-card",
         "key-off",
         "keyboard-off",
@@ -1682,6 +1844,7 @@
         "lock-keyhole",
         "lock-off",
         "mic-off",
+        "mobile-data-off",
         "monitor-off",
         "one-time-code",
         "palette",
@@ -1697,6 +1860,10 @@
         "settings",
         "shield-lock",
         "shopping-cart",
+        "signal-high",
+        "signal-low",
+        "signal-medium",
+        "signal-off",
         "siren",
         "user-check",
         "user-minus",
@@ -1706,7 +1873,10 @@
         "volume",
         "webhook",
         "webhook-off",
+        "wifi-check",
+        "wifi-lock",
         "wifi-off",
+        "wifi-x",
         "wrench"
       ],
       "xy": [
@@ -1735,6 +1905,9 @@
         "gauge",
         "git-pull-request-draft",
         "globe",
+        "globe-lock",
+        "globe-off",
+        "globe-shield",
         "hammer",
         "list-clock",
         "list-search",
@@ -1745,6 +1918,7 @@
         "router",
         "scan-face",
         "scatter-chart",
+        "shield-key",
         "shield-lock",
         "shopping-cart",
         "siren",
@@ -1756,7 +1930,8 @@
         "user-round-cog",
         "user-x",
         "users",
-        "watch"
+        "watch",
+        "wifi-lock"
       ]
     },
     "14/2/1.6": {
@@ -1792,6 +1967,8 @@
       "xy": [
         "clock-pause",
         "globe",
+        "globe-lock",
+        "globe-off",
         "lock-keyhole",
         "mic",
         "send",

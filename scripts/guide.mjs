@@ -77,7 +77,7 @@ export function guide(template, text, gallery, illustrations = examples) {
 export function research(template, text, gallery) {
   const page = template.replaceAll('Design principles', 'How small can an icon go?')
     .replace('How to draw small interface icons, product symbols, website marks and letterforms.',
-      'Compare stroke widths, pixel densities and optical sizes for 512 interface drawings.')
+      'Compare stroke widths, pixel densities and optical sizes across the interface collection.')
     .replace('main/PRINCIPLES.md', 'main/research/README.md')
     .replace('href="/research/">Size study', 'href="/principles/">Design principles')
     .replace('class="wrap guide"', 'class="wrap guide research"')

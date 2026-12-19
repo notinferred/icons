@@ -190,7 +190,7 @@ test('review tips and nearly tangent branches even when the anchor is exact', ()
 
 test('the compact timer and lower-right keys share the same outlines', () => {
   const compact = id => segments(byKey.get('interface/' + id).small)
-  for (const id of ['passkey', 'private-key', 'folder-key']) {
+  for (const id of ['passkey', 'private-key', 'folder-key', 'shield-key']) {
     assert.deepEqual(compact(id).slice(-10), compact('file-key').slice(-10))
   }
   const body = compact('timer').slice(0, -2)

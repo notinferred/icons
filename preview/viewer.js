@@ -1,10 +1,11 @@
+import { clean, controlTitles, searchRank, searchSections, searchText } from './names.js'
 import { drawingAtSize, smallLimit, splitInk, toSvg } from './lib/drawing.mjs'
 import { sameInk, sizePreview, widths } from './sizes.js'
 import { compareCatalogs, remember, restore, drawingKind, familyOf, keyOf } from './lib/changes.mjs'
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => Array.from(document.querySelectorAll(selector))
-const { gallery, manifest, taxonomy, redirects, uiAliases } = JSON.parse($('#catalog').textContent)
+const { gallery, manifest, taxonomy, redirects, sourceOnly, uiAliases } = JSON.parse($('#catalog').textContent)
 $('#catalog').remove()
 const format = n => n.toLocaleString('en-US')
 const make = (tag, text, className) => {
@@ -22,7 +23,7 @@ function link(text, href, download) {
   }
   return a
 }
-const label = i => i.pack === 'interface' ? i.name.charAt(0).toUpperCase() + i.name.slice(1) : i.name
+const label = i => i.pack === 'interface' ? controlTitles[i.id] ?? i.name.charAt(0).toUpperCase() + i.name.slice(1) : i.name
 const byKey = new Map(gallery.map(i => [keyOf(i), i]))
 const sectionOf = i => i.pack === 'ui' ? 'interface' : familyOf(i)
 const ui = gallery.filter(i => sectionOf(i) === 'interface')
@@ -51,16 +52,14 @@ const integrationTopics = ['alert-channels', 'monitoring', 'apis']
 const channels = categories.get('alert-channels')
 const featured = {
   all: [...integrationTopics, 'access', 'containers'],
-  interface: ['access', 'forms', 'documents', 'navigation', 'devices', 'editing'],
+  interface: ['access', 'forms', 'documents', 'navigation', 'devices', 'network', 'electronics', 'editing'],
   services: ['assistants', 'social', 'shopping', 'banking', 'productivity'],
   'dev-tools': [...integrationTopics, 'containers', 'source', 'languages']
 }
 const toolsFirst = 'linux windows firefox edge javascript bash powershell cplusplus java html5 css csharp safari kotlin'.split(' ')
 const developersFirst = 'services/docker interface/container services/kubernetes services/github services/claude tools/linux services/vscode tools/javascript services/podman services/gitlab tools/bash services/postgresql services/redis services/vercel services/cloudflare services/azure'.split(' ')
-const clean = s => s.toLowerCase().trim().replace(/\s+/g, ' ')
 for (const i of gallery) {
-  const terms = taxonomy.keywords[keyOf(i)] ?? ''
-  i.search = clean([i.id, i.name, ...i.sites ?? i.aliases ?? [], terms].join(' '))
+  i.search = searchText(i, taxonomy.keywords[keyOf(i)])
   i.categories = []
 }
 for (const c of categories.values()) {
@@ -118,7 +117,9 @@ function enrich(i) {
   for (const alias of i.sites ?? [i.id, ...i.aliases ?? []]) names.append(make('code', alias))
   meta.replaceChildren(names)
   const links = make('div', null, 'links')
-  links.append(link('Use in code', '/packages/?icon=' + keyOf(i)))
+  const pending = sourceOnly.includes(keyOf(i))
+  if (pending) meta.append(make('p', 'Available as an SVG. The current package downloads do not include this drawing yet.'))
+  else links.append(link('Use in code', '/packages/?icon=' + keyOf(i)))
   if (i.pack === 'interface') {
     meta.append(make('p', '24 × 24 grid · 1.6 stroke · Round caps and joins'))
     links.append(link('Drawing guide', '/grid/#' + i.id), link('Design principles', '/principles/'))
@@ -141,7 +142,7 @@ function enrich(i) {
     }
   }
   if (i.pack === 'ui') links.append(link('Drawing source', source + 'collections/ui/' + i.theme + '.json'))
-  else links.append(link('SVG source', source + 'icons/' + keyOf(i) + '.svg'))
+  else if (!pending) links.append(link('SVG source', source + 'icons/' + keyOf(i) + '.svg'))
   if (i.small) {
     meta.append(make('p', 'Small version through ' + smallLimit + ' px. ' + i.smallReason))
     links.append(link('Small SVG', 'small/' + keyOf(i) + '.svg', true))
@@ -229,10 +230,7 @@ function matches(i, q) {
 }
 
 function rank(i, q) {
-  if (q) {
-    if (i.id === q || i.name.toLowerCase() === q || (i.sites ?? i.aliases ?? []).includes(q)) return -2
-    return i.name.toLowerCase().startsWith(q) || i.id.startsWith(q) ? -1 : i.search.includes(q) ? 0 : 1
-  }
+  if (q) return searchRank(i, q)
   if (category) return category.items.indexOf(keyOf(i))
   if (family === 'dev-tools') {
     const pos = developersFirst.indexOf(keyOf(i))
@@ -368,8 +366,12 @@ function render() {
   const columns = Math.max(3, Math.floor((results.clientWidth + 6) / (innerWidth <= 540 ? 81 : innerWidth <= 1040 ? 90 : 97)))
   results.replaceChildren()
   if (family === 'dev-tools') group('Dev tools', 'dev-tools', filtered, pageSize)
-  else if (category) group(category.name, 'category', filtered, pageSize, category.sections)
-  else {
+  else if (category) {
+    const sections = q && filtered.length
+      ? searchSections(category.sections, keyOf(filtered[0]), rank(filtered[0], q))
+      : category.sections
+    group(category.name, 'category', filtered, pageSize, sections)
+  } else {
     const rows = [
       ['Interface', 'interface', 2],
       ['Websites', 'services', 4],

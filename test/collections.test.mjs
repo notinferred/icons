@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { clean, controlTitles, searchRank, searchSections, searchText } from '../preview/names.js'
 import { collectLibrary } from '../collections/library.mjs'
 import { controlSvg } from '../collections/render.mjs'
 import { compareCatalogs, drawingKind, remember, restore } from '../lib/changes.mjs'
@@ -171,4 +172,125 @@ test('catalog comparison adds only distinct UI drawings and round trips both ink
   assert.deepEqual(await restore(copy), current)
   copy.icons.find(i => i.pack === 'ui' && i.solid).solid = false
   await assert.rejects(restore(copy), /ink mode/)
+})
+
+function searchTerms(key) {
+  const drawing = gallery.find(i => i.pack + '/' + i.id === key)
+  return searchText(drawing, categories.keywords[key])
+}
+
+test('networking joins the core and UI collections under searchable tasks', () => {
+  const { items, sections } = categories.categories.find(c => c.id === 'network')
+  assert.deepEqual(sections.flatMap(s => s.items), items)
+  const terms = {
+    'wifi-lock': 'wi-fi', 'signal-low': 'cellular', 'arrow-up-down': 'mobile data',
+    'mobile-data-off': 'mobile data off', hotspot: 'tethering', 'globe-shield': 'vpn', 'shield-key': 'credentials',
+    router: 'access point', 'ui/network-switch': 'switching', 'ui/sim-card': 'mobile data',
+    'ui/cell-tower': 'cellular', 'ui/plane': 'airplane mode', 'ui/hub': 'star topology',
+    'ethernet-port': 'rj45', 'ui/travel-explore': 'dns lookup', waypoints: 'traceroute',
+    gateway: 'gateway', vlan: 'virtual lan', 'port-forwarding': 'port forwarding',
+    latency: 'round trip', 'packet-loss': 'packet loss', gauge: 'bandwidth'
+  }
+  for (const [id, term] of Object.entries(terms)) {
+    const key = id.includes('/') ? id : 'interface/' + id
+    assert.ok(items.includes(key), key)
+    assert.ok(searchTerms(key).includes(term), term)
+  }
+  assert.ok(!searchTerms('interface/shield-key').includes('vpn'))
+  const globe = chosen('travel-explore').d.split('M13.25 16.5a')[0]
+  assert.ok(core['globe-lock'].startsWith(globe))
+})
+
+test('network controls match complete phrases for connection states and management', () => {
+  const phrases = {
+    wifi: ['Wi-Fi wireless network', 'Wi-Fi full'],
+    'wifi-off': ['Wi-Fi off', 'Wi-Fi disabled'],
+    'wifi-lock': ['Wi-Fi lock', 'secure Wi-Fi'],
+    'wifi-check': ['Wi-Fi connected', 'wifi connected'],
+    'wifi-alert': ['Wi-Fi alert', 'Wi-Fi limited'],
+    'wifi-x': ['Wi-Fi unavailable', 'Wi-Fi disconnected'],
+    'wifi-low': ['Wi-Fi low', 'weak Wi-Fi'],
+    'wifi-medium': ['Wi-Fi medium'],
+    'hotspot-off': ['mobile hotspot off', 'personal hotspot off'],
+    signal: ['four bars', '4 bars'],
+    'signal-high': ['cellular signal high', 'cellular high', '3 bars'],
+    'signal-medium': ['cellular signal medium', 'cellular medium', '2 bars'],
+    'signal-low': ['cellular signal low', 'weak cellular signal', '1 bar'],
+    'signal-off': ['cellular signal off', 'cellular off'],
+    'signal-x': ['no cellular signal', 'no service'],
+    'arrow-up-down': ['cellular data on', 'mobile data on'],
+    'mobile-data-off': ['cellular data off', 'mobile data off'],
+    'ethernet-port-off': ['Ethernet off', 'Ethernet port disabled'],
+    'globe-shield': ['VPN connection', 'virtual private network', 'secure tunnel', 'world shield'],
+    firewall: ['firewall rules', 'network firewall'],
+    'network-link-x': ['network link down'],
+    'network-search': ['network scan', 'network discovery'],
+    'network-cog': ['network management', 'network settings']
+  }
+  for (const [id, terms] of Object.entries(phrases)) {
+    const words = searchTerms('interface/' + id)
+    for (const term of terms) assert.ok(words.includes(term.toLowerCase()), term + ' → ' + id)
+  }
+})
+
+test('electronics collects components, embedded systems, PCB layout and bench instruments', () => {
+  const { items, sections } = categories.categories.find(c => c.id === 'electronics')
+  assert.deepEqual(sections.flatMap(s => s.items), items)
+  for (const [id, title] of Object.entries(controlTitles)) {
+    assert.ok(searchTerms('interface/' + id).includes(clean(title)), title)
+  }
+  const phrases = {
+    potentiometer: 'variable resistor', 'capacitor-polarized': 'electrolytic capacitor',
+    led: 'light emitting diode', 'op-amp': 'operational amplifier', 'ui/breaker': 'circuit breaker',
+    'transistor-npn': 'npn transistor', 'transistor-pnp': 'pnp transistor',
+    'mosfet-n': 'n-channel mosfet', 'mosfet-p': 'p-channel mosfet',
+    'wire-junction': 'connected wires', 'wire-crossing': 'crossing wires',
+    cpu: 'microcontroller', 'chip-write': 'flash firmware', 'chip-read': 'read firmware',
+    'integrated-circuit': 'ic chip', 'pin-header': 'gpio pins', 'data-bus': 'data bus',
+    pcb: 'printed circuit board', 'pcb-pad': 'smd pad', 'pcb-via': 'place via',
+    'pcb-trace': 'route tracks', 'pcb-airwire': 'ratsnest', 'pcb-footprint': 'place footprint',
+    'copper-pour': 'copper pour', layers: 'pcb layers', 'ui/snap-grid': 'snap to grid',
+    'ui/square-wave': 'square wave', oscilloscope: 'scope', multimeter: 'dmm',
+    'logic-analyzer': 'logic analyser', 'bench-supply': 'dc supply',
+    'test-probe': 'test probe', 'soldering-iron': 'soldering iron'
+  }
+  for (const [id, phrase] of Object.entries(phrases)) {
+    const key = id.includes('/') ? id : 'interface/' + id
+    assert.ok(items.includes(key), key)
+    assert.ok(searchTerms(key).includes(phrase), phrase)
+  }
+})
+
+test('gate phrases and transistor types outrank partial matches', () => {
+  const indexed = gallery.map(i => ({ ...i, search: searchText(i, categories.keywords[i.pack + '/' + i.id]) }))
+  const gates = ['and', 'nand', 'nor', 'or', 'xor', 'xnor', 'not', 'buffer']
+  const expected = gates.map(gate => 'logic-' + gate).sort()
+  const { sections } = categories.categories.find(c => c.id === 'electronics')
+  for (const phrase of ['logic gate', 'logic gates']) {
+    assert.deepEqual(indexed.filter(i => i.search.includes(phrase)).map(i => i.id).sort(), expected)
+  }
+  for (const gate of gates) {
+    for (const q of [gate, clean(gate + '  GATE')]) {
+      const matches = indexed.filter(i => i.search.includes(q)).sort((a, b) => searchRank(a, q) - searchRank(b, q))
+      assert.equal(matches[0].id, 'logic-' + gate, q)
+      const key = 'interface/' + matches[0].id
+      const order = searchSections(sections, key, searchRank(matches[0], q))
+      assert.ok(order[0].items.includes(key), q)
+      assert.ok(matches.slice(1).every(i => searchRank(i, q) > searchRank(matches[0], q)), q)
+    }
+  }
+  for (const type of ['npn', 'pnp']) {
+    const matches = indexed.filter(i => i.search.includes(type)).sort((a, b) => searchRank(a, type) - searchRank(b, type))
+    assert.equal(matches[0].id, 'transistor-' + type)
+  }
+  const or = indexed.find(i => i.id === 'logic-or')
+  assert.ok(searchRank(or, 'or-gate') < searchRank(or, 'or gate'))
+  assert.ok(searchRank(or, 'or gate') < searchRank(or, 'or'))
+  assert.equal(searchSections(sections, 'interface/logic-or', searchRank(or, 'log')), sections)
+  assert.equal(sections[0].name, 'Components')
+  for (const [q, id] of [['or', 'oracle'], ['and', 'android'], ['not', 'not-equal']]) {
+    assert.ok(indexed.some(i => i.id === id && i.search.includes(q)), id)
+  }
+  const github = indexed.find(i => i.sites?.includes('github.com'))
+  assert.equal(searchRank(github, 'github.com'), searchRank(or, 'logic-or'))
 })

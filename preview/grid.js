@@ -1,3 +1,4 @@
+import { controlTitles } from '/names.js'
 import { drawingAtSize } from '/lib/drawing.mjs'
 
 const $ = selector => document.querySelector(selector)
@@ -13,7 +14,7 @@ for (const group of groups) {
 }
 const titles = { 'one-time-code': 'One-time code', 'qr-code': 'QR code', 'file-json': 'File JSON', 'code-xml': 'Code XML',
   'wifi': 'Wi-Fi', 'wifi-off': 'Wi-Fi off', cpu: 'CPU', rss: 'RSS', usb: 'USB', gif: 'GIF', 'at-sign': 'At sign' }
-const title = item => titles[item.id] ?? item.id[0].toUpperCase() + item.id.slice(1).replaceAll('-', ' ')
+const title = item => titles[item.id] ?? controlTitles[item.id] ?? item.id[0].toUpperCase() + item.id.slice(1).replaceAll('-', ' ')
 const pretty = n => Number(n.toFixed(2))
 const number = (n, precision = 2) => Number(n.toFixed(precision)).toString()
 const pressed = selector => $(selector).getAttribute('aria-pressed') === 'true'

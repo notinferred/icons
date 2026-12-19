@@ -28,7 +28,7 @@
   {"id":"radiation","label":"Radiation","tags":[],"drawing":{"d":"M10.1 8.71L7.25 3.77A9.5 9.5 0 0 1 16.75 3.77L13.9 8.71A3.8 3.8 0 0 0 10.1 8.71ZM15.8 12L21.5 12A9.5 9.5 0 0 1 16.75 20.23L13.9 15.29A3.8 3.8 0 0 0 15.8 12ZM10.1 15.29L7.25 20.23A9.5 9.5 0 0 1 2.5 12L8.2 12A3.8 3.8 0 0 0 10.1 15.29ZM12 12h.01","m":[1,0,0,1,0,0.004]}},
   {"id":"tooth","label":"Tooth","tags":[],"drawing":{"d":"M12 6.2C10.6 4.4 7 3.4 5.2 5.8 3.8 8 5.6 11.5 6.4 14 7 16 7.2 20.8 8.7 20.8 10.3 20.8 10.2 15.5 12 15.5 13.8 15.5 13.7 20.8 15.3 20.8 16.8 20.8 17 16 17.6 14 18.4 11.5 20.2 8 18.8 5.8 17 3.4 13.4 4.4 12 6.2Z"}},
   {"id":"vial","label":"Vial","tags":[],"drawing":{"d":"M8 2.5h8a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1ZM8.5 5.5V19a2.5 2.5 0 0 0 2.5 2.5h2a2.5 2.5 0 0 0 2.5-2.5V5.5M8.5 9.5h3M8.5 12.5h3M8.5 15.5h3"}},
-  {"id":"square-wave","label":"Square wave","tags":[],"drawing":{"d":"M2.5 17h4.5V7h5v10h5V7h4.5"}},
+  {"id":"square-wave","label":"Square wave","tags":["square wave","digital clock waveform"],"drawing":{"d":"M2.5 17h4.5V7h5v10h5V7h4.5"}},
   {"id":"lightbulb","label":"Lightbulb","tags":["Lightbulb"],"drawing":{"d":"M9 15.5c0-2.3-3.5-3.2-3.5-6.5a6.5 6.5 0 0 1 13 0c0 3.3-3.5 4.2-3.5 6.5ZM9.5 18.5h5M10.5 21.5h3"}},
   {"id":"dna","label":"Dna","tags":[],"drawing":{"d":"M7 2.5C7 8 17 16 17 21.5M17 2.5C17 8 7 16 7 21.5M7.6 5h8.8M7.6 19h8.8"}},
   {"id":"fire-extinguisher","label":"Fire extinguisher","tags":[],"drawing":{"d":"M9 21v-9a5 5 0 1 1 10 0v9ZM14 7V4l6-1M14 4h-4q-6 0-6 6v6M9 12h10M9 17h10M14 4l6 2"}},

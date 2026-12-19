@@ -16,7 +16,7 @@
   {"id":"menu-open","label":"Menu open","tags":["MenuOpen"],"drawing":{"d":"M3.5 6h12M3.5 12h9M3.5 18h12M20.5 9l-3 3 3 3"}},
   {"id":"card-view","label":"Card view","tags":[],"drawing":{"d":"M5.5 3h13a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5h-13a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5ZM4 11h16M7.5 14.5h9M7.5 17.5h5"}},
   {"id":"window-restore","label":"Window restore","tags":[],"base":"window-restore"},
-  {"id":"fit-width","label":"Fit width","tags":[],"drawing":{"d":"M3.5 5v14M20.5 5v14M7 12h10M9.5 9.5 7 12l2.5 2.5M14.5 9.5 17 12l-2.5 2.5"}},
+  {"id":"fit-width","label":"Fit width","tags":["track width","trace width"],"drawing":{"d":"M3.5 5v14M20.5 5v14M7 12h10M9.5 9.5 7 12l2.5 2.5M14.5 9.5 17 12l-2.5 2.5"}},
   {"id":"center-focus","label":"Center focus","tags":["CenterFocusStrong"],"base":"focus"},
   {"id":"view-headline","label":"View headline","tags":["ViewHeadline"],"drawing":{"d":"M4 5h16M4 9.67h16M4 14.33h16M4 19h16"}},
   {"id":"window-close","label":"Window close","tags":[],"drawing":{"d":"M4.5 4h15a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5v-13a1.5 1.5 0 0 1 1.5-1.5ZM3 9h18M9.8 12.3l4.4 4.4M14.2 12.3l-4.4 4.4"}},
