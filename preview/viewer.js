@@ -164,6 +164,7 @@ function enrich(i) {
   if (revised.includes(current)) meta.append(make('p', 'The current packages contain an earlier drawing. Download the SVG for this version.'))
   if (pending) meta.append(make('p', 'Available as an SVG. The current package downloads do not include this drawing yet.'))
   else links.append(link('Use in code', '/packages/?icon=' + keyOf(i)))
+  links.append(link('Find lookalikes', '/compare/#' + current))
   if (i.pack === 'interface') {
     meta.append(make('p', '24 × 24 grid · 1.6 stroke · Round caps and joins'))
     links.append(link('Drawing guide', '/grid/#' + i.id), link('Design principles', '/principles/'))

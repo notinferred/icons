@@ -177,13 +177,29 @@ for (const filename of ['SOURCES.md', 'licenses/tool-notices.txt', 'licenses/Unl
 const packages = read('packages/index.html').toString()
 const guide = read('principles/index.html').toString()
 const grid = read('grid/index.html').toString()
+const comparison = read('compare/index.html').toString()
 const research = read('research/index.html').toString()
 const construction = read('research/construction/index.html').toString()
 const motion = read('motion/index.html').toString()
-assert.doesNotMatch(html + packages + guide + grid + research + construction + motion, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
+assert.doesNotMatch(html + packages + guide + grid + comparison + research + construction + motion, /<!-- (?:catalog|icon|contents|principles|comparison)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
 const embedded = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1])
 assert.equal(embedded.gallery.length, keys.size)
 assert.deepEqual(embedded.uiAliases, extension.aliases)
+const compared = JSON.parse(comparison.match(/id="drawings">(.+?)<\/script>/)[1])
+assert.equal(compared.length, embedded.gallery.length)
+assert.match(html, /href="\/compare\/"/)
+for (const file of ['compare-worker.js', 'compare-pixels.js', 'lib/similarity.mjs']) read(file)
+for (const [at, i] of compared.entries()) {
+  const source = embedded.gallery[at]
+  for (const attr of ['id', 'pack', 'name', 'aliases', 'sites', 'd', 'solid', 'small', 'accent']) {
+    assert.deepEqual(i[attr], source[attr], i.id + ' ' + attr)
+  }
+  if (i.pack === 'interface' || i.pack === 'ui') {
+    let key = i.pack + '/' + i.id
+    while (embedded.shapes.icons[key].variantOf) key = embedded.shapes.icons[key].variantOf
+    assert.equal(i.base, key)
+  } else assert.equal(i.base, undefined)
+}
 for (const item of embedded.gallery) {
   const family = ['core', 'extra'].includes(item.pack) ? 'services' : item.pack
   assert.equal(item.small, small.icons[family + '/' + item.id])
@@ -219,7 +235,7 @@ for (const i of fit.items) {
   assert.ok(['pass', 'reviewed', 'size-limit'].includes(i.check.status), key)
   assert.ok(i.standard.points.length)
 }
-for (const page of [html, packages, guide, research, construction, motion, grid]) {
+for (const page of [html, packages, guide, research, construction, motion, grid, comparison]) {
   for (const [, path] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const { pathname, hash } = new URL(path, 'https://icons.notinferred.com')
     if (pathname === '/grid/' && hash) assert.ok(ui.icons[hash.slice(1)], path)

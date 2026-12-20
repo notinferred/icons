@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171817">
+  <meta name="description" content="Find similar interface icons and brand marks. Compare actual pixels, differences and overlap from 12 to 48 px.">
+  <title>Compare icons · Icons by notinferred</title>
+  <link rel="icon" type="image/svg+xml" href="/identity/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/compare.css">
+  <script type="module" src="/compare.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <a href="/" class="brand" aria-label="notinferred icons home">
+        <img src="/identity/notinferred-reverse.svg" width="165" height="30" alt="notinferred">
+        <span>icons</span>
+      </a>
+      <nav aria-label="Resources">
+        <a href="/grid/" class="nav-text">Drawing grid</a>
+        <a href="/principles/" class="nav-text">Design principles</a>
+        <a href="/research/" class="nav-text">Size study</a>
+        <a href="/" class="button">Gallery</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>Compare icons</h1>
+      <p>Find lookalikes and see which details survive at small sizes.</p>
+      <details>
+        <summary>How overlap works</summary>
+        <p>Each pair uses the same 24-unit canvas, alignment and display density. We keep the original positions and draw in one color, including brand accents. When available, the small drawing replaces the standard one through 18 px.</p>
+        <p>We count twice the shared ink divided by the total ink of both icons. At each pixel the smaller of the two coverage values counts as shared. The difference adds up all the remaining coverage in physical pixels. Empty space adds nothing. A score of 100% means identical coverage at this setting. Different browsers can smooth edges differently.</p>
+        <p>A high score can come from an intentional variant or two products using the same mark. A low score can miss lookalikes that are shifted or mirrored. Test recognition with people before changing a drawing.</p>
+        <p>Controls share a base when their variant links lead to the same drawing. Brands have a separate ranking for websites and tools. Each drawing appears once, regardless of aliases. Searches and measurements stay in your browser.</p>
+      </details>
+    </div>
+    <noscript>Enable JavaScript to compare drawings in your browser.</noscript>
+    <div class="filters">
+      <div id="collection" class="group" role="group" aria-label="Compare within">
+        <button value="interface" aria-pressed="true">Interface</button>
+        <button value="brands" aria-pressed="false">Brands</button>
+      </div>
+      <div id="sizes" class="group" role="group" aria-label="Size in pixels"></div>
+      <div id="density" class="group" role="group" aria-label="Display density">
+        <button value="1" aria-pressed="true">1×</button>
+        <button value="2" aria-pressed="false">2×</button>
+      </div>
+      <div class="group" id="shift" role="group" aria-label="Alignment in physical pixels">
+        <button value="aligned">Aligned</button>
+        <button value="x">½ px right</button>
+        <button value="y">½ px down</button>
+        <button value="xy">½ px both</button>
+      </div>
+    </div>
+    <div class="columns">
+      <section class="ranking" aria-labelledby="closest">
+        <div class="row title-row">
+          <h2 id="closest">Closest matches</h2>
+          <div class="group" id="scope" role="group" aria-label="Filter pairs"></div>
+        </div>
+        <div class="queries">
+          <input type="search" id="first" placeholder="Find an icon" list="choices" aria-label="First icon" maxlength="253" spellcheck="false" autocomplete="off">
+          <input type="search" id="second" placeholder="Second icon (optional)" list="choices" aria-label="Second icon, optional" maxlength="253" spellcheck="false" autocomplete="off">
+          <button id="reset">Reset</button>
+        </div>
+        <datalist id="choices"></datalist>
+        <p id="summary" role="status">Preparing drawings…</p>
+        <ol id="ranking" aria-label="Pairs ranked by ink overlap"></ol>
+      </section>
+      <section id="detail" aria-labelledby="score" hidden tabindex="-1">
+        <div class="row title-row">
+          <h2 id="score" aria-live="polite"></h2>
+          <button id="share" aria-live="polite">Copy link</button>
+        </div>
+        <p id="relationship"></p>
+        <div id="pictures">
+          <div id="left" class="sample"></div>
+          <div class="sample overlay">
+            <canvas id="overlay" aria-label="Magnified pixel difference" role="img"></canvas>
+            <label><input id="unique" type="checkbox"> Hide shared ink</label>
+          </div>
+          <div id="right" class="sample"></div>
+        </div>
+        <p id="legend"><span>Left only</span> · Shared ink · <span>Right only</span></p>
+        <p id="area"></p>
+        <h3>Actual sizes</h3>
+        <div id="range" role="group" aria-label="Compare at another size"></div>
+        <p id="note"></p>
+        <button id="back">Back to matches</button>
+      </section>
+    </div>
+  </main>
+  <script type="application/json" id="drawings"><!-- comparison --></script>
+</body>
+</html>

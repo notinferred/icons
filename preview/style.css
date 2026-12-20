@@ -439,11 +439,12 @@ button.mobile.has-updates::after { right: 1px; top: 3px }
 #meta .related-label { margin: 10px 0 0 }
 #meta .related-label + .related { margin-top: 3px }
 .library-links { white-space: nowrap }
-@media (min-width: 821px) and (max-width: 1119px) {
+@media (min-width: 821px) and (max-width: 1219px) {
   .library-links .mobile { display: inline-flex }
   .library-links [href="/research/"], .library-links [href^="https://github.com"] { display: none }
 }
-@media (min-width: 821px) and (max-width: 965px) {
+@media (min-width: 821px) and (max-width: 1039px) {
+  .library-links [href="/principles/"] { display: none }
   .top nav { gap: 15px; font-size: 13px }
   .top nav .long { display: none }
 }

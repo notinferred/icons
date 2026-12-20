@@ -27,7 +27,7 @@ npm run check:grid
 npm run verify
 ```
 
-1. Inspect related items together at 12, 14, 16, 18, 20, 24, 32 and 48 px, on light and dark surfaces. Use the grid to inspect joins and optical alignment. Check [equal dots](research/README.md#repeated-details) in the actual raster. Counting dots alone can miss one that looks faint.
+1. Inspect related items together at 12, 14, 16, 18, 20, 24, 32 and 48 px, on light and dark surfaces. Use the grid to inspect joins and optical alignment. [Compare](https://icons.notinferred.com/compare/) the drawing with its closest matches across different bases and within its family. Check the meaning of any detail that fades. Shared parts can legitimately raise the overlap score. Check [equal dots](research/README.md#repeated-details) in the actual raster. Counting dots alone can miss one that looks faint.
 2. For a core control, update the [drawing families](scripts/families.mjs), geometry tests and [measurements](research/README.md#how-to-repeat-it). Assign a new unused [font codepoint](packages/font/codepoints.json). Preserve existing names and mappings.
 3. For additional UI paths, regenerate and [check the alternate weights](collections/README.md#verification). Confirm that openings and joins survive in both browser engines.
 4. For a mark, verify its reference, attribution, compact version and category links. Use the [reference checks](README.md#detect-changes) to flag changes for inspection. An upstream change requires a visual decision.

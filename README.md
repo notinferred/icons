@@ -11,7 +11,7 @@
 
 **THE shape and size aware icon library**
 
-[Gallery](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
+[Gallery](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Compare](https://icons.notinferred.com/compare/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
 
 2,473 SVGs for interfaces, websites and developer tools. Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 47 compact drawings.
 
@@ -80,6 +80,10 @@ The optional UI pack adds 614 drawings to the 624 core controls. Browse [Skiing]
 For all 980 names in one ZIP, choose [Standard](https://icons.notinferred.com/icons-ui-standard.zip), [Regular](https://icons.notinferred.com/icons-ui-regular.zip), [Bold](https://icons.notinferred.com/icons-ui-bold.zip) or [Editable](https://icons.notinferred.com/icons-ui-editable.zip). Each includes the same 1,128 Material name mappings. See the [format and source notes](collections/README.md) for paths, aliases and stroke settings.
 
 ## Find related drawings
+
+Choose **Find lookalikes** in the gallery or [compare icons](https://icons.notinferred.com/compare/). Rank all interface pairs, narrow the results to variants with the same base, or look across different bases. [Website and tool marks](https://icons.notinferred.com/compare/#brands) have a separate ranking. Enter one name to find its nearest matches or two to inspect a specific pair.
+
+The [pixel overlay](https://icons.notinferred.com/compare/#interface/calendar-minus~interface/calendar-plus) shows both drawings at eight sizes, with a choice of density and alignment. The percentage counts twice the shared ink divided by both drawings’ total ink. It ignores color and empty space. Browser smoothing can change the score. Inspect the differences before drawing conclusions about recognition.
 
 Open [Favorites](https://icons.notinferred.com/#category/favorites) to compare stars, hearts, bookmarks and saved items. [Folder star](https://icons.notinferred.com/#interface/folder-star) and [Folder heart](https://icons.notinferred.com/#interface/folder-heart) share the same opening. On the [drawing grid](https://icons.notinferred.com/grid/#lock-keyhole), highlight the case, shackle or keyhole to see how the parts fit.
 

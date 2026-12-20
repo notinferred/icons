@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { smallLimit, toSvg } from '../lib/drawing.mjs'
 import { collectInterface, compile, iconKey, family, sha256 } from './packs.mjs'
+import { relationships } from '../lib/relationships.mjs'
 import { drawingKind } from '../lib/changes.mjs'
 import { collectLibrary } from '../collections/library.mjs'
 import { packageSite } from '../packages/site.mjs'
@@ -154,6 +155,14 @@ if (!interfaceOnly) {
       .replace('<svg ', '<svg aria-hidden="true" width="16" height="16" '))
     .replace('<!-- catalog -->', () => json({ gallery, manifest, shapes: grid.index, sizeWarnings, taxonomy: categories, redirects, sourceOnly, revised, uiAliases: packs.find(p => p.kind === 'ui').aliases }))
   files.set('index.html', html)
+  const familyLinks = relationships(grid.index)
+  const comparison = gallery.map(({ id, pack, name, d, solid, small, accent, sites, aliases }) => {
+    const key = iconKey({ id, pack })
+    const parents = familyLinks.get(key)?.parents
+    return { id, pack, name, d, solid, small, accent, sites, aliases, base: parents && (parents.at(-1) ?? key) }
+  })
+  files.set('compare/index.html', read('preview/compare.html').toString()
+    .replace('<!-- comparison -->', () => json(comparison)))
   const article = read('preview/principles.html').toString()
   files.set('icons-grid.svg', template())
   files.set('grid/index.html', read('preview/grid.html').toString()
@@ -166,9 +175,11 @@ if (!interfaceOnly) {
     files.set('research/' + file, read('research/' + file))
   }
   files.set('guide.css', read('preview/guide.css'))
-  for (const file of ['style.css', 'grid.css', 'grid.js', 'viewer.js', 'names.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2',
+  for (const file of ['style.css', 'grid.css', 'grid.js', 'compare.css', 'compare.js', 'compare-worker.js',
+    'compare-pixels.js', 'viewer.js', 'names.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2',
     '_headers', '404.html']) files.set(file, read('preview/' + file))
-  for (const file of ['lib/drawing.mjs', 'lib/parts.mjs', 'lib/changes.mjs', 'lib/relationships.mjs', 'SOURCES.md', 'LICENSE', 'PRINCIPLES.md',
+  for (const file of ['lib/drawing.mjs', 'lib/parts.mjs', 'lib/changes.mjs', 'lib/relationships.mjs', 'lib/similarity.mjs',
+    'SOURCES.md', 'LICENSE', 'PRINCIPLES.md',
     'services.json', 'identity/notinferred.svg', 'identity/notinferred-reverse.svg',
     'identity/symbol.svg', 'identity/symbol-reverse.svg', 'identity/favicon.svg']) files.set(file, read(file))
 

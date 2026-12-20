@@ -1,0 +1,135 @@
+.heading { padding: 40px 0 26px; display: grid; align-items: center; gap: 6px 24px }
+.heading h1 { font-size: clamp(34px, 4vw, 46px) }
+.heading > p { color: var(--muted); font-size: 17px; line-height: 1.5; grid-column: 1 }
+.heading details { grid-column: 2; grid-row: 1/3; justify-self: end }
+.heading details[open] { grid-column: 1/-1; grid-row: auto; justify-self: start; padding-top: 10px }
+.heading summary { color: var(--link); cursor: pointer; font-weight: 500 }
+.heading details p { color: var(--text); margin-top: 10px; max-width: 85ch; line-height: 1.55 }
+.filters, .queries { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+.filters { padding: 14px 0; border-block: 1px solid var(--ring); gap: 12px 22px }
+#collection { margin-right: auto }
+.group button { min-height: 36px; font-size: 14px }
+#sizes { flex-wrap: wrap }
+input[type=search] {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1px solid var(--ring);
+  border-radius: 7px;
+  padding: 0 10px;
+  min-height: 36px;
+  min-width: 0;
+}
+input[type=search] { flex: 1; width: 0 }
+input::placeholder { color: var(--muted); opacity: 1 }
+#scope, #shift { flex-wrap: wrap }
+#scope button, #shift button { padding-inline: 9px; font-size: 13px }
+#ranking[inert] { opacity: .5 }
+input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3%; align-items: start; padding: 26px 0 60px }
+.title-row { justify-content: space-between; flex-wrap: wrap }
+.queries { margin-top: 14px }
+#summary, #note, #relationship { color: var(--muted); margin-top: 12px; line-height: 1.55 }
+#ranking { margin: 10px 0 0; list-style: none; padding: 0 }
+#ranking li + li { border-top: 1px solid var(--line) }
+#ranking button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 7ch;
+  width: 100%;
+  min-height: 58px;
+  padding: 9px 12px;
+  gap: 12px;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+}
+#ranking button:hover { background: var(--hover) }
+#ranking button[aria-current=true] { background: var(--selected); box-shadow: inset 3px 0 var(--accent) }
+#ranking .drawing { display: flex; align-items: center; gap: 14px; min-width: 0; overflow-wrap: anywhere }
+.drawing canvas { margin-inline: 4px; flex-shrink: 0 }
+.drawing small { display: block; color: var(--muted); font-size: 12px; font-weight: 400 }
+.value { color: var(--link); font: 13px var(--mono); text-align: right }
+#detail {
+  position: sticky;
+  top: 12px;
+  scroll-margin-top: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--ring);
+  padding: clamp(14px, 1.8vw, 24px);
+  background: var(--surface);
+  min-width: 0;
+  --left: #75beff;
+  --right: #ffbe70;
+}
+#score { font-size: 24px; font-variant-numeric: tabular-nums }
+#relationship { margin-top: 4px }
+#pictures { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 8px; margin-top: 22px }
+.sample { text-align: center; overflow-wrap: anywhere }
+.sample > canvas { width: 100%; max-width: 154px; height: auto; aspect-ratio: 1; display: block; margin: 0 auto 8px; image-rendering: pixelated }
+.sample a { font-size: 14px; font-weight: 550 }
+#left a, #legend span:first-child { color: var(--left) }
+#right a, #legend span:last-child { color: var(--right) }
+.overlay label { display: inline-flex; align-items: center; justify-content: center; gap: 5px; color: var(--text); min-height: 24px; cursor: pointer }
+.overlay input { accent-color: var(--accent); margin: 0 }
+#legend { text-align: center; padding: 14px 0 4px }
+#area { color: var(--muted); text-align: center; margin-bottom: 16px }
+#detail h3 { border-top: 1px solid var(--ring); padding: 16px 0 10px }
+#range { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px }
+#range button { flex-direction: column; padding: 8px 0; gap: 4px; background: var(--page); min-width: 0; font-size: 12px }
+#range button:hover { background: var(--hover) }
+#range button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--accent); background: var(--selected) }
+#range .duo { display: flex; align-items: center; justify-content: center; height: 48px; gap: 6px }
+#range .value { font-size: 12px }
+#back { display: none }
+@media (max-width: 1040px) {
+  .columns { grid-template-columns: minmax(0, 1fr) minmax(490px, 1fr); gap: 20px }
+  #ranking button { padding: 10px; gap: 6px }
+  #ranking .drawing { gap: 6px }
+  .filters { gap: 8px }
+}
+@media (max-width: 920px) {
+  .columns { display: flex; flex-flow: column; gap: 18px; align-items: stretch }
+  .ranking { display: contents }
+  #detail { position: static; order: 1 }
+  #ranking { order: 2; margin-top: 0 }
+  #summary, .queries { margin-top: 0 }
+  #back { display: inline-block; margin-top: 12px }
+}
+@media (max-height: 780px) {
+  #detail { position: static }
+}
+@media (max-width: 670px) {
+  .heading { display: block; padding: 26px 0 18px }
+  .heading > p { font-size: 15px; margin-block: 10px }
+  .filters { justify-content: space-between }
+  #sizes { order: 1; width: 100%; justify-content: space-between }
+  #sizes button { min-width: 26px; padding-inline: 4px }
+  #collection { margin-right: 0 }
+  #shift { width: 100%; justify-content: space-between }
+  #shift button, #scope button { padding-inline: 6px }
+  .queries { display: grid; grid-template-columns: 1fr auto }
+  .queries input[type=search] { width: 100%; font-size: 16px }
+  .queries button { grid-column: 2; grid-row: 1/3; height: 100% }
+  #ranking button { grid-template-columns: minmax(0,1fr) auto }
+  #ranking .drawing { gap: 14px }
+  #ranking .value { grid-column: 2; grid-row: 1/3 }
+  .drawing small { display: inline; margin-left: 6px }
+  #score { font-size: 19px }
+  .overlay label { flex-direction: column; font-size: 12px }
+}
+@media (max-width: 512px) {
+  #range { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  #range .duo { height: auto; min-height: 24px }
+  #pictures { gap: 4px }
+}
+@media (max-width: 374px) {
+  .brand img { width: 132px }
+  #sizes span { display: none }
+  #detail { padding: 10px }
+  #legend { font-size: 12px }
+  #share { padding-inline: 8px; font-size: 12px }
+}
+@media (forced-colors: active) {
+  #range button[aria-pressed=true], #ranking button[aria-current=true] { outline: 2px solid Highlight }
+}
