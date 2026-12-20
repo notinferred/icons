@@ -11,7 +11,8 @@ const examples = {
   'draw-detailed-subjects': ['outlines', [['ui/skiing', 'Skiing'], ['ui/bridge', 'Bridge'], ['ui/forklift', 'Forklift']]],
   'reuse-established-shapes': ['reuse', [
     ['interface/key', 'API key'], ['interface/key-square', 'SSH key'], ['interface/key-plus', 'Add key'],
-    ['interface/file-lock-2', 'File'], ['interface/folder-lock', 'Folder'], ['interface/user-lock', 'Person']
+    ['interface/file-lock-2', 'File'], ['interface/folder-lock', 'Folder'], ['interface/user-lock', 'Person'],
+    ['interface/heart-check', 'Inside'], ['interface/star-check', 'Lower right'], ['interface/bell-check', 'Upper right']
   ]],
   'make-every-join-deliberate': ['joins', [['interface/bug', 'Join'], ['interface/calendar', 'Cross'], ['interface/regex', 'Separate']]],
   'keep-the-part-people-remember': ['shapes', [['services/vercel', 'Point'], ['services/instagram', 'Lens and dot'], ['services/ebay', 'Handle']]],

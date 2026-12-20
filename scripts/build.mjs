@@ -6,7 +6,7 @@ import { collectLibrary } from '../collections/library.mjs'
 import { packageSite } from '../packages/site.mjs'
 import { uiDownloads } from '../collections/downloads.mjs'
 import { zip } from './zip.mjs'
-import { drawingGuides } from './fit.mjs'
+import { gridReport } from './grid-report.mjs'
 import { template } from './grid.mjs'
 import { guide, research, construction, motion } from './guide.mjs'
 
@@ -117,11 +117,22 @@ if (!interfaceOnly) {
   files.set(channelPath, dataZip)
   manifest.channels = { path: channelPath, icons: selection.length, bytes: dataZip.length, sha256: sha256(dataZip) }
 }
+const grid = !interfaceOnly && gridReport(library)
+if (grid) {
+  for (const [name, path, object] of [
+    ['shapes', 'shapes.json', grid.index],
+    ['grid', 'grid/checks.json', { version: 1, descriptions: grid.fit.descriptions, checks: grid.checks }]
+  ]) {
+    const content = json(object) + '\n'
+    files.set(path, content)
+    manifest[name] = { path, bytes: Buffer.byteLength(content), sha256: sha256(content) }
+  }
+}
 manifest.archives = archives
 files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n')
 
 if (!interfaceOnly) {
-  const sourceOnly = await packageSite(files, library, deploy)
+  const { sourceOnly, revised } = await packageSite(files, library, deploy)
   const ui = packs[0].icons
   for (const [alias, id] of Object.entries(packs[0].aliases)) {
     files.set('icons/interface/' + alias + '.svg', files.get('icons/interface/' + id + '.svg'))
@@ -136,27 +147,28 @@ if (!interfaceOnly) {
   // Existing direct links still resolve after retiring the alternate face.
   // Keep it out of the compact catalog so renderers use one outline at any size.
   files.set('small/tools/grunt.svg', files.get('icons/tools/grunt.svg'))
+  const sizeWarnings = Object.fromEntries(Object.entries(grid.checks)
+    .filter(([, check]) => check.sizes.length).map(([key, check]) => [key, check.sizes]))
   const html = read('preview/index.html').toString()
     .replace(/<!-- icon ([a-z-]+) -->/g, (_, id) => toSvg('interface', ui[id])
       .replace('<svg ', '<svg aria-hidden="true" width="16" height="16" '))
-    .replace('<!-- catalog -->', () => json({ gallery, manifest, taxonomy: categories, redirects, sourceOnly, uiAliases: packs.find(p => p.kind === 'ui').aliases }))
+    .replace('<!-- catalog -->', () => json({ gallery, manifest, shapes: grid.index, sizeWarnings, taxonomy: categories, redirects, sourceOnly, revised, uiAliases: packs.find(p => p.kind === 'ui').aliases }))
   files.set('index.html', html)
   const article = read('preview/principles.html').toString()
   files.set('icons-grid.svg', template())
-  const fit = drawingGuides(gallery, JSON.parse(read('research/review.json')), JSON.parse(read('research/weights.json')))
   files.set('grid/index.html', read('preview/grid.html').toString()
-    .replace('<!-- drawing-guides -->', () => json(fit)))
+    .replace('<!-- drawing-guides -->', () => json({ ...grid.fit, shapes: grid.index })))
   files.set('principles/index.html', guide(article, read('PRINCIPLES.md').toString(), gallery))
   files.set('motion/index.html', motion(article, read('research/motion.md').toString(), gallery))
   files.set('research/index.html', research(article, read('research/README.md').toString(), gallery))
   files.set('research/construction/index.html', construction(article, read('research/construction.md').toString(), gallery))
-  for (const file of ['spacing.csv', 'coverage.csv', 'actions.csv', 'tools.csv', 'baseline.json', 'review.json', 'weights.json']) {
+  for (const file of ['spacing.csv', 'coverage.csv', 'actions.csv', 'tools.csv', 'baseline.json', 'review.json', 'weights.json', 'ui-sizes.json']) {
     files.set('research/' + file, read('research/' + file))
   }
   files.set('guide.css', read('preview/guide.css'))
   for (const file of ['style.css', 'grid.css', 'grid.js', 'viewer.js', 'names.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2',
     '_headers', '404.html']) files.set(file, read('preview/' + file))
-  for (const file of ['lib/drawing.mjs', 'lib/parts.mjs', 'lib/changes.mjs', 'SOURCES.md', 'LICENSE', 'PRINCIPLES.md',
+  for (const file of ['lib/drawing.mjs', 'lib/parts.mjs', 'lib/changes.mjs', 'lib/relationships.mjs', 'SOURCES.md', 'LICENSE', 'PRINCIPLES.md',
     'services.json', 'identity/notinferred.svg', 'identity/notinferred-reverse.svg',
     'identity/symbol.svg', 'identity/symbol-reverse.svg', 'identity/favicon.svg']) files.set(file, read(file))
 

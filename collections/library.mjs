@@ -94,6 +94,10 @@ function combine(index, { themes, items, material }) {
     }
     group.items = group.sections.flatMap(s => s.items)
   }
+  extend('favorites', {
+    star: ['star-filled'], 'star-half': ['star-half'], heart: ['heart-filled'],
+    bookmark: ['bookmark-filled', 'bookmark-add'], 'folder-star': ['person-star']
+  })
   extend('network', {
     smartphone: ['sim-card', 'cell-tower', 'plane'],
     router: ['network-switch'],

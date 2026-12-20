@@ -1,0 +1,921 @@
+{
+  "@spacing": {
+    "interface/align-center": "eae35f91a188f056",
+    "interface/align-justify": "9488e6503ca95ebf",
+    "interface/align-left": "41edd58fb5a70438",
+    "interface/align-right": "a211230a51c72839",
+    "interface/arrow-down-to-line": "a883fac2180552df",
+    "interface/arrow-up-from-line": "b86a948418d73f80",
+    "interface/braces": "dd83983599eb5a8a",
+    "interface/brackets": "a5316f24bae88115",
+    "interface/chart-column": "b4616a5ae66961ad",
+    "interface/chevrons-up-down": "141842af5d4f412d",
+    "interface/code": "6282e408c2d1a89a",
+    "interface/containers": "783780537399bc97",
+    "interface/divide": "1553c8ff26315395",
+    "interface/ellipsis": "67cad41b73b22f8d",
+    "interface/ellipsis-vertical": "7dbd626dc6ab3e83",
+    "interface/exit-fullscreen": "568582afcb19e9d1",
+    "interface/fullscreen": "af5884fb74d5c2ce",
+    "interface/git-pull-request-closed": "77ddd03d1f500a0c",
+    "interface/grip-dots": "e73851ec20e489d6",
+    "interface/grip-horizontal": "3496298e658f4e93",
+    "interface/grip-vertical": "c265eb442497ccc5",
+    "interface/list": "286a33d0ed7b2d46",
+    "interface/list-checks": "326decf8e1565391",
+    "interface/list-clock": "d7fddde489a9df6b",
+    "interface/list-filter": "19ee31b72c893924",
+    "interface/list-restart": "31692cc0c29ad963",
+    "interface/list-search": "2bb95f0da9e62604",
+    "interface/logs": "ef03d5815e3f2069",
+    "interface/menu": "c150259c9d659ad7",
+    "interface/parentheses": "5a9f798e5f118722",
+    "interface/password": "55ef93fca874b931",
+    "interface/qr-code": "51568888f7f207ca",
+    "interface/quote": "a7fa695febd945f9",
+    "interface/radio-group": "5fda9d5e067639da",
+    "interface/refresh-cw": "413b936cdbca3e22",
+    "interface/signal": "b54a4a8723bf9bdf",
+    "interface/signal-high": "1f347dd0e6f2dd44",
+    "interface/signal-low": "7b419475679283f5",
+    "interface/signal-medium": "764055df8076dd6f",
+    "interface/signal-x": "0a40db06a3fc5bd1",
+    "interface/skip-back": "bf2046514f030e47",
+    "interface/skip-forward": "a8d2f9506af6cb7d",
+    "interface/sliders": "4bf9e31eb3eb6e5c",
+    "interface/text": "540e0135c085bf98",
+    "interface/underline": "2e757c00be0ed18a",
+    "interface/vlan": "ae64016289e33e3f",
+    "interface/wrap-text": "73349c327c3bbba9"
+  },
+  "Extend the six rays equally past the inset. Keep the central junction small.": {
+    "interface/asterisk": "e0286ad968d04529"
+  },
+  "@join": {
+    "interface/at-sign": "72ae897e5c748b4d",
+    "interface/binoculars": "2eac69a8984f8315",
+    "interface/cloud-sync": "356e5a2070857121",
+    "interface/database": "f837277d560e4c3d",
+    "interface/database-backup": "b37b0b4ffd937957",
+    "interface/database-lock": "2d467043e6fd432d",
+    "interface/database-plus": "31fc50fda622bfb7",
+    "interface/database-zap": "0587e775bae0654f",
+    "interface/folder-open": "d7834e71003a9bce",
+    "interface/gift": "3253df39b62c981a",
+    "interface/hard-drive": "739d21aaf30b24db",
+    "interface/headphones": "b6458a792d35bbd5",
+    "interface/headset": "f4bc719450d58e4f",
+    "interface/music": "caac722d83e82ad0",
+    "interface/text-cursor": "ec72cd4b630d4f7f",
+    "interface/wifi-off": "07cf87f839ba6249"
+  },
+  "Leave air above and below the bars. The outer pair defines the scan width.": {
+    "interface/barcode": "b8e3f3ca73a20f16"
+  },
+  "Keep the case shallow and the terminal distinct at the right.": {
+    "interface/battery": "5f6ffec1042dc07f"
+  },
+  "The two motion arcs extend beyond the bell. Keep the bell on its own centreline.": {
+    "interface/bell-ring": "a0d5f5f485e9462f"
+  },
+  "The narrow rune is centred. The stem and both points must remain distinct.": {
+    "interface/bluetooth": "bfc89a4638bba966"
+  },
+  "A narrow upright letter needs its side bearings. Preserve the two openings.": {
+    "interface/bold": "b78e37176b272c50",
+    "interface/currency-dollar": "0e9bcf445e36ae04"
+  },
+  "The two points extend vertically beyond the landscape reference.": {
+    "interface/bolt": "d3103eb06fb507e9"
+  },
+  "Both leaves extend to either side of the spine and share a baseline.": {
+    "interface/book-open": "37c6d1920008b470"
+  },
+  "The legs extend beyond the body by the same amount on both sides.": {
+    "interface/bug": "18ddd442c9f60f52"
+  },
+  "The tails extend below the seal. Preserve the notch between them.": {
+    "interface/certificate": "eb596b9d1655c0bb"
+  },
+  "The two checks share a baseline and need more width than a single tick.": {
+    "interface/check-check": "6f28ef79e8588445"
+  },
+  "The short axis is half the span. Keep both arms equal under rotation.": {
+    "interface/chevron-down": "345ce4e92365abe5",
+    "interface/chevron-left": "396edf72c7a81f4b",
+    "interface/chevron-right": "da32c5f134feec0b",
+    "interface/chevron-up": "87a51cdaa038d4f9"
+  },
+  "The pins extend beyond both sides of the case. Align the rows between states.": {
+    "interface/chip-read": "8bfe10e07f0d564c",
+    "interface/chip-write": "f94bb524ed38aacf",
+    "interface/integrated-circuit": "581828ee211d5e11"
+  },
+  "The top node rises above the other two. Keep all three rings equal.": {
+    "interface/cluster": "6400d8cfbda92a33"
+  },
+  "Leads extend horizontally past the component. Keep the pin ends aligned.": {
+    "interface/diode": "8bdc77a387f0d4c7",
+    "interface/multiplexer": "8385c50e2e754bd7",
+    "interface/op-amp": "b1d37642aea5915d"
+  },
+  "The flat lid leaves space above it. Keep the lashes distinct below.": {
+    "interface/eye-closed": "0254bff1d660e86a"
+  },
+  "Keep the fold fixed. Only the attachment extends past the lower right of the page.": {
+    "interface/file-clock": "29b1af0508d79ddc",
+    "interface/file-heart": "6dc49a0ae5c5d6cf",
+    "interface/file-key": "201fd476a4da0ccf",
+    "interface/file-lock-2": "1e85bca504f01688",
+    "interface/file-search": "c3cabc773a95153b",
+    "interface/file-star": "4e8cf20f0c1d14c2"
+  },
+  "The transfer arrow reaches left across the page edge. Preserve the fold and baseline.": {
+    "interface/file-input": "ef001707632f93d5",
+    "interface/file-output": "4f04fa68e5502ef6"
+  },
+  "The horizontal silhouette needs room for the tail. Leave the eye clear of the rim.": {
+    "interface/fish": "475af3615d27cbb8"
+  },
+  "The blade extends towards the right. Align the key across hosts and leave the bow open.": {
+    "interface/folder-key": "5d8cf80a076b633f",
+    "interface/passkey": "4800eab4bb071764",
+    "interface/private-key": "f350c9c40e3f9448",
+    "interface/shield-key": "4387b7150f8506b7"
+  },
+  "Keep the letters on one baseline and their gaps distinct.": {
+    "interface/gif": "b0fb6eacc0c2b906"
+  },
+  "Leave headroom above and below the rail. Centre the node on the line.": {
+    "interface/git-commit": "ae3e44a20a3b7d55"
+  },
+  "A narrow facade leaves the entrance below the cross.": {
+    "interface/hospital": "8741d3db5de4ed96"
+  },
+  "The opening below the two rings balances the signal at the top.": {
+    "interface/hotspot": "e6c2d760ff68eed2"
+  },
+  "Keep the sides inset so the narrow waist and flared foot read together.": {
+    "interface/keyhole": "c8d36159a8ac11bc"
+  },
+  "The left branch extends above the two rows. The elbows line up with their ends.": {
+    "interface/list-tree": "b9916fe54ab73a3b"
+  },
+  "Preserve the upright capsule and base height across both states.": {
+    "interface/mic": "47c0e29599e94fe5",
+    "interface/mic-off": "6ab8793a28cd0e84"
+  },
+  "The operator is a single centred stroke. Match its width to Plus.": {
+    "interface/minus": "2bf43fa4499b9d7d"
+  },
+  "Preserve the vertical gate and terminal positions when the arrow reverses.": {
+    "interface/mosfet-n": "3115e4f8a1060e4a",
+    "interface/mosfet-p": "9025c4ba66e06da8"
+  },
+  "The tall case leaves space between the display and the dial.": {
+    "interface/multimeter": "293ceed7d0eb4c86"
+  },
+  "Maintain the same long horizontal axis between the end nodes in both states.": {
+    "interface/network-link": "aff9ea7a5687f08b",
+    "interface/network-link-x": "f34961abf448647b"
+  },
+  "Use the full width to keep the change in direction legible.": {
+    "interface/option": "41444003678c5fec",
+    "interface/return": "6c6b22c37c541fca"
+  },
+  "The lead reaches beyond the pad. Keep the clipped corner clear.": {
+    "interface/pcb-pad": "53e5d06528850d00"
+  },
+  "The two arrowheads share a vertical on the open side of the return path.": {
+    "interface/ping": "e1cb3855eb346bac"
+  },
+  "The centre arrow needs horizontal room between the two terminals.": {
+    "interface/pipeline": "d5e31c88ba750554"
+  },
+  "Shift the triangle slightly right to balance its wide left side.": {
+    "interface/play": "2f2e23a9036ed82d"
+  },
+  "The upright stroke enters the opening from above. Keep both arc ends level.": {
+    "interface/power": "4991584b5149a207"
+  },
+  "Keep a narrow paper silhouette and equal teeth at both ends.": {
+    "interface/receipt": "bfca2c5cac49436b"
+  },
+  "The asterisk sits above the corner and dot. Preserve space around its rays.": {
+    "interface/regex": "130c375c633a17f3"
+  },
+  "The extra arrowhead extends to the left. Keep the right tail aligned with Reply.": {
+    "interface/reply-all": "96f36289c856fc35"
+  },
+  "Leave room for one input and two distinct output arrows.": {
+    "interface/routing": "51136b2106a75e11"
+  },
+  "Preserve the shallow body and side connector.": {
+    "interface/security-key": "90f9c974ac76c309"
+  },
+  "Keep the narrow aspect ratio and inset home indicator.": {
+    "interface/smartphone": "92ff007b0d0dcb27"
+  },
+  "The contacts stay on the lower rail so the moving arm rises in the open state.": {
+    "interface/switch-closed": "f5e5d8ccb978b46d"
+  },
+  "Keep the prompt above the short baseline and the right end clear.": {
+    "interface/terminal": "e84827295e1e2f6f"
+  },
+  "These strokes mirror across the horizontal axis. Keep the arrow clear of the bend.": {
+    "interface/trending-down": "0b8e05d1a64dff3f",
+    "interface/trending-up": "28fda5b7466b085d"
+  },
+  "The lower-right state extends below the wave. Keep the top arc in place.": {
+    "interface/wifi-alert": "1d0cc815dee4138e",
+    "interface/wifi-lock": "8a13ec0736894dc4"
+  },
+  "Leave the absent reception bands empty without shifting the remaining wave.": {
+    "interface/wifi-low": "40806c0c976328a4",
+    "interface/wifi-medium": "f77df36bc0d35f0b"
+  },
+  "The inset window and its bottom edge keep their width between states.": {
+    "interface/window-maximize": "94db7c440a3386ef",
+    "interface/window-minimize": "b6546dc412fe0008"
+  },
+  "Three staggered rows use the same pitch. Keep the short ends distinct.": {
+    "ui/clear-all": "f6dcb70cea3ca45f"
+  },
+  "Two curved branches meet at the central stem. Both arrowheads remain open.": {
+    "ui/split": "82112cbdff0a9332"
+  },
+  "The plus occupies the lower right. Leave the end of the chain clear.": {
+    "ui/link-add": "2779f5f8871bd397"
+  },
+  "The finger arcs meet at shared stems. Preserve separate tips and the thumb.": {
+    "ui/hand-pointer": "36df914b060dad6e",
+    "ui/hand": "42c7d4a5926cb099",
+    "ui/fist": "cf23336124e32b9e",
+    "ui/pan": "4afd8ae077fa560c"
+  },
+  "The filled point occupies half the long axis. Centre all four directions optically.": {
+    "ui/caret-up": "074c795ac2f77592",
+    "ui/caret-down": "619fa59c99cb74c7",
+    "ui/caret-left": "eb05c8b74368c0b0",
+    "ui/caret-right": "2b7a5be43af3a19a"
+  },
+  "Keep the dotted axis separate from the two triangular halves.": {
+    "ui/flip-horizontal": "b81dfe7c09676819",
+    "ui/flip-vertical": "f90cc651da53f0e4"
+  },
+  "The opening between opposing points separates the directions.": {
+    "ui/unfold-less": "754fb7ffdfa19663"
+  },
+  "The bend and arrowhead extend on different axes. Check the mirrored pair together.": {
+    "ui/arrow-turn-right": "a74d74865177da74",
+    "ui/arrow-turn-left": "cab824197f2d860c",
+    "ui/corner-up-left": "c24e82b507f6edb3",
+    "ui/corner-up-right": "78107dac3cfe3f57"
+  },
+  "A clear strip separates the end stop from the arrow.": {
+    "ui/first-page": "cfb51f4bb77e36ca",
+    "ui/last-page": "69970d293a27fd18"
+  },
+  "Preserve the gap between the rewind bar, triangle and return arrow.": {
+    "ui/restart": "5048b54af480a518"
+  },
+  "The stem and dot share a narrow vertical axis.": {
+    "ui/priority-high": "719f7975d2c6712c"
+  },
+  "The shallow track needs room around the filled portion.": {
+    "ui/progress-bar": "f40d17003279adbd"
+  },
+  "Leave the mouth and eyes distinct from the rim. Use a larger size for the expression.": {
+    "ui/sad": "e704de9be9adc051",
+    "ui/emoji-love": "be76f1bbc1cc1733",
+    "ui/emoji-kiss": "eb7c225760a5deac",
+    "ui/emoji-dizzy": "64a2df38c14c1765",
+    "ui/emoji-surprised": "45c641c6622a366d",
+    "ui/emoji-grimace": "191cf02935ad8eeb"
+  },
+  "Keep the raised pair of commas equal in width and height.": {
+    "ui/format-quote": "59072ebf190e2eac"
+  },
+  "Preserve the wide line spacing so the arrow fits between the two rows.": {
+    "ui/indent": "f1f4750e47450ef8",
+    "ui/outdent": "57d0810ebf749401"
+  },
+  "The sample stroke sits below the chisel tip. Preserve a visible break.": {
+    "ui/highlighter": "be7546e45814b961"
+  },
+  "Separate the baselines evenly and preserve the line ends.": {
+    "ui/horizontal-rule": "8ac3063d9b5d174f",
+    "ui/view-headline": "99850a430fd1416d"
+  },
+  "The nine dots need even air in both directions.": {
+    "ui/apps": "1cbeef76d0225e94"
+  },
+  "The arrow extends to the right of the shortened middle bar.": {
+    "ui/menu-open": "a9451d622efee273"
+  },
+  "Keep the panel edges and the space between rows distinct.": {
+    "ui/view-stream": "0cb4fbc673c2a96b",
+    "ui/view-agenda": "0253c6ce47d7e53c"
+  },
+  "The rolled ends are tangent to the paper. Keep the long outer edge continuous.": {
+    "ui/scroll": "0e02990616532f6c"
+  },
+  "The note stem meets its loop at a tangent. Keep the loop open.": {
+    "ui/file-audio": "3892ce8a8de5ff11"
+  },
+  "The pencil extends past the sheet. Check the gap at the tip.": {
+    "ui/file-edit": "54dfce5ba4d5df2a"
+  },
+  "The thin wicks must remain visible above and below the bars.": {
+    "ui/chart-candlestick": "4525ee12ebe5b66c"
+  },
+  "Preserve the small spaces between outlined and filled cells.": {
+    "ui/heatmap": "8cff512f56911585"
+  },
+  "Leave the check and cross far enough from the corresponding lines.": {
+    "ui/rule": "2c12dc8147384783"
+  },
+  "Keep the four shapes distinct around the central opening.": {
+    "ui/category": "fa75b88da69a9ad4"
+  },
+  "The nodes occupy a shallow horizontal strip. Leave the inner two rings open.": {
+    "ui/timeline": "5db7f6f4e0853a1d"
+  },
+  "The central seam joins both lobes. Preserve the paired folds.": {
+    "ui/brain": "9765391aaacba87d"
+  },
+  "Offset the crossing to clear both handles and the open jaw.": {
+    "ui/build": "4ce8c353aa284fa5"
+  },
+  "Leave air between the gear and the face.": {
+    "ui/psychology": "dd9d3644a5680ff4"
+  },
+  "Keep both angle brackets clear of the central gear.": {
+    "ui/settings-code": "66beb0e3ebd972bc"
+  },
+  "The upright phone has a narrow screen. Keep the check above the home indicator.": {
+    "ui/two-factor": "3d7543ee69baca39"
+  },
+  "Keep each cuff separate from the central link.": {
+    "ui/handcuffs": "e488bd15d833ab8b"
+  },
+  "Keep the two dot columns distinct and preserve the missing cell.": {
+    "ui/braille": "8882fd8caae16314"
+  },
+  "Preserve the narrow figure and clear space between the limbs.": {
+    "ui/child": "10d6542c55ac5720",
+    "ui/person-cane": "890d060cf7bd1a02",
+    "ui/woman": "cbf90eeebe6c13a0",
+    "ui/walk": "4826af14c0065442",
+    "ui/street-view": "741b3318ef85aa85",
+    "ui/hiking": "a66f486532e8c27b"
+  },
+  "Keep the small interior hook distinct from the outer curve.": {
+    "ui/ear": "18cb9cbb1c7bfc0b"
+  },
+  "The broken eye is shallow. Preserve the gaps in the surrounding contour.": {
+    "ui/low-vision": "ddf3a2f5268bdda2"
+  },
+  "The two rims sit low under the temples and share a bridge.": {
+    "ui/glasses": "9e52c712c3e67d4e"
+  },
+  "The thumb turns into the palm. Keep the symbol above the hand separate.": {
+    "ui/helping-hand": "79c7548765f450aa",
+    "ui/charity": "260cf943440ba94a",
+    "ui/hand-wash": "f90ee55df7c02c69"
+  },
+  "Leave space on the right for the curved profile.": {
+    "ui/pregnant": "1ed8fa84745c68e3"
+  },
+  "The cap sits on the head. Leave the tassel separate from the face.": {
+    "ui/graduate": "95a0d649dcfdddcc",
+    "ui/graduation-cap": "1b432c8be640cda4"
+  },
+  "The narrow cap sits over the face. Keep the cross clear of the shoulders.": {
+    "ui/nurse": "0659621a804da95b"
+  },
+  "Keep the wrists at the outer edges and the central clasp readable.": {
+    "ui/handshake": "505d17d3cd27432f"
+  },
+  "Distinguish the fingertips from the palm and the separate movement marks.": {
+    "ui/sign-language": "3deeefee6a7540cf",
+    "ui/applause": "d474ed6f30c328d3"
+  },
+  "Preserve the small head and shoulder arc within the shield.": {
+    "ui/admin-panel": "20233f56f792d9d5"
+  },
+  "Leave space between the person and the surrounding arrows.": {
+    "ui/switch-account": "2e3b3baffe30fe9c"
+  },
+  "Preserve the opening inside the head and the small nested features.": {
+    "ui/baby": "293ccbaf793b088c",
+    "ui/astronaut": "df0de0cd75ed29f4"
+  },
+  "Keep the hanging loop clear of the card and its portrait.": {
+    "ui/badge": "6aa6f5c1e3b5d7e8"
+  },
+  "The attachment extends below the envelope. Keep its flap fixed.": {
+    "ui/mail-plus": "db6a89904ad04429",
+    "ui/mail-attachment": "3c99a5f190d8fc74"
+  },
+  "The two matching loops rest on a common tangent.": {
+    "ui/voicemail": "28ded329fae9698e"
+  },
+  "The antenna extends below both waves. Keep the signal centred.": {
+    "ui/broadcast": "90d95dba43332c23"
+  },
+  "Preserve the tall body, antenna and two speaker slots.": {
+    "ui/walkie-talkie": "d7b54ddc4b5a067d"
+  },
+  "The triangle shifts right to balance the vertical edge.": {
+    "ui/play": "741a862b33fc6c0d"
+  },
+  "Keep the two vertical bars equal and separated.": {
+    "ui/pause": "00511c499fa956ea"
+  },
+  "The single arc leaves room for the missing outer wave.": {
+    "ui/volume-low": "b60adc23ca2c2daf"
+  },
+  "Keep the note stem tangent to the loop and clear of the line ends.": {
+    "ui/playlist": "b6aaad4ff6c1e582"
+  },
+  "The last row ends early to leave room for the plus.": {
+    "ui/playlist-add": "dd561106e2bcb470"
+  },
+  "Preserve the space between the disc, centre dot and sleeve.": {
+    "ui/album": "81ccfde6b302e2a3"
+  },
+  "The neck projects beyond the resonator on the diagonal.": {
+    "ui/guitar": "c15157c152c9c5da"
+  },
+  "The low frame needs clear space between the horizon, peak and sun.": {
+    "ui/panorama": "8966578dbef324ef"
+  },
+  "Keep the lens or arrows clear of the surrounding camera.": {
+    "ui/camera-retro": "50e27040035dd428",
+    "ui/camera-flip": "3b76cc9e82d4c25a"
+  },
+  "Keep the small moon clear of the clock hands.": {
+    "ui/snooze": "f22a7ce7bdcc2aff"
+  },
+  "The narrow stem separates the round, square and pointed terminals.": {
+    "ui/usb": "83d80267a613c31e"
+  },
+  "A shallow chassis gives the four ports equal horizontal spacing.": {
+    "ui/network-switch": "56491039fec62b72"
+  },
+  "Preserve separate upper and lower drivers.": {
+    "ui/speaker": "61d834060d4200d4"
+  },
+  "The grips spread out to leave room for the control pad and buttons.": {
+    "ui/gamepad": "389a2f01b882246c"
+  },
+  "The cord turns directly out of the connector on the vertical tangent.": {
+    "ui/usb-cable": "273921a2fc1eed49"
+  },
+  "Keep the fingertip separate from the far side of the screen.": {
+    "ui/touchscreen": "7ce21ec65d46550f"
+  },
+  "Keep the small code cells clear of the four corners.": {
+    "ui/scan-qr": "270f746630ba8cfb"
+  },
+  "Preserve the seam between the paper and the keypad.": {
+    "ui/fax": "c3ff1fcedcb9d028"
+  },
+  "Balance the tilted receiver over the narrow stand.": {
+    "ui/satellite-dish": "b5e81aa4f1d19fbe"
+  },
+  "Keep the shallow case fixed across charge levels and leave the charge bar clear.": {
+    "ui/battery": "31ce379bb2602929",
+    "ui/battery-low": "55dc7f9881707b50"
+  },
+  "The feet extend below the wide lens housing.": {
+    "ui/projector": "483dcf38cb27a626"
+  },
+  "Keep the indicator and two buttons distinct.": {
+    "ui/pager": "b6924d1641cc6850"
+  },
+  "Preserve the space between the signal bands and the narrow mast.": {
+    "ui/cell-tower": "d438a2dbfc30994a",
+    "ui/radio": "f7406b4597485ffa"
+  },
+  "The wide visor needs an open notch above the nose.": {
+    "ui/vr-headset": "e285522819f8673e"
+  },
+  "Facets converge at the bottom. Keep the upper row of triangles open.": {
+    "ui/gem": "9bcf41bbd68101dc"
+  },
+  "Keep the writing below the fold and the small mark clear of the page.": {
+    "ui/invoice": "842ab99138542e56",
+    "ui/contract": "8e030802f373318c"
+  },
+  "The vertical walls meet the rim at its tangents. Keep the foreground coin distinct.": {
+    "ui/coins": "ef63d8cf7d527a78"
+  },
+  "Keep the signature above the baseline and allow the upstroke to rise.": {
+    "ui/signature": "cd1eb61656cfc362"
+  },
+  "The stem joins the round handle. Keep the base and impression separate.": {
+    "ui/stamp": "c7b9491557282856"
+  },
+  "The ribbon joins the rim above the nested rings. Preserve the inner opening.": {
+    "ui/medal": "1fdd1a1db611c6ce"
+  },
+  "The crossed tails extend below the narrow loop.": {
+    "ui/ribbon": "6d3efeff812528d6"
+  },
+  "The shallow body leaves room for the three points above the band.": {
+    "ui/crown": "9ff297daeeb902a0"
+  },
+  "Keep the stacked outlines distinct at their shared corners.": {
+    "ui/boxes": "df1374186dcf4017"
+  },
+  "Preserve the keypad dots between the display and drawer.": {
+    "ui/cash-register": "8832f3ee22b1f63b"
+  },
+  "Keep the ballot clear of the slot and the check visible.": {
+    "ui/vote": "279ff3834227e61f"
+  },
+  "Keep both arrows distinct from the lower edge of the note.": {
+    "ui/money-transfer": "196667bec8cd7a35"
+  },
+  "Check the small space around the currency sign and the neck of the bag.": {
+    "ui/money-bag": "fbc041038191f5e6"
+  },
+  "The upper arm tilts above the base. Preserve the low profile.": {
+    "ui/stapler": "b61ab507a4eb132f"
+  },
+  "Leave room between the front windows, wheels and rails.": {
+    "ui/train": "4d70518e025e2938"
+  },
+  "The handle meets the cup and the steam ends above its rim.": {
+    "ui/coffee": "b923a076e3e20bcc"
+  },
+  "The bolt extends below the car. Keep the wheel clear of the bolt.": {
+    "ui/ev-charge": "5cbc52c0ebc011cb"
+  },
+  "The cables meet the towers. Keep the deck continuous and hangers attached.": {
+    "ui/bridge": "e0cd127cb5a2b5c1"
+  },
+  "Both arrowheads need clear space inside the shaft.": {
+    "ui/elevator": "977e3c4daa11e4d8"
+  },
+  "The dome and columns meet on the same horizontal beam.": {
+    "ui/dome-building": "b6e0864712cce4ca"
+  },
+  "The suspension cords meet the scalloped canopy. Leave the centre arch open.": {
+    "ui/parachute": "9d11a2930d141c5d"
+  },
+  "The two legs extend beneath the shallow striped panel.": {
+    "ui/road-barrier": "29425da1966e382a"
+  },
+  "Preserve the low chassis and wheel spacing across the side view.": {
+    "ui/pickup-truck": "10d32f8c39db6cc9",
+    "ui/shuttle-van": "ed823742aad3807c"
+  },
+  "The panels sit along the diagonal. Keep the narrow central body separate.": {
+    "ui/satellite": "ea170b2b200780a2"
+  },
+  "Leave air around the car inside its outer frame.": {
+    "ui/parking": "549f6e06dbc9a040"
+  },
+  "The utensil stems are narrow and parallel. Keep the fork tines open.": {
+    "ui/restaurant": "dbe8524330448b36"
+  },
+  "Stack the three lights on one narrow vertical axis.": {
+    "ui/traffic-light": "72e0119f6b07d572"
+  },
+  "Leave a clear gap between the wings and the runway.": {
+    "ui/plane-takeoff": "734033d414aad161",
+    "ui/plane-landing": "9bd459cd2784fbea"
+  },
+  "The lantern rests on the tower. Preserve the separate light rays.": {
+    "ui/lighthouse": "3ba328cd169d926e"
+  },
+  "The wide silhouette leaves room for the detail on the right of the vehicle.": {
+    "ui/car-crash": "1aad6f6318035b23",
+    "ui/caravan": "e24c85e7a3f498df"
+  },
+  "The buildings touch at the shared wall. Keep the window rows open.": {
+    "ui/city": "e4f844eea82819a7"
+  },
+  "Preserve the slim taper and the horizontal base.": {
+    "ui/monument": "f4973e64c5d615f8"
+  },
+  "The fork meets the wheel closely. Keep both wheel openings visible.": {
+    "ui/motorcycle": "1521f87170af6885"
+  },
+  "Keep the central divider clear of both figures.": {
+    "ui/restroom": "646783dfb56f6d9a"
+  },
+  "The roof light sits above the windscreen. Keep the wheels level.": {
+    "ui/taxi": "94f9319d29784242"
+  },
+  "The overhead stem meets the body. Preserve the window and lower rail gaps.": {
+    "ui/tram": "f954f4a2d7c33e12"
+  },
+  "The curled ends extend right of the parallel strokes.": {
+    "ui/wind": "3d0cc759135e7c00"
+  },
+  "A wide base leaves room for the peaks or arches above it.": {
+    "ui/mountain": "3e6df9132e27b2e8",
+    "ui/rainbow": "60d76f6d68376a78"
+  },
+  "The petals meet around a small centre. Preserve all five tips.": {
+    "ui/flower": "494a146b7de486d7"
+  },
+  "Both leaves join the stem. Keep their inner openings separate.": {
+    "ui/seedling": "3ed1f1917994eb6c"
+  },
+  "Keep the exposed crescent or rays distinct from the cloud.": {
+    "ui/cloud-moon": "57c34ff9b3555384",
+    "ui/cloud-sun": "50bc542cd3c62a65"
+  },
+  "The lobes share the central joint. Leave the short stem visible.": {
+    "ui/clover": "8c45d17650a1c46d"
+  },
+  "The opposing spirals leave a narrow centre around the eye.": {
+    "ui/hurricane": "a44db92780e51e5b"
+  },
+  "Leave room between the parallel trails and the leading circle.": {
+    "ui/meteor": "c8b4bd8bf3d68a6e"
+  },
+  "Preserve the narrow stem and the larger round reservoir.": {
+    "ui/thermometer": "8dbf2fd1cd9a656a"
+  },
+  "The direction arrow extends above the horizon. Check both directions together.": {
+    "ui/sunrise": "5c82cea1debb6ed1",
+    "ui/sunset": "011d7b81f04dcca5"
+  },
+  "The tilted ring extends across the disc. Preserve both interruptions.": {
+    "ui/planet": "28ab2a1538165a13"
+  },
+  "Keep the cut in the feather distinct from the shaft.": {
+    "ui/feather": "a475289786616c9c"
+  },
+  "Preserve the small openings between intersecting orbits.": {
+    "ui/atom": "981f384d47f67f5f"
+  },
+  "The needle continues along the barrel axis. Keep the plunger clear.": {
+    "ui/syringe": "bb10dad76a0b4c5c"
+  },
+  "Preserve the small interior dots and the radial ends.": {
+    "ui/virus": "4cf831524815e90c"
+  },
+  "Leave the connecting rods distinct between the five nodes.": {
+    "ui/molecule": "7452753e7e6283d3"
+  },
+  "Short tails meet the capsule. Keep the interior detail separate.": {
+    "ui/bacteria": "656bb2928c165b76"
+  },
+  "The three lobes crowd the central opening. Preserve its round shape.": {
+    "ui/biohazard": "a35bce356d48ce7f"
+  },
+  "The tall narrow frame tapers into a single support.": {
+    "ui/crutch": "6fb83346de969b94"
+  },
+  "Preserve the ear loops on both sides of the shallow panel.": {
+    "ui/face-mask": "08d370f2d798f2c0"
+  },
+  "Keep the raised pestle clear of the rim on both sides.": {
+    "ui/mortar-pestle": "fa8a818a722b5a24"
+  },
+  "Leave air between the three blades and the centre dot.": {
+    "ui/radiation": "9427cccd6130d0f1"
+  },
+  "The two roots extend below the crown. Keep the central notch open.": {
+    "ui/tooth": "cd47825304b84f5a"
+  },
+  "Preserve the narrow body and the separate cap.": {
+    "ui/vial": "2532f13905d36f80"
+  },
+  "The shallow steps share the same high and low levels.": {
+    "ui/square-wave": "0926913cf37aabbf"
+  },
+  "The rungs meet both strands. Leave room around the crossing.": {
+    "ui/dna": "f2dc3a469d4906c2"
+  },
+  "The hose curves into the cap. Keep the trigger distinct.": {
+    "ui/fire-extinguisher": "126740b8d91b7d13"
+  },
+  "The wings and legs meet the body in pairs. Preserve both openings.": {
+    "ui/mosquito": "aa74792c42e3b16b"
+  },
+  "The small central hole and slit must stay visible inside the nib.": {
+    "ui/pen-tool": "db5f4e58c4903d31",
+    "ui/pen-nib": "620eaf208e4fa96e"
+  },
+  "Keep the collar attached where the narrow tube meets the bulb.": {
+    "ui/eyedropper": "ae49a29328fe21e9"
+  },
+  "The tall poles leave a clear central slot.": {
+    "ui/magnet": "3e66bd7b1e9b64b4"
+  },
+  "Three blades meet the hub. Keep the inner gaps and central dot visible.": {
+    "ui/fan": "430f8953d3d747fa"
+  },
+  "The horizontal outlet meets the round housing. Keep the inlet open.": {
+    "ui/pump": "6e36e913beb5cd05"
+  },
+  "The upright leads enter the case. Preserve the switch diagonal.": {
+    "ui/breaker": "67489d79ecfc7d9e"
+  },
+  "The crossbars meet the sides of the tall tank.": {
+    "ui/cylinder": "8623bdb88753cc25"
+  },
+  "Preserve the small pivot above the two open legs.": {
+    "ui/drafting-compass": "aa023b9b366b8096"
+  },
+  "The low dome joins the brim. Preserve the ribs and the separate strip.": {
+    "ui/hard-hat": "5490b6200e36e064"
+  },
+  "Leave the teeth visible along the tilted blade.": {
+    "ui/saw": "da95541db17014e4"
+  },
+  "Both terminals sit on the case. Preserve the two different signs.": {
+    "ui/car-battery": "0bc40b0d929ed8a9"
+  },
+  "The handle turns below the roll. Preserve the short return.": {
+    "ui/paint-roller": "27c7e3f3a14705d1"
+  },
+  "The spray extends left of the tall can. Preserve each droplet.": {
+    "ui/spray-can": "e5ac6c7a12439750"
+  },
+  "The tape leaves the roll at a tangent. Keep the centre open.": {
+    "ui/tape": "18a289820c785dcc"
+  },
+  "The handle and pointed blade sit close together on the same axis.": {
+    "ui/trowel": "56bc418103c93eca"
+  },
+  "Preserve the two different wheel diameters and open cab.": {
+    "ui/tractor": "52492fb7f14cea4a"
+  },
+  "The mast extends below the three blades. Leave air between the lower blade and mast.": {
+    "ui/wind-turbine": "ee903dd82d46bbdc"
+  },
+  "Wheels meet the low chassis. Keep the fork clear at the right.": {
+    "ui/forklift": "9a078d41d8964442"
+  },
+  "The narrow stem bridges the head and the nut.": {
+    "ui/nut-bolt": "953c8928a843a637"
+  },
+  "The handle extends above the tilted brush. Keep the bristles visible.": {
+    "ui/cleaning": "fd330eddd7c37fcb"
+  },
+  "Keep the load distinct from the handle and small wheel.": {
+    "ui/hand-truck": "f3c4a4def1cfe55d"
+  },
+  "Leave room between the facing teeth and retain both centre holes.": {
+    "ui/gears": "119c005f4bf382c3"
+  },
+  "The spout rises right of the central reservoir and handle.": {
+    "ui/oil-can": "d556d98cd0b04b14"
+  },
+  "Preserve the gap between the counterweight and the walking beam.": {
+    "ui/oil-well": "f809a6e524ebf945"
+  },
+  "Keep the broad seat low between the arms.": {
+    "ui/sofa": "e202395e3819c709"
+  },
+  "Preserve the small handle and the shared threshold across both states.": {
+    "ui/door": "d1280d0580d2a19f",
+    "ui/door-open": "feecc8d61065753e"
+  },
+  "Keep both handles clear of the seam between doors.": {
+    "ui/fridge": "14d369152140a0a3"
+  },
+  "Preserve the narrow space around the thermometer inside the dial.": {
+    "ui/thermostat": "ade7a1d27c8f02fb"
+  },
+  "Keep both wheels separate below the curved body.": {
+    "ui/stroller": "8acc892b2cc2b5a0"
+  },
+  "The narrow seat and back leave a clear gap between the legs.": {
+    "ui/chair": "6cfc6b5da1b42b59"
+  },
+  "Keep the stem attached to the tap and leave the drop clear.": {
+    "ui/faucet": "518150652530ad69"
+  },
+  "The steps climb across the whole width at equal intervals.": {
+    "ui/stairs": "18a7d399637edce5"
+  },
+  "The sheet unrolls at a tangent. Keep the inner ring clear.": {
+    "ui/toilet-paper": "973343569f490210"
+  },
+  "Preserve the two buttons above the round door.": {
+    "ui/washing-machine": "736bc039b4c3c4f0"
+  },
+  "Leave air between the screen and the roof.": {
+    "ui/home-office": "5d6a8145cdd9abf3"
+  },
+  "The lid and handles extend past the low cooking pot.": {
+    "ui/kitchen": "0ca01ad957b5ea9c"
+  },
+  "The angled edge and fringe sit below the main panel.": {
+    "ui/rug": "0932e7b4a32ac8bd"
+  },
+  "Keep both bubbles separate from the rounded bar.": {
+    "ui/soap": "591ec4cfe08d8ab5"
+  },
+  "The petals converge above the base. Preserve the openings between leaves.": {
+    "ui/spa": "6e2e50f9f3b95801"
+  },
+  "Leave the narrow opening between the bowl and cistern clear.": {
+    "ui/toilet": "d094b08456c21b2a"
+  },
+  "The handle extends to the right of the body.": {
+    "ui/cup": "ac7661150a8cdd5a"
+  },
+  "The narrow silhouette leaves side bearings around the stem or neck.": {
+    "ui/wine-glass": "68ed003fb60e7e53",
+    "ui/spoon": "edf6cbabdc30b871",
+    "ui/wine-bottle": "ba32a1e248c31a70"
+  },
+  "Preserve the small toppings inside the wedge.": {
+    "ui/pizza": "be75e8996a1f88c0"
+  },
+  "The dome rises above the narrow pointed cone.": {
+    "ui/ice-cream": "762ea90a1a8eecb2"
+  },
+  "Both glasses meet at the rims. Keep the stems and feet separate.": {
+    "ui/toast": "d90ded980dd95069"
+  },
+  "The lid meets the neck. Preserve the change of width at the shoulders.": {
+    "ui/jar": "b01f0c16ab7a0cbc",
+    "ui/water-bottle": "8b6a98b3bb84c25f"
+  },
+  "The leaf projects above the fruit. Preserve the notch at the tip.": {
+    "ui/lemon": "01bc45ab0d8341b5"
+  },
+  "The paired kernels join the stem. Leave their centres open.": {
+    "ui/wheat": "d44680275e7349ad"
+  },
+  "The gap separates two independent implements with matching baselines.": {
+    "ui/utensils": "228c7d4d8ad38aee"
+  },
+  "The strip extends horizontally. Preserve the alternating curves.": {
+    "ui/bacon": "00815f532ebc530f"
+  },
+  "Keep the end weights balanced along the short horizontal bar.": {
+    "ui/dumbbell": "7700d6407f356790"
+  },
+  "Keep the eye and mouth distinct above the shared base.": {
+    "ui/chess-knight": "f42e7dfc19c684be"
+  },
+  "The mouthpiece extends beside the round chamber.": {
+    "ui/whistle": "eba38e61304adbc1"
+  },
+  "Leave the end of the fuse distinct from the spark.": {
+    "ui/bomb": "2364ccffa8f844ea"
+  },
+  "Preserve the break between the head and the moving limbs.": {
+    "ui/running": "e6469ee5c82ed1d0"
+  },
+  "Both curved seams meet the rim. Keep the four central areas open.": {
+    "ui/basketball": "4a054679205961c8"
+  },
+  "Leave the ball separate from the tip of the diagonal bat.": {
+    "ui/baseball-bat": "086018d62174c294"
+  },
+  "Preserve the space between the equipment and the ball or puck.": {
+    "ui/bowling": "0619b467619f4782",
+    "ui/hockey": "dc2a67263595d7e6"
+  },
+  "The head and shoulder sit above the waves.": {
+    "ui/swimming": "8cd11b0fa73ba0a5"
+  },
+  "The wing outlines meet at the body. Preserve both upper and lower openings.": {
+    "ui/butterfly": "174edf036312948b"
+  },
+  "Preserve the low shell and the separate head.": {
+    "ui/turtle": "bf2da18ca84af5c5"
+  },
+  "Preserve the small face details inside the outline. Check the eyes and muzzle at the chosen size.": {
+    "ui/dog": "f7fb3f5b7131a867",
+    "ui/horse": "64da1543c4217ed5",
+    "ui/cow": "2108e9e65bbfcb47"
+  },
+  "Keep the inner curves attached to the head or body and the paired features separate.": {
+    "ui/sheep": "d4b343458771a2c7",
+    "ui/monkey": "aff84ab2378db59b",
+    "ui/owl": "1fe6e9ec571bae5a",
+    "ui/penguin": "7162358c5e66597e",
+    "ui/bee": "73db81e58a1f9176"
+  },
+  "Keep each horizontal stroke distinct and centred on the same axis.": {
+    "ui/plus-minus": "57aeb0354b4818bd",
+    "ui/equals": "c00281e5b24f0626"
+  },
+  "The two neighbouring faces share a seam. Preserve the angular corners.": {
+    "ui/cubes": "b62fc5d3ae0d05fc"
+  },
+  "The links touch the node outlines. Preserve all four openings.": {
+    "ui/graph-view": "d3446f1e16a0c24b"
+  },
+  "The row of dots stays separate below the magnet.": {
+    "ui/snap-grid": "59605cde24fe8c69"
+  },
+  "Leave the shallow curve clear of its horizontal handles.": {
+    "ui/bezier-curve": "2a5a7ce80298f231"
+  }
+}

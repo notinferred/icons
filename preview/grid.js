@@ -1,12 +1,17 @@
+import { relationships } from '/lib/relationships.mjs'
 import { controlTitles } from '/names.js'
 import { drawingAtSize } from '/lib/drawing.mjs'
 
 const $ = selector => document.querySelector(selector)
 const data = JSON.parse($('#data').textContent)
 const { keylines, guides, roles, groups, items, smallLimit, sizes } = data
+const relations = relationships(data.shapes)
+const additional = item => item.id.startsWith('ui/')
+const keyOf = item => additional(item) ? item.id : 'interface/' + item.id
 const lookup = new Map()
 for (const [index, item] of items.entries()) {
   item.index = index
+  lookup.set(keyOf(item), item)
   for (const name of [item.id, ...item.aliases]) lookup.set(name, item)
 }
 for (const group of groups) {
@@ -14,7 +19,7 @@ for (const group of groups) {
 }
 const titles = { 'one-time-code': 'One-time code', 'qr-code': 'QR code', 'file-json': 'File JSON', 'code-xml': 'Code XML',
   'wifi': 'Wi-Fi', 'wifi-off': 'Wi-Fi off', cpu: 'CPU', rss: 'RSS', usb: 'USB', gif: 'GIF', 'at-sign': 'At sign' }
-const title = item => titles[item.id] ?? controlTitles[item.id] ?? item.id[0].toUpperCase() + item.id.slice(1).replaceAll('-', ' ')
+const title = item => titles[item.id] ?? controlTitles[item.id] ?? item.name ?? item.id[0].toUpperCase() + item.id.slice(1).replaceAll('-', ' ')
 const pretty = n => Number(n.toFixed(2))
 const number = (n, precision = 2) => Number(n.toFixed(precision)).toString()
 const pressed = selector => $(selector).getAttribute('aria-pressed') === 'true'
@@ -36,6 +41,10 @@ function icon(item, n, stroke = 1.6) {
     width: n, height: n, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
     'stroke-width': stroke, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'aria-hidden': true
   })
+  if (item.solid) {
+    el.setAttribute('fill', 'currentColor')
+    el.setAttribute('stroke', 'none')
+  }
   el.append(vector('path', { d: drawingAtSize(item, n) }))
   return el
 }
@@ -82,14 +91,16 @@ coverageCanvas.width = coverageCanvas.height = 384
 let lastInk
 function coverage() {
   const d = $('#ink').getAttribute('d')
-  if (!d || lastInk === pen + d) return
-  lastInk = pen + d
+  const signature = (current.solid ? 'filled' : pen) + d
+  if (!d || lastInk === signature) return
+  lastInk = signature
   const ctx = coverageCanvas.getContext('2d', { willReadFrequently: true })
   ctx.setTransform(16, 0, 0, 16, 0, 0)
   ctx.clearRect(0, 0, 24, 24)
   ctx.lineWidth = pen
   ctx.lineCap = ctx.lineJoin = 'round'
-  ctx.stroke(new Path2D(d))
+  if (current.solid) ctx.fill(new Path2D(d))
+  else ctx.stroke(new Path2D(d))
   const pixels = ctx.getImageData(0, 0, 384, 384).data
   let total = 0
   for (let i = 3; i < pixels.length; i += 4) total += pixels[i]
@@ -124,6 +135,69 @@ for (const selector of ['#grid-layer', '#frame-layer', '#point-layer', '#grid-ru
   }
 }
 
+function annotate(item) {
+  const { status, flags, errors, sizes, note } = item.check
+  const labels = {
+    pass: 'Grid passed', reviewed: 'Grid reviewed', review: 'Review needed',
+    fail: 'Grid failed', 'size-limit': 'Grid reviewed · prefer 20 px at 1×'
+  }
+  $('#grid-status').dataset.fit = status
+  $('#fit-label').textContent = labels[status]
+  const findings = [...errors, ...flags].map(key => data.descriptions[key])
+  if (sizes.length) findings.push('Check ' + sizes.join(' and ') + ' px.')
+  $('#fit-check').textContent = findings.join(' ')
+  $('#fit-guidance').textContent = note || ''
+}
+
+let selectedPart
+function sharedLayers(compact) {
+  const paths = current.layers?.[compact ? 'compact' : 'standard'] ?? {}
+  const visible = new Set()
+  const names = Object.keys(paths).filter(name => {
+    if (visible.has(paths[name])) return false
+    visible.add(paths[name])
+    return true
+  })
+  const shelf = $('#part-options')
+  if (!names.includes(selectedPart)) selectedPart = null
+  function select(name) {
+    selectedPart = name
+    if (name) {
+      const part = $('#highlight-path')
+      part.setAttribute('d', paths[name])
+      part.classList.toggle('filled', current.layers.filled === name)
+      if (current.solid) {
+        $('#clip-ink').setAttribute('d', current.d)
+        part.setAttribute('clip-path', 'url(#solid-outline)')
+      } else part.removeAttribute('clip-path')
+    }
+    show('#highlight-path', Boolean(name))
+    for (const b of shelf.children) b.setAttribute('aria-pressed', String(b.dataset.name === (name ?? '')))
+  }
+  show('#shared-layers', names.length > 0)
+  shelf.replaceChildren(...[null, ...names].map(name => {
+    const button = make('button', name ? name.replace(/^(ui|interface)\//, '').replaceAll('-', ' ') : 'All')
+    button.dataset.name = name ?? ''
+    button.onclick = () => {
+      $('#pose').value = '0'
+      select(name)
+      layers()
+      renderMotion()
+    }
+    return button
+  }))
+  select(selectedPart)
+}
+
+function peers(item) {
+  const relation = relations.get(keyOf(item))
+  const siblings = relation.parents.length ? relations.get(relation.parents[0]).variants : []
+  const related = [...relation.parents, ...relation.variants, ...siblings, ...relation.sources.map(p => p.source)]
+  const family = item.group.entries.map(([id]) => id)
+  const keys = [item.id, ...related.map(key => key.replace(/^interface\//, '')), ...family]
+  return [...new Set(keys)]
+}
+
 // The reported dimensions are for the authored paths at the canonical pen.
 // Changing the trial pen updates the artwork and visible edge connector.
 function drawGrid() {
@@ -134,16 +208,19 @@ function drawGrid() {
   $('#frame-label').textContent = label + ' · ' + dimension
   $('#keyline').setAttribute('d', path)
   $('#ink').setAttribute('d', d)
+  $('#ink').classList.toggle('solid', Boolean(current.solid))
+  sharedLayers(compact)
   $('#art').setAttribute('stroke-width', pen)
   $('#edition').textContent = compact ? 'Compact' : 'Standard'
   $('#nodes').replaceChildren(vector('path', { d }), ...shape.points.map(([cx, cy]) => vector('circle', { cx, cy, r: 0.18 })))
   const [x, y, right, bottom] = shape.bounds
-  const adjust = pen - 1.6
+  const adjust = current.solid ? 0 : pen - 1.6
   $('#bounds').textContent = pretty(right - x + adjust) + ' × ' + pretty(bottom - y + adjust)
   $('#edge').textContent = pretty(Math.min(x, y, 24 - right, 24 - bottom) - adjust / 2) + ' units'
   if (shape.gap) {
     const [gap, x1, y1, x2, y2] = shape.gap
-    const dx = (x2 - x1) / gap, dy = (y2 - y1) / gap
+    const distance = Math.hypot(x2 - x1, y2 - y1) || 1
+    const dx = (x2 - x1) / distance, dy = (y2 - y1) / distance
     const p = [x1 + dx * adjust / 2, y1 + dy * adjust / 2]
     const q = [x2 - dx * adjust / 2, y2 - dy * adjust / 2]
     $('#clearance').setAttribute('d', 'M' + p.join(' ') + 'L' + q.join(' '))
@@ -152,8 +229,10 @@ function drawGrid() {
       (gap - adjust < 1.998 ? 'Below the 2-unit starting point. Inspect the smaller samples.' : 'Use Measure to check openings inside a single outline.')
   } else {
     $('#clearance').removeAttribute('d')
-    $('#gap').textContent = 'One shape'
-    $('#gap-note').textContent = 'The strokes connect. Use Measure to inspect openings within the outline.'
+    $('#gap').textContent = current.solid ? 'Expanded' : 'One shape'
+    $('#gap-note').textContent = current.solid ?
+      'Use Measure to inspect the filled silhouette. Pen gaps only apply to stroked paths.' :
+      'The strokes connect. Use Measure to inspect openings within the outline.'
   }
   const strips = shape.bands.map(([axis, low, high]) => {
     const start = low + adjust / 2
@@ -167,13 +246,16 @@ function drawGrid() {
     number(width) + (axis === 'y' ? ' units between rows' : ' units between columns')))]
   $('#band-note').textContent = distinct.length ? 'Clear space · ' + distinct.join(' · ') : ''
   $('#space-note').textContent = strips.some(b => b.width > 3.001) ?
-    current.spacingNote || 'Wide opening. Check that these parts still read as a group.' : ''
-  $('#exception').textContent = [current.joinNote, compact && current.smallReason].filter(Boolean).join(' ')
-  if (comparison) $('#comparison').setAttribute('d', drawingAtSize(comparison, size))
+    current.check.note ? '' : 'Wide opening. Check that these parts still read as a group.' : ''
+  $('#exception').textContent = [current.joinNote !== current.check.note && current.joinNote, compact && current.smallReason].filter(Boolean).join(' ')
+  if (comparison) {
+    $('#comparison').setAttribute('d', drawingAtSize(comparison, size))
+    $('#comparison').classList.toggle('solid', Boolean(comparison.solid))
+  }
   $('#comparison').setAttribute('stroke-width', pen)
   const link = $('#drawing-download')
-  link.href = '/' + (compact ? 'small' : 'icons') + '/interface/' + current.id + '.svg'
-  link.download = current.id + (compact ? '-small' : '') + '.svg'
+  link.href = '/' + (compact ? 'small' : 'icons') + '/' + keyOf(current) + '.svg'
+  link.download = current.id.replace(/^ui\//, '') + (compact ? '-small' : '') + '.svg'
   link.textContent = compact ? 'Compact SVG' : 'Download SVG'
   layers()
   renderMotion()
@@ -189,10 +271,12 @@ function paint(n, light) {
   const c = canvas.getContext('2d')
   const axis = pressed('#offset') ? direction : ''
   c.setTransform(side / 24, 0, 0, side / 24, axis.includes('x') ? 0.5 : 0, axis.includes('y') ? 0.5 : 0)
-  c.strokeStyle = light ? '#111624' : '#e6ebf3'
+  c.fillStyle = c.strokeStyle = light ? '#111624' : '#e6ebf3'
   c.lineCap = c.lineJoin = 'round'
   c.lineWidth = pen
-  c.stroke(new Path2D(drawingAtSize(current, n)))
+  const path = new Path2D(drawingAtSize(current, n))
+  if (current.solid) c.fill(path)
+  else c.stroke(path)
   const swatch = make('span')
   swatch.append(canvas)
   return swatch
@@ -206,25 +290,28 @@ function samples() {
   }
   $('#selection').textContent = size + ' px · ' + size * density + ' device pixels'
   const key = [size, density, 1.6].join('/')
-  const aligned = data.aligned?.[key]?.includes(current.id)
-  const flagged = Object.keys(directions).filter(axis => data.offsets?.[key]?.[axis].includes(current.id))
+  const ui = additional(current)
+  const uiMatch = phase => data.ui?.[[size, density, phase].join('/')]?.includes(current.id)
+  const aligned = ui ? uiMatch('aligned') : data.aligned?.[key]?.includes(current.id)
+  const flagged = Object.keys(directions).filter(axis =>
+    ui ? uiMatch(axis) : data.offsets?.[key]?.[axis].includes(current.id))
   const labels = flagged.map(axis => directions[axis]).join(', ')
   const offset = pressed('#offset')
   const mismatch = offset ? flagged.includes(direction) : aligned
   $('#result').textContent = pen !== 1.6 ? 'Trial weight. The published measurements and downloads use 1.6 units.' :
-    !data.aligned ? 'This drawing set has changed since the last measurement.' :
+    !(ui ? data.ui : data.aligned) ? 'This drawing set has changed since the last measurement.' :
     !aligned && !flagged.length ? 'Stroke and opening counts matched at all four tested positions in Chromium and WebKit.' :
     (mismatch ? 'Check this placement. At least one browser changed the stroke or opening count.' :
       'Counts matched at this placement.') +
     (aligned ? ' Consider a larger size.' : ' Prefer a whole-pixel origin.') +
     (labels ? ' Recheck ' + labels + '.' : '')
   $('#weight').textContent = number(pen) + ' units · ' + number(size * pen / 24) + ' px'
-  $('#row-trial').replaceChildren(...[1.6, pen].map((weight, j) => {
+  $('#row-trial').replaceChildren(...(current.solid ? [1.6] : [1.6, pen]).map((weight, j) => {
     const row = make('div')
     row.append(icon(current, size, weight), make('span', title(current)), make('small', j ? 'Trial' : 'Default'))
     return row
   }))
-  $('#optics').textContent = roles[current.role][1] + ' Both labels use Gantari at 13 px.'
+  $('#optics').textContent = roles[current.role][1] + (current.solid ? ' The expanded outline has a fixed weight.' : ' Both labels use Gantari at 13 px.')
 }
 
 function refresh() {
@@ -263,8 +350,7 @@ $('#stroke').oninput = () => { pen = Number($('#stroke').value); refresh() }
 $('#reset').onclick = () => { pen = 1.6; $('#stroke').value = pen; refresh() }
 
 function family() {
-  const { group } = current
-  const links = group.entries.map(([id]) => {
+  const links = peers(current).map(id => {
     const el = make('a')
     el.href = '#' + id
     el.onclick = event => {
@@ -276,7 +362,7 @@ function family() {
     return el
   })
   $('#relatives').replaceChildren(...links)
-  show('#family-area', group.entries.length > 1)
+  show('#family-area', links.length > 1)
   if (comparison) {
     $('#overlay').textContent = 'Overlay ' + title(comparison)
     $('#related-note').textContent = pressed('#overlay') ?
@@ -305,8 +391,23 @@ function choose() {
   current = item ?? lookup.get('globe')
   $('#pose').value = '0'
   const group = current.group
-  const same = previous && current !== previous && group === previous.group
-  comparison = same ? previous : lookup.get(group.entries.find(([key]) => key !== current.id)?.[0])
+  const relatives = peers(current)
+  const same = previous && current !== previous &&
+    (relatives.includes(previous.id) || relative === current.id)
+  comparison = same ? previous : lookup.get(relatives.find(id => id !== current.id))
+  selectedPart = null
+  annotate(current)
+  show('#pen-controls', !current.solid)
+  show('#stroke', !current.solid)
+  show('#anchors', !additional(current))
+  if (additional(current)) {
+    press('#anchors', false)
+    $('#anchors').setAttribute('aria-expanded', 'false')
+  }
+  if (current.solid) {
+    pen = 1.6
+    $('#stroke').value = pen
+  }
   // Ordinary paging and search should always show the clean drawing.
   press('#overlay', Boolean(same && relative === current.id))
   relative = undefined
@@ -318,7 +419,7 @@ function choose() {
   $('#group-label').textContent = group.name === title(current) ? 'Construction' : group.name
   $('#role-label').textContent = roles[current.role][0]
   $('#advice').textContent = group.advice
-  $('#gallery').href = '/#interface/' + current.id
+  $('#gallery').href = '/#' + keyOf(current)
   family()
   refresh()
 }
@@ -350,7 +451,7 @@ function suggest() {
     const option = make('div')
     option.setAttribute('role', 'option')
     option.id = 'option-' + i
-    option.append(icon(item, 18), title(item))
+    option.append(icon(item, 18), title(item) + (additional(item) ? ' · UI' : ''))
     option.onmousedown = event => event.preventDefault()
     option.onclick = () => go(item)
     return option
@@ -386,10 +487,11 @@ window.addEventListener('hashchange', () => {
 // rest and keep all reference samples static during an inspection.
 let motion, fileURL
 function renderMotion() {
-  const visible = pressed('#anchors') && Boolean(motion)
+  const visible = !additional(current) && pressed('#anchors') && Boolean(motion)
   const progress = Number($('#pose').value) / 100
   const preview = visible && progress > 0
   show('#ink', !preview)
+  show('#highlight-path', !preview && Boolean(selectedPart))
   show('#parts', preview)
   show('#pivot', visible)
   show('#motion', visible)
@@ -420,7 +522,7 @@ function renderMotion() {
 function updateExport() {
   if (fileURL) URL.revokeObjectURL(fileURL)
   fileURL = null
-  if (!pressed('#anchors') || !motion) return
+  if (additional(current) || !pressed('#anchors') || !motion) return
   const text = motion.layeredSvg({ ...current, pack: 'interface' }, size)
   const link = $('#parts-link')
   fileURL = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }))
@@ -428,6 +530,7 @@ function updateExport() {
   link.download = current.id + (current.small && size <= smallLimit ? '-small' : '') + '-layers.svg'
 }
 $('#anchors').onclick = async () => {
+  if (additional(current)) return
   const on = !pressed('#anchors')
   press('#anchors', on)
   $('#anchors').setAttribute('aria-expanded', String(on))

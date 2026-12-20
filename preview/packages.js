@@ -2,7 +2,7 @@ import { example } from './lib/examples.mjs'
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => Array.from(document.querySelectorAll(selector))
-const { names, examples, sourceOnly } = JSON.parse($('#examples').textContent)
+const { names, examples, sourceOnly, revised } = JSON.parse($('#examples').textContent)
 $('#examples').remove()
 const query = new URLSearchParams(location.search)
 const requested = query.get('icon')
@@ -76,6 +76,7 @@ function show() {
   message.classList.remove('quiet')
   message.textContent = pending
     ? 'This drawing is available as an SVG. The current packages lack it, so these examples use Key.'
+    : revised.includes(requested) ? 'This package still contains the earlier drawing. Download the SVG for the latest version.'
     : requested && requested !== key ? 'That drawing is unavailable. The examples below use Key.' : ''
   if (fragment === 'archives') $('#archives').scrollIntoView()
 }

@@ -105,7 +105,77 @@
         "interface/list-search",
         "interface/binoculars",
         "interface/target",
-        "interface/lasso"
+        "interface/lasso",
+        "interface/star-plus",
+        "interface/star-minus",
+        "interface/bookmark-star",
+        "interface/bookmark-heart"
+      ]
+    },
+    {
+      "id": "favorites",
+      "name": "Favorites",
+      "collection": "interface",
+      "icon": "star",
+      "terms": "favorites favourites starred liked saved bookmarks rating",
+      "items": [
+        "interface/star",
+        "interface/star-half",
+        "interface/star-plus",
+        "interface/star-minus",
+        "interface/star-check",
+        "interface/star-off",
+        "interface/circle-star",
+        "interface/heart",
+        "interface/heart-plus",
+        "interface/heart-minus",
+        "interface/heart-check",
+        "interface/circle-heart",
+        "interface/bookmark",
+        "interface/bookmark-check",
+        "interface/bookmark-star",
+        "interface/bookmark-heart",
+        "interface/file-star",
+        "interface/file-heart",
+        "interface/folder-star",
+        "interface/folder-heart"
+      ],
+      "sections": [
+        {
+          "name": "Stars & ratings",
+          "items": [
+            "interface/star",
+            "interface/star-half",
+            "interface/star-plus",
+            "interface/star-minus",
+            "interface/star-check",
+            "interface/star-off",
+            "interface/circle-star"
+          ]
+        },
+        {
+          "name": "Hearts & likes",
+          "items": [
+            "interface/heart",
+            "interface/heart-plus",
+            "interface/heart-minus",
+            "interface/heart-check",
+            "interface/circle-heart"
+          ]
+        },
+        {
+          "name": "Saved items",
+          "items": [
+            "interface/bookmark",
+            "interface/bookmark-check",
+            "interface/bookmark-star",
+            "interface/bookmark-heart",
+            "interface/file-star",
+            "interface/file-heart",
+            "interface/folder-star",
+            "interface/folder-heart"
+          ]
+        }
       ]
     },
     {
@@ -337,7 +407,10 @@
         "interface/folder-user",
         "interface/file-output",
         "interface/folder-output",
-        "interface/folder-key"
+        "interface/folder-key",
+        "interface/file-star",
+        "interface/file-heart",
+        "interface/folder-star"
       ]
     },
     {
@@ -3443,7 +3516,7 @@
     "interface/focus": "center crop target",
     "interface/folder": "directory group",
     "interface/folder-check": "done",
-    "interface/folder-heart": "favorites",
+    "interface/folder-heart": "favorite folder favourite folder liked directory favorites",
     "interface/folder-lock": "private directory",
     "interface/folder-minus": "remove",
     "interface/folders": "directory tree",
@@ -3499,7 +3572,7 @@
     "interface/loader-lines": "loading wait spinner",
     "interface/lock": "locked encrypted",
     "interface/lock-check": "secured approved",
-    "interface/lock-keyhole": "encrypted protected",
+    "interface/lock-keyhole": "secure lock key hole padlock protected",
     "interface/lock-off": "disabled unencrypted",
     "interface/lock-open": "unlock open",
     "interface/log-in": "sign in unlock login",
@@ -3937,7 +4010,21 @@
     "interface/layers": "pcb layers copper layers layer stack board layers",
     "interface/circle-keyhole": "round keyhole circled keyhole circle key hole privacy",
     "interface/shield-wall": "shield wall perimeter defense barrier network protection",
-    "interface/bricks": "brick wall bricks brickwork masonry construction building block partition"
+    "interface/bricks": "brick wall bricks brickwork masonry construction building block partition",
+    "interface/star-plus": "add favorite add favourite add star add rating",
+    "interface/star-minus": "remove favorite remove favourite remove star remove rating",
+    "interface/star-check": "saved favorite starred confirmed favourite",
+    "interface/star-off": "unstar clear rating no favorites no favourites",
+    "interface/heart-plus": "add to favorites add to favourites like",
+    "interface/heart-minus": "remove from favorites remove from favourites unlike",
+    "interface/heart-check": "liked saved favorite favourite",
+    "interface/file-star": "favorite file favourite file starred document",
+    "interface/folder-star": "favorite folder favourite folder starred directory",
+    "interface/bookmark-star": "favorite bookmark favourite bookmark starred page reading list",
+    "interface/file-heart": "favorite document favourite document liked file",
+    "interface/bookmark-heart": "favorite page favourite page liked bookmark",
+    "interface/circle-star": "star badge favorite favourite featured rating",
+    "interface/circle-heart": "heart badge like favorite favourite"
   },
   "related": [
     [
@@ -4533,6 +4620,32 @@
     [
       "interface/vault",
       "interface/vault-backup"
+    ],
+    [
+      "interface/star",
+      "interface/star-half",
+      "interface/star-plus",
+      "interface/star-minus",
+      "interface/star-check",
+      "interface/star-off",
+      "interface/circle-star"
+    ],
+    [
+      "interface/heart",
+      "interface/heart-plus",
+      "interface/heart-minus",
+      "interface/heart-check",
+      "interface/circle-heart"
+    ],
+    [
+      "interface/bookmark",
+      "interface/bookmark-check",
+      "interface/bookmark-star",
+      "interface/bookmark-heart",
+      "interface/file-star",
+      "interface/file-heart",
+      "interface/folder-star",
+      "interface/folder-heart"
     ]
   ]
 }

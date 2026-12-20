@@ -35,6 +35,9 @@ export async function packageSite(files, { gallery, packs }, deploy = false) {
   const icons = packs.find(p => p.kind === 'interface').icons
   // The preview ends at U+E1FF. Additional UI drawings have no font assignments.
   const points = JSON.parse(read('packages/font/codepoints.json'))
+  // These names already ship, but their SVGs have changed since the tagged preview.
+  const revised = current.versions.core === '0.1.0-next.1' ?
+    ['folder-heart', 'keyhole', 'lock-keyhole', 'signal', 'vault-backup', 'vault'].map(id => 'interface/' + id) : []
   const previewAnimals = new Set('cat butterfly turtle hippo worm dog horse spider cow frog otter'.split(' '))
   const sourceOnly = current.versions.core === '0.1.0-next.1' ? gallery.filter(i => {
     if (i.pack === 'interface') return parseInt(points[i.id], 16) > 0xe1ff
@@ -82,11 +85,11 @@ export async function packageSite(files, { gallery, packs }, deploy = false) {
   const names = Object.fromEntries(gallery.map(i => [keyOf(i), i.pack === 'interface'
     ? i.name[0].toUpperCase() + i.name.slice(1) : i.name]))
   const template = read('preview/packages.html').toString()
-  const data = JSON.stringify({ names, examples, sourceOnly }).replaceAll('<', '\\u003c')
+  const data = JSON.stringify({ names, examples, sourceOnly, revised }).replaceAll('<', '\\u003c')
   const values = { choices: controls, arrow: icon('chevron-down'), packages: panels, archives, examples: data }
   files.set('packages/index.html', template.replace(/<!-- (\w+) -->/g, (_, key) => values[key]))
   files.set('packages.css', read('preview/packages.css'))
   files.set('packages.js', read('preview/packages.js'))
   files.set('lib/examples.mjs', read('packages/examples.mjs'))
-  return sourceOnly
+  return { sourceOnly, revised }
 }

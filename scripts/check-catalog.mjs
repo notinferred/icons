@@ -5,10 +5,14 @@ import { smallLimit } from '../lib/drawing.mjs'
 import { details, detailPeak, inspectGeometry, requireMatch, samples } from './catalog-audit.mjs'
 import { countShapes } from './raster.mjs'
 
-const json = process.argv[2] === '--json'
-if (process.argv.length !== (json ? 3 : 2)) throw Error('Usage: node scripts/check-catalog.mjs [--json]')
+import { uiSizes } from './ui-sizes.mjs'
+
+const uiOnly = process.argv[2] === '--ui-sizes'
+const json = uiOnly || process.argv[2] === '--json'
+if (process.argv.length !== (json ? 3 : 2)) throw Error('Usage: node scripts/check-catalog.mjs [--json|--ui-sizes]')
 const playwright = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright')
-const rows = samples(collectLibrary().gallery)
+const { gallery } = collectLibrary()
+const rows = samples(uiOnly ? gallery.filter(i => i.pack === 'ui') : gallery)
 const sizes = [12, 14, 16, 18, 20, 24, 32, 48]
 const limits = [128, 115, 140, 102, 153, 89, 166, 77, 179]
 const placements = [[0, 0], [.5, 0], [0, .5], [.5, .5]]
@@ -120,7 +124,9 @@ for (const name of ['chromium', 'webkit']) {
     await browser.close()
   }
 }
-if (json) {
+if (uiOnly) {
+  console.log(JSON.stringify(uiSizes(gallery, { sizes, results }), null, 2))
+} else if (json) {
   console.log(JSON.stringify({ sizes, limits, placements, smallLimit, geometry, results }))
 } else {
   console.log(Object.keys(geometry).length, 'outlines to inspect for gaps or joins')

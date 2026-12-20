@@ -4,6 +4,9 @@
 
 ## Unreleased
 
+- Added 14 [Favorites](https://icons.notinferred.com/#category/favorites) controls. File and Folder carry stars and hearts at the lower right. Folder heart keeps its name and moves to that position. Lock keyhole uses the Lock case with a solid, flared keyhole.
+- Extended the [drawing grid](https://icons.notinferred.com/grid/) to both interface collections. Inspect measured openings, highlighted parts and size guidance. The gallery links hosts, modifiers, variants and the source of shared paths. The manifest lists the new shapes and grid indexes.
+
 - Added [Bricks](https://icons.notinferred.com/#interface/bricks) with `wall` and `brick-wall` as compatible names. Shield wall keeps the shield outline. Firewall shows a flame above two staggered rows.
 - Redrew Vault and Vault backup with a shared hinged door and wheel. `keyhole` now shows the bare opening. Use `circle-keyhole` to keep the former circular drawing. Existing font assignments are unchanged.
 - Expanded [Animals](https://icons.notinferred.com/#category/ui-animals) to 30 drawings in five groups. The UI pack adds 17 animals. Bird and Fish still appear in Nature.

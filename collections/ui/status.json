@@ -51,7 +51,7 @@
   {"id":"emoji-kiss","label":"Emoji kiss","tags":[],"drawing":{"d":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0ZM7.4 10.4q1.8-2 3.6 0","df":"M13.85 9.6a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0ZM9.1 15.4a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0ZM16.2 16.9C13 14.8 14.3 12.8 16.2 14.3C18.1 12.8 19.4 14.8 16.2 16.9Z"}},
   {"id":"emoji-blank","label":"Emoji blank","tags":[],"drawing":{"d":"M2.5 12a9.5 9.5 0 1 0 19 0 9.5 9.5 0 1 0-19 0Z","df":"M7.35 11.5a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0ZM14.35 11.5a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Z"}},
   {"id":"lifebuoy","label":"Lifebuoy","tags":[],"base":"life-buoy"},
-  {"id":"star-half","label":"Star half","tags":[],"drawing":{"d":"M12 2.5 15 9l7 .8-5.2 4.9L18.2 21 12 17.8 5.8 21l1.4-6.3L2 9.8 9 9Z","df":"M12 2.5V17.8L5.8 21l1.4-6.3L2 9.8 9 9Z"}},
+  {"id":"star-half","label":"Star half filled","tags":["Star half"],"drawing":{"d":"M12 2.5 15 9l7 .8-5.2 4.9L18.2 21 12 17.8 5.8 21l1.4-6.3L2 9.8 9 9Z","df":"M12 2.5V17.8L5.8 21l1.4-6.3L2 9.8 9 9Z"}},
   {"id":"tags","label":"Tags","tags":[],"drawing":{"d":"M7.5 4V3.5Q7.5 2 9 2h5.75l6.75 6.75a1.05 1.05 0 0 1 0 1.5l-2 2M12.75 5.5h.01M3 8.5q0-1 1-1h6l7 7.25q.75 .75 0 1.5L11.5 21.75q-.75 .75-1.5 0l-7-7ZM6.25 10.75h.01"}},
   {"id":"bell-off","label":"Bell off","tags":[],"base":"bell-off"},
   {"id":"circle-dashed","label":"Circle dashed","tags":[],"base":"circle-dashed"},

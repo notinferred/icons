@@ -608,5 +608,19 @@
   "globe-shield": "e25e",
   "bricks": "e25f",
   "circle-keyhole": "e260",
-  "shield-wall": "e261"
+  "shield-wall": "e261",
+  "bookmark-heart": "e262",
+  "bookmark-star": "e263",
+  "circle-heart": "e264",
+  "circle-star": "e265",
+  "file-heart": "e266",
+  "file-star": "e267",
+  "folder-star": "e268",
+  "heart-check": "e269",
+  "heart-minus": "e26a",
+  "heart-plus": "e26b",
+  "star-check": "e26c",
+  "star-minus": "e26d",
+  "star-off": "e26e",
+  "star-plus": "e26f"
 }

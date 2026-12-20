@@ -14,6 +14,7 @@
     "check:packages": "node packages/checks/run.mjs",
     "check:font": "node packages/checks/font.mjs",
     "check:catalog": "node scripts/check-catalog.mjs",
+    "check:grid": "node scripts/check-grid.mjs",
     "preview": "node scripts/preview.mjs",
     "changes": "node scripts/changes.mjs",
     "references": "node scripts/references.mjs",

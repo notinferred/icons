@@ -35,6 +35,19 @@
 #margin { stroke: var(--gold); stroke-width: .07; stroke-dasharray: .4 .5; opacity: .9 }
 #keyline { stroke: var(--guide); stroke-width: .14; stroke-dasharray: .44 .26; stroke-linejoin: round }
 #ink, #art { stroke: currentColor }
+#ink.solid { fill: currentColor; stroke: none }
+#comparison.solid { fill: var(--axis); stroke: none }
+#highlight-path { stroke: var(--gold) }
+#highlight-path.filled { fill: var(--gold); stroke: none }
+#shared-layers { margin-top: 16px }
+#shared-layers h3 { font-size: 14px }
+#shared-layers .toolshelf { margin-top: 7px; flex-wrap: wrap }
+#grid-status { padding: 12px 14px; margin-top: 12px; background: var(--control); border-radius: 9px }
+#fit-label { color: var(--link) }
+#grid-status[data-fit="size-limit"] #fit-label { color: #ffd997 }
+#grid-status:is([data-fit="review"],[data-fit="fail"]) #fit-label { color: #ffaf9f }
+#grid-status p:not(:empty) { margin-top: 5px }
+#grid-status p:empty { display: none }
 #comparison { stroke: var(--axis); opacity: .58 }
 #nodes { stroke: var(--axis); stroke-width: .13; fill: var(--sheet) }
 #nodes path { stroke: var(--axis); opacity: .84; fill: none; stroke-width: .08 }

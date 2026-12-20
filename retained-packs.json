@@ -55,5 +55,8 @@
   "22c82ffbc976dfad119e1cb335c084c118c29489": {
     "interface.json": "609668f0808a7e4e64d6c9d4ad532f093619105e50f7f130811d1391b88c10ab",
     "ui.json": "2439a5fe391d4866ff39f71bfba61bda37d85aed491ba78cedbab432d0d068fa"
+  },
+  "c0d9937df067197478597dacf6ef442e6557235a": {
+    "interface.json": "6aef8afa6d587741c294ca4e575283c868d770dcfdc3e652e2f6e0578e5bcefb"
   }
 }
