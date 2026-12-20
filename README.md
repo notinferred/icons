@@ -97,7 +97,7 @@ Use [shapes.json](https://icons.notinferred.com/shapes.json) for variants, named
 
 [Alert channels](https://icons.notinferred.com/#category/alert-channels) groups five on-call services and six chat platforms. Open **Categories → Integrations** to find this set alongside Monitoring and APIs. The [11-mark ZIP](https://icons.notinferred.com/icons-alert-channels.zip) includes the source notes and credits. The search spans existing categories.
 
-[Browse 96 categories](https://icons.notinferred.com/#categories) across interface, development and everyday sites. Search by subject, action, tool, name or exact hostname. Each drawing links to its categories and related icons. Each category has a direct link and its own ZIP.
+[Browse categories](https://icons.notinferred.com/#categories) across interface, development and everyday sites. Search by subject, action, tool, name or exact hostname. Each drawing links to its categories and related icons. Each category has a direct link and its own ZIP.
 
 For a scheduled job, start with [Calendar clock](https://icons.notinferred.com/#interface/calendar-clock) in [Dates & time](https://icons.notinferred.com/#category/time). Follow [Monitoring & analytics](https://icons.notinferred.com/#category/monitoring) to check a heartbeat, inspect a run or pause a monitor. [CronRadar](https://icons.notinferred.com/#tools/cronradar) links directly to the radar control and job runners including [BullMQ](https://icons.notinferred.com/#tools/bullmq) and [node-cron](https://icons.notinferred.com/#tools/nodecron).
 
