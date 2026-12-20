@@ -235,7 +235,44 @@ for (const i of fit.items) {
   assert.ok(['pass', 'reviewed', 'size-limit'].includes(i.check.status), key)
   assert.ok(i.standard.points.length)
 }
-for (const page of [html, packages, guide, research, construction, motion, grid, comparison]) {
+const guides = read('guides/index.html').toString()
+const logos = read('logos/index.html').toString()
+for (const [path, page] of [['principles', guide], ['research', research], ['research/construction', construction], ['motion', motion]]) {
+  assert.ok(guides.includes('href="/' + path + '/"'))
+  assert.ok(page.includes('href="/guides/"'))
+  for (const [, fragment] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes('id="' + fragment + '"'), fragment)
+}
+assert.ok(html.includes('href="/logos/"'))
+const logoArchive = unpack(read('logos/all-logos.zip'))
+const standard = read('logos/standard.md')
+assert.deepEqual(logoArchive.get('standard.md'), standard)
+const projects = ['notinferred', 'keypaste', 'cronradar', 'massoutage', 'icons']
+for (const project of projects) {
+  assert.ok(logos.includes('name="project" value="' + project + '"'))
+  const bundle = unpack(read('logos/' + project + '-logos.zip'))
+  assert.deepEqual(bundle.get('standard.md'), standard)
+  const forms = project === 'icons' ? ['combined'] : ['combined', 'symbol', 'wordmark']
+  for (const form of forms) {
+    for (const mode of ['light', 'dark', 'black', 'white']) {
+      const name = [project, form, mode].join('-')
+      for (const type of ['svg', 'png']) {
+        const file = name + '.' + type
+        const entry = type.toUpperCase() + '/' + file
+        const asset = read('identity/' + file)
+        assert.deepEqual(bundle.get(entry), asset, file)
+        assert.deepEqual(logoArchive.get(project + '/' + entry), asset, file)
+      }
+    }
+  }
+  if (project === 'keypaste') {
+    assert.deepEqual(bundle.get('Iris-LICENSE.txt'), read('LICENSE'))
+    assert.deepEqual(logoArchive.get('keypaste/Iris-LICENSE.txt'), read('LICENSE'))
+  }
+  assert.equal(bundle.size, forms.length * 8 + (project === 'keypaste' ? 2 : 1))
+}
+assert.equal(logoArchive.size, 52 * 2 + 2) // SVG and PNG pairs, the standard and the Iris notice.
+for (const page of [html, packages, guide, research, construction, motion, grid, comparison, logos, guides]) {
+  assert.doesNotMatch(page, /<!-- (?:site-)?(?:header|footer|specimen|projects|compact contents)/)
   for (const [, path] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const { pathname, hash } = new URL(path, 'https://icons.notinferred.com')
     if (pathname === '/grid/' && hash) assert.ok(ui.icons[hash.slice(1)], path)
@@ -284,9 +321,10 @@ for (const [alias, id] of Object.entries(embedded.redirects)) {
 const examples = [...(guide + research + construction + motion).matchAll(/href="\/#([^"]+)"/g)]
 assert.ok(examples.length)
 for (const [, key] of examples) {
-  if (key.startsWith('search/')) assert.ok(key.slice(7))
+  if (key === 'changes' || key === 'packs') assert.ok(html.includes('<dialog id="' + key + '"'))
+  else if (key.startsWith('search/')) assert.ok(key.slice(7))
   else if (key.startsWith('category/')) assert.ok(embedded.taxonomy.categories.some(c => c.id === key.slice(9)))
   else if (key.startsWith('size/')) assert.ok(keys.has(key.split('/').slice(1, 3).join('/')))
   else assert.ok(keys.has(key))
 }
-console.log('Verified archives, individual drawings, aliases, pack checksums and guide examples.')
+console.log('Verified archives, individual drawings, aliases, pack checksums, guide examples and project logo downloads.')

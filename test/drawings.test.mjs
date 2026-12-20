@@ -3,26 +3,56 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
+import { navigation } from '../scripts/navigation.mjs'
 import { collect, compile } from '../scripts/packs.mjs'
 import { readSvg, toSvg, validatePath } from '../lib/drawing.mjs'
 
 const source = JSON.parse(readFileSync(new URL('../services.json', import.meta.url), 'utf8'))
 const { packs, gallery } = collect()
 
-test('the library uses the supplied transparent publisher symbol and adaptive favicon', () => {
+test('the library uses the combined Icons logo, publisher symbol and adaptive favicon', () => {
   const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
-  for (const asset of ['symbol', 'symbol-reverse', 'notinferred', 'notinferred-reverse']) {
+  for (const asset of ['symbol', 'symbol-reverse', 'notinferred', 'notinferred-reverse', 'logos/icons/icons-combined-dark']) {
     const mark = read('identity/' + asset + '.svg')
     assert.doesNotMatch(mark, /<rect/)
     assert.match(mark, /rotate\(-26 50 50\)/)
     assert.match(mark, /<ellipse /)
+    const ink = asset.endsWith('-reverse') || asset.endsWith('-dark') ? '#FBFAF7' : '#1D1D1C'
+    assert.deepEqual([...new Set(mark.match(/#[\dA-F]{6}/gi))], [ink])
   }
-  assert.match(read('identity/favicon.svg'), /prefers-color-scheme:dark/)
-  for (const page of ['index', 'principles', 'grid', 'packages', '404']) {
-    const html = read('preview/' + page + '.html')
+  const favicon = read('identity/favicon.svg')
+  assert.match(favicon, /prefers-color-scheme:dark/)
+  assert.match(favicon, /<ellipse [^>]*fill="currentColor"/)
+  const missing = read('preview/404.html')
+  assert.match(missing, /src="\/identity\/icons-combined-dark\.svg"/)
+  assert.match(missing, /width="222" height="34"/)
+  assert.match(missing, /alt="notinferred and Icons"/)
+  assert.match(missing, /href="\/identity\/favicon.svg"/)
+})
+
+test('every public page has the project logo, shared navigation and its own current link', () => {
+  const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
+  const pages = ['', 'principles/', 'grid/', 'compare/', 'packages/', 'guides/', 'logos/', 'research/', 'research/construction/', 'motion/']
+  const files = new Map(pages.map(path => {
+    const template = ['research/', 'research/construction/', 'motion/'].includes(path) ? 'principles' : path.slice(0, -1) || 'index'
+    return [path + 'index.html', read('preview/' + template + '.html')]
+  }))
+  navigation(files, read)
+  for (const path of pages) {
+    const html = files.get(path + 'index.html')
     assert.match(html, /rel="icon"[^>]+href="\/identity\/favicon.svg"/)
-    assert.ok(html.includes(page === '404' ? '/identity/symbol-reverse.svg' : '/identity/notinferred-reverse.svg'))
-    if (page !== '404') assert.match(html, /<span>icons<\/span>/)
+    const header = html.match(/<header[^>]*>[\s\S]*?<\/header>/)[0]
+    const footer = html.match(/<footer[^>]*>[\s\S]*?<\/footer>/)[0]
+    for (const section of [header, footer]) {
+      assert.match(section, /aria-label="notinferred Icons home">\s*<img src="\/identity\/icons-combined-dark\.svg" width="222" height="34" alt="">/)
+      assert.ok(section.includes('href="/logos/"'))
+      assert.doesNotMatch(section, /<span>icons<\/span>/i)
+    }
+    for (const nav of header.match(/<nav[^>]*>[\s\S]*?<\/nav>/g)) {
+      assert.ok(nav.includes('href="/' + path + '" aria-current="page"'), path)
+      assert.ok(nav.includes(path ? 'href="/#packs"' : 'data-open="packs"'))
+      for (const target of pages) assert.ok(nav.includes('href="/' + target + '"'), path + ' to ' + target)
+    }
     assert.doesNotMatch(html, /\/brand\/|keypaste\.com|Iris/)
   }
 })

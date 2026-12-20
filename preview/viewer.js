@@ -515,7 +515,6 @@ async function copy(text, message) {
 $('#copy').onclick = () => copy(toSvg(drawingKind(selected), selected.d, selected.accent), 'SVG copied')
 $('#permalink').onclick = () => copy(location.origin + location.pathname + '#' + keyOf(selected), 'Link copied')
 function openDialog(id) {
-  if ($('#menu').open) $('#menu').close()
   const target = document.getElementById(id)
   if (target.id === 'changes') showRemembered()
   if (target === picker) {
@@ -527,7 +526,12 @@ function openDialog(id) {
 for (const b of $$('[data-open]')) b.onclick = () => openDialog(b.dataset.open)
 for (const dialog of [$('#changes'), $('#packs'), picker]) {
   dialog.addEventListener('close', () => {
-    if (location.hash === '#' + dialog.id) history.replaceState(null, '', location.pathname)
+    if (location.hash !== '#' + dialog.id) return
+    history.replaceState(null, '', location.pathname)
+    // A bookmarked dialog has no opener for the browser to restore.
+    const controls = $$('[data-open="' + dialog.id + '"]:not(footer *)')
+    const opener = controls.find(button => button.checkVisibility()) ?? $('.site-menu > summary')
+    opener.focus()
   })
 }
 for (const b of $$('[data-close]')) b.onclick = () => b.closest('dialog').close()
@@ -617,8 +621,8 @@ function refreshMemory() {
     'This browser remembers the current version. We’ll flag changes on your next visit.'
   rememberButton.hidden = Boolean(stored && !different)
   forgetButton.hidden = !stored && !unreadable
-  for (const el of $$('[data-open="changes"]:not(#revision), [data-open="menu"]')) {
-    const name = el.dataset.open === 'menu' ? 'Menu' : 'Changes'
+  for (const el of $$('[data-open="changes"]:not(#revision), .site-menu > summary')) {
+    const name = el.matches('summary') ? 'Menu' : 'Changes'
     el.classList.toggle('has-updates', Boolean(different))
     el.setAttribute('aria-label', different ? name + ', catalog updated' : name)
   }

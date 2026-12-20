@@ -20,6 +20,15 @@ const examples = {
   'let-the-surface-supply-colour': ['ink', ['At rest', 'Selected', 'Light page'].map(name => ['interface/fingerprint', name])]
 }
 
+export function guideIndex(template, gallery) {
+  const drawings = new Map(gallery.filter(item => item.pack === 'interface').map(item => [item.id, item]))
+  return template.replace(/<!-- specimen ([a-z-]+) (\d+) -->/g, (_, id, size) => {
+    const item = drawings.get(id)
+    return toSvg('interface', drawingAtSize(item, Number(size)))
+      .replace('<svg ', '<svg width="' + size + '" height="' + size + '" ')
+  })
+}
+
 // Render the small set of Markdown blocks in PRINCIPLES.md. Unexpected blocks
 // fail the build so the web and source editions stay in step.
 function inline(text) {
@@ -71,16 +80,16 @@ export function guide(template, text, gallery, illustrations = examples) {
   }
   const html = blocks.map(render).join('\n')
   if (!Object.keys(illustrations).every(id => html.includes('id="' + id + '"'))) throw Error('A guide example lacks a section')
+  const contents = toc.join('\n')
   return template.replace('<!-- principles -->', () => html.replaceAll('href="https://icons.notinferred.com/', 'href="/')
-    .replaceAll('href="https://icons.notinferred.com/research/', 'href="/research/')).replace('<!-- contents -->', () => toc.join('\n'))
+    .replaceAll('href="https://icons.notinferred.com/research/', 'href="/research/')).replace('<!-- contents -->', () => contents)
+    .replace('<!-- compact contents -->', () => contents)
 }
 
 export function research(template, text, gallery) {
   const page = template.replaceAll('Design principles', 'How small can an icon go?')
     .replace('How to draw small interface icons, product symbols, website marks and letterforms.',
       'Compare stroke widths, pixel densities and optical sizes across the interface collection.')
-    .replace('main/PRINCIPLES.md', 'main/research/README.md')
-    .replace('href="/research/">Size study', 'href="/principles/">Design principles')
     .replace('class="wrap guide"', 'class="wrap guide research"')
   return guide(page, text, gallery, {
     'optical-sizing': ['weights', ['globe', 'wrench', 'contrast', 'one-time-code'].map(id => ['interface/' + id, id.replaceAll('-', ' '), 48])],
@@ -94,7 +103,6 @@ export function construction(template, text, gallery) {
   const page = template.replaceAll('Design principles', 'The space inside an icon')
     .replace('How to draw small interface icons, product symbols, website marks and letterforms.',
       'Measured gaps, corners, detail and separate construction rules for controls, website symbols, tools and lettermarks.')
-    .replace('main/PRINCIPLES.md', 'main/research/construction.md')
     .replace('class="wrap guide"', 'class="wrap guide construction"')
   return guide(page, text, gallery, {
     'choose-the-drawing-first': ['method', [['interface/key', 'Control'], ['services/raspberrypi', 'Website'], ['tools/codex', 'Tool']]],
@@ -110,8 +118,6 @@ export function motion(template, text, gallery) {
   const page = template.replaceAll('Design principles', 'Motion anchors')
     .replace('How to draw small interface icons, product symbols, website marks and letterforms.',
       'Named SVG parts, grid pivots and static exports for optional motion.')
-    .replace('main/PRINCIPLES.md', 'main/research/motion.md')
-    .replace('href="/research/">Size study', 'href="/principles/">Design principles')
     .replace('class="wrap guide"', 'class="wrap guide research"')
   return guide(page, text, gallery, {
     'choose-a-part': ['weights', ['radar', 'clock', 'toggle-left', 'file-search'].map(id =>

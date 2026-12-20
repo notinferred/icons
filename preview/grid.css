@@ -1,6 +1,6 @@
 .workshop { max-width: 1136px; padding-block: 36px 68px; font-size: 14px; line-height: 1.5 }
 .workshop :is(p,h1,h2,h3,dl,dd) { margin: 0 }
-.workshop h1 { font-size: 36px; margin-top: 6px }
+.workshop h1 { font-size: 36px; font-weight: 540; margin-top: 6px }
 .workshop h2 { font-size: 18px }
 .workshop p { color: var(--text) }
 .workshop .note { font-size: 13px; line-height: 1.45; color: #a9b4c5 }

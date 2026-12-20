@@ -1,16 +1,18 @@
+.back-to-guides { display: inline-block; padding: 8px 0; margin-bottom: 18px; font-size: 14px }
+.compact-contents { display: none }
 .guide { display: grid; grid-template-columns: minmax(0,720px) 212px; gap: 72px; justify-content: center; padding-block: 60px 84px }
 article { min-width: 0; line-height: 1.65; font-size: 16px; color: var(--text) }
 h1, h2, strong { color: var(--ink) }
-h1 { margin-bottom: 16px }
+h1 { font-weight: 540; text-wrap: balance; margin-bottom: 16px }
 h2 { margin: 42px 0 12px; font-size: 24px; scroll-margin-top: 24px }
 p { margin: 12px 0 }
 ol { padding-left: 22px }
 li { padding-left: 6px; margin-top: 8px }
 code { font: 14px/1.6 var(--mono) }
-h1 + p { font-size: 18px; line-height: 1.6; margin-bottom: 32px }
+h1 + p, .compact-contents + p { font-size: 18px; line-height: 1.6; margin-bottom: 32px }
 .contents { display: flex; flex-flow: column; position: sticky; top: 36px; max-height: calc(100dvh - 60px); overflow: auto; align-self: start; align-items: start; padding: 24px 0 12px; gap: 14px; font-size: 13px }
 .contents a { line-height: 1.5; color: var(--link) }
-.table { border: 1px solid var(--ring); background: rgb(255 255 255 / 2.5%); border-radius: 10px; margin: 18px 0 }
+.table { overflow-x: auto; border: 1px solid var(--ring); background: rgb(255 255 255 / 2.5%); border-radius: 10px; margin: 18px 0 }
 table { border-collapse: collapse; width: 100%; text-align: left; font-size: 14px; line-height: 1.5 }
 th, td { vertical-align: top; padding: 12px 14px }
 th { font-weight: 500; color: var(--ink) }
@@ -41,12 +43,16 @@ figcaption { grid-column: 1 / -1; text-align: center; margin-top: 12px; font-siz
 @media (max-width: 960px) {
   .guide { display: block; max-width: 768px; padding-block: 40px 56px }
   .contents { display: none }
+  .compact-contents { display: block; border-block: 1px solid var(--line); margin: 24px 0 }
+  .compact-contents summary { color: var(--link); padding-block: 11px; cursor: pointer }
+  .compact-contents nav { display: grid; padding: 0 0 10px 16px; gap: 0 }
+  .compact-contents nav a { display: block; padding-block: 8px; color: var(--text) }
 }
 @media (max-width: 540px) {
   article { font-size: 15px }
   h1 { font-size: 34px }
   h2 { font-size: 21px }
-  h1 + p { font-size: 16px }
+  h1 + p, .compact-contents + p { font-size: 16px }
   table { font-size: 13px }
   th, td { padding: 9px 8px; overflow-wrap: anywhere }
   figure { padding: 10px }
@@ -85,4 +91,29 @@ figcaption { grid-column: 1 / -1; text-align: center; margin-top: 12px; font-siz
   .examples { gap: 7px }
   .examples :is(b,small) { font-size: 12px }
   .research .weights { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+
+.reading-list { max-width: 1052px; padding-block: clamp(34px, 5vw, 66px) 84px }
+.reading-list h1 { margin-bottom: 8px }
+.reading-list > p { margin: 0 0 36px; color: var(--muted) }
+.reading-list > a {
+  display: grid; align-items: center; grid-template-columns: 30% 1fr auto;
+  gap: clamp(18px, 4vw, 56px); padding-block: 30px; border-top: 1px solid var(--line); color: var(--ink);
+}
+.reading-list > a::after { content: '→'; color: var(--muted); font-size: 24px }
+.reading-list h2 { font-size: clamp(21px, 2.25vw, 28px); font-weight: 550; margin: 0 0 6px }
+.reading-list a p { max-width: 54ch; font-size: 16px; line-height: 1.5; margin: 0; color: var(--text); text-wrap: pretty }
+.reading-list > a:hover { text-decoration: none }
+.reading-list > a:is(:hover,:focus-visible) :is(h2,.specimen), .reading-list > a:hover::after { color: var(--link) }
+.specimen { display: flex; align-items: center; gap: 8%; min-height: 96px; justify-content: center }
+.specimen.sizes { align-items: baseline; align-content: center; flex-wrap: wrap; color: var(--link) }
+.specimen svg { max-width: 26%; height: auto }
+.construction-sample svg { max-width: 100% }
+.pivots svg:nth-child(2) { color: var(--link) }
+@media (max-width: 720px) {
+  .reading-list > a { grid-template-columns: 1fr auto; gap: 10px 18px; padding-block: 24px }
+  .reading-list > p { margin-bottom: 22px }
+  .specimen { grid-column: 1 / -1; justify-content: start; min-height: 65px; margin-bottom: 6px; gap: 24px }
+  .reading-list > a::after { align-self: start; font-size: 20px }
+  .reading-list a p { font-size: 15px }
 }

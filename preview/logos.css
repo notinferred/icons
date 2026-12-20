@@ -1,0 +1,81 @@
+.logos { max-width: 1112px; padding-top: clamp(32px, 5vw, 68px) }
+.logo-heading, .logo-settings, .logo-links { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+.logo-heading { margin-bottom: 32px; font-size: 15px }
+.logo-heading h1 { margin: 0; font-weight: 540 }
+.logo-heading .button { min-height: 42px }
+#artwork { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 20px 28px }
+#artwork fieldset { margin: 0; padding: 0; border: 0; min-width: 0 }
+#artwork :is(input, legend) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); margin: 0 }
+#artwork label { position: relative; display: flex; align-items: center; cursor: pointer; border-radius: 7px; color: var(--text) }
+#artwork label:hover { background: var(--hover) }
+#artwork label:has(:checked) { background: var(--control); box-shadow: inset 0 0 0 1px var(--ring); color: var(--ink) }
+#artwork label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px }
+.project-list { display: grid; gap: 4px }
+.project-list label { justify-content: start; padding: 10px 14px }
+.project-list img { width: auto }
+.logo-preview { display: grid; grid-template-rows: 1fr auto; gap: 12px; min-width: 0 }
+.sample { display: grid; place-items: center; background: #121212; border-radius: 12px; min-height: clamp(230px,24vw,310px) }
+.sample[data-project=keypaste][data-mode=dark] { background: #1e1e1f }
+.sample[data-project=massoutage][data-mode=dark] { background: #0a0e15 }
+.sample[data-project=icons][data-mode=dark] { background: var(--page); box-shadow: inset 0 0 0 1px var(--ring) }
+.sample[data-mode=light] { background: white }
+.sample:is([data-project=notinferred],[data-project=icons])[data-mode=light] { background: #fbfaf7 }
+.sample[data-mode=black] { background: white }
+.sample[data-mode=white] { background: black }
+.sample img { width: min(68%, 435px); min-width: min(100%, 222px) }
+.sample[data-piece=symbol] img { min-width: 0; width: clamp(110px, 12vw, 164px) }
+.logo-settings fieldset:not([hidden]) { display: flex; gap: 3px }
+.logo-settings label { min-height: 38px; padding-inline: 12px; font-size: 14px; font-weight: 480 }
+#partner { font-size: 15px; color: var(--text) }
+.logo-links { grid-column: 1 / -1; padding-block: 20px; border-block: 1px solid var(--ring); font-size: 15px }
+#dimensions { font-size: 13px; color: var(--muted) }
+.logo-links .button { min-height: 40px; min-width: 78px }
+#standard { margin-inline: auto }
+.standard-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between }
+.standard-title a { font-size: 14px }
+.standard-title h2 { margin: 0; font-size: 34px; font-weight: 540; letter-spacing: -.025em }
+#standard .table { overflow-x: auto }
+#standard td:first-child { width: auto }
+#standard .table:has(th:nth-child(7)) td { font: 12px var(--mono) }
+#standard .table:has(th:nth-child(7)) th { white-space: nowrap }
+@media (max-width: 990px) {
+  #artwork { grid-template-columns: 1fr }
+  .project-list { display: flex; flex-wrap: wrap; justify-content: center }
+  .project-list label { padding: 10px }
+  .sample { min-height: 248px }
+}
+@media (max-width: 590px) {
+  #artwork { gap: 14px }
+  .logo-heading { margin-bottom: 18px; font-size: 14px }
+  .project-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .project-list label { padding: 10px 0; justify-content: center }
+  .project-list label:has([value=icons]) { grid-column: 1/-1; grid-row: 3 }
+  .logo-settings { justify-content: center; gap: 6px }
+  #partner { width: 100%; text-align: center }
+  .logo-settings label { padding-inline: 9px; min-height: 40px }
+  .sample { min-height: 176px }
+  .sample img { width: 80% }
+  .logo-links { gap: 12px }
+  .logo-links .links { width: 100%; gap: 8px }
+  .logo-links .button { min-width: 60px; padding-inline: 10px }
+  #dimensions { margin-right: auto; max-width: 50% }
+}
+@media (max-width: 374px) {
+  .project-list { display: flex; gap: 4px 8px }
+  .project-list label { padding-inline: 8px }
+  .logo-settings label { font-size: 13px; padding-inline: 7px }
+}
+
+#artwork label:has(:checked)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  border-bottom: 2px solid var(--accent);
+}
+@media (forced-colors: active) {
+  .sample { forced-color-adjust: none }
+  #artwork label:has(:checked)::after { border-color: Highlight; border-width: 3px }
+  #artwork label:has(:focus-visible) { outline-color: CanvasText }
+}

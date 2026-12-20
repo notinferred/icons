@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://icons.notinferred.com/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="identity/notinferred-reverse.svg">
-      <img alt="Icons by notinferred" src="identity/notinferred.svg" width="220" height="40">
+      <source media="(prefers-color-scheme: dark)" srcset="identity/logos/icons/icons-combined-dark.svg">
+      <img alt="Icons by notinferred" src="identity/logos/icons/icons-combined-light.svg" width="222" height="34">
     </picture>
   </a>
 </p>
@@ -11,7 +11,7 @@
 
 **THE shape and size aware icon library**
 
-[Gallery](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Compare](https://icons.notinferred.com/compare/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
+[Gallery](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Compare](https://icons.notinferred.com/compare/) · [Guides](https://icons.notinferred.com/guides/) · [Project logos](https://icons.notinferred.com/logos/) · [Credits](SOURCES.md)
 
 2,473 SVGs for interfaces, websites and developer tools. Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 47 compact drawings.
 
@@ -231,6 +231,8 @@ Open the local review sheet to compare the supplied file with the current drawin
 5. Run `npm run verify`. It checks the drawings, metadata, lookup behaviour, change reports, builds and downloads. With Playwright installed, run `npm run check:catalog` for the [full size and placement check](research/README.md#checking-the-whole-catalog). For the additional controls, [check the UI outlines in both browser engines](collections/README.md#verification).
 
 See [Contributing](CONTRIBUTING.md) for the review checklist and [Releasing](RELEASING.md) for package archive retention.
+
+The [project logo standard](identity/logos/standard.md) supplies the text for [Project logos](https://icons.notinferred.com/logos/). The gallery build reads the outlined SVGs and matching PNGs from `identity/logos/` and assembles the media ZIPs independently of the interface, website and tool packs. The Icons pairing is available only in its complete form.
 
 The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.notinferred.com. Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. Deploy the main site first. The [old hostname](redirect/wrangler.jsonc) serves an independent static 308 redirect. Verify the new domain and TLS before deploying that configuration. The old domain preserves paths and query strings. Browsers carry over fragments.
 
