@@ -46,6 +46,16 @@ test('a semantic variant, a shared contour and a symbol are distinct edges in bo
   assert.deepEqual(graph.get('interface/logic-xnor').parents, ['interface/logic-xor', 'interface/logic-or'])
   assert.deepEqual(graph.get('interface/clock').parents, [])
   assert.ok(graph.get('interface/clock').sources.some(p => p.name === 'round-frame'))
+  const sidebar = graph.get('interface/panel-left')
+  for (const name of ['sidebar-collapse', 'sidebar-expand', 'ui/sidebar-left']) {
+    const key = name.includes('/') ? name : 'interface/' + name
+    assert.ok(sidebar.variants.includes(key))
+    assert.ok(icons[key].inherits.includes('left-panel'))
+  }
+  assert.equal(icons['interface/sidebar-collapse'].modifier.slot, 'sidebar-actions')
+  assert.equal(icons['interface/sidebar-expand'].modifier.slot, 'sidebar-actions')
+  assert.ok(icons['interface/columns'].inherits.includes('left-panel'))
+  assert.ok(!sidebar.variants.includes('interface/columns'))
   assert.deepEqual(icons['interface/lock-keyhole'].inherits, ['lock-case', 'closed-shackle'])
   assert.equal(graph.get('interface/lock-keyhole').attachment.symbol, 'interface/keyhole')
   assert.equal(graph.get('interface/circle-keyhole').attachment.host, 'interface/circle')

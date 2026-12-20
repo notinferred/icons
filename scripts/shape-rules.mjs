@@ -19,6 +19,7 @@ export function shapeRules({ variants, part, slot }) {
     'ui/chevron-circle-right ui/chevron-circle-left ui/chevron-circle-up ui/chevron-circle-down ui/circle-half')
   same('circle-dashed', 'check')
   variants('circle-check', 'ui/check-circle-filled')
+  variants('circle-alert', 'ui/error')
   same('square', 'check minus pen plus terminal x')
   same('copy', 'check plus x', 'ui/copy-link')
   same('clipboard', 'check list lock x')
@@ -76,7 +77,6 @@ export function shapeRules({ variants, part, slot }) {
   variants('logic-xor', 'logic-xnor')
   variants('ui/equals', 'ui/not-equal')
 
-
   variants('trash', 'ui/delete-forever ui/delete-sweep ui/restore-from-trash')
   variants('save', 'ui/save-as')
   variants('link', 'ui/link-add unlink')
@@ -95,6 +95,10 @@ export function shapeRules({ variants, part, slot }) {
   variants('book', 'book-open')
   variants('book-open', 'ui/book-open')
   variants('table', 'table-properties')
+  variants('panel-left', 'sidebar-collapse sidebar-expand ui/sidebar-left')
+  variants('panel-right', 'ui/sidebar-right')
+  variants('panel-top', 'ui/panel-top')
+  variants('panel-bottom', 'ui/panel-bottom')
   variants('image', 'ui/image-plus ui/gallery')
   variants('check', 'check-check')
   variants('list', 'list-select')
@@ -186,9 +190,23 @@ export function shapeRules({ variants, part, slot }) {
   part('off-slash', 'circle-off', 'bell-off bluetooth-off camera-off cloud-off ethernet-port-off eye-off globe-off hotspot-off key-off keyboard-off lock-off mic-off monitor-off network-link-off pin-off plug-off server-off shield-off signal-off star-off video-off webhook-off wifi-off', 0, 2)
   part('return-slash', 'phone-off', 'mobile-data-off', 0, 2)
 
-
   part('warning-triangle', 'alert-triangle', 'ui/warning-filled', 0, 7)
   part('window-frame', 'app-window', 'app-code browser columns id-card input list-select panel-bottom panel-left panel-top rows sidebar-collapse sidebar-expand split table table-properties web-app ui/sidebar-left ui/panel-bottom ui/panel-top', 0, 10)
+  part('left-panel', 'panel-left', 'sidebar-collapse sidebar-expand ui/sidebar-left columns table-properties')
+  part('right-panel', 'panel-right', 'ui/sidebar-right')
+  part('top-panel', 'panel-top', 'ui/panel-top')
+  part('bottom-panel', 'panel-bottom', 'ui/panel-bottom')
+  part('rows', 'rows', 'table')
+  part('node-ring', 'network-ring', 'network-mesh')
+  part('repeat-arrows', 'repeat', 'ui/repeat-one')
+  part('return-arrow', 'rotate-ccw', 'history restore')
+  part('moon', 'moon', 'sun-moon')
+  part('play-control', 'circle-play', 'ui/play-circle')
+  part('stop-control', 'stop', 'ui/stop-circle')
+  part('replay-arrow', 'ui/replay', 'ui/restart')
+  part('equal-sign', 'ui/equals', 'ui/not-equal')
+  part('scan-corners', 'ui/scan-qr', 'ui/scan-barcode')
+  part('chart-axes', 'ui/chart-gantt', 'ui/chart-histogram')
   part('archive-box', 'archive', 'archive-restore', 0, 16)
   part('battery-case', 'battery', 'ui/battery ui/battery-low', 0, 10)
   part('bell-dome', 'bell', 'bell-ring', 0, 6)
@@ -223,6 +241,9 @@ export function shapeRules({ variants, part, slot }) {
 
   const corner = 'lower-right'
   const favorites = 'Keep the star and heart equally legible without reducing either to fit the shallow folder panel.'
+  slot('sidebar-actions', 'panel-left', [15, 12], 'inside', {
+    'sidebar-collapse': ['chevron-left', 12], 'sidebar-expand': ['chevron-right', 12]
+  })
   slot('calendar-details', 'calendar', [17.25, 16.5], corner, {
     'calendar-clock': ['clock', 15], 'calendar-search': ['search', 15]
   }, 'Leave the binding and top row undisturbed.')
