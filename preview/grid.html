@@ -53,13 +53,14 @@
           </div>
           <div id="diagram">
             <svg viewBox="-1 -1 26 26" id="plot" fill="none" aria-label="Magnified control" role="img">
+              <defs><clipPath id="solid-outline"><path id="clip-ink"/></clipPath></defs>
               <g id="lattice">
                 <path id="units"/><path id="fourths"/><path id="centre"/><path id="margin"/>
                 <g id="labels" stroke="none" text-anchor="middle"></g>
               </g>
               <g stroke-linecap="round" stroke-linejoin="round">
                 <path id="comparison"/>
-                <g id="art"><path id="ink"/><g id="parts" hidden></g>
+                <g id="art"><path id="ink"/><path id="highlight-path" hidden/><g id="parts" hidden></g>
               </g>
               <path id="keyline"/>
               <g id="nodes"></g>
@@ -85,6 +86,10 @@
           <button id="grid-ruler" aria-pressed="false">Measure</button>
           <button id="anchors" aria-pressed="false" aria-expanded="false" aria-controls="motion">Motion</button>
         </div>
+        <div id="shared-layers" hidden>
+          <h3>Highlight a part</h3>
+          <div id="part-options" class="toolshelf" role="group" aria-label="Highlight a part"></div>
+        </div>
         <p id="probe-note" class="note" hidden>Move the 2-unit circle over a gap with your pointer, or focus the drawing and use the arrow keys. Gold marks the nearest separate edges. Blue bands show clear space across the whole drawing. Measurements follow the trial pen. <strong id="ink-coverage"></strong></p>
         <section id="motion" hidden aria-label="Motion anchors">
           <div class="bar">
@@ -108,6 +113,11 @@
             <a id="role-label" href="/research/construction/#controls"></a>
           </div>
           <p id="advice"></p>
+          <div id="grid-status">
+            <strong id="fit-label"></strong>
+            <p id="fit-check" class="note"></p>
+            <p id="fit-guidance"></p>
+          </div>
           <p id="exception"></p>
           <dl>
             <div><dt>Painted size</dt><dd id="bounds"></dd></div>
@@ -139,7 +149,7 @@
           <p id="result" class="note" role="status"></p>
         </div>
         <div class="weight">
-          <div class="bar">
+          <div class="bar" id="pen-controls">
             <h3><label for="stroke">Stroke trial</label></h3>
             <output for="stroke" id="weight"></output>
             <button id="reset">Reset</button>
@@ -156,7 +166,7 @@
       </div>
     </section>
     <section id="family-area">
-      <div class="bar"><h2>In this family</h2><button id="overlay" aria-pressed="false">Overlay</button></div>
+      <div class="bar"><h2>Compare drawings</h2><button id="overlay" aria-pressed="false">Overlay</button></div>
       <div id="relatives"></div>
       <p class="note" id="related-note"></p>
     </section>

@@ -47,6 +47,7 @@ export function inspectGeometry({ stroke, paths }) {
 // are defining features in the aligned raster at the listed CSS widths.
 // "clear" probes measure transparency, "ink" probes measure opacity.
 export const details = {
+  'interface/lock-keyhole': { sizes: [14, 16, 18, 20, 24], shape: '2/2', ink: [[12, 14], [12, 17]] },
   'interface/globe-shield': {
     sizes: [14, 16, 18], shape: '2/2', clear: [[17.25, 16], [6.15, 9]]
   },

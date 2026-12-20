@@ -25,14 +25,15 @@ test('distinct controls have distinct drawings even after expanding shorthand', 
 
 test('adding a detail preserves the whole base shape', () => {
   const families = {
-    bookmark: 'check',
+    bookmark: 'check heart star',
     calendar: 'check days minus plus range x',
-    circle: 'arrow-left arrow-right arrow-down arrow-up alert check dot help keyhole minus pause play plus user x',
+    circle: 'arrow-left arrow-right arrow-down arrow-up alert check dot heart help keyhole minus pause play plus star user x',
     bell: 'ring',
     clipboard: 'check list x',
     copy: 'plus check x',
     file: 'archive chart check code diff down image json minus plus spreadsheet terminal text up warning x',
-    folder: 'check git-2 heart minus plus',
+    folder: 'check git-2 minus plus',
+    heart: 'check minus plus pulse',
     key: 'plus minus check',
     phone: 'call incoming outgoing',
     shield: 'alert check lock minus plus wall x',
@@ -91,7 +92,11 @@ test('the keys share a stepped blade, a hole and one small modifier', () => {
 test('related controls use the same hosts and lower-right modifiers', () => {
   startsWith(ui['file-input'].slice(0, 13), 'file-output')
   startsWith(ui['folder-input'].slice(0, 11), 'folder-output')
-  startsWith(ui['folder-lock'].slice(0, 9), 'folder-user', 'folder-search')
+  startsWith(ui['folder-lock'].slice(0, 9), 'folder-user', 'folder-search', 'folder-heart', 'folder-star')
+  startsWith(ui['file-lock-2'].slice(0, 11), 'file-heart', 'file-star')
+  endsWith(ui['file-heart'].slice(11), 'folder-heart')
+  endsWith(ui['file-star'].slice(11), 'folder-star')
+  startsWith(ui['star-plus'].slice(0, 9), 'star-check', 'star-minus')
   startsWith(ui.circle, 'target', 'aperture', 'contrast')
   startsWith(ui['key-minus'], 'key-plus')
   startsWith(ui.lock.slice(0, 10), 'lock-open')

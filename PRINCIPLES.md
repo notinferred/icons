@@ -108,7 +108,19 @@ The grid shows a reference for each family. For a dial or a repeated panel, use 
 
 [Download the layered SVG grid](https://icons.notinferred.com/icons-grid.svg). Keep the drawing layer and the guide you need. Hide the guides and inspect the icon in a row before export. The grid applies to interface drawings. A website or tool mark keeps its original proportions.
 
+**Read the grid result at the intended size.** The check covers both interface collections. A failed margin, damaged registered outline or lost opening at a required size blocks release. A difference from a starting shape can be intentional. Inspect the drawing if a side departs from its keyline by more than one stroke, the painted centre moves by more than one unit, a gap drops below 0.8 units, a clear band exceeds three units or a join turns sharply back.
+
+A reviewed drawing carries the reason for its spacing. A size warning means a small detail may merge in at least one browser. Check the actual samples, especially at 16 and 18 px. The grid cannot decide if people recognise the drawing.
+
 ## 4. Reuse established shapes
+
+A **variant** has a base. A **part** is a named section of geometry that can be reused exactly. A **host** carries a **modifier**, such as the key in File key. Follow these relationships separately. Key square inherits the blade of Key and changes the head. A circle in a clock can reuse the outline of Circle without making every clock a circle control.
+
+**Choose one position for each host and action family.** Try the middle of the available space first. If any member becomes hard to read at 16 px, move that whole group to the lower right. Check the other sizes before settling the opening. Star uses the lower right for plus, minus and check because a centred check runs into the points. Heart keeps the same actions inside.
+
+File and Folder put both favorite symbols at the lower right. Their ordinary check, plus and minus stay inside. Keep a different position only for a specific reason. Key puts actions at the upper left to clear the blade. Bell uses the upper right to protect the clapper. Record the position and reason with the group.
+
+Keep the outer case and shackle of [Lock keyhole](https://icons.notinferred.com/grid/#lock-keyhole). Its small opening needs a solid head and a flared foot. The bare Keyhole and Circle keyhole have room for outlines.
 
 Start a variant with the existing drawing. Preserve its contour, size, position and direction. Change only the part that carries the new meaning. The API and SSH keys have the same blade and hole. One has a round head and the other a square head. Adding a plus leaves the entire key in place.
 

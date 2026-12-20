@@ -57,14 +57,20 @@ spacing('underline', 3.4, 'The underline sits below the rounded base of the lett
 const keylines = { ...templates, ...frames }
 
 function frameFor(id, compact) {
+  if (['circle-keyhole', 'circle-dot', 'stop', 'aperture', 'compass', 'life-buoy'].includes(id)) return 'circle'
+  if (id === 'file-key') return 'page'
+  if (['backspace', 'fast-forward', 'rewind', 'folder-key'].includes(id)) return 'wide'
+  if (['shield-key', 'private-key', 'passkey'].includes(id)) return 'tall'
+  if (id === 'command') return 'square'
   if (compact && ['one-time-code', 'timer'].includes(id)) return 'smallTimer'
   if (id.startsWith('clock-')) return 'clockState'
   if (id === 'gauge') return 'gauge'
 }
 
 const round = x => Number(x.toFixed(3))
-function geometry(d, id, compact = false) {
-  const gap = closestGap(d)
+export function geometry(d, id, compact = false, solid = false) {
+  const pen = solid ? 0 : 1.6
+  const gap = solid ? null : closestGap(d)
   const points = new Map()
   for (const [op, ...args] of segments(d)) {
     if (op === 'Z') continue
@@ -72,11 +78,11 @@ function geometry(d, id, compact = false) {
     points.set(p.join(), p)
   }
   return {
-    bounds: inkBounds(d).map(round),
+    bounds: inkBounds(d, pen).map(round),
     frame: frameFor(id, compact),
-    bands: clearBands(d).map(({ axis, start, end }) => [axis, round(start), round(end)]),
+    bands: clearBands(d, pen).map(({ axis, start, end }) => [axis, round(start), round(end)]),
     gap: gap && [round(gap.gap), ...gap.a.map(round), ...gap.b.map(round)],
-    joints: shallowJoins(d).map(j => j.point),
+    joints: solid ? [] : shallowJoins(d).map(j => j.point),
     points: [...points.values()]
   }
 }

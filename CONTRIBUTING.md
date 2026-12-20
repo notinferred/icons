@@ -23,16 +23,25 @@ Include only the artwork you can distribute, source links and the notices requir
 
 ```sh
 npm run preview
+npm run check:grid
 npm run verify
 ```
 
-1. Inspect related items together at 12, 14, 16, 18, 20, 24, 32 and 48 px, on light and dark surfaces. Use the grid to inspect joins and optical alignment. Check [equal dots](research/README.md#repeated-details) in the actual raster. Counting dots alone can miss one that looks faint.
+1. Inspect related items together at 12, 14, 16, 18, 20, 24, 32 and 48 px, on light and dark surfaces. Use the grid to inspect joins and optical alignment. [Compare](https://icons.notinferred.com/compare/) the drawing with its closest matches across different bases and within its family. Check the meaning of any detail that fades. Shared parts can legitimately raise the overlap score. Check [equal dots](research/README.md#repeated-details) in the actual raster. Counting dots alone can miss one that looks faint.
 2. For a core control, update the [drawing families](scripts/families.mjs), geometry tests and [measurements](research/README.md#how-to-repeat-it). Assign a new unused [font codepoint](packages/font/codepoints.json). Preserve existing names and mappings.
 3. For additional UI paths, regenerate and [check the alternate weights](collections/README.md#verification). Confirm that openings and joins survive in both browser engines.
 4. For a mark, verify its reference, attribution, compact version and category links. Use the [reference checks](README.md#detect-changes) to flag changes for inspection. An upstream change requires a visual decision.
 5. For package behavior or public exports, run the [archive tests](packages/README.md#build-and-test). Include a small consumer example for a new API.
 
 With Playwright, Chromium and WebKit installed, run `npm run check:catalog`. It checks all control and mark paths offline. Run `node scripts/check-catalog.mjs --json` to get the affected drawing IDs, pixel placements and individual detail measurements. See [how to interpret the results](research/README.md#checking-the-whole-catalog). Keep temporary reports out of the pull request.
+
+## Check shapes and placement
+
+Register variants, shared parts and modifier positions in [the shape rules](scripts/shape-rules.mjs). A part uses a half-open range of absolute path commands from the editable source. Negative endpoints count back from the end. Start at a move command. A position belongs to a host and action family. A modifier uses a command range or a separate badge or fill from the editable drawing. Document any departure from the centre. See [Rule 4](PRINCIPLES.md#4-reuse-established-shapes).
+
+Assign a fixed keyline in the core family or [additional UI frames](scripts/ui-frames.mjs). For new additional drawings, update the size results with `node scripts/check-catalog.mjs --ui-sizes > research/ui-sizes.json` using the same two browsers. Check the rendered controls before committing the file.
+
+Run `npm run check:grid -- file-star ui/dog` for individual results. Add `--json` to see the findings and fingerprints. Fix hard failures in the drawing. When a finding needs judgment, compare it on the grid, at actual size and next to its relatives. If the departure is intentional, describe the feature to preserve in [grid guidance](research/grid-fit.json) and record its fingerprint under that note. Use `@join` or `@spacing` only if the existing construction note explains it. A change of geometry, reference or flags invalidates the entry. Never refresh fingerprints without reviewing the new art. The verification suite blocks unreviewed findings and stale guidance.
 
 ## Send a pull request
 

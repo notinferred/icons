@@ -9,9 +9,11 @@
 
 # Icons
 
-[Gallery](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
+**THE shape and size aware icon library**
 
-**2,459 SVGs for interfaces, websites and developer tools.** Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 47 compact drawings.
+[Gallery](https://icons.notinferred.com/) · [Packages](https://icons.notinferred.com/packages/) · [Download](https://icons.notinferred.com/#packs) · [Drawing grid](https://icons.notinferred.com/grid/) · [Compare](https://icons.notinferred.com/compare/) · [Design principles](https://icons.notinferred.com/principles/) · [Credits](SOURCES.md)
+
+2,473 SVGs for interfaces, websites and developer tools. Pick a control, look up a site by domain or find a product by name. Every drawing fits a 24 × 24 view box. Controls inherit `currentColor`. Marks keep their silhouettes and can have a separate accent. The library includes 47 compact drawings.
 
 ## Get started
 
@@ -61,7 +63,7 @@ The gallery and SVG downloads include the [networking](https://icons.notinferred
 
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
-| [Interface](https://icons.notinferred.com/#interface) | 610 | 20.2 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
+| [Interface](https://icons.notinferred.com/#interface) | 624 | 20.6 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
 | [Additional controls](https://icons.notinferred.com/#interface) | 614 | 130.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-ui.zip) · [JSON](https://icons.notinferred.com/ui.json) |
 | [Core websites](https://icons.notinferred.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
 | Extra websites | 834 | 168.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
@@ -69,15 +71,25 @@ The gallery and SVG downloads include the [networking](https://icons.notinferred
 
 The two website collections cover 1,006 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
-[Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). Each of the 610 core controls has a keyline, family notes, measured spacing and results at eight sizes. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
+[Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). All 1,238 interface drawings have a keyline, a grid result and measurements at eight sizes. Look for size limits on detailed controls. For example, [Dog](https://icons.notinferred.com/grid/#ui/dog) needs a closer look at 16 px on a 1× screen. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
 
 ## Additional UI drawings
 
-The optional UI pack adds 614 drawings to the 610 core controls. Browse [Skiing](https://icons.notinferred.com/#ui/skiing), [Bridge](https://icons.notinferred.com/#ui/bridge) and [Hand pointer](https://icons.notinferred.com/#ui/hand-pointer) alongside their related controls. The full downloads also accept 366 names linked to core drawings, including [Key](https://icons.notinferred.com/#interface/key).
+The optional UI pack adds 614 drawings to the 624 core controls. Browse [Skiing](https://icons.notinferred.com/#ui/skiing), [Bridge](https://icons.notinferred.com/#ui/bridge) and [Hand pointer](https://icons.notinferred.com/#ui/hand-pointer) alongside their related controls. The full downloads also accept 366 names linked to core drawings, including [Key](https://icons.notinferred.com/#interface/key).
 
 For all 980 names in one ZIP, choose [Standard](https://icons.notinferred.com/icons-ui-standard.zip), [Regular](https://icons.notinferred.com/icons-ui-regular.zip), [Bold](https://icons.notinferred.com/icons-ui-bold.zip) or [Editable](https://icons.notinferred.com/icons-ui-editable.zip). Each includes the same 1,128 Material name mappings. See the [format and source notes](collections/README.md) for paths, aliases and stroke settings.
 
 ## Find related drawings
+
+Choose **Find lookalikes** in the gallery or [compare icons](https://icons.notinferred.com/compare/). Rank all interface pairs, narrow the results to variants with the same base, or look across different bases. [Website and tool marks](https://icons.notinferred.com/compare/#brands) have a separate ranking. Enter one name to find its nearest matches or two to inspect a specific pair.
+
+The [pixel overlay](https://icons.notinferred.com/compare/#interface/calendar-minus~interface/calendar-plus) shows both drawings at eight sizes, with a choice of density and alignment. The percentage counts twice the shared ink divided by both drawings’ total ink. It ignores color and empty space. Browser smoothing can change the score. Inspect the differences before drawing conclusions about recognition.
+
+Open [Favorites](https://icons.notinferred.com/#category/favorites) to compare stars, hearts, bookmarks and saved items. [Folder star](https://icons.notinferred.com/#interface/folder-star) and [Folder heart](https://icons.notinferred.com/#interface/folder-heart) share the same opening. On the [drawing grid](https://icons.notinferred.com/grid/#lock-keyhole), highlight the case, shackle or keyhole to see how the parts fit.
+
+A **variant** changes the meaning of a base icon. An **inherited part** reuses exact geometry. A **modifier** adds a symbol to a host. For example, Key square is a variant of Key and inherits its blade. File key carries a smaller key as a modifier. Explore these links in either direction in the gallery.
+
+Use [shapes.json](https://icons.notinferred.com/shapes.json) for variants, named parts and placement groups. [Grid results](https://icons.notinferred.com/grid/checks.json) include review guidance by drawing ID. Both files have byte counts and checksums in the manifest. The icon packs and individual SVGs remain self-contained.
 
 [Networking & sync](https://icons.notinferred.com/#category/network) groups Wi-Fi and mobile settings, hardware, topology, routing, diagnostics and security. Search for the task or protocol. For example, `VPN` finds Globe shield, `traceroute` finds Waypoints and `DNS lookup` finds Travel explore. The category ZIP keeps the core and additional UI drawings in their own folders.
 

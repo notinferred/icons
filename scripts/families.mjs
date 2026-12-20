@@ -62,10 +62,10 @@ group('Filter and sort', 'wide', 'Step the line lengths deliberately. Keep a fun
   action: 'filter list-filter sort-ascending sort-descending', state: 'funnel-x'
 })
 group('Saved items', 'tall', 'Keep the bookmark notch and pin point sharp. Place a check inside the body or interrupt it for the off slash.', {
-  object: 'bookmark pin tag', state: 'bookmark-check pin-off'
+  object: 'bookmark pin tag', state: 'bookmark-check bookmark-heart bookmark-star pin-off'
 })
-group('Favourites', 'square', 'Preserve the outline and the position of its tips. Place the half-state division on the vertical centre.', {
-  object: 'star', state: 'star-half'
+group('Favourites', 'square', 'Keep the five points on the same rays. Centre the half state vertically. Cut back the same two edges for each lower-right action.', {
+  object: 'star', state: 'star-half star-plus star-minus star-check star-off'
 })
 group('Aim and selection', 'circle', 'Check the central opening first. Keep concentric rings even and the sight line easy to distinguish from a filled dot.', {
   object: 'target focus scan', detail: 'binoculars lasso scan-face'
@@ -125,7 +125,7 @@ group('Key', 'diagonal', 'Preserve the swept bow, hole and stepped blade. Use th
 group('Key attachment', 'diagonal', 'Use the same lower-right key on each host. In the compact drawing the blade shortens by 0.25 units. Open the host around the bow.', {
   state: 'passkey file-key private-key folder-key shield-key'
 })
-group('Lock', 'tall', 'Keep the case corners and shackle feet in place. Open one side for Unlock. Keep the keyhole stem centred in the case.', {
+group('Lock', 'tall', 'Keep the case corners and shackle feet in place. Open one side for Unlock. Centre the keyhole in the case. Keep the round head and flared foot solid where a smaller outline would close.', {
   object: 'lock', state: 'lock-open lock-keyhole lock-check lock-off'
 })
 group('Keyhole', 'tall', 'Centre the round opening over the flared stem. Leave space below the stem when fitting it inside a circle.', {
@@ -162,11 +162,11 @@ group('Bound pages', 'tall', 'Keep the cover and page block aligned. Draw the pa
   object: 'book book-open notebook repository'
 })
 group('File', 'page', 'Start with the 15 × 19 page and its six-unit fold. Clear the fold before placing content. Interrupt the outside edge for an incoming arrow or corner attachment.', {
-  object: 'file files sticky-note', state: 'file-search file-clock file-lock-2 file-down file-up file-input file-output file-plus file-minus file-check file-x file-warning file-scan',
+  object: 'file files sticky-note', state: 'file-search file-clock file-lock-2 file-down file-up file-input file-output file-plus file-minus file-check file-x file-warning file-scan file-star file-heart',
   detail: 'file-code file-text file-image file-archive file-chart file-json file-diff file-terminal file-spreadsheet'
 })
 group('Folder', 'wide', 'Keep the tab, slope and shoulders in place. Place signs inside the body. Open the lower edge for a lens, lock, person or pen.', {
-  object: 'folder folders', state: 'folder-search folder-git-2 folder-input folder-output folder-open folder-pen folder-plus folder-minus folder-check folder-lock folder-heart folder-user'
+  object: 'folder folders', state: 'folder-search folder-git-2 folder-input folder-output folder-open folder-pen folder-plus folder-minus folder-check folder-lock folder-heart folder-user folder-star'
 })
 group('Archive', 'wide', 'Set the lid slightly wider than the body. Keep the handle or return arrow centred beneath it.', {
   object: 'archive inbox', state: 'archive-restore'
@@ -190,7 +190,7 @@ group('Audio equipment', 'wide', 'Keep paired ear cups balanced. Separate the bo
   object: 'headphones headset megaphone'
 })
 group('Ring and sign', 'circle', 'Use the same 9.5-unit outer radius. Align the inner sign to the centre and keep its tips clear of the rim. A slash can interrupt the ring.', {
-  object: 'circle', state: 'circle-alert circle-check info circle-x circle-help circle-plus circle-minus circle-pause circle-off circle-play ban circle-dashed circle-dashed-check'
+  object: 'circle', state: 'circle-alert circle-check info circle-x circle-help circle-plus circle-minus circle-pause circle-off circle-play ban circle-dashed circle-dashed-check circle-star circle-heart'
 })
 group('Warnings and verification', 'square', 'Centre the signal in the usable part of its enclosure. Separate the exclamation dot, check tips and border.', {
   state: 'alert-triangle octagon-alert badge-check'
@@ -208,7 +208,7 @@ group('Help and attention', 'square', 'Preserve the flag edge and the buoy openi
   object: 'flag life-buoy'
 })
 group('Heart', 'square', 'Keep the lobes and lower point unchanged. Let the pulse peak rise between the lobes and stop clear of both sides.', {
-  object: 'heart', state: 'heart-pulse'
+  object: 'heart', state: 'heart-pulse heart-check heart-plus heart-minus'
 })
 group('Occasions', 'square', 'Check repeated details as pairs. The bow, cup handles and candles must remain distinct from the body.', {
   detail: 'gift trophy cake'

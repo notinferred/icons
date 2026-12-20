@@ -1,3 +1,4 @@
+import { relationships } from './lib/relationships.mjs'
 import { clean, controlTitles, searchRank, searchSections, searchText } from './names.js'
 import { drawingAtSize, smallLimit, splitInk, toSvg } from './lib/drawing.mjs'
 import { sameInk, sizePreview, widths } from './sizes.js'
@@ -5,7 +6,7 @@ import { compareCatalogs, remember, restore, drawingKind, familyOf, keyOf } from
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => Array.from(document.querySelectorAll(selector))
-const { gallery, manifest, taxonomy, redirects, sourceOnly, uiAliases } = JSON.parse($('#catalog').textContent)
+const { gallery, manifest, taxonomy, redirects, sourceOnly, revised, uiAliases, shapes, sizeWarnings } = JSON.parse($('#catalog').textContent)
 $('#catalog').remove()
 const format = n => n.toLocaleString('en-US')
 const make = (tag, text, className) => {
@@ -27,6 +28,7 @@ const label = i => i.pack === 'interface' ? controlTitles[i.id] ?? i.name.charAt
 const byKey = new Map(gallery.map(i => [keyOf(i), i]))
 const sectionOf = i => i.pack === 'ui' ? 'interface' : familyOf(i)
 const ui = gallery.filter(i => sectionOf(i) === 'interface')
+const relations = relationships(shapes)
 const additionalNames = new Map()
 for (const [name, target] of Object.entries(uiAliases)) {
   if (!additionalNames.has(target) || name === target) additionalNames.set(target, name)
@@ -111,6 +113,45 @@ function icon(i, size = 24) {
   return svg
 }
 
+function construction(meta, relation) {
+  if (!relation) return
+  const { parents, variants, attachment, sources, provides, usedBy, accepts } = relation
+  const reference = (key, name) => link(name ?? label(byKey.get(key)), '#' + key)
+  const row = (text, references) => {
+    if (!references.length) return
+    const line = make('p', text + ' ')
+    for (const [index, a] of references.entries()) {
+      if (index) line.append(' · ')
+      line.append(a)
+    }
+    meta.append(line)
+  }
+  row('Variant of', parents.map(key => reference(key)))
+  if (attachment) {
+    const placement = attachment.position === 'inside' ? 'inside' : 'at the ' + attachment.position.replace('-', ' ')
+    const line = make('p')
+    line.append(reference(attachment.symbol), ' ' + placement)
+    if (attachment.reason) line.append('. ' + attachment.reason)
+    meta.append(line)
+  }
+  row('Reuses', sources.map(({ name, source }) => reference(source, name.replaceAll('-', ' '))))
+  if (provides.length) meta.append(make('p', 'Shared parts · ' + provides.map(p => p.replaceAll('-', ' ')).join(', ')))
+  for (const [name, ids] of [['Variants', variants], ['Shares geometry with', usedBy], ['Used as a symbol in', accepts]]) {
+    if (!ids.length) continue
+    const details = make('details', null, 'relations')
+    const items = make('div')
+    for (const key of ids) {
+      const other = byKey.get(key)
+      const a = reference(key, '')
+      a.append(icon(other, 16), label(other))
+      if (other.pack === 'ui') a.append(make('small', 'UI'))
+      items.append(a)
+    }
+    details.append(make('summary', name + ' · ' + ids.length), items)
+    meta.append(details)
+  }
+}
+
 function enrich(i) {
   const meta = $('#meta')
   const names = make('p')
@@ -118,14 +159,19 @@ function enrich(i) {
   meta.replaceChildren(names)
   const links = make('div', null, 'links')
   const pending = sourceOnly.includes(keyOf(i))
+  const current = keyOf(i)
+  const relation = relations.get(current)
+  if (revised.includes(current)) meta.append(make('p', 'The current packages contain an earlier drawing. Download the SVG for this version.'))
   if (pending) meta.append(make('p', 'Available as an SVG. The current package downloads do not include this drawing yet.'))
   else links.append(link('Use in code', '/packages/?icon=' + keyOf(i)))
+  links.append(link('Find lookalikes', '/compare/#' + current))
   if (i.pack === 'interface') {
     meta.append(make('p', '24 × 24 grid · 1.6 stroke · Round caps and joins'))
     links.append(link('Drawing guide', '/grid/#' + i.id), link('Design principles', '/principles/'))
   } else if (i.pack === 'ui') {
     meta.append(make('p', '24 × 24 grid · ' + (i.solid ? 'Expanded outline' : '1.6 stroke · Round caps and joins')))
-    links.append(link('Design principles', '/principles/'))
+    links.append(link('Drawing guide', '/grid/#' + current), link('Design principles', '/principles/'))
+    if (sizeWarnings[current]) meta.append(make('p', 'Prefer 20 px at 1×. Check the detail at ' + sizeWarnings[current].join(' and ') + ' px.'))
   } else {
     if (i.drawing) meta.append(make('p', i.drawing))
     links.append(link('Reference', i.source))
@@ -158,12 +204,19 @@ function enrich(i) {
   const topics = make('div', null, 'topics')
   for (const c of i.categories) topics.append(categoryLink(c))
   meta.append(topics)
+  construction(meta, relation)
   const related = make('div', null, 'related')
   const ids = new Set()
   // Start with the closest variants, then fill unused places from the topic.
-  const current = keyOf(i)
   const add = key => {
     if (key && key !== current && ids.size < 5) ids.add(key)
+  }
+  if (relation) {
+    add(relation.parents[0])
+    add(relation.attachment?.symbol)
+    relation.variants.forEach(add)
+    if (relation.parents.length) relations.get(relation.parents[0]).variants.forEach(add)
+    relation.sources.forEach(part => add(part.source))
   }
   for (const group of taxonomy.related ?? []) {
     if (group.includes(current)) group.forEach(add)

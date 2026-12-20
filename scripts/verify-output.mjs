@@ -177,13 +177,29 @@ for (const filename of ['SOURCES.md', 'licenses/tool-notices.txt', 'licenses/Unl
 const packages = read('packages/index.html').toString()
 const guide = read('principles/index.html').toString()
 const grid = read('grid/index.html').toString()
+const comparison = read('compare/index.html').toString()
 const research = read('research/index.html').toString()
 const construction = read('research/construction/index.html').toString()
 const motion = read('motion/index.html').toString()
-assert.doesNotMatch(html + packages + guide + grid + research + construction + motion, /<!-- (?:catalog|icon|contents|principles)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
+assert.doesNotMatch(html + packages + guide + grid + comparison + research + construction + motion, /<!-- (?:catalog|icon|contents|principles|comparison)|localhost|127\.0\.0\.1|data:image\/|\.review\//)
 const embedded = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1])
 assert.equal(embedded.gallery.length, keys.size)
 assert.deepEqual(embedded.uiAliases, extension.aliases)
+const compared = JSON.parse(comparison.match(/id="drawings">(.+?)<\/script>/)[1])
+assert.equal(compared.length, embedded.gallery.length)
+assert.match(html, /href="\/compare\/"/)
+for (const file of ['compare-worker.js', 'compare-pixels.js', 'lib/similarity.mjs']) read(file)
+for (const [at, i] of compared.entries()) {
+  const source = embedded.gallery[at]
+  for (const attr of ['id', 'pack', 'name', 'aliases', 'sites', 'd', 'solid', 'small', 'accent']) {
+    assert.deepEqual(i[attr], source[attr], i.id + ' ' + attr)
+  }
+  if (i.pack === 'interface' || i.pack === 'ui') {
+    let key = i.pack + '/' + i.id
+    while (embedded.shapes.icons[key].variantOf) key = embedded.shapes.icons[key].variantOf
+    assert.equal(i.base, key)
+  } else assert.equal(i.base, undefined)
+}
 for (const item of embedded.gallery) {
   const family = ['core', 'extra'].includes(item.pack) ? 'services' : item.pack
   assert.equal(item.small, small.icons[family + '/' + item.id])
@@ -193,7 +209,15 @@ const fit = JSON.parse(grid.match(/id="data">(.+?)<\/script>/)[1])
 assert.deepEqual(fit.aligned, json('research/review.json').review)
 assert.deepEqual(fit.shifted, json('research/weights.json').review)
 assert.deepEqual(fit.offsets, json('research/weights.json').offsets)
-assert.equal(fit.items.length, manifest.files['interface.json'].icons)
+assert.deepEqual(fit.ui, json('research/ui-sizes.json').review)
+for (const descriptor of [manifest.shapes, manifest.grid]) verify(read(descriptor.path), descriptor)
+assert.deepEqual(fit.shapes, json(manifest.shapes.path))
+assert.deepEqual(embedded.shapes, fit.shapes)
+const checks = json(manifest.grid.path).checks
+const controlCount = manifest.files['interface.json'].icons + manifest.files['ui.json'].icons
+assert.equal(fit.items.length, controlCount)
+assert.equal(Object.keys(fit.shapes.icons).length, controlCount)
+assert.equal(Object.keys(checks).length, controlCount)
 assert.equal(fit.groups.flatMap(group => group.entries).length, fit.items.length)
 const ui = json('interface.json')
 // A matching page element steals the hash and scrolls to that control on load.
@@ -201,11 +225,17 @@ for (const [, id] of grid.matchAll(/ id="([^"]+)"/g)) {
   assert.ok(!Object.hasOwn(ui.icons, id) && !Object.hasOwn(ui.aliases, id), 'Grid id shadows icon ' + id)
 }
 for (const i of fit.items) {
-  assert.equal(i.d, ui.icons[i.id])
-  assert.equal(i.small, small.icons['interface/' + i.id])
+  const extra = i.id.startsWith('ui/')
+  const key = extra ? i.id : 'interface/' + i.id
+  assert.equal(i.d, extra ? extension.icons[i.id.slice(3)] : ui.icons[i.id])
+  assert.equal(i.small, small.icons[key])
+  assert.ok(fit.shapes.icons[key])
+  assert.deepEqual(i.check, checks[key])
+  assert.deepEqual(i.check.sizes, embedded.sizeWarnings[key] ?? [])
+  assert.ok(['pass', 'reviewed', 'size-limit'].includes(i.check.status), key)
   assert.ok(i.standard.points.length)
 }
-for (const page of [html, packages, guide, research, construction, motion, grid]) {
+for (const page of [html, packages, guide, research, construction, motion, grid, comparison]) {
   for (const [, path] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const { pathname, hash } = new URL(path, 'https://icons.notinferred.com')
     if (pathname === '/grid/' && hash) assert.ok(ui.icons[hash.slice(1)], path)
@@ -222,6 +252,8 @@ for (const name of readdirSync(new URL('../dist/packages/', import.meta.url))) {
 const packageSamples = JSON.parse(packages.match(/id="examples" type="application\/json">(.+?)<\/script>/)[1])
 assert.deepEqual(Object.keys(packageSamples.names).sort(), [...keys].sort())
 assert.deepEqual(packageSamples.sourceOnly, embedded.sourceOnly)
+assert.deepEqual(packageSamples.revised, embedded.revised)
+for (const key of embedded.revised) assert.ok(keys.has(key) && !embedded.sourceOnly.includes(key), key)
 for (const key of embedded.sourceOnly) assert.ok(keys.has(key), key)
 if (downloads.current.versions.core === '0.1.0-next.1') {
   assert.ok(embedded.sourceOnly.includes('interface/wifi-lock'))
