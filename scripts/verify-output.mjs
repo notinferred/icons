@@ -271,7 +271,11 @@ for (const project of projects) {
   assert.equal(bundle.size, forms.length * 8 + (project === 'keypaste' ? 2 : 1))
 }
 assert.equal(logoArchive.size, 52 * 2 + 2) // SVG and PNG pairs, the standard and the Iris notice.
-for (const page of [html, packages, guide, research, construction, motion, grid, comparison, logos, guides]) {
+const pageColor = read('style.css').toString().match(/--page:\s*(#[0-9a-f]{6});/i)?.[1]
+assert.ok(pageColor, 'Missing page background')
+const missing = read('404.html').toString()
+for (const page of [html, packages, guide, research, construction, motion, grid, comparison, logos, guides, missing]) {
+  assert.ok(page.includes(`<meta name="theme-color" content="${pageColor}">`), 'Browser bar must match the page background')
   assert.doesNotMatch(page, /<!-- (?:site-)?(?:header|footer|specimen|projects|compact contents)/)
   for (const [, path] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const { pathname, hash } = new URL(path, 'https://icons.notinferred.com')
