@@ -15,7 +15,9 @@
   --ink: #fbfaf7;
   --text: #d2d3ce;
   --muted: #a0a29b;
-  --page: #171817;
+  /* Match the dark --paper in notinferred.com’s site.css. */
+  --page: #121212;
+  --sample-background: #171817;
   --surface: #212220;
   --accent: #58a6ff;
   --link: #91c6ff;
@@ -296,7 +298,7 @@ dialog hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0 }
   background: var(--accent);
 }
 #diff .pair { flex-basis: 100%; display: flex; gap: 8px; padding-block: 8px }
-#diff figure { margin: 0; padding: 12px; display: grid; gap: 6px; flex: 1; justify-items: center; background: var(--page); border-radius: 8px }
+#diff figure { margin: 0; padding: 12px; display: grid; gap: 6px; flex: 1; justify-items: center; background: var(--sample-background); border-radius: 8px }
 #diff figcaption { color: var(--muted); font-size: 12px }
 #diff:not(:empty) { max-height: 38dvh; overflow-y: auto; scrollbar-width: thin }
 #diff .row { flex-wrap: wrap; gap: 4px 10px; border-top: 1px solid var(--line); padding: 8px 0; overflow-wrap: anywhere; color: var(--text) }
