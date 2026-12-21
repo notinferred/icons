@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const types = {
   '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json',
-  '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.jpg': 'image/jpeg',
+  '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png',
   '.woff2': 'font/woff2', '.md': 'text/plain', '.txt': 'text/plain', '.zip': 'application/zip', '.gz': 'application/gzip',
   '.csv': 'text/csv;charset=utf-8', '.tgz': 'application/gzip'
 }

@@ -7,9 +7,11 @@ import { collectLibrary } from '../collections/library.mjs'
 import { packageSite } from '../packages/site.mjs'
 import { uiDownloads } from '../collections/downloads.mjs'
 import { zip } from './zip.mjs'
+import { projectLogos } from './logos.mjs'
+import { navigation } from './navigation.mjs'
 import { gridReport } from './grid-report.mjs'
 import { template } from './grid.mjs'
-import { guide, research, construction, motion } from './guide.mjs'
+import { guide, guideIndex, research, construction, motion } from './guide.mjs'
 
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root))
@@ -163,6 +165,7 @@ if (!interfaceOnly) {
   })
   files.set('compare/index.html', read('preview/compare.html').toString()
     .replace('<!-- comparison -->', () => json(comparison)))
+  files.set('guides/index.html', guideIndex(read('preview/guides.html').toString(), gallery))
   const article = read('preview/principles.html').toString()
   files.set('icons-grid.svg', template())
   files.set('grid/index.html', read('preview/grid.html').toString()
@@ -174,6 +177,8 @@ if (!interfaceOnly) {
   for (const file of ['spacing.csv', 'coverage.csv', 'actions.csv', 'tools.csv', 'baseline.json', 'review.json', 'weights.json', 'ui-sizes.json']) {
     files.set('research/' + file, read('research/' + file))
   }
+  projectLogos(read, files)
+  navigation(files, read)
   files.set('guide.css', read('preview/guide.css'))
   for (const file of ['style.css', 'grid.css', 'grid.js', 'compare.css', 'compare.js', 'compare-worker.js',
     'compare-pixels.js', 'viewer.js', 'names.js', 'sizes.js', 'gantari-v2.woff2', 'jetbrains-mono.woff2',

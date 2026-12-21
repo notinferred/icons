@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171817">
+  <meta name="description" content="Download project logos for notinferred, Icons, keypaste, CronRadar and MassOutage. Check sizing, spacing, lettering and colors.">
+  <title>Project logos · Icons</title>
+  <link rel="icon" type="image/svg+xml" href="/identity/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/guide.css">
+  <link rel="stylesheet" href="/logos/logos.css">
+  <script src="/logos/logos.js" defer></script>
+</head>
+<body>
+  <!-- header -->
+  <main class="wrap logos">
+    <div class="logo-heading">
+      <h1>Project logos</h1>
+      <div class="links">
+        <a href="#standard">Usage guide</a>
+        <a href="/logos/all-logos.zip" download class="button primary">Download all logos</a>
+      </div>
+    </div>
+    <form id="artwork" aria-label="Choose a logo">
+      <fieldset class="project-list">
+        <legend>Project</legend>
+        <!-- projects -->
+      </fieldset>
+      <div class="logo-preview">
+        <div class="sample" data-project="notinferred" data-mode="dark">
+          <img src="/identity/notinferred-combined-dark.svg" alt="notInferred combined logo on dark">
+        </div>
+        <div class="logo-settings">
+          <fieldset id="pieces">
+            <legend>Artwork</legend>
+            <label><input type="radio" name="piece" value="combined" checked>Combined</label>
+            <label><input type="radio" name="piece" value="symbol">Symbol</label>
+            <label><input type="radio" name="piece" value="wordmark">Wordmark</label>
+          </fieldset>
+          <span id="partner" hidden>Partner logo</span>
+          <fieldset>
+            <legend>Appearance</legend>
+            <label><input type="radio" name="tone" value="dark" checked>On dark</label>
+            <label><input type="radio" name="tone" value="light">On light</label>
+            <label><input type="radio" name="tone" value="black">Black</label>
+            <label><input type="radio" name="tone" value="white">White</label>
+          </fieldset>
+        </div>
+      </div>
+      <div class="logo-links">
+        <a id="bundle" href="/logos/notinferred-logos.zip" download>notInferred logos · ZIP</a>
+        <div class="links">
+          <span id="dimensions" aria-live="polite"></span>
+          <a id="svg" href="/identity/notinferred-combined-dark.svg" class="button" download>SVG</a>
+          <a id="png" href="/identity/notinferred-combined-dark.png" class="button" download>PNG</a>
+        </div>
+      </div>
+    </form>
+    <noscript>Use Download all logos for all projects and formats.</noscript>
+    <div class="guide" id="standard">
+      <article>
+        <div class="standard-title">
+          <h2>Logo standard</h2>
+          <a href="/logos/standard.md" download>Download standard</a>
+        </div>
+        <!-- principles -->
+      </article>
+      <nav aria-label="On this page" class="contents">
+        <strong>Usage guide</strong>
+        <!-- contents -->
+      </nav>
+    </div>
+  </main>
+  <!-- footer -->
+</body>
+</html>

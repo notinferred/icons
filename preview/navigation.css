@@ -1,0 +1,84 @@
+.top { position: relative; z-index: 3; border-bottom: 1px solid var(--line); font-size: 14px }
+.site-bar, .site-links, .site-tools, .top summary, .site-footer .wrap, .site-footer nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.site-bar { min-height: 71px }
+.brand { display: block; width: fit-content }
+.brand img { width: auto }
+.site-bar .brand { margin-right: auto }
+.site-tools { border-right: 1px solid var(--ring); padding-right: 24px }
+.top a, .top summary, .top button:not(.primary) {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+.top button:not(.primary) { padding: 0; background: transparent }
+.top summary { cursor: pointer; list-style: none; min-height: 40px; gap: 5px }
+.top summary::-webkit-details-marker { display: none }
+.top summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.top summary svg { color: var(--muted) }
+.site-links summary svg { width: 14px; height: 14px }
+.site-links details { position: relative }
+.site-links details[open] svg { transform: rotate(180deg) }
+.top :is(a, summary, button:not(.primary)):hover { color: var(--ink); text-decoration: underline }
+.top a[aria-current], .site-links details:has([aria-current]) summary { color: var(--link) }
+.site-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 220px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--ring);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  max-height: calc(100dvh - 88px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.site-panel a, .top .site-panel button:not(.primary) {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  min-height: 40px;
+  border-radius: 6px;
+}
+.site-panel a:hover { background: var(--control) }
+.site-menu { display: none }
+.site-menu .site-panel { right: 12px; width: min(380px, 100% - 24px); top: 100%; padding: 8px 12px }
+.site-menu .site-panel div { display: flex; flex-wrap: wrap; padding-block: 8px }
+.site-menu .site-panel div + div { border-top: 1px solid var(--line) }
+.site-menu strong { width: 100%; padding: 0 10px; color: var(--muted); font-size: 13px; font-weight: 500 }
+.site-menu summary.has-updates::after { right: 1px; top: 3px }
+.site-footer { border-top: 1px solid var(--line); padding-block: 28px }
+.site-footer .wrap { flex-wrap: wrap; justify-content: space-between; gap: 16px 28px }
+.site-footer nav { flex-wrap: wrap; gap: 4px 20px }
+.site-footer button, .site-footer a { color: var(--muted); min-height: 32px; padding: 0; background: transparent; font-weight: 400 }
+.site-footer nav a, .site-footer .publisher { display: inline-flex; align-items: center }
+.site-footer .publisher { color: var(--text); font-weight: 600; margin-left: 5px; margin-top: 5px }
+.site-footer button:hover { color: var(--text); text-decoration: underline }
+#revision { font: 12px var(--mono) }
+@media (max-width: 1019px) {
+  .site-links { display: none }
+  .site-menu { display: block }
+  .site-bar { gap: 16px }
+}
+@media (max-width: 540px) {
+  .site-bar { min-height: 63px; gap: 10px }
+  .site-menu summary { justify-content: center; min-width: 38px }
+  .site-menu summary span { display: none }
+}
+@media (max-width: 459px) {
+  .site-bar .primary { padding: 0; width: 38px }
+  .site-bar .primary span { display: none }
+}
+@media (max-width: 359px) {
+  .site-bar { gap: 7px; padding-inline: 8px; flex-wrap: wrap }
+  .site-bar .primary, .site-menu summary { min-width: 34px; width: 34px }
+}
+@media (forced-colors: active) {
+  .top summary svg { color: ButtonText }
+  .top a[aria-current], .site-links details:has([aria-current]) summary { text-decoration: underline }
+}

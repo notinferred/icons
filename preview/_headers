@@ -10,6 +10,14 @@
   ! Cache-Control
   Cache-Control: public, no-transform, max-age=0, must-revalidate
 
+/guides/
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/logos/
+  ! Cache-Control
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
 /motion/
   ! Cache-Control
   Cache-Control: public, no-transform, max-age=0, must-revalidate
