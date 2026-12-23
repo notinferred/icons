@@ -218,7 +218,7 @@
     "pack": "core",
     "source": "https://amazon.com/favicon.ico",
     "art": "original",
-    "drawing": "The upturned arrow carries the whole shape. The package and orange field drop away."
+    "drawing": "The shallow smile stops just short of the curved arrowhead. The orange background drops away."
   },
   {
     "id": "ameba",
@@ -575,7 +575,10 @@
       "auth0.com"
     ],
     "pack": "core",
-    "source": "https://auth0.com"
+    "source": "https://cdn.auth0.com/website/website/favicons/auth0-favicon.svg",
+    "art": "owner",
+    "drawing": "Four curved panels form the shield. Leave the star-shaped space between them open.",
+    "guidelines": "https://www.okta.com/newsroom/"
   },
   {
     "id": "avito",
@@ -752,8 +755,10 @@
       "bitbucket.org"
     ],
     "pack": "core",
-    "source": "https://atlassian.design/resources/logo-library",
-    "guidelines": "https://atlassian.design/foundations/logos"
+    "source": "https://bitbucket.org/favicon.ico",
+    "guidelines": "https://atlassian.design/foundations/logos",
+    "art": "owner",
+    "drawing": "An opening below the rim connects the centre of the bucket to its right edge."
   },
   {
     "id": "bleacherreport",
@@ -1872,7 +1877,8 @@
     ],
     "pack": "core",
     "source": "https://datadoghq.com/favicon.ico",
-    "drawing": "Preserve the dog in profile, floppy ear, tilted square and chart. Open the small facial cuts.",
+    "art": "owner",
+    "drawing": "The dog takes the background colour. Use purple on white. On dark surfaces use Datadog’s separate white artwork. Keep the name visible when the chart loses detail.",
     "guidelines": "https://www.datadoghq.com/about/resources/"
   },
   {
@@ -2452,7 +2458,9 @@
       "epicgames.com"
     ],
     "pack": "core",
-    "source": "https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/DesignGuidelines/index.html#epicgamesbrandguidelines"
+    "source": "https://dev.epicgames.com/docs/favicon.ico",
+    "guidelines": "https://dev.epicgames.com/docs/epic-online-services/accounts-and-social/eos-epic-account-services/epic-account-services-design-guidelines",
+    "drawing": "Keep both lines of lettering inside the shield. At small sizes use the name beside it. Follow Epic’s size and padding guidance for account sign-in buttons."
   },
   {
     "id": "epochconverter",
@@ -3310,8 +3318,9 @@
     ],
     "pack": "core",
     "source": "https://grafana.com/favicon.ico",
-    "art": "original",
-    "drawing": "Seven short peaks surround an open spiral. The tip curls inward at a single weight."
+    "art": "owner",
+    "drawing": "The flame wraps around an open spiral that tapers to a fine point.",
+    "guidelines": "https://grafana.com/trademark-policy/"
   },
   {
     "id": "grammarly",
@@ -4340,9 +4349,10 @@
       "keypaste.com"
     ],
     "pack": "core",
-    "source": "https://github.com/notinferred/icons/blob/ae06559813d7628e7bb11fb66265ac5379c0c75e/brand/iris.svg",
-    "drawing": "Iris 02. Leave the keyhole and the space around the blades transparent.",
-    "art": "original"
+    "source": "https://keypaste.com/favicon.svg",
+    "drawing": "Keep the lowercase k and its separate square dot in one ink. Both share a baseline.",
+    "art": "owner",
+    "guidelines": "https://keypaste.com/terms/"
   },
   {
     "id": "khanacademy",
@@ -4884,8 +4894,9 @@
     ],
     "pack": "core",
     "source": "https://mailchimp.com/favicon.ico",
-    "art": "original",
-    "drawing": "The cap, ear and smile remain separate. The small facial contours become two dots."
+    "art": "owner",
+    "drawing": "The open cap brim, wink and curved muzzle give Freddie his profile.",
+    "guidelines": "https://mailchimp.com/about/brand-assets/"
   },
   {
     "id": "maildotru",
@@ -5883,9 +5894,9 @@
     ],
     "pack": "core",
     "source": "https://www.okta.com/favicon.ico",
-    "art": "original",
-    "drawing": "The twenty tapered rays leave a circular center open even on a dark surface.",
-    "guidelines": "https://www.okta.com/"
+    "art": "owner",
+    "drawing": "Eighteen stepped rays surround an open centre. The longer outer gaps keep the rays visible at small sizes.",
+    "guidelines": "https://www.okta.com/newsroom/"
   },
   {
     "id": "ollama",
@@ -6540,8 +6551,9 @@
     ],
     "pack": "core",
     "source": "https://postgresql.org/favicon.ico",
-    "art": "original",
-    "drawing": "Keep the long trunk and wide ears while opening the fine doubled contour."
+    "art": "owner",
+    "drawing": "The single-colour elephant keeps both tusks and the long rounded trunk. Keep the name visible where the fine outline fades.",
+    "guidelines": "https://www.postgresql.org/about/policies/trademarks/"
   },
   {
     "id": "posthog",
@@ -7570,7 +7582,10 @@
       "signal.org"
     ],
     "pack": "core",
-    "source": "https://signal.org/brand"
+    "source": "https://signal.org/favicon.ico",
+    "art": "owner",
+    "drawing": "Signal requires at least 26 × 26 px of painted artwork. Use this SVG at 29 px or larger and leave half the symbol width clear around it. In smaller spaces use the name.",
+    "guidelines": "https://signal.org/brand/"
   },
   {
     "id": "siliconflow",
@@ -7644,8 +7659,9 @@
     ],
     "pack": "core",
     "source": "https://slack.com/favicon.ico",
-    "art": "original",
-    "drawing": "The four short arms end in separate drops. Shared gaps replace the colour changes."
+    "art": "owner",
+    "drawing": "Four rounded drops each have one square corner. The gaps separate them from the longer bars.",
+    "guidelines": "https://slack.com/media-kit"
   },
   {
     "id": "smallpdf",

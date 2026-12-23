@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { navigation } from '../scripts/navigation.mjs'
 import { collect, compile } from '../scripts/packs.mjs'
+import { referenceURL } from '../scripts/reference-check.mjs'
 import { readSvg, toSvg, validatePath } from '../lib/drawing.mjs'
 
 const source = JSON.parse(readFileSync(new URL('../services.json', import.meta.url), 'utf8'))
@@ -62,7 +63,7 @@ test('owner symbols track the reviewed source and link any separate brand guidan
   assert.equal(source.find(i => i.id === 'docker').art, 'owner')
   for (const entry of source.filter(i => i.art === 'owner')) {
     if (!['cronradar', 'massoutage'].includes(entry.id)) assert.ok(entry.guidelines && entry.source !== entry.guidelines)
-    assert.ok(entry.sites.some(host => sites[host]?.url === entry.source), entry.id)
+    assert.ok(entry.sites.some(host => sites[host] && referenceURL(host, sites[host]) === entry.source), entry.id)
   }
 })
 

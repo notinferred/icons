@@ -1,4 +1,7 @@
+import { lstatSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { sha256 } from './packs.mjs'
+import { smallLimit } from '../lib/drawing.mjs'
 
 const maxBytes = 1_000_000
 const digest = /^[a-f0-9]{64}$/
@@ -18,15 +21,48 @@ export function validateReferences(references, sites) {
   }
   for (const [site, ref] of Object.entries(entries)) {
     if (!sites.has(site) || !ref || typeof ref.sha256 !== 'string' || !digest.test(ref.sha256) ||
+        ('reviewed' in ref && (typeof ref.reviewed !== 'string' || !digest.test(ref.reviewed))) ||
         ('url' in ref && !validURL(ref.url)) || ('linked' in ref && (ref.linked !== true || !ref.url)) ||
         ('www' in ref && (ref.www !== true || !ref.linked)) ||
         ('alternates' in ref && (!ref.linked || !Array.isArray(ref.alternates) ||
           ref.alternates.some(url => !validURL(url) || url === ref.url) ||
           new Set(ref.alternates).size !== ref.alternates.length)) ||
-        Object.keys(ref).some(key => !['url', 'linked', 'www', 'sha256', 'alternates'].includes(key))) {
+        Object.keys(ref).some(key => !['url', 'linked', 'www', 'sha256', 'alternates', 'reviewed'].includes(key))) {
       throw Error('Invalid reference for ' + site)
     }
   }
+}
+
+export function referenceURL(site, ref) {
+  return ref?.url ?? 'https://' + site + '/favicon.ico'
+}
+
+export function localImage(directory, site) {
+  const file = join(directory, site)
+  const stat = lstatSync(file, { throwIfNoEntry: false })
+  if (stat?.isFile() && stat.size <= maxBytes) return readFileSync(file)
+}
+
+// Bind a visual decision to the exact source and the drawings a visitor can see.
+export function visualReview(site, ref, item) {
+  if (!ref) return { status: 'unreviewed' }
+  const fingerprint = sha256(JSON.stringify([
+    site, referenceURL(site, ref), ref.sha256, ref.linked, ref.www, ref.alternates?.toSorted(),
+    item.id, item.art, item.source, item.guidelines, item.d, item.accent,
+    item.small, item.small && smallLimit
+  ]))
+  const status = !ref.reviewed ? 'unreviewed' : ref.reviewed === fingerprint ? 'reviewed' : 'stale'
+  return { status, fingerprint }
+}
+
+export function summarizeReferences(reports) {
+  const counts = {}
+  const review = []
+  for (const row of reports) {
+    counts[row.status] = (counts[row.status] ?? 0) + 1
+    if (row.status !== 'unchanged' || row.link === 'unknown' || row.visual !== 'reviewed') review.push(row)
+  }
+  return { counts, review }
 }
 
 export function imageType(input) {
@@ -110,7 +146,7 @@ async function read(url, request, html = false) {
 }
 
 export async function checkOnline(site, ref, request = fetch) {
-  const image = ref?.url ?? 'https://' + site + '/favicon.ico'
+  const image = referenceURL(site, ref)
   let link
   if (ref?.linked) {
     const home = 'https://' + (ref.www ? 'www.' : '') + site + '/'

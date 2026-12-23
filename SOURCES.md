@@ -23,6 +23,19 @@ Owner artwork includes the [Apache oak leaf](https://www.apache.org/foundation/p
 
 The [MassOutage](https://massoutage.com/) website drawing uses the silhouette of its [adaptive tab icon](https://massoutage.com/icon.svg). Both rings and the centre dot share one colour and transparent gaps.
 
+For the following marks, the tab image identifies the site. The linked artwork supplies the curves used in the SVG.
+
+| Mark | Artwork and placement |
+| --- | --- |
+| Bitbucket | Atlassian’s [product symbol](https://dam-cdn.atl.orangelogic.com/AssetLink/np0j8d765ebc4a778s3tdr6bc7avc301/fl_keep_metadata/logo-light_Bitbucket_mark-tile_inverse_RGB.svg) without the tile. |
+| Datadog | The purple icon in [Datadog’s logo kit](https://www.datadoghq.com/about/resources/) uses the white background for the dog. The kit provides a separate white dog for dark backgrounds. |
+| Grafana | The [Grafana project SVG](https://github.com/grafana/grafana/blob/main/public/img/grafana_icon.svg) supplies the flame and spiral. Follow the [Grafana Labs trademark policy](https://grafana.com/trademark-policy/) for brand use. |
+| Mailchimp | The Freddie symbol in Intuit’s [Mailchimp icon](https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/dotcom/oneintuit2026-logos-mc-dotcom-inapp/iconLeading_mailchimp.svg). Use the [complete Mailchimp artwork](https://mailchimp.com/about/brand-assets/) for the company logo. |
+| Okta | The circular symbol from [Okta’s site header](https://www.okta.com/content/dam/okta---digital/en_us/images/header/logos/okta.svg). |
+| PostgreSQL | The [single-colour elephant](https://wiki.postgresql.org/wiki/Logo) uses filled contours for the original strokes. PostgreSQL and the elephant logo are trademarks of the PostgreSQL Community Association of Canada. See the [trademark policy](https://www.postgresql.org/about/policies/trademarks/). |
+| Signal | The black symbol from the [Signal logo kit](https://signal.org/brand/). See the minimum size and clear space in the [Signal entry](services.json). |
+| Slack | The drops and bars follow [Slack’s symbol](https://a.slack-edge.com/1f40066/marketing/img/nav/logo.svg). The [media kit](https://slack.com/media-kit) provides the colour versions. |
+
 ## Tools and platforms
 
 [Tool entries](https://github.com/notinferred/icons/blob/main/tools.json) follow the same source and drawing conventions. Entries without an `art` field use Simple Icons 16.41.0 as above. Microsoft Edge uses [Simple Icons 8.15.0](https://github.com/simple-icons/simple-icons/blob/8.15.0/icons/microsoftedge.svg) under the [CC0 dedication](licenses/simple-icons.md). Entries marked `original` are small-size interpretations. A category archive carries its member records in `category.json`.

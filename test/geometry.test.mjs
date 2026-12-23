@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { drawingAtSize, smallLimit } from '../lib/drawing.mjs'
 import { collect, iconKey } from '../scripts/packs.mjs'
-import { filledAt, overhangs, segments } from '../scripts/geometry.mjs'
+import { filledAt, inkBounds, overhangs, segments } from '../scripts/geometry.mjs'
 
 const { gallery, packs } = collect()
 const byKey = new Map(gallery.map(item => [iconKey(item), item]))
@@ -65,8 +65,19 @@ test('filled artwork preserves the openings and ink that identify the mark', () 
   }
   inspect('services/massoutage', [[4, 12], [8, 12], [16, 12], [20, 12]],
     [[2, 12], [6, 12], [12, 12], [18, 12], [22, 12]])
-  inspect('services/keypaste', [[12, 12], [12, 17], [12, 20]], [[12, 6]])
+  inspect('services/keypaste', [[10, 6], [18, 20]], [[5, 7], [5, 20], [14, 20], [20.5, 19.5]])
+  inspect('services/auth0', [[12, 4], [12, 12], [12, 19]], [[5, 7], [19, 7], [7.5, 15], [16.5, 15]])
+  inspect('services/bitbucket', [[12, 11.5], [16, 9.5], [20, 9.5]], [[17, 8], [17, 11.5], [12, 18]])
+  inspect('services/slack', [[7.25, 5.3], [9, 6.75], [12, 12]], [[9.4, 4], [11, 5.8], [9.5, 9.5]])
+  inspect('services/grafana', [[10, 12], [14, 11], [14, 18]], [[12, 12], [20, 8]])
+  inspect('services/mailchimp', [[7, 6], [14, 9.5], [4.5, 15.5]], [[9, 8], [14, 11.35], [17.25, 10.5]])
+  inspect('services/postgresql', [[8, 10], [13.5, 21]], [[10, 8], [17.5, 7.7], [12, 18], [13.5, 22.6]])
+  inspect('services/signal', [[12, 2.55], [14, 1.7], [2.6, 12]], [[12, 1.5], [12, 12], [1.5, 12], [2, 21]])
+  inspect('services/okta', [[12, 12], [2, 12], [10.5, 2]], [[12, 1.5], [12, 5], [8.6, 2.5]])
+  inspect('services/epicgames', [[6, 6], [13.5, 7], [12, 20.5]], [[12, 1.8], [12, 14], [12, 22]])
+  inspect('services/datadog', [[10, 10], [13, 16]], [[19, 1.4], [11.6, 8.5], [15.5, 11.3], [17.5, 18.2]])
   inspect('services/spotify', [[12, 9], [12, 12], [12, 14.4]], [[12, 6], [12, 10.5], [12, 13.3], [12, 16]])
+  inspect('services/amazon', [[12, 16], [20, 10.75], [21, 11]], [[12, 14], [19.5, 11.6], [22, 10]])
   inspect('services/accuweather', [[12, 6], [12, 18], [6, 12], [18, 12]], [[12, 12], [12, 4]])
   inspect('services/raspberrypi', [
     [7.5, 4], [16.5, 4], [7.5, 9], [12, 8.5], [16.5, 9], [5, 13.5], [9, 12.5],
@@ -82,10 +93,15 @@ test('filled artwork preserves the openings and ink that identify the mark', () 
   inspect('tools/temporal', [[12, 5], [5, 12], [12, 12]], [[12, 2], [12, 8.5]])
 })
 
+test('Signal’s recommended box fits its minimum painted width and height', () => {
+  const signal = byKey.get('services/signal')
+  const [left, top, right, bottom] = inkBounds(signal.d, 0)
+  const minimum = Math.ceil(26 * 24 / Math.min(right - left, bottom - top))
+  assert.ok(signal.drawing.includes(minimum + ' px or larger'))
+})
+
 test('small drawings are opt-in and never replace the standard pack entry', () => {
   assert.equal(smallLimit, 18)
-  const iris = byKey.get('services/keypaste')
-  assert.equal(iris.small, undefined)
   for (const item of gallery) {
     assert.equal(drawingAtSize(item, 16), item.small ?? item.d)
     assert.equal(drawingAtSize(item, 18), item.small ?? item.d)

@@ -65,7 +65,7 @@ The gallery and SVG downloads include the [networking](https://icons.notinferred
 | --- | ---: | ---: | --- |
 | [Interface](https://icons.notinferred.com/#interface) | 624 | 20.6 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
 | [Additional controls](https://icons.notinferred.com/#interface) | 614 | 130.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-ui.zip) · [JSON](https://icons.notinferred.com/ui.json) |
-| [Core websites](https://icons.notinferred.com/#services) | 100 | 23.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
+| [Core websites](https://icons.notinferred.com/#services) | 100 | 25.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
 | Extra websites | 834 | 168.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
 | [Tools and platforms](https://icons.notinferred.com/#tools) | 301 | 85.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
 
@@ -204,14 +204,15 @@ npm run changes -- previous/catalog.json
 npm run changes -- previous/catalog.json dist/catalog.json
 ```
 
-For the 663 website and tool marks following Simple Icons, unpack the [current reference release](https://www.npmjs.com/package/simple-icons/v/16.41.0) and the proposed release into local directories. Run `npm run references -- --marks ./baseline/package ./candidate/package`. It reads SVGs, attribution, metadata and notices. Review changed artwork against the owner’s symbol. A missing entry can indicate a rename. The comparison leaves all drawings untouched. Marks with other sources still need an owner check.
+For the 659 website and tool marks following Simple Icons, unpack the [current reference release](https://www.npmjs.com/package/simple-icons/v/16.41.0) and the proposed release into local directories. Run `npm run references -- --marks ./baseline/package ./candidate/package`. It reads SVGs, attribution, metadata and notices. Review changed artwork against the owner’s symbol. A missing entry can indicate a rename. The comparison leaves all drawings untouched. Marks with other sources still need an owner check.
 
 The upstream image check is a separate maintainer tool. With no arguments it only reports coverage. Offline checks read one file named exactly like its hostname from the chosen directory. Online checks explicitly contact the listed public sites. They never run as part of building, testing or using the gallery.
 
 ```sh
 npm run references
 npm run references -- --local ./tab-images
-npm run review -- ./tab-images ./review.html docker.com github.com
+mkdir -p .review
+npm run review -- ./tab-images .review/review.html docker.com github.com
 npm run references -- --online cronradar.com docker.com
 npm run references -- --online --all
 ```
@@ -220,7 +221,11 @@ npm run references -- --online --all
 
 For a site with a recorded set of tab links, `alternates` lists the other expected image paths. An empty list means the primary reference is the only one expected. A newly advertised SVG alongside an existing ICO also triggers review. For [CronRadar](https://icons.notinferred.com/#tools/cronradar), compare the public tab icon and the live header before updating the tool and website drawings together.
 
-Open the local review sheet to compare the supplied file with the current drawing at 62 and 18 px. Omit the hostnames to include every matching local file. Shared references across different drawings are flagged. The sheet embeds the local images and must stay out of the published site and repository. Use a new filename each time.
+The report keeps file changes separate from visual review. An unchanged image stays in the review list until someone has compared it with the drawing. The coverage report counts current, missing and stale reviews and lists the hosts whose reviews went stale. A blocked request or an unknown tab link still needs attention.
+
+Open the local sheet to compare the owner’s symbol, the standard drawing and any compact drawing. Check the silhouette and gaps at 16, 18 and 24 px. The sheet also shows both versions at 16 px when a compact drawing exists. Omit the hostnames to include every matching local file. Shared references across different drawings are flagged.
+
+When the file matches its baseline and the comparison is satisfactory, copy the `reviewed` field from **Record after visual review** into that host’s entry in [references.json](references.json). The fingerprint binds the source and its bytes to the mark and both drawings. A change to either side reopens review. Leave unresolved differences open. The sheet embeds the local images, so keep it in `.review/` and use a new filename each time.
 
 ## Contribute and verify
 

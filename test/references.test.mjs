@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { checkOnline, compareImage, inspectLinks, validateReferences } from '../scripts/reference-check.mjs'
+import { checkOnline, compareImage, inspectLinks, summarizeReferences, validateReferences, visualReview } from '../scripts/reference-check.mjs'
 import { sha256 } from '../scripts/packs.mjs'
 
 const file = name => JSON.parse(readFileSync(new URL('../' + name, import.meta.url), 'utf8'))
@@ -15,12 +15,48 @@ test('the baseline only names catalog hosts and public image references', () => 
   validateReferences(file('references.json'), known)
   const fixture = sites => validateReferences({ version: 1, sites }, new Set([site]))
   assert.doesNotThrow(() => fixture({ [site]: linked }))
+  assert.doesNotThrow(() => fixture({ [site]: { ...linked, reviewed: 'a'.repeat(64) } }))
   assert.throws(() => fixture({ 'other.test': linked }))
-  for (const bad of [{ sha256: '' }, { url: 'http://example.test/a.svg' }, { url: linked.url + '?test' },
+  for (const bad of [{ sha256: '' }, { reviewed: true }, { reviewed: '' },
+    { url: 'http://example.test/a.svg' }, { url: linked.url + '?test' },
     { url: 'https://user@example.test/a.svg' }, { linked: false }, { foo: 1 },
     { alternates: false }, { alternates: [linked.url] }, { alternates: ['/relative'] }]) {
     assert.throws(() => fixture({ [site]: { ...linked, ...bad } }))
   }
+})
+
+test('visual review belongs to one source and its standard and compact drawings', () => {
+  const mark = { id: 'a', source: 'https://example.test/', d: 'M1 1H9V9Z', small: 'M1 1H8V8Z' }
+  const pending = visualReview(site, linked, mark)
+  assert.equal(pending.status, 'unreviewed')
+  const ref = { ...linked, reviewed: pending.fingerprint }
+  assert.equal(visualReview(site, ref, { ...mark, name: 'Renamed' }).status, 'reviewed')
+  assert.equal(visualReview('alias.test', ref, mark).status, 'stale')
+  const alternates = ['https://example.test/b.svg', 'https://example.test/c.png']
+  for (const change of [{ sha256: '0'.repeat(64) }, { url: alternates[0] }, { alternates }, { www: true }]) {
+    assert.equal(visualReview(site, { ...ref, ...change }, mark).status, 'stale')
+  }
+  assert.deepEqual(visualReview(site, { ...ref, alternates }, mark),
+    visualReview(site, { ...ref, alternates: alternates.toReversed() }, mark))
+  for (const change of [{ id: 'b' }, { art: 'owner' }, { source: 'https://other.test/' },
+    { guidelines: 'https://example.test/brand/' }, { d: 'M1 1H5V5Z' },
+    { small: 'M1 1H6V6Z' }, { small: undefined }, { accent: '#AABBCC' }]) {
+    assert.equal(visualReview(site, ref, { ...mark, ...change }).status, 'stale')
+  }
+})
+
+test('unchanged images remain in the queue until the matching drawing has been reviewed', () => {
+  const unchanged = compareImage(old, svg)
+  const pending = { site, ...unchanged, visual: 'unreviewed' }
+  const stale = { site, ...unchanged, visual: 'stale' }
+  const current = { site, ...unchanged, visual: 'reviewed' }
+  const unknown = { ...current, link: 'unknown' }
+  const changed = { site, status: 'changed' }
+  const unavailable = { site, status: 'unavailable' }
+  assert.deepEqual(summarizeReferences([pending, current, stale, unknown, changed, unavailable]), {
+    counts: { unchanged: 4, changed: 1, unavailable: 1 },
+    review: [pending, stale, unknown, changed, unavailable]
+  })
 })
 
 test('MassOutage tracks the adaptive tab SVG and the PNG and ICO fallbacks', () => {
