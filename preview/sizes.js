@@ -81,7 +81,11 @@ export function sizePreview({ icon, label, copy }) {
     let detail = item.small
       ? 'Use the small drawing through ' + smallLimit + ' px. ' + item.smallReason
       : 'One drawing at every size. Select a size above to inspect its pixels.'
-    if (key === 'services/spotify' || key === 'services/docker') detail = 'Inspection only at small sizes. ' + item.drawing
+    if (['services/spotify', 'services/docker', 'services/signal'].includes(key)) {
+      detail = 'Inspection only at small sizes. ' + item.drawing
+    } else if (['services/datadog', 'services/epicgames', 'services/postgresql'].includes(key)) {
+      detail = item.drawing
+    }
     note.textContent = detail
     file.textContent = useSmall ? 'Download small SVG' : 'Download standard SVG'
     file.download = item.id + (useSmall ? '-small' : '') + '.svg'

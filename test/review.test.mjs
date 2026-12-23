@@ -36,3 +36,31 @@ test('the review keeps external files as images, labels differences and flags re
   assert.doesNotMatch(make('a.test', 'alias.test'), /Shared by/)
   assert.match(make('c.test'), /Image unavailable/)
 })
+
+test('the sheet previews the shipped sizes and offers a review field only for matching files', t => {
+  const directory = mkdtempSync(join(tmpdir(), 'icon-review-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  const site = 'a.test'
+  writeFileSync(join(directory, site), xml)
+  const mark = { ...item, small: 'M1 1H7V7Z', smallReason: 'Keep the gap.', drawing: 'Inspect at <24 px.' }
+  const ref = { sha256: sha256(xml) }
+  const make = (entry, record) => reviewSheet([entry], { [site]: record }, directory, [site])
+  const sheet = make(mark, ref)
+  assert.match(sheet, /Same bytes · No visual review recorded/)
+  assert.match(sheet, /16 px standard/)
+  assert.match(sheet, /16 px compact/)
+  assert.match(sheet, /18 px compact/)
+  assert.match(sheet, /24 px/)
+  assert.match(sheet, /Inspect at &lt;24 px/)
+  assert.match(sheet, /Keep the gap/)
+  assert.ok(sheet.includes('href="https://a.test/favicon.ico">Tab image'))
+  assert.deepEqual([...sheet.matchAll(/<path d="([^"]+)"/g)].map(m => m[1]),
+    [item.d, mark.small, item.d, mark.small, mark.small, item.d])
+  const reviewed = sheet.match(/"reviewed": "([a-f0-9]{64})"/)[1]
+  const saved = { ...ref, reviewed }
+  assert.match(make(mark, saved), /Pair reviewed/)
+  assert.match(make(item, saved), /Review out of date/)
+  assert.doesNotMatch(make(item, { sha256: '0'.repeat(64) }), /"reviewed"|Pair reviewed/)
+  assert.doesNotMatch(make(item, undefined), /"reviewed"|Pair reviewed/)
+  assert.deepEqual(ref, { sha256: sha256(xml) })
+})

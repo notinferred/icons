@@ -128,7 +128,7 @@ export function collect(entries) {
     for (const [id, path] of drawings(family, root, 'small')) {
       const key = family + '/' + id
       const item = byKey.get(key)
-      if (!item || item.accent || item.d === path || key === 'services/keypaste' ||
+      if (!item || item.accent || item.d === path ||
           typeof notes[key] !== 'string' || !notes[key].trim()) throw Error('Check small drawing for ' + key)
       item.small = path
       item.smallReason = notes[key]

@@ -78,7 +78,8 @@
       "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
     },
     "amazon.com": {
-      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+      "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d",
+      "reviewed": "820a080ecef6c82c184cd9544afd789cc5a8fe036b439de2b22400a50223223c"
     },
     "amazon.com.br": {
       "sha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
@@ -208,7 +209,8 @@
     "auth0.com": {
       "sha256": "79a15cffa5267cf7acf8d036e7f406a8225fa84e19d4c68dbbcf90e697a1eed1",
       "url": "https://cdn.auth0.com/website/website/favicons/auth0-favicon.svg",
-      "linked": true
+      "linked": true,
+      "reviewed": "2455cb6d1ac6d85467ae29211053b57671957e8f180cac892699e9ed1b35b938"
     },
     "avito.ru": {
       "sha256": "a851d29e8e146678ecea22764f064f93a1bf039dc9bdc538dde93aa554e1ae18"
@@ -260,7 +262,8 @@
       "sha256": "5b2c34b3c4e8dd898b664dba6c3786e2ff9869eff55d673aa48361f11325ed07"
     },
     "bitbucket.org": {
-      "sha256": "c2bc6f7626e525525a72fa778670d9d68c529a873ab2c564bf72d3fd007a82db"
+      "sha256": "c2bc6f7626e525525a72fa778670d9d68c529a873ab2c564bf72d3fd007a82db",
+      "reviewed": "40335b2c7f54c00bf2322f7f653e08552583f69407bd61037ca27c138a3f585c"
     },
     "bleacherreport.com": {
       "sha256": "8157469d8f566818aa53b8fe747b12af04f87eda87d0f4b13adb65ab8a001986"
@@ -596,7 +599,8 @@
       "sha256": "d8bfaf8591b95d6369ec966072b48163a84b59f4f4178ae8790fd18e0357b9b9"
     },
     "datadoghq.com": {
-      "sha256": "3a243712ab55af7cad0200c046bef1760f677da2e2baf93d489c15374c209464"
+      "sha256": "3a243712ab55af7cad0200c046bef1760f677da2e2baf93d489c15374c209464",
+      "reviewed": "c4559934e456cf37f66c0164fc84e6fd3cf002b3f176514efc4e936104cd4588"
     },
     "daum.net": {
       "sha256": "0603d3ce0fb17769b462287b2394412fbcc11ff2bebcf06268fb6fdf2b7fe35b",
@@ -820,6 +824,11 @@
     },
     "elpais.com": {
       "sha256": "9f4f6920225a9e20bbcb0c4d370a27d9ea9f1a6e62d1c2be290a5acc1c5ac58d"
+    },
+    "epicgames.com": {
+      "url": "https://dev.epicgames.com/docs/favicon.ico",
+      "sha256": "d72592a16964d610ed4f8c4d65de2433f9082e364e6cefeb25a858677de01601",
+      "reviewed": "bce1005041c4b060988b3efb2a9a30a5a176e5f213b59a5491a9ed1dd3c87114"
     },
     "eslint.org": {
       "sha256": "9d5b69f6498a33127f1653c2a79cece33b13f6dbf30860196d288fc05dac34f4"
@@ -1080,7 +1089,8 @@
       "linked": true
     },
     "grafana.com": {
-      "sha256": "3dd0693a7c72b1560f19c56617870bbf789a72aa5be608fd6a48c910238699ec"
+      "sha256": "3dd0693a7c72b1560f19c56617870bbf789a72aa5be608fd6a48c910238699ec",
+      "reviewed": "b9f81e366ff65d48fd8644e5bd5a01c4bde9474c71492919030e837bf2c8d334"
     },
     "grammarly.com": {
       "sha256": "89df91925aef73d98ed5b38541213fa88a4235cd1b8c8344a54cede59b9a5bbe",
@@ -1380,7 +1390,8 @@
     "keypaste.com": {
       "sha256": "be4ce08a338e09c949949bf3c938d1d8b66ac4c91bab031b74d493f6138237e8",
       "url": "https://keypaste.com/favicon.svg",
-      "linked": true
+      "linked": true,
+      "reviewed": "579c94f51a3c67624a90bb5f90b9f7b610a960d5b8a41931e9338a11a563545a"
     },
     "khanacademy.org": {
       "sha256": "64228aa99b47c8bfde9cf95cb15b8a13c2221bad3766d8d523b327877947b508"
@@ -1553,7 +1564,8 @@
       "sha256": "d493e5d23581a10e76eccabfb9a923061cc00d1db27d09c497e0e54ea7b91318"
     },
     "mailchimp.com": {
-      "sha256": "1e9840287decb8799f6da96f04ed4393a7380d5236f4dfc42947174550b25c92"
+      "sha256": "1e9840287decb8799f6da96f04ed4393a7380d5236f4dfc42947174550b25c92",
+      "reviewed": "be9465bc779ef412d30e3b373ea5e7ced4138e8e2977835e108e47d107bc5317"
     },
     "mailgun.com": {
       "sha256": "ebc489fc5727f6151eaa745cf20f5b206bc912f28fadb978bc94c615e3f8f758"
@@ -1843,7 +1855,8 @@
     },
     "okta.com": {
       "sha256": "d0a61e2ff899d83cbb25e25f4de53e077c21a251e4da1c45e49eb86e9881066b",
-      "url": "https://www.okta.com/favicon.ico"
+      "url": "https://www.okta.com/favicon.ico",
+      "reviewed": "3075bd98b6a7081c9ab7ae12e5220b57934b918d694dec9ca06b551b2dc6b56a"
     },
     "ollama.com": {
       "url": "https://ollama.com/public/icon-64x64.png",
@@ -2059,7 +2072,8 @@
       "linked": true
     },
     "postgresql.org": {
-      "sha256": "0c420c72da07c29fe5aa71d25c99d32905a3a03ed5b0286e35b440aba7a848c5"
+      "sha256": "0c420c72da07c29fe5aa71d25c99d32905a3a03ed5b0286e35b440aba7a848c5",
+      "reviewed": "74d4b723adf39c59746cc44222e3cd112aed2bb46908e895a21e074d8e80da63"
     },
     "posthog.com": {
       "sha256": "cbf86a6906501528909db3c8913f7b6ba289bca2d767039eb45e721b7ad909a7",
@@ -2419,7 +2433,8 @@
       "sha256": "3adfe10d0ec992eb6963a9a508a99316943db9332021951f246d9e23bb410e68"
     },
     "signal.org": {
-      "sha256": "1f6591a18849a0773a5ed078a8ca26a85e1b48638060d1f0e262156214ed13cf"
+      "sha256": "1f6591a18849a0773a5ed078a8ca26a85e1b48638060d1f0e262156214ed13cf",
+      "reviewed": "a0faf7cf1b27dff8fbc35d6354eea3a18b800cfbd85c9e44f0469bf97fbe7d5a"
     },
     "siliconflow.cn": {
       "sha256": "34b69206516f4f999c5fd6b4e41171dd2d356248ec13f6136e098c416319ae68"
@@ -2439,7 +2454,8 @@
       "sha256": "db0ba5a13f33a061957065c23cd657db92066a81da481cd64e10fb38747e403e"
     },
     "slack.com": {
-      "sha256": "4fd3cddc170cb38ff02baae1fb10f032b1c91c5f6ed02258e8d28a3f1bdd9054"
+      "sha256": "4fd3cddc170cb38ff02baae1fb10f032b1c91c5f6ed02258e8d28a3f1bdd9054",
+      "reviewed": "d5a1488757483c826a2273cb7b2a80f521becaba3b1f0bca2ba58fa45d389ae6"
     },
     "smallpdf.com": {
       "sha256": "ed9c1dc7c11d052d50ef35ccecdf4df2bc8a998c26f9e55d0b6cee1460b4849e"
