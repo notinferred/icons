@@ -36,8 +36,13 @@ export async function packageSite(files, { gallery, packs }, deploy = false) {
   // The preview ends at U+E1FF. Additional UI drawings have no font assignments.
   const points = JSON.parse(read('packages/font/codepoints.json'))
   // These names already ship, but their SVGs have changed since the tagged preview.
-  const revised = current.versions.core === '0.1.0-next.1' ?
-    ['folder-heart', 'keyhole', 'lock-keyhole', 'signal', 'vault-backup', 'vault'].map(id => 'interface/' + id) : []
+  const revised = current.versions.core === '0.1.0-next.1' ? [
+    'interface/folder-heart', 'interface/keyhole', 'interface/lock-keyhole', 'interface/signal',
+    'interface/vault-backup', 'interface/vault',
+    'services/amazon', 'services/auth0', 'services/bitbucket', 'services/datadog', 'services/epicgames',
+    'services/grafana', 'services/keypaste', 'services/mailchimp', 'services/okta', 'services/postgresql',
+    'services/signal', 'services/slack'
+  ] : []
   const previewAnimals = new Set('cat butterfly turtle hippo worm dog horse spider cow frog otter'.split(' '))
   const sourceOnly = current.versions.core === '0.1.0-next.1' ? gallery.filter(i => {
     if (i.pack === 'interface') return parseInt(points[i.id], 16) > 0xe1ff
