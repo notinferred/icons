@@ -24,6 +24,7 @@
     {
       "binding": "COUNTS",
       "database_name": "notinferred-icons-counts",
+      "database_id": "17009c16-fd5b-44b1-a344-339be61cc608",
       "migrations_dir": "worker/migrations"
     }
   ],
