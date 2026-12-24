@@ -9,6 +9,7 @@ import { uiDownloads } from '../collections/downloads.mjs'
 import { zip } from './zip.mjs'
 import { projectLogos } from './logos.mjs'
 import { navigation } from './navigation.mjs'
+import { siteData } from './site-answers.mjs'
 import { gridReport } from './grid-report.mjs'
 import { template } from './grid.mjs'
 import { guide, guideIndex, research, construction, motion } from './guide.mjs'
@@ -202,6 +203,10 @@ for (const [name, data] of files) {
   writeFileSync(file, data)
 }
 if (!interfaceOnly) {
+  // Read by the Worker, which is not a public file.
+  const worker = new URL('dist-worker/', root)
+  mkdirSync(worker, { recursive: true })
+  writeFileSync(new URL('sites.json', worker), JSON.stringify(siteData(packs)) + '\n')
   cpSync(new URL('licenses', root), new URL('licenses', dist), { recursive: true })
 }
 console.table(manifest.files, ['icons', 'bytes', 'gzipBytes'])

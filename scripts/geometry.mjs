@@ -41,7 +41,7 @@ const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
 const minus = (a, b) => [a[0] - b[0], a[1] - b[1]]
 const cross = (a, b) => a[0] * b[1] - a[1] * b[0]
 
-function arc(start, [rx, ry, rotation, large, sweep, x, y]) {
+export function arc(start, [rx, ry, rotation, large, sweep, x, y]) {
   // Convert endpoint notation to the unit circle, then undo the transform.
   // https://www.w3.org/TR/SVG2/implnote.html#ArcImplementationNotes
   const angle = rotation * Math.PI / 180

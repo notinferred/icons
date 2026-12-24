@@ -17,6 +17,7 @@
     "check:grid": "node scripts/check-grid.mjs",
     "preview": "node scripts/preview.mjs",
     "changes": "node scripts/changes.mjs",
+    "counts": "node scripts/counts.mjs",
     "references": "node scripts/references.mjs",
     "review": "node scripts/review.mjs",
     "test": "node --test",

@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- Added an [address for one website](README.md#ask-for-one-website). `/v1/<site>` returns the icons of a registered domain and its products as plain text, and counts requests per website and day.
 - Added [Compare icons](https://icons.notinferred.com/compare/). Rank interface icons or brand marks by pixel overlap and share a comparison at a specific size, density and alignment.
 - Added 14 [Favorites](https://icons.notinferred.com/#category/favorites) controls. File and Folder carry stars and hearts at the lower right. Folder heart keeps its name and moves to that position. Lock keyhole uses the Lock case with a solid, flared keyhole.
 - Extended the [drawing grid](https://icons.notinferred.com/grid/) to both interface collections. Inspect measured openings, highlighted parts and size guidance. The gallery links hosts, modifiers, variants and the source of shared paths. The manifest lists the new shapes and grid indexes.
