@@ -69,7 +69,7 @@ The gallery and SVG downloads include the [networking](https://icons.notinferred
 | Extra websites | 834 | 168.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
 | [Tools and platforms](https://icons.notinferred.com/#tools) | 301 | 85.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
 
-The two website collections cover 1,006 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
+The two website collections cover 1,009 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
 [Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). All 1,238 interface drawings have a keyline, a grid result and measurements at eight sizes. Look for size limits on detailed controls. For example, [Dog](https://icons.notinferred.com/grid/#ui/dog) needs a closer look at 16 px on a 1× screen. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
 
@@ -208,7 +208,9 @@ curl https://icons.notinferred.com/v1/google.com
 | 200 | The icons, as below |
 | 404 | No icon for this website, or not a registered domain in lowercase ASCII |
 | 405 | Not a `GET` or `HEAD` request |
-| 429 | More than about 300 requests in a minute from one address. Try again after a minute |
+| 429 | Too many requests from one address, at roughly 300 a minute. Try again after a minute |
+
+The limit is approximate, since each Cloudflare server keeps its own count and shares it in the background.
 
 Every answer is `text/plain` in ASCII and never a redirect. A 200 has one line per hostname: the hostname, a space, then SVG path data on a 24 × 24 grid, to be filled with one color.
 
