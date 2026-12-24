@@ -2,6 +2,7 @@
 .review/
 dist/
 dist-interface/
+dist-worker/
 node_modules/
 .wrangler/
 .dev.vars*

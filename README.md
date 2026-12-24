@@ -193,6 +193,49 @@ console.log(catalog.markForSite('pypi.org').id)
 - `manifest.json` is a change signal. A remote checksum alone cannot establish trust. Refresh the pinned descriptor when adopting a reviewed catalog. The site serves the current packs and [retained versions](retained-packs.json) by digest. Keep the previous verified cache if a pinned path is unavailable.
 - Browsing the gallery and searching its catalog happen locally after the page loads. A direct SVG download requests that specific asset. Use shared packs for private in-app lookups.
 
+## Ask for one website
+
+`GET https://icons.notinferred.com/v1/<site>` returns one website's icons, for an app that would rather ask than bundle the collection. The request tells this service which website was asked for. To keep that on the device, use the [shared packs](#keep-lookups-local).
+
+```sh
+curl https://icons.notinferred.com/v1/google.com
+```
+
+`<site>` is a registered domain in lowercase ASCII, such as `github.com` or `bbc.co.uk`. Write an international name in its `xn--` form. A subdomain such as `gemini.google.com` is listed in the answer for `google.com`.
+
+| Status | Meaning |
+| --- | --- |
+| 200 | The icons, as below |
+| 404 | No icon for this website, or not a registered domain in lowercase ASCII |
+| 405 | Not a `GET` or `HEAD` request |
+| 429 | More than about 300 requests in a minute from one address. Try again after a minute |
+
+Every answer is `text/plain` in ASCII and never a redirect. A 200 has one line per hostname: the hostname, a space, then SVG path data on a 24 × 24 grid, to be filled with one color.
+
+```
+google.com M12.38 11.14v2.6h6.21…
+aistudio.google.com M…
+```
+
+The site itself comes first when it has an icon. Some sites have only a product's icon. An answer has at most 64 lines and 64 KB. A path has at most 8,192 characters and 2,000 steps, counting an arc as four. It starts with a move, has no exponents and keeps its points between -24 and 48. A different format would get a new version in the address.
+
+The answers come from [services.json](services.json) and the website drawings at each build. The [Public Suffix List](worker/publicsuffix/README.md) decides which domain a hostname belongs to. Hostnames that are themselves suffixes, such as `gov.uk`, and sites hosted on a shared platform, such as `redux.js.org`, are left out.
+
+### What is counted
+
+For each valid website name, found or not, the service adds one to a total for that day. It stores the day (UTC), the website, whether it had an icon and the total. The totals show which icons people use and which are missing. They count requests, not people.
+
+It stores no IP address, user agent or time of day with a count, and the service keeps no request log. Invalid names, `HEAD` requests and requests over the limit are not counted. The rate limit uses the IP address, or the first half of an IPv6 address, for about a minute. Cloudflare hosts the service and handles each request under its own terms.
+
+Answers are marked `no-store`, so each request reaches the service and is counted. An app that remembers an answer is counted once for it.
+
+With access to the Cloudflare account, read the 200 highest totals with:
+
+```sh
+npm run counts                 # the last 30 days
+npm run counts -- missing 7    # websites without an icon, last 7 days
+```
+
 ## Detect changes
 
 Open [**Changes**](https://icons.notinferred.com/#changes) and choose **Remember this version**. On a later visit, a dot on Changes or the mobile menu signals a different catalog. Open Changes to see additions, removals, redraws, renames, pack moves and alias edits. The browser shows visible redraws side by side. It skips path cleanups with identical ink at 16, 24 and 144 px. The browser keeps one public catalog and its drawings on this device. It saves no search text or selections. Choose **Forget version** to remove it, or remember the current version to move the comparison forward.
@@ -239,6 +282,6 @@ See [Contributing](CONTRIBUTING.md) for the review checklist and [Releasing](REL
 
 The [project logo standard](identity/logos/standard.md) supplies the text for [Project logos](https://icons.notinferred.com/logos/). The gallery build reads the outlined SVGs and matching PNGs from `identity/logos/` and assembles the media ZIPs independently of the interface, website and tool packs. The Icons pairing is available only in its complete form.
 
-The [Cloudflare configuration](wrangler.jsonc) builds and serves only `dist/` on icons.notinferred.com. Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. Deploy the main site first. The [old hostname](redirect/wrangler.jsonc) serves an independent static 308 redirect. Verify the new domain and TLS before deploying that configuration. The old domain preserves paths and query strings. Browsers carry over fragments.
+The [Cloudflare configuration](wrangler.jsonc) serves `dist/` on icons.notinferred.com. Only `/v1/` runs code, from [worker/](worker/index.mjs). Before changing a supported pack, record its previous revision and SHA-256 in [retained-packs.json](retained-packs.json). Run `npm run build:site` with Git, tar and the listed revisions available locally. It reproduces the previous pack bytes from those source files and stops if a digest differs. Preview a deployment with `wrangler deploy --dry-run`. Deploy the main site first. The [old hostname](redirect/wrangler.jsonc) serves an independent static 308 redirect. Verify the new domain and TLS before deploying that configuration. The old domain preserves paths and query strings. Browsers carry over fragments.
 
 Original code and artwork use [AGPL-3.0-only](LICENSE). Third-party assets and marks have their own [credits and notices](SOURCES.md).

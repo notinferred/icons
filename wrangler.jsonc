@@ -1,5 +1,6 @@
 {
   "name": "notinferred-icons",
+  "main": "worker/index.mjs",
   "compatibility_date": "2026-07-25",
   "workers_dev": false,
   "preview_urls": false,
@@ -9,8 +10,23 @@
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/v1/*"]
   },
+  "ratelimits": [
+    {
+      "name": "RATE_LIMIT",
+      "namespace_id": "2401",
+      "simple": { "limit": 300, "period": 60 }
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "COUNTS",
+      "database_name": "notinferred-icons-counts",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
   "routes": [
     {
       "pattern": "icons.notinferred.com",
@@ -18,10 +34,6 @@
     }
   ],
   "observability": {
-    "enabled": true,
-    "logs": {
-      "enabled": true,
-      "invocation_logs": false
-    }
+    "enabled": false
   }
 }
