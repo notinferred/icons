@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import worker, { readCounts } from '../counts/index.mjs'
+import worker, { Counts, readCounts } from '../counts/index.mjs'
 import { page } from '../counts/page.mjs'
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
@@ -42,8 +42,12 @@ test('the page adds up requests, keeps to its period and drops found websites fr
   }
   const counts = await readCounts(database, 7)
   assert.equal(counts.sites, 3)
+  assert.equal(counts.withoutIcon, 1)
   assert.deepEqual(counts.found.map(row => [row.site, row.requests]), [['a.com', 7], ['new.com', 5]])
   assert.deepEqual(counts.missing.map(row => [row.site, row.requests]), [['b.com', 3]])
+
+  assert.deepEqual(await (await Counts.fetch(new Request('https://counts/?days=7'), { COUNTS: database })).json(), JSON.parse(JSON.stringify(counts)))
+  assert.equal((await Counts.fetch(new Request('https://counts/', { method: 'POST' }), untouched)).status, 405)
 
   const response = await worker.fetch(new Request('https://a.example/?days=7'), { COUNTS: database }, signedIn)
   const html = await response.text()
