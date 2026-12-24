@@ -1,0 +1,23 @@
+{
+  "name": "notinferred-icon-counts",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "icon-counts.notinferred.com",
+      "custom_domain": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "COUNTS",
+      "database_name": "notinferred-icons-counts",
+      "database_id": "17009c16-fd5b-44b1-a344-339be61cc608"
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}

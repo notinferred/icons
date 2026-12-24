@@ -43,6 +43,12 @@ If the database or its table is missing, icons are still served and nothing is c
 
 Logs stay off in [wrangler.jsonc](wrangler.jsonc). An entry can carry the time and address of a request, which the README promises not to keep.
 
+## Deploy the counts page
+
+The [counts page](counts/wrangler.jsonc) is a separate Worker that reads the same database. Its hostname needs a Cloudflare Access application that allows only the owner. Create that first. The page answers 403 to any request that Access has not signed in.
+
+Deploy it with `npx wrangler@4 deploy --config counts/wrangler.jsonc`, then confirm that a signed-out request to its hostname redirects to the sign-in page.
+
 ## Verify the site
 
 Run a dry deployment and review the asset list. After deploying the site, check the manifest, ask for `/v1/github.com` and `/v1/example.com`, and test the actual hosted install commands against the same local build.

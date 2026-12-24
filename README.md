@@ -231,7 +231,7 @@ It stores no IP address, user agent or time of day with a count, and the service
 
 Answers are marked `no-store`, so each request reaches the service and is counted. An app that remembers an answer is counted once for it.
 
-With access to the Cloudflare account, read the 200 highest totals with:
+A [private page](counts/index.mjs) shows the owner the totals by day, the most requested websites and those without an icon. With access to the Cloudflare account, the 200 highest totals are also available with:
 
 ```sh
 npm run counts                 # the last 30 days
