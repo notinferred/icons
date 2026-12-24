@@ -3092,7 +3092,8 @@
     "id": "gmail",
     "name": "Gmail",
     "sites": [
-      "gmail.com"
+      "gmail.com",
+      "mail.google.com"
     ],
     "pack": "core",
     "source": "https://fonts.gstatic.com/s/i/productlogos/gmail_2020q4/v8/192px.svg"
@@ -3294,7 +3295,8 @@
     "id": "govuk",
     "name": "GOV.UK",
     "sites": [
-      "gov.uk"
+      "gov.uk",
+      "www.gov.uk"
     ],
     "pack": "extra",
     "source": "https://gov.uk/favicon.ico",
@@ -5657,7 +5659,8 @@
     "id": "nhs",
     "name": "NHS",
     "sites": [
-      "nhs.uk"
+      "nhs.uk",
+      "www.nhs.uk"
     ],
     "pack": "extra",
     "source": "https://nhs.uk/static/nhsuk/img/favicons/favicon-192x192.43924bfe6c7e.png",
