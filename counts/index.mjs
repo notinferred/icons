@@ -19,13 +19,27 @@ GROUP BY site HAVING MAX(found) = ${condition} ORDER BY requests DESC, site LIMI
 export async function readCounts(database, days) {
   const queries = [
     `SELECT day, SUM(requests) AS requests, SUM(requests * found) AS found ${inRange} GROUP BY day ORDER BY day`,
-    `SELECT COUNT(DISTINCT site) AS sites ${inRange}`,
+    `SELECT COUNT(*) AS sites, COUNT(*) - COALESCE(SUM(found), 0) AS withoutIcon FROM (SELECT MAX(found) AS found ${inRange} GROUP BY site)`,
     bySite(1),
     bySite(0)
   ]
   const [daily, totals, found, missing] = await database.batch(
     queries.map(sql => database.prepare(sql).bind('-' + days + ' days')))
-  return { days, daily: daily.results, sites: totals.results[0].sites, found: found.results, missing: missing.results }
+  return { days, daily: daily.results, ...totals.results[0], found: found.results, missing: missing.results }
+}
+
+const daysAsked = url => {
+  const asked = Number(url.searchParams.get('days') ?? 30)
+  return ranges.includes(asked) ? asked : 30
+}
+
+// The same counts as JSON for another private page. It has no address: only a Worker in the same Cloudflare account
+// reaches it, through a service binding that names it, and that Worker signs its visitor in.
+export const Counts = {
+  async fetch(request, env) {
+    if (request.method !== 'GET') return reply(405, 'Use GET.\n')
+    return Response.json(await readCounts(env.COUNTS, daysAsked(new URL(request.url))), { headers })
+  }
 }
 
 export default {
@@ -35,8 +49,6 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') return reply(405, 'Use GET.\n')
     const url = new URL(request.url)
     if (url.pathname !== '/') return reply(404, 'Not found.\n')
-    const asked = Number(url.searchParams.get('days') ?? 30)
-    const days = ranges.includes(asked) ? asked : 30
-    return reply(200, page(await readCounts(env.COUNTS, days), new Date()), 'text/html; charset=utf-8')
+    return reply(200, page(await readCounts(env.COUNTS, daysAsked(url)), new Date()), 'text/html; charset=utf-8')
   }
 }
