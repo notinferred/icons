@@ -64,18 +64,18 @@ The gallery and SVG downloads include the [networking](https://icons.notinferred
 | Collection | Drawings | Gzipped JSON | Downloads |
 | --- | ---: | ---: | --- |
 | [Interface](https://icons.notinferred.com/#interface) | 625 | 20.6 KB | [SVG ZIP](https://icons.notinferred.com/icons-interface.zip) · [JSON](https://icons.notinferred.com/interface.json) |
-| [Additional controls](https://icons.notinferred.com/#interface) | 614 | 130.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-ui.zip) · [JSON](https://icons.notinferred.com/ui.json) |
+| [Additional controls](https://icons.notinferred.com/#interface) | 613 | 129.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-ui.zip) · [JSON](https://icons.notinferred.com/ui.json) |
 | [Core websites](https://icons.notinferred.com/#services) | 100 | 25.0 KB | [SVG ZIP](https://icons.notinferred.com/icons-core.zip) · [JSON](https://icons.notinferred.com/core.json) |
 | Extra websites | 834 | 168.1 KB | [SVG ZIP](https://icons.notinferred.com/icons-extra.zip) · [JSON](https://icons.notinferred.com/extra.json) |
 | [Tools and platforms](https://icons.notinferred.com/#tools) | 301 | 85.5 KB | [SVG ZIP](https://icons.notinferred.com/icons-tools.zip) · [JSON](https://icons.notinferred.com/tools.json) |
 
 The two website collections cover 1,009 exact hostnames. Related sites can share one drawing. A named product such as `gemini.google.com` can have its own. Some services use compact lettermarks. The [manifest](https://icons.notinferred.com/manifest.json) gives the current counts, byte sizes and SHA-256 digests.
 
-[Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). All 1,239 interface drawings have a keyline, a grid result and measurements at eight sizes. Look for size limits on detailed controls. For example, [Dog](https://icons.notinferred.com/grid/#ui/dog) needs a closer look at 16 px on a 1× screen. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
+[Open the drawing grid](https://icons.notinferred.com/grid/#globe) or [download the SVG template](https://icons.notinferred.com/icons-grid.svg). All 1,238 interface drawings have a keyline, a grid result and measurements at eight sizes. Look for size limits on detailed controls. For example, [Dog](https://icons.notinferred.com/grid/#ui/dog) needs a closer look at 16 px on a 1× screen. The [size study](research/README.md) compares nine stroke weights. The [construction study](research/construction.md) covers junctions and separate rules for controls, websites, tools, lettering and product identities.
 
 ## Additional UI drawings
 
-The optional UI pack adds 614 drawings to the 625 core controls. Browse [Skiing](https://icons.notinferred.com/#ui/skiing), [Bridge](https://icons.notinferred.com/#ui/bridge) and [Hand pointer](https://icons.notinferred.com/#ui/hand-pointer) alongside their related controls. The full downloads also accept 366 names linked to core drawings, including [Key](https://icons.notinferred.com/#interface/key).
+The optional UI pack adds 613 drawings to the 625 core controls. Browse [Skiing](https://icons.notinferred.com/#ui/skiing), [Bridge](https://icons.notinferred.com/#ui/bridge) and [Hand pointer](https://icons.notinferred.com/#ui/hand-pointer) alongside their related controls. The full downloads also accept 367 names linked to core drawings, including [Key](https://icons.notinferred.com/#interface/key).
 
 For all 980 names in one ZIP, choose [Standard](https://icons.notinferred.com/icons-ui-standard.zip), [Regular](https://icons.notinferred.com/icons-ui-regular.zip), [Bold](https://icons.notinferred.com/icons-ui-bold.zip) or [Editable](https://icons.notinferred.com/icons-ui-editable.zip). Each includes the same 1,128 Material name mappings. See the [format and source notes](collections/README.md) for paths, aliases and stroke settings.
 

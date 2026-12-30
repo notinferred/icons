@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-- Added [Dice](https://icons.notinferred.com/#interface/dice), a core control for a random or generated value, with `random` and `roll` as compatible names. The Dice drawing in the UI pack is unchanged.
+- Added [Dice](https://icons.notinferred.com/#interface/dice), a core control for a random or generated value, with `random` and `roll` as compatible names. The UI name `dice` now links to it, so that drawing changes: its five dots are slightly smaller and the corners follow the square used by the core controls.
 - Added an [address for one website](README.md#ask-for-one-website). `/v1/<site>` returns the icons of a registered domain and its products as plain text, and counts requests per website and day.
 - `mail.google.com` now finds Gmail, `www.gov.uk` finds GOV.UK and `www.nhs.uk` finds NHS.
 - Added [Compare icons](https://icons.notinferred.com/compare/). Rank interface icons or brand marks by pixel overlap and share a comparison at a specific size, density and alignment.
