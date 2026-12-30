@@ -21,8 +21,8 @@ test('each UI name resolves once and all Material aliases still resolve', () => 
   assert.equal(rows.size, controls.items.length)
   assert.equal(Object.keys(controls.material).length, 1128)
   assert.deepEqual(packs.map(p => p.kind), ['interface', 'core', 'extra', 'tools', 'ui'])
-  assert.equal(Object.keys(ui.icons).length, 614)
-  assert.equal(Object.keys(ui.aliases).length, 366)
+  assert.equal(Object.keys(ui.icons).length, 613)
+  assert.equal(Object.keys(ui.aliases).length, 367)
   assert.deepEqual(new Set(Object.keys(weights)), new Set(rows.keys()))
   assert.equal(new Set(ui.solid).size, ui.solid.length)
   const lookup = id => ui.aliases[id] ? 'interface/' + ui.aliases[id] : 'ui/' + id

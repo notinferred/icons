@@ -20,7 +20,7 @@ assign('square', `
   chart-histogram chat chat-check chat-multiple chat-plus chat-typing checkbox-checked chess-board
   chicken chili chip-ai city clapperboard cloud-moon cloud-rain cloud-sun cloud-sun-rain cocktail
   code-block coins comment-off copy-link corner-up-left corner-up-right cow crane crown cup deer
-  delete-forever deselect diamond dice dice-d20 directions discount distribute doctor dome-building
+  delete-forever deselect diamond dice-d20 directions discount distribute doctor dome-building
   donate door door-open drafts drumstick duck ear-off eject elevator event export factory fan faucet fax
   feather first-aid-kit flow-chart fog folder-tree football format-clear fuel funnel-chart gallery garage
   gears graduate graph graph-view group guitar hand hand-pointer hand-truck hand-wash hanging-sign

@@ -1,6 +1,6 @@
 {
-  "sha256": "c1f8f61520ad216024fd16d57ecd6ea3ff7da87124b430d27fe194d7bc18a182",
-  "icons": 624,
+  "sha256": "06c0ee47e13da412a7c3106c61b5de075d26123f930220294dcbf2a10340f8f1",
+  "icons": 625,
   "engines": {
     "chromium": "149.0.7827.55",
     "webkit": "26.5"
@@ -41,48 +41,48 @@
   "counts": {
     "12/1/1.4": {
       "aligned": 177,
-      "anyPhase": 316,
-      "midpoint": 608
+      "anyPhase": 317,
+      "midpoint": 609
     },
     "12/1/1.5": {
       "aligned": 183,
-      "anyPhase": 328,
-      "midpoint": 607
+      "anyPhase": 329,
+      "midpoint": 608
     },
     "12/1/1.55": {
       "aligned": 185,
-      "anyPhase": 326,
-      "midpoint": 606
+      "anyPhase": 327,
+      "midpoint": 607
     },
     "12/1/1.6": {
       "aligned": 163,
-      "anyPhase": 307,
-      "midpoint": 602
+      "anyPhase": 308,
+      "midpoint": 603
     },
     "12/1/1.65": {
       "aligned": 175,
-      "anyPhase": 322,
-      "midpoint": 595
+      "anyPhase": 323,
+      "midpoint": 596
     },
     "12/1/1.7": {
       "aligned": 179,
-      "anyPhase": 326,
-      "midpoint": 594
+      "anyPhase": 327,
+      "midpoint": 595
     },
     "12/1/1.75": {
       "aligned": 185,
-      "anyPhase": 327,
-      "midpoint": 593
+      "anyPhase": 328,
+      "midpoint": 594
     },
     "12/1/1.8": {
       "aligned": 163,
-      "anyPhase": 309,
-      "midpoint": 592
+      "anyPhase": 310,
+      "midpoint": 593
     },
     "12/1/2": {
       "aligned": 168,
-      "anyPhase": 313,
-      "midpoint": 513
+      "anyPhase": 314,
+      "midpoint": 514
     },
     "12/2/1.4": {
       "aligned": 0,
@@ -132,7 +132,7 @@
     "14/1/1.4": {
       "aligned": 10,
       "anyPhase": 123,
-      "midpoint": 600
+      "midpoint": 601
     },
     "14/1/1.5": {
       "aligned": 14,
@@ -222,12 +222,12 @@
     "16/1/1.4": {
       "aligned": 11,
       "anyPhase": 43,
-      "midpoint": 574
+      "midpoint": 575
     },
     "16/1/1.5": {
       "aligned": 11,
       "anyPhase": 40,
-      "midpoint": 419
+      "midpoint": 420
     },
     "16/1/1.55": {
       "aligned": 5,
@@ -845,6 +845,7 @@
       "database-backup",
       "database-lock",
       "devices",
+      "dice",
       "diff",
       "drone",
       "ethernet-port",
@@ -1269,6 +1270,7 @@
         "current-source",
         "database-lock",
         "devices",
+        "dice",
         "ethernet-port",
         "eye",
         "eye-off",
@@ -1455,6 +1457,7 @@
         "database-backup",
         "database-lock",
         "devices",
+        "dice",
         "ethernet-port",
         "ethernet-port-off",
         "eye-off",
@@ -1630,6 +1633,7 @@
         "copy-plus",
         "copy-x",
         "database-lock",
+        "dice",
         "diff",
         "drone",
         "ethernet-port",
