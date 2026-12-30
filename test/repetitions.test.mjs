@@ -49,6 +49,27 @@ test('the standard keyboard has two matching rows, the compact one has three equ
   }
 })
 
+test('the five dots of a die are solid, equal at 16 px and two units clear of the frame', () => {
+  const { d, small } = get('interface/dice')
+  assert.equal(small, undefined)
+  const dots = dotDetails(d)
+  assert.equal(dots.length, 5)
+  assert.ok(dots.every(dot => !dot.closed))
+  const points = dots.map(dot => dot.point)
+  const middle = points.find(([x, y]) => x === 12 && y === 12)
+  assert.ok(middle)
+  for (const [x, y, r] of points) {
+    assert.equal(r, middle[2])
+    assert.ok(points.some(([u, v]) => u === 24 - x && v === y))
+    // The inner edge of the frame is .8 units inside its centreline.
+    assert.ok(Math.min(x, y, 24 - x, 24 - y) - 3.8 - (r + .8) >= 2)
+    if (x !== 12) assert.ok(Math.hypot(x - 12, y - 12) - 2 * (r + .8) >= 2)
+  }
+  const peaks = points.map(p => peakCoverage(p, 16))
+  assert.equal(new Set(peaks).size, 1)
+  assert.ok(peaks[0] >= .6)
+})
+
 test('equal dots in a line stay visible and even at the primary control size', () => {
   for (const item of gallery) {
     if (drawingKind(item) !== 'interface') continue

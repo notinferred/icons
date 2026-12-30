@@ -140,6 +140,9 @@ group('Vault', 'square', 'Keep the hinges, door corners and wheel centre fixed. 
 group('Codes', 'square', 'Treat gaps and marks as a pattern. Keep the finder squares, bar widths or grouped characters distinct from ordinary text.', {
   object: 'password', detail: 'qr-code barcode recovery-code'
 })
+group('Dice', 'square', 'Keep the square and its three-unit turns. Space the five dots at 4.5 units so each one falls across the pixels in the same way at 16 px.', {
+  object: 'dice'
+})
 group('Identity proofs', 'square', 'Check the distinguishing detail inside the silhouette. Keep the fingerprint ridges separate, the seal visible and the hardware connector clear.', {
   detail: 'fingerprint certificate security-key'
 })
